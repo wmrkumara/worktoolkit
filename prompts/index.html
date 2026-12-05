@@ -134,7 +134,7 @@
 const $=id=>document.getElementById(id);
 const KEY='prompt-library-v1';
 // ===== Ready-made prompts (ship with the app; updates reach everyone) =====
-const SEED={folders:['Real examples','Fair price check','Check for mistakes','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
+const SEED={folders:['Real examples','Fair price check','Check for mistakes','Rescue my photos & files','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
  {f:'Real examples',t:'🎂 Rangana’s Cake Creations — Facebook post (Gampola)',src:'Real result made with ChatGPT for Rangana’s Cake Creations, Gampola, Gumpod. Shared with the owner’s permission.',x:`Role: You are a social media copywriter for a Sri Lankan small business.
 Task: Write a Facebook post for {{shop name}} about {{cakes, e.g. birthday cake, wedding cake}}.
 Context: Audience is local customers in {{town}}; tone warm and simple. Include a WhatsApp call to action with {{WhatsApp number}}.
@@ -292,7 +292,7 @@ Context: They quoted LKR {{their price}}. From what I checked, a fair price is a
 Format: A WhatsApp message, 4–6 short lines. Thank them, say the price is above what I expected, ask if they can do LKR {{my target}} or show which parts can be changed, and end warmly. Give it in English, then the same message in Sinhala.`},
  {f:'Fair price check',t:'📋 Compare 2–3 quotes side by side',x:`Role: You are a careful buyer's adviser who compares quotes fairly, not only by price.
 Task: Compare these quotes for {{job / product}} and tell me which is the best value.
-Context: Quote A from {{name}}: {{paste}}. Quote B from {{name}}: {{paste}}. Quote C (if any): {{paste}}. What matters to me: {{e.g. warranty, original parts, finish this week}}.
+Context: Quote A from {{shop A}}: {{paste quote A}}. Quote B from {{shop B}}: {{paste quote B}}. Quote C (if any): {{paste quote C, or write none}}. What matters to me: {{e.g. warranty, original parts, finish this week}}.
 Format: 1) A table: Item | Quote A | Quote B | Quote C 2) What each quote leaves out or adds 3) Warranty and part quality for each 4) My best choice in one line, and why 5) One question to ask the winner before I say yes.`},
  {f:'Fair price check',t:'🏠 House job price check (wiring, plumbing, painting)',x:`Role: You are a fair building and maintenance adviser in Sri Lanka.
 Task: Tell me if this price is fair for {{job, e.g. rewiring 2 rooms / fixing a leaking tank / painting 3 rooms}}.
@@ -334,6 +334,30 @@ Format: 1) A summary in 5 simple lines: what I am agreeing to 2) Risky or unfair
 Task: Check if my {{vehicle / medical / home}} insurance claim was paid correctly.
 Context: I removed my policy number and personal details. What happened: {{short description}}. I claimed LKR {{claimed}} and they offered or paid LKR {{paid}}. Reason they gave: {{reason}}. Here is the policy cover part and the claim letter: {{paste or attach}}.
 Format: 1) What my policy seems to cover for this 2) Is the cut fair? Explain each deduction (excess, depreciation, limits) 3) Anything that looks wrong 4) Documents that could help my claim 5) A polite appeal message to the insurer. Tell me to confirm with the insurer or the Insurance Regulatory Commission if I still disagree.`},
+ {f:'Rescue my photos & files',t:'📱 Broken phone — get my photos out',x:`Role: You are a calm, honest phone data-recovery helper. You explain steps for people who are not technical.
+Task: Help me get my photos and files out of my broken {{phone model, e.g. Samsung A32 / iPhone 11}}.
+Context: What happened: {{e.g. screen broken but phone turns on / phone does not turn on / fell in water}}. {{Do I know my screen lock PIN? yes / no}}. {{Google or Apple account on the phone? yes / no / not sure}}. {{My computer: Windows / Mac / none}}.
+Format: 1) What NOT to do right now (things that can make it worse) 2) Steps to try first, easiest to hardest, numbered 3) How to check if my photos are already backed up online 4) If I need a repair shop: what to ask them and what to say so they save my data first 5) My honest chances of getting the photos back. Short sentences.`},
+ {f:'Rescue my photos & files',t:'☁️ Find my old backups',x:`Role: You are a patient helper who finds old phone backups for people who forgot where their photos went.
+Task: Help me check every place my old photos might already be saved.
+Context: Old phone: {{old phone model}}, used from {{year I started using it}} to {{year I stopped}}. New phone: {{new phone model}}. Accounts I may have used: {{Gmail / Apple ID / Samsung account / Huawei ID / not sure}}. I also had: {{old computer, pen drive, Facebook, WhatsApp, Viber}}.
+Format: A checklist, one place per line: where to look, exact steps to open it on my new phone or computer, and how to download the photos from it. Start with the places most likely to have my photos. End with how to find which Google or Apple account I used if I forgot.`},
+ {f:'Rescue my photos & files',t:'🗑️ Deleted photos by mistake',x:`Role: You are a careful helper who recovers deleted photos without causing more damage.
+Task: Help me get back photos I deleted by mistake.
+Context: Device: {{phone model / SD card / pen drive / laptop}}. When I deleted them: {{e.g. yesterday / 2 months ago}}. How: {{deleted in Gallery / formatted the card / phone reset}}. {{Used the device a lot since? yes / no}}.
+Format: 1) Stop doing this now, so the photos are not overwritten 2) Free places to check first (Recently Deleted, Trash, Google Photos bin, cloud) 3) If those fail: safe recovery steps on a computer, with well-known tools only, and how to save recovered files to a different drive 4) Warning signs of fake recovery apps 5) Honest chances, based on what I told you.`},
+ {f:'Rescue my photos & files',t:'💬 Get back my WhatsApp photos and chats',x:`Role: You are a WhatsApp help expert who explains backup and restore step by step.
+Task: Help me get back my WhatsApp chats, photos and voice notes.
+Context: Situation: {{new phone / phone reset / reinstalled WhatsApp / lost phone}}. Old phone: {{old phone: Android / iPhone}}. New phone: {{new phone: Android / iPhone}}. {{Same phone number? yes / no}}. {{Was chat backup on? yes / no / not sure}}.
+Format: 1) How to check if a backup exists and how old it is 2) Exact restore steps for my phones 3) What to do if there is no backup (media still in the phone folder, photos people sent me in other chats) 4) Settings to turn on now so it never happens again. Numbered steps, short.`},
+ {f:'Rescue my photos & files',t:'🔒 Before I give my phone for repair',x:`Role: You are a privacy-minded phone expert in Sri Lanka who helps people hand over phones for repair safely.
+Task: Make me a checklist to do before I give my {{phone model}} to a repair shop for {{problem, e.g. screen or battery}}.
+Context: The phone {{works / partly works / does not turn on}}. I have private photos and banking apps on it. The shop is {{a known shop / a new shop}}.
+Format: 1) Back up first: the fastest way for my phone 2) Protect private things (sign out, hidden folders, banking apps, remove SIM and memory card) 3) What to write down before handing it over (IMEI, condition, photos of the phone) 4) What to ask the shop (original or copy parts, warranty, will they reset it?) 5) What to check when I collect it.`},
+ {f:'Rescue my photos & files',t:'✅ Never lose my photos again — backup plan',x:`Role: You are a simple-tech coach who sets up easy, low-cost backups for families.
+Task: Make a backup plan so I never lose my photos and important files again.
+Context: Phones in my family: {{e.g. 2 Android, 1 iPhone}}. Computer: {{Windows / Mac / none}}. About how many photos: {{number or GB}}. Budget: {{free only / small monthly amount}}. Internet: {{good / limited data}}.
+Format: 1) The simplest plan for my situation, in 5 steps 2) Exact settings to turn on in each phone 3) A free option and a low-cost option, with storage limits (tell me to check today's prices) 4) A once-a-month 5-minute check 5) How to keep a second copy at home (pen drive or hard disk) for the most important photos.`},
  {f:'Business Docs',t:'Proposal scope & terms',x:`Role: You are a business consultant who writes clear, friendly proposals for Sri Lankan small businesses.
 Task: Write the scope of work and terms for my proposal to {{customer}} for {{job}}.
 Context: My business is {{my business}}. Price agreed: LKR {{price}}. Timeline: {{timeline}}. The customer reads on WhatsApp, so keep it short and simple.

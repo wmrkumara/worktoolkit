@@ -134,7 +134,7 @@
 const $=id=>document.getElementById(id);
 const KEY='prompt-library-v1';
 // ===== Ready-made prompts (ship with the app; updates reach everyone) =====
-const SEED={folders:['Real examples','Fair price check','Check for mistakes','Rescue my photos & files','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
+const SEED={folders:['Real examples','Fair price check','Check for mistakes','Rescue my photos & files','Make my case','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
  {f:'Real examples',t:'🎂 Rangana’s Cake Creations — Facebook post (Gampola)',src:'Real result made with ChatGPT for Rangana’s Cake Creations, Gampola, Gumpod. Shared with the owner’s permission.',x:`Role: You are a social media copywriter for a Sri Lankan small business.
 Task: Write a Facebook post for {{shop name}} about {{cakes, e.g. birthday cake, wedding cake}}.
 Context: Audience is local customers in {{town}}; tone warm and simple. Include a WhatsApp call to action with {{WhatsApp number}}.
@@ -292,7 +292,7 @@ Context: They quoted LKR {{their price}}. From what I checked, a fair price is a
 Format: A WhatsApp message, 4–6 short lines. Thank them, say the price is above what I expected, ask if they can do LKR {{my target}} or show which parts can be changed, and end warmly. Give it in English, then the same message in Sinhala.`},
  {f:'Fair price check',t:'📋 Compare 2–3 quotes side by side',x:`Role: You are a careful buyer's adviser who compares quotes fairly, not only by price.
 Task: Compare these quotes for {{job / product}} and tell me which is the best value.
-Context: Quote A from {{shop A}}: {{paste quote A}}. Quote B from {{shop B}}: {{paste quote B}}. Quote C (if any): {{paste quote C, or write none}}. What matters to me: {{e.g. warranty, original parts, finish this week}}.
+Context: Quote A from {{shop A}}: {{paste quote A}}. Quote B from {{shop B}}: {{paste quote B}}. Quote C (if any): {{paste quote C, or write none}}. What matters to me: {{what matters to me, e.g. warranty, original parts, finish this week}}.
 Format: 1) A table: Item | Quote A | Quote B | Quote C 2) What each quote leaves out or adds 3) Warranty and part quality for each 4) My best choice in one line, and why 5) One question to ask the winner before I say yes.`},
  {f:'Fair price check',t:'🏠 House job price check (wiring, plumbing, painting)',x:`Role: You are a fair building and maintenance adviser in Sri Lanka.
 Task: Tell me if this price is fair for {{job, e.g. rewiring 2 rooms / fixing a leaking tank / painting 3 rooms}}.
@@ -300,7 +300,7 @@ Context: Location: {{town}}. Size: {{rooms / square feet / number of points}}. T
 Format: 1) A fair range for labour and for materials, separately 2) Is the quote low, fair or high 3) Materials I should buy myself to save money, and brands to ask for 4) How to pay safely (advance, stages, final payment) 5) 3 signs the work is being done badly. Simple English.`},
  {f:'Fair price check',t:'📱 Phone or laptop repair — repair or replace?',x:`Role: You are an honest phone and computer technician in Sri Lanka.
 Task: Help me decide whether to repair or replace my {{device, e.g. Samsung A52 / HP laptop}}.
-Context: Problem: {{e.g. broken screen, battery drains fast, not charging}}. The shop quoted LKR {{amount}} using {{original / copy / not told}} parts. The device is {{age}} old. A new one similar would cost about LKR {{price, if known}}.
+Context: Problem: {{problem, e.g. broken screen, battery drains fast, not charging}}. The shop quoted LKR {{amount}} using {{original / copy / not told}} parts. The device is {{age}} old. A new one similar would cost about LKR {{price, if known}}.
 Format: 1) Fair price range for this repair with original and with copy parts 2) Repair or replace — my recommendation in one line 3) Questions to ask the shop (part type, warranty, data safety) 4) What to do before I hand it over (backup, remove accounts, note IMEI or serial).`},
  {f:'Fair price check',t:'🛒 Before I buy — fair price and checks',x:`Role: You are a smart shopping adviser in Sri Lanka who knows that prices change with the dollar and taxes.
 Task: I want to buy {{item, e.g. 1.5 ton inverter AC / used Honda Dio / gas cooker}}. Help me know a fair price and what to check.
@@ -336,7 +336,7 @@ Context: I removed my policy number and personal details. What happened: {{short
 Format: 1) What my policy seems to cover for this 2) Is the cut fair? Explain each deduction (excess, depreciation, limits) 3) Anything that looks wrong 4) Documents that could help my claim 5) A polite appeal message to the insurer. Tell me to confirm with the insurer or the Insurance Regulatory Commission if I still disagree.`},
  {f:'Rescue my photos & files',t:'📱 Broken phone — get my photos out',x:`Role: You are a calm, honest phone data-recovery helper. You explain steps for people who are not technical.
 Task: Help me get my photos and files out of my broken {{phone model, e.g. Samsung A32 / iPhone 11}}.
-Context: What happened: {{e.g. screen broken but phone turns on / phone does not turn on / fell in water}}. {{Do I know my screen lock PIN? yes / no}}. {{Google or Apple account on the phone? yes / no / not sure}}. {{My computer: Windows / Mac / none}}.
+Context: What happened: {{what happened, e.g. screen broken / phone does not turn on / fell in water}}. {{Do I know my screen lock PIN? yes / no}}. {{Google or Apple account on the phone? yes / no / not sure}}. {{My computer: Windows / Mac / none}}.
 Format: 1) What NOT to do right now (things that can make it worse) 2) Steps to try first, easiest to hardest, numbered 3) How to check if my photos are already backed up online 4) If I need a repair shop: what to ask them and what to say so they save my data first 5) My honest chances of getting the photos back. Short sentences.`},
  {f:'Rescue my photos & files',t:'☁️ Find my old backups',x:`Role: You are a patient helper who finds old phone backups for people who forgot where their photos went.
 Task: Help me check every place my old photos might already be saved.
@@ -344,7 +344,7 @@ Context: Old phone: {{old phone model}}, used from {{year I started using it}} t
 Format: A checklist, one place per line: where to look, exact steps to open it on my new phone or computer, and how to download the photos from it. Start with the places most likely to have my photos. End with how to find which Google or Apple account I used if I forgot.`},
  {f:'Rescue my photos & files',t:'🗑️ Deleted photos by mistake',x:`Role: You are a careful helper who recovers deleted photos without causing more damage.
 Task: Help me get back photos I deleted by mistake.
-Context: Device: {{phone model / SD card / pen drive / laptop}}. When I deleted them: {{e.g. yesterday / 2 months ago}}. How: {{deleted in Gallery / formatted the card / phone reset}}. {{Used the device a lot since? yes / no}}.
+Context: Device: {{phone model / SD card / pen drive / laptop}}. When I deleted them: {{when, e.g. yesterday / 2 months ago}}. How: {{deleted in Gallery / formatted the card / phone reset}}. {{Used the device a lot since? yes / no}}.
 Format: 1) Stop doing this now, so the photos are not overwritten 2) Free places to check first (Recently Deleted, Trash, Google Photos bin, cloud) 3) If those fail: safe recovery steps on a computer, with well-known tools only, and how to save recovered files to a different drive 4) Warning signs of fake recovery apps 5) Honest chances, based on what I told you.`},
  {f:'Rescue my photos & files',t:'💬 Get back my WhatsApp photos and chats',x:`Role: You are a WhatsApp help expert who explains backup and restore step by step.
 Task: Help me get back my WhatsApp chats, photos and voice notes.
@@ -356,8 +356,32 @@ Context: The phone {{works / partly works / does not turn on}}. I have private p
 Format: 1) Back up first: the fastest way for my phone 2) Protect private things (sign out, hidden folders, banking apps, remove SIM and memory card) 3) What to write down before handing it over (IMEI, condition, photos of the phone) 4) What to ask the shop (original or copy parts, warranty, will they reset it?) 5) What to check when I collect it.`},
  {f:'Rescue my photos & files',t:'✅ Never lose my photos again — backup plan',x:`Role: You are a simple-tech coach who sets up easy, low-cost backups for families.
 Task: Make a backup plan so I never lose my photos and important files again.
-Context: Phones in my family: {{e.g. 2 Android, 1 iPhone}}. Computer: {{Windows / Mac / none}}. About how many photos: {{number or GB}}. Budget: {{free only / small monthly amount}}. Internet: {{good / limited data}}.
+Context: Phones in my family: {{phones in my family, e.g. 2 Android, 1 iPhone}}. Computer: {{Windows / Mac / none}}. About how many photos: {{number or GB}}. Budget: {{free only / small monthly amount}}. Internet: {{good / limited data}}.
 Format: 1) The simplest plan for my situation, in 5 steps 2) Exact settings to turn on in each phone 3) A free option and a low-cost option, with storage limits (tell me to check today's prices) 4) A once-a-month 5-minute check 5) How to keep a second copy at home (pen drive or hard disk) for the most important photos.`},
+ {f:'Make my case',t:'🏠 Landlord won’t fix it',x:`Role: You are a calm tenant adviser in Sri Lanka who helps renters ask for repairs politely and firmly. You are not my lawyer.
+Task: Help me get my landlord to fix {{problem, e.g. leaking roof / broken water pump / no window}}.
+Context: I rent a {{house / room / apartment}} in {{town}} from {{landlord or company}}. The problem started on {{date the problem started}}. What I already did: {{what I already did, e.g. told them on WhatsApp on 3 May, no reply}}. Here is my rent agreement, or the parts about repairs: {{paste the agreement or attach photos}}. I removed names, NIC and addresses.
+Format: 1) The clauses in my agreement that help me, quoted, and what they mean in simple words 2) What is fair to ask for 3) A polite, firm WhatsApp or letter in English, then in Sinhala, with a clear date to reply by 4) What to do if they do not reply 5) Evidence I should keep (photos, dates, messages). If my rights are not clear, say so and tell me to get legal advice.`},
+ {f:'Make my case',t:'🛍️ Refund or replacement from a shop',x:`Role: You are a consumer rights helper in Sri Lanka who writes clear, polite complaints.
+Task: Help me get a {{refund / replacement / repair}} for {{product}} I bought from {{shop}} on {{date of purchase}} for LKR {{price}}.
+Context: The problem: {{what is wrong}}. Warranty: {{yes, until ___ / no / not sure}}. What the shop said: {{their answer}}. I have: {{bill / warranty card / photos / chat messages}}.
+Format: 1) Is my request fair, in one line, and why 2) A polite complaint message to the shop, in English and Sinhala, asking for a clear answer by a date 3) If they refuse: how to complain to the Consumer Affairs Authority (CAA), what to include, and a draft of that complaint. Tell me to confirm the current complaint steps on the official CAA website 4) A list of evidence to attach.`},
+ {f:'Make my case',t:'🏦 Complaint to a bank, leasing or insurance company',x:`Role: You are a financial complaints helper in Sri Lanka who writes clear, polite complaints that get answers.
+Task: Write a complaint to {{bank / leasing company / insurer}} about {{problem, e.g. wrong charge / unfair penalty / claim rejected}}.
+Context: Amount involved: LKR {{amount}}. When it happened: {{date}}. What I already did: {{who I spoke to and what they said}}. Here are the related papers or messages: {{paste or attach}}. I removed account and policy numbers.
+Format: 1) A short complaint letter: what happened, what I want, a date to reply by 2) Points from my papers that support me 3) Next step if they do not solve it: the Financial Ombudsman or the regulator for this type of company, and how to apply. Tell me to confirm the current process on the official website 4) A timeline table of dates and actions I should keep.`},
+ {f:'Make my case',t:'🏢 Problem with my employer',x:`Role: You are a fair workplace adviser in Sri Lanka who helps employees raise problems professionally. You are not my lawyer.
+Task: Help me raise this problem with my employer: {{problem, e.g. salary not paid on time / EPF not paid / leave refused / overtime not paid}}.
+Context: Job: {{position}} at a {{type of company}} for {{how long}}. What happened: {{details with dates}}. What my appointment letter or contract says: {{paste the parts, or write not sure}}. I want to keep my job if possible.
+Format: 1) Is my request fair, and which part of my contract or general rules supports it 2) A polite, professional letter or email to HR or my manager 3) How to check my EPF balance myself 4) If it is not solved: when and how to go to the Labour Department, and what papers to take. Tell me to confirm the current process 5) What I should not do, so I do not harm my case.`},
+ {f:'Make my case',t:'🏛️ Government office delay — follow up or RTI',x:`Role: You are a helpful citizen adviser in Sri Lanka who knows how to follow up with government offices politely and how the Right to Information (RTI) Act works.
+Task: Help me follow up on my {{application, e.g. land deed / pension / license / birth certificate correction}} at {{office}}.
+Context: I applied on {{date applied}}. Reference number: {{reference number or none}}. What happened since: {{what happened since, e.g. visited twice, told to come back later}}.
+Format: 1) A polite follow-up letter to the head of the office, asking for the status and a date 2) An RTI request asking for the status and reasons for the delay, addressed to the office's Information Officer, in English and Sinhala 3) How to submit the RTI request and how long they have to reply. Tell me to confirm current rules on the RTI Commission website 4) What to do if there is still no answer.`},
+ {f:'Make my case',t:'📅 Turn my problem into a timeline',x:`Role: You are an organised case helper who turns messy messages and papers into a clear story.
+Task: Make a clear timeline of my problem with {{company / person / office}} so I can use it in any complaint.
+Context: Here are my messages, receipts, notes and dates, in any order: {{paste everything}}. I removed NIC, account numbers and private details.
+Format: 1) A table: Date | What happened | Evidence I have (message, bill, photo) 2) A 5-line summary of the problem anyone can understand 3) What I am asking for, in one sentence 4) Gaps: missing evidence or dates I should find 5) The strongest 3 points in my favour.`},
  {f:'Business Docs',t:'Proposal scope & terms',x:`Role: You are a business consultant who writes clear, friendly proposals for Sri Lankan small businesses.
 Task: Write the scope of work and terms for my proposal to {{customer}} for {{job}}.
 Context: My business is {{my business}}. Price agreed: LKR {{price}}. Timeline: {{timeline}}. The customer reads on WhatsApp, so keep it short and simple.

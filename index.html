@@ -35,6 +35,9 @@
   h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:18px 0 8px;letter-spacing:-.02em}
   h1 span{color:var(--accent)}
   .lead{color:var(--dim);font-size:17px;margin:0 0 18px;max-width:560px}
+  .why{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:-6px 0 16px;font-size:13.5px;color:var(--ink)}
+  .why b{font-weight:700;margin-right:2px}
+  .why span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px}
   .qstart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
   .qstart a{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;padding:12px 14px;border:1px solid #e6d3bd;border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:15.5px;box-shadow:0 2px 10px rgba(194,65,12,.06)}
   .qstart a span{grid-row:span 2;font-size:26px;line-height:1}
@@ -158,7 +161,8 @@
 <div class="wrap">
   <div class="brand"><img src="icons/kit-192.png" alt=""><span id="bBrand"></span></div>
   <h1 id="bTitle">Free Online Tools for <span>Business, Work, Study and Everyday Life</span></h1>
-  <p class="lead" id="bTag">23 free online tools in one place: AI prompts, invoices, PDFs, calculators, photos, QR codes and more. No account or sign-up. Works offline.</p>
+  <p class="lead" id="bTag">23 free online tools in one place: AI prompts, invoices, PDFs, calculators, photos, QR codes and more.</p>
+  <p class="why"><b>Why Work Toolkit?</b> <span>🙅 No sign-up</span> <span>🔒 Nothing uploaded</span> <span>✈ Works offline</span> <span>🆓 Free</span></p>
   <nav class="qstart" aria-label="Quick start">
     <a href="photo/?kb=50" data-q="photo"><span aria-hidden="true">📷</span>Resize a photo<small>under 20, 50 or 100 KB</small></a>
     <a href="pdf/?small=200" data-q="pdf"><span aria-hidden="true">📄</span>Make a PDF smaller<small>under 200 KB or any size</small></a>

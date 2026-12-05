@@ -181,6 +181,32 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addHelpBar); else addHelpBar();
 
+  // ---- trust strip under each tool's title bar: only promises that are true for that tool (never "free forever") ----
+  const T = { su: '🙅 No sign-up', up: '🔒 Nothing uploaded', dev: '🔒 Saved only on your device', wm: '🚫 No watermark', off: '✈ Works offline' };
+  const TRUST = {
+    photo: ['su','up','wm','off'], pdf: ['su','up','wm','off'], cv: ['su','up','wm','off'],
+    docs: ['su','dev','wm','off'], sop: ['su','dev','wm','off'], qr: ['su','wm','off'],
+    best: ['su','up','off'], screenshots: ['su','up','off'], csv: ['su','up','off'],
+    planner: ['su','dev','off'], shopping: ['su','dev','off'], shots: ['su','dev','off'], notes: ['su','dev','off'],
+    calculators: ['su','off'], scientific: ['su','off'], meeting: ['su','off'], teleprompter: ['su','dev','off'],
+    booking: ['su'], welcome: ['su']
+  };
+  function addTrust() {
+    if (isHome || getComputedStyle(document.body).display === 'flex') return;
+    const tool = (location.pathname.split('/').filter(Boolean).pop() || '').replace(/.html$/, '');
+    const keys = TRUST[tool]; if (!keys) return;
+    const head = document.querySelector('body > header, body > div > header'); if (!head || head.offsetParent === null) return;
+    const st = document.createElement('style');
+    st.textContent = '.kit-trust{display:flex;flex-wrap:wrap;gap:6px;margin:8px auto 4px;padding:0 16px;max-width:1100px;font-size:12.5px;list-style:none}' +
+      '.kit-trust li{border:1px solid rgba(127,127,127,.35);border-radius:999px;padding:3px 10px;opacity:.9;white-space:nowrap}' +
+      '@media print{.kit-trust{display:none}}';
+    document.head.append(st);
+    const ul = document.createElement('ul'); ul.className = 'kit-trust'; ul.setAttribute('aria-label', 'Why this tool is safe to use');
+    ul.innerHTML = keys.map(k => '<li>' + T[k] + '</li>').join('');
+    head.after(ul);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addTrust); else addTrust();
+
   if (isHome) return;   // the home page draws its own header/footer
 
   // ---- About button ----

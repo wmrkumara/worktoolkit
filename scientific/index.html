@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific Calculator</title>
+<meta name="description" content="Free scientific calculator like the Casio fx-82 / fx-991 — history tape, statistics, equation solver and formulas for students, engineers, consultants, doctors and nurses. Works offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f2329">
+<link rel="icon" type="image/png" href="../icons/scientific-192.png">
+<link rel="apple-touch-icon" href="../icons/scientific-192.png">
+<style>
+  :root{--bg:#f3f4f6;--card:#fff;--line:#dde1e8;--ink:#1b2130;--dim:#667085;--body:#23262d;--key:#3a3f48;--key2:#4a505b;--num:#f1f2f4;--or:#f26b1d;--lcd:#e3eadb;--red:#dc2626;--green:#16a34a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,"Nirmala UI",sans-serif}
+  button,input,select,textarea{font:inherit;color:inherit}
+  header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .star{font-size:12px;font-weight:700;color:#3b2a00;background:#ffe08a;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  nav.tabs{display:flex;gap:6px;padding:10px 14px 0;max-width:1060px;margin:0 auto;overflow-x:auto}
+  nav.tabs a{flex:1;text-align:center;white-space:nowrap;text-decoration:none;color:var(--dim);font-weight:700;padding:10px 12px;border-radius:12px 12px 0 0;border:1px solid transparent;border-bottom:0;min-height:44px}
+  nav.tabs a.on{background:#fff;color:var(--ink);border-color:var(--line)}
+  main{max-width:1060px;margin:0 auto;padding:0 14px 30px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:0 0 16px 16px;padding:16px;min-height:300px}
+  h2{margin:0 0 6px;font-size:19px}
+  .dim{color:var(--dim)} .small{font-size:13px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;color:var(--ink)}
+  .btn:hover{border-color:#b8c2d8}
+  .btn.sm{min-height:36px;padding:5px 11px;font-size:13.5px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+  /* ---------- calculator ---------- */
+  .cwrap{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:18px;align-items:start}
+  .calc{background:var(--body);border-radius:22px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+  .lcd{background:var(--lcd);border-radius:12px;padding:8px 12px 10px;box-shadow:inset 0 2px 6px rgba(0,0,0,.18);color:#1d241a}
+  .stat{display:flex;gap:10px;font:700 11px/1.4 Consolas,monospace;letter-spacing:.5px;min-height:15px}
+  .stat span{opacity:.18} .stat span.on{opacity:.85}
+  .stat .sh.on{color:#c2410c}
+  #ex{width:100%;border:0;background:transparent;font:20px/1.3 Consolas,"Cascadia Mono",monospace;padding:4px 0;outline:none;color:#1d241a;caret-color:#c2410c}
+  .res{text-align:right;font:600 30px/1.2 Consolas,"Cascadia Mono",monospace;min-height:40px;overflow-x:auto;white-space:nowrap}
+  .res.prev{opacity:.45;font-size:22px}
+  .res.err{color:var(--red);font-size:22px}
+  .res sup{font-size:.6em}
+  .sub{display:flex;justify-content:space-between;gap:8px;font:12px Consolas,monospace;opacity:.7;min-height:16px}
+  .fk{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:14px}
+  .nk{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+  .k{position:relative;border:0;border-radius:10px;cursor:pointer;min-height:44px;padding:13px 2px 5px;background:var(--key);color:#fff;font-weight:600;font-size:14.5px;box-shadow:0 3px 0 rgba(0,0,0,.35);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  .k:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+  .k i{position:absolute;top:2px;left:0;right:0;font-style:normal;font-size:10px;color:#fdba74;font-weight:700;line-height:1}
+  .k.n{background:var(--num);color:#1b2130;font-size:19px;min-height:50px;padding:10px 2px}
+  .k.op{background:#d7dbe2;color:#1b2130;font-size:20px;min-height:50px;padding:10px 2px}
+  .k.red{background:#ef4444;color:#fff;font-size:16px;min-height:50px;padding:10px 2px}
+  .k.eq{background:var(--or);color:#fff;font-size:22px;min-height:50px;padding:10px 2px}
+  .k.sh{background:#c2410c} .k.sh.on{background:#fb923c;color:#1b2130}
+  .k.mode{background:#2563eb}
+  .k.sh::after,.k.mode::after{content:none!important}
+  .shift-on .k[data-s] b{display:none} .shift-on .k[data-s]::after{content:attr(data-sl);color:#fdba74}
+  .tips{margin-top:12px;color:#cfd3da;font-size:12.5px}
+  .tips summary{cursor:pointer;font-weight:600;min-height:32px}
+  .tips code{background:#343943;border-radius:5px;padding:1px 5px;color:#fff}
+  /* history tape */
+  .tape{border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;max-height:640px}
+  .tape h3{margin:0;font-size:16px;flex:1}
+  .tlist{overflow-y:auto;margin-top:10px;display:flex;flex-direction:column;gap:6px;min-height:80px}
+  .ti{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;background:#fafbfc}
+  .ti:hover{border-color:#b8c2d8}
+  .ti .t{flex:1;min-width:0}
+  .ti .e{font:13.5px Consolas,monospace;color:var(--dim);overflow-wrap:anywhere}
+  .ti .v{font:700 17px Consolas,monospace;overflow-wrap:anywhere}
+  .ti .v sup{font-size:.65em}
+  .ti button{border:1px solid var(--line);background:#fff;border-radius:9px;min-height:36px;padding:4px 9px;cursor:pointer;font-size:12.5px;font-weight:600;flex:none}
+  .empty{color:var(--dim);text-align:center;padding:24px 10px}
+
+  /* ---------- statistics / formulas ---------- */
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+  .chips button{min-height:40px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:13.5px}
+  .chips button.on{background:var(--body);border-color:var(--body);color:#fff}
+  textarea,.f input,.f select,input[type=search]{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
+  textarea{min-height:120px;resize:vertical;font-family:Consolas,monospace}
+  .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+  .f.c3{grid-template-columns:repeat(3,minmax(0,1fr))} .f.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .f label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#475467}
+  .f label.wide{grid-column:1/-1}
+  .f em{font-style:normal;font-weight:400;color:var(--dim)}
+  .out{border:1px solid #cfe9d8;background:#f3fbf6;border-radius:14px;padding:12px 14px;margin-top:8px}
+  .out.bad{border-color:#f5c2c2;background:#fff5f5;color:#991b1b}
+  .out table{width:100%;border-collapse:collapse}
+  .out td{padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.06);vertical-align:top}
+  .out td:last-child{text-align:right;font:600 15px Consolas,monospace;overflow-wrap:anywhere}
+  .out tr.big td:last-child{font-size:19px;color:#14532d}
+  .out tr:last-child td{border-bottom:0}
+  .sched{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  .sched th,.sched td{padding:6px;border-bottom:1px solid var(--line);text-align:right}
+  .sched th:first-child,.sched td:first-child{text-align:left}
+  .warn{border:1px solid #fcd34d;background:#fffbeb;color:#78350f;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13.5px}
+  .warn.med{border-color:#fca5a5;background:#fef2f2;color:#7f1d1d}
+  .fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:12px}
+  .fc{display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit;background:#fff}
+  .fc:hover{border-color:#b8c2d8;box-shadow:0 4px 14px rgba(20,30,60,.06)}
+  .fc b{display:block;font-size:15px} .fc span{font-size:13px;color:var(--dim)} .fc small{display:block;margin-top:4px;font-size:11.5px;font-weight:700;color:#9a3412}
+  .formula{font:14px Consolas,monospace;background:#f6f7f9;border-radius:10px;padding:8px 10px;margin:8px 0;overflow-wrap:anywhere}
+  .back{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:var(--ink);text-decoration:none}
+
+  @media (max-width:820px){
+    .cwrap{grid-template-columns:1fr}
+    .calc{max-width:480px;margin:0 auto;width:100%}
+    .tape{max-height:none}
+  }
+  @media (max-width:640px){
+    .panel{padding:12px}
+    nav.tabs a{padding:10px 6px;font-size:14px}
+    .calc{padding:10px;border-radius:18px}
+    .fk{gap:5px} .nk{gap:6px}
+    .k{font-size:13.5px}
+    .f.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .star{display:none} .hide-sm{display:none}
+    .out td:first-child{width:46%} .out td:last-child{font-size:14px} .out tr.big td:last-child{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧮 Scientific<span class="hide-sm"> Calculator</span></h1>
+  <span class="star">⭐ Free during launch</span>
+  <span id="kit-slot"></span>
+</header>
+<nav class="tabs">
+  <a href="#calc" data-t="calc">🧮 Calculator</a>
+  <a href="#stats" data-t="stats">📊 Statistics</a>
+  <a href="#formulas" data-t="formulas">📐 Formulas &amp; solvers</a>
+</nav>
+<main><div class="panel" id="app"></div></main>
+
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+/* ===================== storage ===================== */
+const KEY = 'sci-calc-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = {deg: true, hist: [], mem: 0, ans: 0, frac: false, stats: '', stats2: '', smode: 1};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ===================== math engine (no eval) ===================== */
+class CalcErr extends Error {}
+const SYN = () => new CalcErr('Syntax ERROR'), MATH = () => new CalcErr('Math ERROR');
+const toRad = x => S.deg ? x * Math.PI / 180 : x;
+const fromRad = x => S.deg ? x * 180 / Math.PI : x;
+function trig(f, x) {
+  if (S.deg) {
+    if (f === 'tan' && Math.abs((((x % 180) + 180) % 180) - 90) < 1e-10) throw MATH();
+    x = x * Math.PI / 180;
+  } else if (f === 'tan' && Math.abs(Math.cos(x)) < 1e-15) throw MATH();
+  const r = Math[f](x);
+  return Math.abs(r) < 1e-12 ? 0 : r;
+}
+function fact(n) {
+  if (!Number.isInteger(n) || n < 0 || n > 170) throw MATH();
+  let r = 1; for (let i = 2; i <= n; i++) r *= i; return r;
+}
+function nPr(n, r) {
+  if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0 || r > n) throw MATH();
+  let x = 1; for (let i = 0; i < r; i++) x *= (n - i); return x;
+}
+function nCr(n, r) {
+  if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0 || r > n) throw MATH();
+  r = Math.min(r, n - r); let x = 1; for (let i = 1; i <= r; i++) x = x * (n - r + i) / i; return Math.round(x);
+}
+function root(x, n) {
+  if (n === 0) throw MATH();
+  if (x < 0 && Number.isInteger(n) && Math.abs(n) % 2 === 1) return -Math.pow(-x, 1 / n);
+  return Math.pow(x, 1 / n);
+}
+const FN = {
+  'sin⁻¹': x => fromRad(Math.asin(x)), 'cos⁻¹': x => fromRad(Math.acos(x)), 'tan⁻¹': x => fromRad(Math.atan(x)),
+  asin: x => fromRad(Math.asin(x)), acos: x => fromRad(Math.acos(x)), atan: x => fromRad(Math.atan(x)),
+  sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
+  sin: x => trig('sin', x), cos: x => trig('cos', x), tan: x => trig('tan', x),
+  log: (x, b) => b === undefined ? Math.log10(x) : Math.log(x) / Math.log(b),
+  ln: Math.log, sqrt: Math.sqrt, '√': Math.sqrt, cbrt: Math.cbrt, '∛': Math.cbrt,
+  Abs: Math.abs, abs: Math.abs, exp: Math.exp, root, nCr, nPr
+};
+const CONST = {'π': Math.PI, pi: Math.PI, e: Math.E};
+const NAMES = Object.keys(FN).concat(Object.keys(CONST), ['Ans', 'M']).sort((a, b) => b.length - a.length);
+const OPS = ['⁻¹', '+', '-', '−', '*', '×', '/', '÷', '^', '(', ')', ',', '!', '%', '²', '³', 'C', 'P'];
+
+function lex(s) {
+  const t = []; let i = 0;
+  while (i < s.length) {
+    if (/\s/.test(s[i])) { i++; continue; }
+    const m = /^(\d+\.?\d*|\.\d+)(E[+\-−]?\d+)?/.exec(s.slice(i));
+    if (m) { t.push({t: 'num', v: parseFloat(m[0].replace('−', '-'))}); i += m[0].length; continue; }
+    const op = OPS.find(o => s.startsWith(o, i));
+    const name = NAMES.find(n => s.startsWith(n, i));
+    if (name && (!op || name.length >= op.length)) {
+      t.push({t: FN[name] ? 'fn' : 'const', v: name}); i += name.length; continue;
+    }
+    if (op) { t.push({t: 'op', v: op}); i += op.length; continue; }
+    throw SYN();
+  }
+  return t;
+}
+function evaluate(src) {
+  const tk = lex(src); let p = 0;
+  if (!tk.length) throw SYN();
+  const peek = () => tk[p], next = () => tk[p++];
+  const isOp = (...v) => peek() && peek().t === 'op' && v.includes(peek().v);
+  const starts = x => x && (x.t === 'num' || x.t === 'fn' || x.t === 'const' || (x.t === 'op' && x.v === '('));
+  function expr() {
+    let v = term();
+    while (isOp('+', '-', '−')) { const o = next().v; const r = term(); v = o === '+' ? v + r : v - r; }
+    return v;
+  }
+  function term() {
+    let v = comb();
+    for (;;) {
+      if (isOp('*', '×', '/', '÷')) {
+        const o = next().v, r = comb();
+        if (o === '/' || o === '÷') { if (r === 0) throw MATH(); v /= r; } else v *= r;
+      } else if (starts(peek())) v *= comb();           // implicit: 2π, 3sin30, 2(4)
+      else break;
+    }
+    return v;
+  }
+  function comb() {
+    let v = unary();
+    while (isOp('C', 'P')) { const o = next().v, r = unary(); v = o === 'C' ? nCr(v, r) : nPr(v, r); }
+    return v;
+  }
+  function unary() {
+    if (isOp('+', '-', '−')) { const o = next().v; const v = unary(); return o === '+' ? v : -v; }
+    return power();
+  }
+  function power() {
+    const b = postfix();
+    if (isOp('^')) { next(); const e = unary(); const r = Math.pow(b, e); if (b === 0 && e < 0) throw MATH(); return r; }
+    return b;
+  }
+  function postfix() {
+    let v = primary();
+    for (;;) {
+      if (isOp('!')) { next(); v = fact(v); }
+      else if (isOp('%')) { next(); v /= 100; }
+      else if (isOp('²')) { next(); v = v * v; }
+      else if (isOp('³')) { next(); v = v * v * v; }
+      else if (isOp('⁻¹')) { next(); if (v === 0) throw MATH(); v = 1 / v; }
+      else break;
+    }
+    return v;
+  }
+  function group() {              // after "(": expression, closing bracket optional at the very end (like Casio)
+    const args = [expr()];
+    while (isOp(',')) { next(); args.push(expr()); }
+    if (isOp(')')) next(); else if (peek()) throw SYN();
+    return args;
+  }
+  function primary() {
+    const x = next();
+    if (!x) throw SYN();
+    if (x.t === 'num') return x.v;
+    if (x.t === 'const') return x.v === 'Ans' ? S.ans : x.v === 'M' ? S.mem : CONST[x.v];
+    if (x.t === 'op' && x.v === '(') { const a = group(); if (a.length !== 1) throw SYN(); return a[0]; }
+    if (x.t === 'fn') {
+      let args;
+      if (isOp('(')) { next(); args = group(); } else args = [power()];
+      const f = FN[x.v];
+      const two = ['root', 'nCr', 'nPr'].includes(x.v);
+      if (two ? args.length !== 2 : (x.v === 'log' ? args.length > 2 : args.length !== 1)) throw SYN();
+      return f(...args);
+    }
+    throw SYN();
+  }
+  const v = expr();
+  if (p < tk.length) throw SYN();
+  if (typeof v !== 'number' || !isFinite(v)) throw MATH();
+  return v === 0 ? 0 : parseFloat(v.toPrecision(12));
+}
+
+/* ===================== number display ===================== */
+function fmtParts(v) {
+  if (v === 0) return {m: '0'};
+  const a = Math.abs(v);
+  if (a >= 1e10 || a < 1e-6) {
+    let [m, e] = v.toExponential(9).split('e');
+    m = m.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+    return {m, e: +e};
+  }
+  return {m: String(parseFloat(v.toPrecision(10)))};
+}
+const fmtHTML = v => { const p = fmtParts(v); return esc(p.m) + (p.e !== undefined ? '×10<sup>' + p.e + '</sup>' : ''); };
+const fmtPlain = v => { const p = fmtParts(v); return p.m + (p.e !== undefined ? 'E' + p.e : ''); };
+function toFrac(x) {
+  if (!isFinite(x) || Number.isInteger(x)) return null;
+  const s = Math.sign(x); x = Math.abs(x);
+  let h1 = 1, h0 = 0, k1 = 0, k0 = 1, b = x;
+  for (let i = 0; i < 30; i++) {
+    const a = Math.floor(b);
+    [h1, h0] = [a * h1 + h0, h1]; [k1, k0] = [a * k1 + k0, k1];
+    if (k1 > 10000) return null;
+    if (Math.abs(x - h1 / k1) < 1e-10 * Math.max(1, x)) return k1 > 1 ? [s * h1, k1] : null;
+    const f = b - a; if (f < 1e-14) break; b = 1 / f;
+  }
+  return null;
+}
+const fracStr = f => f[0] + '⁄' + f[1];
+const n = (x, d = 4) => {
+  if (!isFinite(x)) return '—';
+  if (x !== 0 && (Math.abs(x) >= 1e12 || Math.abs(x) < 1e-4)) return fmtPlain(x).replace('E', '×10^');
+  return x.toLocaleString('en-US', {maximumFractionDigits: d});
+};
+
+/* ===================== router ===================== */
+const app = $('#app');
+function route() {
+  const h = (location.hash || '#calc').slice(1);
+  const [t, a] = h.split('/');
+  document.querySelectorAll('nav.tabs a').forEach(x => x.classList.toggle('on', x.dataset.t === (t === 'f' ? 'formulas' : t)));
+  if (t === 'stats') viewStats();
+  else if (t === 'formulas') viewFormulas(a);
+  else if (t === 'f') viewFormula(a);
+  else viewCalc();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+
+/* ===================== calculator view ===================== */
+// [label, insert, shiftLabel, shiftInsert, class]
+const FKEYS = [
+  ['SHIFT', '@shift', '', '', 'sh'], ['DEG', '@mode', '', '', 'mode'], ['(', '(', '', '', ''], [')', ')', '', '', ''], ['x⁻¹', '⁻¹', '', '', ''], ['x!', '!', '', '', ''],
+  ['sin', 'sin(', 'sin⁻¹', 'sin⁻¹(', ''], ['cos', 'cos(', 'cos⁻¹', 'cos⁻¹(', ''], ['tan', 'tan(', 'tan⁻¹', 'tan⁻¹(', ''], ['log', 'log(', '10ˣ', '10^(', ''], ['ln', 'ln(', 'eˣ', 'e^(', ''], ['√', '√(', '∛', '∛(', ''],
+  ['x²', '²', 'x³', '³', ''], ['xʸ', '^', 'ʸ√x', 'root(', ''], ['π', 'π', 'e', 'e', ''], ['%', '%', '', '', ''], ['nCr', 'C', 'nPr', 'P', ''], ['Abs', 'Abs(', ',', ',', ''],
+  ['M+', '@m+', 'M−', '@m-', ''], ['MR', 'M', 'MC', '@mc', ''], ['S⇔D', '@sd', '', '', ''], ['◀', '@left', '', '', ''], ['▶', '@right', '', '', ''], ['sinh', 'sinh(', 'cosh', 'cosh(', '']
+];
+const NKEYS = [
+  ['7', '7', 'n'], ['8', '8', 'n'], ['9', '9', 'n'], ['DEL', '@del', 'red'], ['AC', '@ac', 'red'],
+  ['4', '4', 'n'], ['5', '5', 'n'], ['6', '6', 'n'], ['×', '×', 'op'], ['÷', '÷', 'op'],
+  ['1', '1', 'n'], ['2', '2', 'n'], ['3', '3', 'n'], ['+', '+', 'op'], ['−', '−', 'op'],
+  ['0', '0', 'n'], ['.', '.', 'n'], ['×10ˣ', 'E', 'n'], ['Ans', 'Ans', 'n'], ['=', '@eq', 'eq']
+];
+let shift = false, justEval = false, lastVal = null, lastErr = '';
+function viewCalc() {
+  const fk = FKEYS.map((k, i) => `<button class="k ${k[4]}" data-i="${i}" ${k[2] ? `data-s="1" data-sl="${esc(k[2])}"` : ''} aria-label="${esc(k[0])}">${k[2] ? `<i>${esc(k[2])}</i>` : ''}<b>${esc(k[0])}</b></button>`).join('');
+  const nk = NKEYS.map((k, i) => `<button class="k ${k[2]}" data-n="${i}">${esc(k[0])}</button>`).join('');
+  app.innerHTML = `
+  <div class="cwrap">
+    <div>
+      <div class="calc" id="calc">
+        <div class="lcd">
+          <div class="stat"><span class="sh" id="stS">S</span><span class="on" id="stD">${S.deg ? 'D' : 'R'}</span><span id="stM">M</span><span id="stF">a/b</span></div>
+          <input id="ex" autocomplete="off" spellcheck="false" aria-label="Calculation" placeholder="0">
+          <div class="res" id="res">0</div>
+          <div class="sub"><span id="sub1"></span><span id="sub2"></span></div>
+        </div>
+        <div class="fk" id="fk">${fk}</div>
+        <div class="nk" id="nk">${nk}</div>
+        <details class="tips"><summary>💡 How to type (like a Casio fx-82 / fx-991)</summary>
+          <p>Type with the keys or your keyboard. Missing brackets close themselves. Examples:
+          <code>2π</code> · <code>sin(30)</code> · <code>5C2</code> (combinations) · <code>root(27,3)</code> · <code>log(8,2)</code> (log base 2) · <code>3.2E5</code> = 3.2×10⁵ · <code>Ans×2</code>.
+          SHIFT gives the orange functions. DEG / RAD switches angle units. S⇔D shows the answer as a fraction. Enter = equals, Esc = clear.</p>
+        </details>
+      </div>
+    </div>
+    <div class="tape">
+      <div class="row"><h3>🕘 History</h3><button class="btn sm" id="hCopy">Copy all</button><button class="btn sm" id="hClear">Clear</button></div>
+      <p class="small dim" style="margin:6px 0 0">Every answer stays here, also after you close the app. Tap a line to edit it again.</p>
+      <div class="tlist" id="tl"></div>
+    </div>
+  </div>`;
+  const ex = $('#ex');
+  if (matchMedia('(pointer:coarse)').matches) ex.setAttribute('inputmode', 'none');   // phone: use our keys, not the phone keyboard
+  $('#fk').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) pressF(+b.dataset.i); });
+  $('#nk').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) pressN(+b.dataset.n); });
+  ex.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); equals(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); clearAll(); return; }
+    if (justEval && e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+      ex.value = /[+\-*/^!%]/.test(e.key) ? 'Ans' : '';
+      ex.setSelectionRange(ex.value.length, ex.value.length); justEval = false;
+    }
+  });
+  ex.addEventListener('input', () => { justEval = false; preview(); });
+  $('#hCopy').onclick = () => {
+    const txt = S.hist.slice().reverse().map(h => h.e + ' = ' + fmtPlain(h.v)).join('\n');
+    navigator.clipboard?.writeText(txt).then(() => toast('History copied'), () => toast('Could not copy'));
+  };
+  $('#hClear').onclick = () => { if (!S.hist.length || confirm('Clear the whole history?')) { S.hist = []; save(); drawTape(); } };
+  $('#tl').addEventListener('click', e => {
+    const it = e.target.closest('.ti'); if (!it) return;
+    const h = S.hist[+it.dataset.i]; if (!h) return;
+    if (e.target.closest('[data-use]')) insert(fmtPlain(h.v));
+    else { ex.value = h.e; justEval = false; ex.setSelectionRange(h.e.length, h.e.length); preview(); }
+    if (!matchMedia('(pointer:coarse)').matches) ex.focus();
+  });
+  drawStatus(); drawTape();
+  if (lastVal !== null) showResult(lastVal);
+  if (!matchMedia('(pointer:coarse)').matches) ex.focus();
+}
+function drawStatus() {
+  const d = $('#stD'); if (!d) return;
+  d.textContent = S.deg ? 'D' : 'R';
+  $('#stS').classList.toggle('on', shift);
+  $('#stM').classList.toggle('on', S.mem !== 0);
+  $('#stF').classList.toggle('on', S.frac);
+  $('#calc').classList.toggle('shift-on', shift);
+  const sk = document.querySelector('.k.sh'); if (sk) sk.classList.toggle('on', shift);
+  const mk = document.querySelector('.k.mode'); if (mk) mk.innerHTML = '<b>' + (S.deg ? 'DEG' : 'RAD') + '</b>';
+}
+function drawTape() {
+  const tl = $('#tl'); if (!tl) return;
+  if (!S.hist.length) { tl.innerHTML = '<div class="empty">No calculations yet.<br>Press = and your answers appear here.</div>'; return; }
+  tl.innerHTML = S.hist.map((h, i) => ({h, i})).reverse().map(({h, i}) =>
+    `<div class="ti" data-i="${i}"><div class="t"><div class="e">${esc(h.e)}</div><div class="v">= ${fmtHTML(h.v)}</div></div><button data-use="1" title="Put this answer into the calculation">Use</button></div>`).join('');
+}
+function insert(txt) {
+  const ex = $('#ex');
+  if (justEval) { ex.value = /^[+\-−×÷^²³!%⁻¹CP]/.test(txt) || txt === '⁻¹' ? 'Ans' : ''; justEval = false; ex.setSelectionRange(ex.value.length, ex.value.length); }
+  const a = ex.selectionStart ?? ex.value.length, b = ex.selectionEnd ?? a;
+  ex.value = ex.value.slice(0, a) + txt + ex.value.slice(b);
+  const pos = a + txt.length; ex.setSelectionRange(pos, pos);
+  preview();
+}
+function preview() {
+  const ex = $('#ex'), r = $('#res');
+  lastErr = '';
+  if (!ex.value.trim()) { r.className = 'res'; r.innerHTML = lastVal !== null ? fmtHTML(lastVal) : '0'; $('#sub1').textContent = ''; $('#sub2').textContent = ''; return; }
+  try { const v = evaluate(ex.value); r.className = 'res prev'; r.innerHTML = fmtHTML(v); $('#sub1').textContent = ''; $('#sub2').textContent = ''; }
+  catch (e) { r.className = 'res prev'; r.innerHTML = '&nbsp;'; }
+}
+function showResult(v) {
+  const r = $('#res'); if (!r) return;
+  const f = toFrac(v);
+  r.className = 'res';
+  r.innerHTML = S.frac && f ? esc(fracStr(f)) : fmtHTML(v);
+  $('#sub1').textContent = f ? (S.frac ? '= ' + fmtPlain(v) : 'S⇔D: ' + fracStr(f)) : '';
+  $('#sub2').textContent = S.mem !== 0 ? 'M = ' + fmtPlain(S.mem) : '';
+}
+function showErr(msg) {
+  const r = $('#res'); r.className = 'res err'; r.textContent = msg;
+  $('#sub1').textContent = msg === 'Syntax ERROR' ? 'Check brackets and signs, then try again' : 'Not possible (e.g. ÷0, √ of a negative)';
+  $('#sub2').textContent = '';
+}
+function equals() {
+  const ex = $('#ex');
+  let src = ex.value.trim();
+  if (!src) { if (justEval && S.hist.length) src = S.hist[S.hist.length - 1].e; else return; }
+  try {
+    const v = evaluate(src);
+    S.ans = v; lastVal = v;
+    const lastH = S.hist[S.hist.length - 1];
+    if (!(lastH && lastH.e === src && lastH.v === v)) { S.hist.push({e: src, v, t: Date.now()}); if (S.hist.length > 300) S.hist.shift(); }
+    save(); ex.value = src; justEval = true; showResult(v); drawTape(); drawStatus();
+  } catch (e) {
+    if (!(e instanceof CalcErr)) console.warn(e);
+    showErr(e instanceof CalcErr ? e.message : 'Math ERROR'); justEval = false;
+  }
+}
+function clearAll() { const ex = $('#ex'); ex.value = ''; justEval = false; lastVal = null; const r = $('#res'); r.className = 'res'; r.textContent = '0'; $('#sub1').textContent = ''; $('#sub2').textContent = S.mem !== 0 ? 'M = ' + fmtPlain(S.mem) : ''; }
+function del() {
+  const ex = $('#ex');
+  if (justEval) { justEval = false; ex.setSelectionRange(ex.value.length, ex.value.length); }
+  const a = ex.selectionStart ?? ex.value.length, b = ex.selectionEnd ?? a;
+  if (a !== b) { ex.value = ex.value.slice(0, a) + ex.value.slice(b); ex.setSelectionRange(a, a); preview(); return; }
+  if (!a) return;
+  const before = ex.value.slice(0, a);
+  const m = /(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sinh\(|cosh\(|tanh\(|sin\(|cos\(|tan\(|log\(|ln\(|√\(|∛\(|Abs\(|root\(|10\^\(|e\^\(|Ans|⁻¹)$/.exec(before);
+  const cut = m ? m[0].length : 1;
+  ex.value = before.slice(0, a - cut) + ex.value.slice(a);
+  ex.setSelectionRange(a - cut, a - cut); preview();
+}
+function memValue() {
+  const src = $('#ex').value.trim();
+  if (!src) return S.ans;
+  const v = evaluate(src); S.ans = v; return v;
+}
+function pressF(i) {
+  const k = FKEYS[i];
+  let ins = k[1];
+  if (shift && k[3]) ins = k[3];
+  if (ins !== '@shift') { shift = false; }
+  const ex = $('#ex');
+  try {
+    switch (ins) {
+      case '@shift': shift = !shift; break;
+      case '@mode': S.deg = !S.deg; save(); toast(S.deg ? 'Angles in degrees (DEG)' : 'Angles in radians (RAD)'); if (ex.value) preview(); break;
+      case '@m+': case '@m-': { const v = memValue(); S.mem = parseFloat((S.mem + (ins === '@m+' ? v : -v)).toPrecision(12)); save(); lastVal = v; justEval = true; showResult(v); toast('M = ' + fmtPlain(S.mem)); break; }
+      case '@mc': S.mem = 0; save(); toast('Memory cleared'); if (lastVal !== null) showResult(lastVal); break;
+      case '@sd': if (lastVal === null) { toast('Press = first'); break; } if (!toFrac(lastVal)) { toast('This answer has no simple fraction'); break; } S.frac = !S.frac; save(); showResult(lastVal); break;
+      case '@left': { justEval = false; const p = Math.max(0, (ex.selectionStart ?? 0) - 1); ex.setSelectionRange(p, p); break; }
+      case '@right': { justEval = false; const p = Math.min(ex.value.length, (ex.selectionStart ?? 0) + 1); ex.setSelectionRange(p, p); break; }
+      default: insert(ins);
+    }
+  } catch (e) { showErr(e instanceof CalcErr ? e.message : 'Math ERROR'); }
+  drawStatus();
+  if (!matchMedia('(pointer:coarse)').matches) ex.focus();
+}
+function pressN(i) {
+  const v = NKEYS[i][1];
+  if (shift) { shift = false; drawStatus(); }
+  if (v === '@eq') equals(); else if (v === '@ac') clearAll(); else if (v === '@del') del(); else insert(v);
+  if (!matchMedia('(pointer:coarse)').matches) $('#ex').focus();
+}
+function toast(msg) {
+  let t = $('#toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b2130;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .3s'; document.body.append(t); }
+  t.textContent = msg; t.style.opacity = '1'; clearTimeout(t._h); t._h = setTimeout(() => t.style.opacity = '0', 1800);
+}
+
+/* ===================== statistics ===================== */
+function nums(str) {
+  const out = [];
+  for (const raw of str.split(/\s*[\n;]\s*|\s+|,\s+/)) {
+    if (!raw) continue;
+    const parts = /^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(raw) ? [raw.replace(/,/g, '')] : raw.split(',');
+    for (const p of parts) { if (!p) continue; const v = Number(p); if (!isFinite(v)) throw new Error('"' + p + '" is not a number.'); out.push(v); }
+  }
+  return out;
+}
+function median(a) { const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+function viewStats() {
+  app.innerHTML = `
+  <h2>📊 Statistics</h2>
+  <p class="dim small" style="margin:0">Like the STAT mode on a Casio. Paste or type your numbers — from Excel, a list, anything.</p>
+  <div class="chips" id="sm"><button data-m="1">One list (x)</button><button data-m="2">Two columns (x, y) — regression</button></div>
+  <div id="sbox"></div>`;
+  const sm = $('#sm');
+  const draw = () => {
+    sm.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.m === S.smode));
+    if (S.smode === 1) {
+      $('#sbox').innerHTML = `<label class="small" style="font-weight:600;color:#475467">Numbers (space, comma or new line between them)</label>
+        <textarea id="sd" placeholder="e.g. 56 72 64 81 49 90 72">${esc(S.stats)}</textarea>
+        <div class="row" style="margin:8px 0"><button class="btn sm" id="sEx">Try an example (class marks)</button><button class="btn sm" id="sCp">Copy results</button></div>
+        <div id="so"></div>`;
+      $('#sEx').onclick = () => { $('#sd').value = '56 72 64 81 49 90 72 68 77 59 72 85'; upd(); };
+    } else {
+      $('#sbox').innerHTML = `<label class="small" style="font-weight:600;color:#475467">One pair per line: x, y</label>
+        <textarea id="sd" placeholder="1, 52&#10;2, 55&#10;3, 61">${esc(S.stats2)}</textarea>
+        <div class="row" style="margin:8px 0"><button class="btn sm" id="sEx">Try an example (study hours vs marks)</button><button class="btn sm" id="sCp">Copy results</button></div>
+        <div class="f" style="max-width:420px"><label>Predict y for x =<input id="px" inputmode="decimal" placeholder="e.g. 7"></label></div>
+        <div id="so"></div>`;
+      $('#sEx').onclick = () => { $('#sd').value = '1, 45\n2, 52\n3, 55\n4, 63\n5, 66\n6, 74'; upd(); };
+      $('#px').oninput = upd;
+    }
+    $('#sd').oninput = upd;
+    $('#sCp').onclick = () => { const t = [...document.querySelectorAll('#so tr')].map(r => r.cells[0].textContent + ': ' + r.cells[1].textContent).join('\n'); if (t) navigator.clipboard?.writeText(t).then(() => toast('Results copied')); };
+    upd();
+  };
+  const upd = () => {
+    const so = $('#so'), txt = $('#sd').value;
+    if (S.smode === 1) S.stats = txt; else S.stats2 = txt; save();
+    if (!txt.trim()) { so.innerHTML = ''; return; }
+    try {
+      so.className = 'out'; so.innerHTML = '<table>' + (S.smode === 1 ? stats1(txt) : stats2(txt)).map(r => `<tr class="${r[2] ? 'big' : ''}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('') + '</table>';
+    } catch (e) { so.className = 'out bad'; so.textContent = e.message; }
+  };
+  sm.onclick = e => { const b = e.target.closest('button'); if (b) { S.smode = +b.dataset.m; save(); draw(); } };
+  draw();
+}
+function stats1(txt) {
+  const a = nums(txt);
+  if (!a.length) throw new Error('Type at least one number.');
+  const s = a.slice().sort((x, y) => x - y), N = a.length;
+  const sum = a.reduce((p, x) => p + x, 0), mean = sum / N;
+  const ss = a.reduce((p, x) => p + (x - mean) ** 2, 0);
+  const cnt = new Map(); a.forEach(x => cnt.set(x, (cnt.get(x) || 0) + 1));
+  const top = Math.max(...cnt.values());
+  const modes = top > 1 ? [...cnt].filter(([, c]) => c === top).map(([v]) => v).sort((x, y) => x - y) : [];
+  const half = N >> 1;
+  const lo = s.slice(0, half), hi = s.slice(N % 2 ? half + 1 : half);
+  const rows = [
+    ['Count (n)', String(N)], ['Sum (Σx)', n(sum, 6)], ['Sum of squares (Σx²)', n(a.reduce((p, x) => p + x * x, 0), 6)],
+    ['Mean (x̄)', n(mean, 6), 1], ['Median', n(median(s), 6), 1], ['Mode', modes.length ? modes.map(x => n(x, 6)).join(', ') + ' (×' + top + ')' : 'none (no repeats)'],
+    ['Minimum', n(s[0], 6)], ['Maximum', n(s[N - 1], 6)], ['Range', n(s[N - 1] - s[0], 6)]
+  ];
+  if (N >= 2) {
+    rows.push(['Q1 (lower quartile)', n(median(lo.length ? lo : s), 6)], ['Q3 (upper quartile)', n(median(hi.length ? hi : s), 6)]);
+    rows.push(['σx — population std. deviation', n(Math.sqrt(ss / N), 6), 1], ['sx — sample std. deviation', n(Math.sqrt(ss / (N - 1)), 6), 1]);
+    rows.push(['Variance (population σ²)', n(ss / N, 6)], ['Variance (sample s²)', n(ss / (N - 1), 6)]);
+  }
+  return rows;
+}
+function stats2(txt) {
+  const X = [], Y = [];
+  txt.split('\n').map(l => l.trim()).filter(Boolean).forEach((l, i) => {
+    const v = nums(l);
+    if (v.length !== 2) throw new Error('Line ' + (i + 1) + ' needs exactly two numbers: x, y');
+    X.push(v[0]); Y.push(v[1]);
+  });
+  const N = X.length;
+  if (N < 2) throw new Error('Type at least two pairs.');
+  const mx = X.reduce((p, x) => p + x, 0) / N, my = Y.reduce((p, y) => p + y, 0) / N;
+  let sxx = 0, syy = 0, sxy = 0;
+  for (let i = 0; i < N; i++) { sxx += (X[i] - mx) ** 2; syy += (Y[i] - my) ** 2; sxy += (X[i] - mx) * (Y[i] - my); }
+  if (sxx === 0) throw new Error('All x values are the same — a line cannot be drawn.');
+  const b = sxy / sxx, a = my - b * mx, r = syy === 0 ? NaN : sxy / Math.sqrt(sxx * syy);
+  const rows = [
+    ['Pairs (n)', String(N)], ['Mean of x (x̄)', n(mx, 6)], ['Mean of y (ȳ)', n(my, 6)],
+    ['sx (sample)', n(Math.sqrt(sxx / (N - 1)), 6)], ['sy (sample)', n(Math.sqrt(syy / (N - 1)), 6)],
+    ['Line of best fit', 'y = ' + n(a, 6) + (b < 0 ? ' − ' : ' + ') + n(Math.abs(b), 6) + 'x', 1],
+    ['a (intercept)', n(a, 6)], ['b (slope)', n(b, 6)],
+    ['r (correlation)', isFinite(r) ? n(r, 6) : '—', 1], ['r²', isFinite(r) ? n(r * r, 6) : '—'],
+    ['Strength', !isFinite(r) ? '—' : Math.abs(r) >= .8 ? 'strong ' + (r > 0 ? 'positive' : 'negative') : Math.abs(r) >= .5 ? 'moderate ' + (r > 0 ? 'positive' : 'negative') : 'weak']
+  ];
+  const px = $('#px') && $('#px').value.trim();
+  if (px) { const x = evaluate(px.replace(/,/g, '')); rows.push(['Predicted y (ŷ) for x = ' + n(x, 6), n(a + b * x, 6), 1]); }
+  return rows;
+}
+
+/* ===================== formula library ===================== */
+const G = {stu: '🎓 Students', eng: '🛠 Engineers', fin: '💼 Finance & consultants', med: '🩺 Doctors & nurses'};
+const MEDWARN = '⚠️ For trained health workers only. Always check against your hospital protocol, the drug leaflet / formulary and a senior colleague. This calculator does not replace clinical judgement and is not medical advice.';
+const need = (v, ...ks) => { for (const k of ks) if (v[k] === null || v[k] === undefined) throw new Error('Fill in all the boxes.'); };
+const pos = (v, ...ks) => { for (const k of ks) if (!(v[k] > 0)) throw new Error('Values must be more than 0.'); };
+const deg = r => r * 180 / Math.PI;
+const det3 = m => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+function irr(cf) {
+  const f = r => cf.reduce((s, c, t) => s + c / Math.pow(1 + r, t), 0);
+  let lo = -0.99, hi = 10, flo = f(lo), fhi = f(hi);
+  if (!isFinite(flo) || !isFinite(fhi) || flo * fhi > 0) return null;
+  for (let i = 0; i < 300; i++) { const m = (lo + hi) / 2, fm = f(m); if (Math.abs(fm) < 1e-7) return m; if (flo * fm < 0) { hi = m; } else { lo = m; flo = fm; } }
+  return (lo + hi) / 2;
+}
+const F = [
+  /* ---------- students ---------- */
+  {id: 'quad', g: 'stu', name: 'Quadratic equation', desc: 'Solve ax² + bx + c = 0 — real or complex roots (EQN mode).', f: 'x = (−b ± √(b² − 4ac)) ÷ 2a', cols: 3,
+   in: [{k: 'a', l: 'a', d: '1'}, {k: 'b', l: 'b', d: '-3'}, {k: 'c', l: 'c', d: '2'}],
+   calc(v) {
+     need(v, 'a', 'b', 'c'); const {a, b, c} = v;
+     if (a === 0) { if (b === 0) throw new Error('a and b cannot both be 0.'); return {rows: [['Not quadratic (a = 0). Linear answer x', n(-c / b, 6), 1]]}; }
+     const D = b * b - 4 * a * c, rows = [['Discriminant (b² − 4ac)', n(D, 6)]];
+     if (D > 0) { const s = Math.sqrt(D); rows.push(['x₁', n((-b + s) / (2 * a), 6), 1], ['x₂', n((-b - s) / (2 * a), 6), 1]); }
+     else if (D === 0) rows.push(['One repeated root, x', n(-b / (2 * a), 6), 1]);
+     else { const re = -b / (2 * a), im = Math.sqrt(-D) / (2 * Math.abs(a)); rows.push(['x₁ (complex)', n(re, 6) + ' + ' + n(im, 6) + 'i', 1], ['x₂ (complex)', n(re, 6) + ' − ' + n(im, 6) + 'i', 1]); }
+     const vx = -b / (2 * a); rows.push(['Turning point (vertex)', '(' + n(vx, 6) + ', ' + n(a * vx * vx + b * vx + c, 6) + ')'], [a > 0 ? 'Minimum value' : 'Maximum value', n(a * vx * vx + b * vx + c, 6)]);
+     return {rows};
+   }},
+  {id: 'sim2', g: 'stu', name: 'Simultaneous equations — 2 unknowns', desc: 'a₁x + b₁y = c₁ and a₂x + b₂y = c₂.', f: 'Cramer\'s rule: x = (c₁b₂ − c₂b₁) ÷ (a₁b₂ − a₂b₁)', cols: 3,
+   in: [{k: 'a1', l: 'a₁ (x)', d: '2'}, {k: 'b1', l: 'b₁ (y)', d: '3'}, {k: 'c1', l: 'c₁ (=)', d: '13'}, {k: 'a2', l: 'a₂ (x)', d: '1'}, {k: 'b2', l: 'b₂ (y)', d: '-1'}, {k: 'c2', l: 'c₂ (=)', d: '-1'}],
+   calc(v) {
+     need(v, 'a1', 'b1', 'c1', 'a2', 'b2', 'c2');
+     const D = v.a1 * v.b2 - v.a2 * v.b1;
+     if (Math.abs(D) < 1e-12) throw new Error('No single answer — the two lines are parallel or the same line.');
+     return {rows: [['x', n((v.c1 * v.b2 - v.c2 * v.b1) / D, 6), 1], ['y', n((v.a1 * v.c2 - v.a2 * v.c1) / D, 6), 1]]};
+   }},
+  {id: 'sim3', g: 'stu', name: 'Simultaneous equations — 3 unknowns', desc: 'Three equations in x, y and z.', f: 'aₙx + bₙy + cₙz = dₙ — solved with Cramer\'s rule', cols: 4,
+   in: [{k: 'a1', l: 'a₁ (x)', d: '1'}, {k: 'b1', l: 'b₁ (y)', d: '1'}, {k: 'c1', l: 'c₁ (z)', d: '1'}, {k: 'd1', l: 'd₁ (=)', d: '6'},
+        {k: 'a2', l: 'a₂ (x)', d: '2'}, {k: 'b2', l: 'b₂ (y)', d: '-1'}, {k: 'c2', l: 'c₂ (z)', d: '1'}, {k: 'd2', l: 'd₂ (=)', d: '3'},
+        {k: 'a3', l: 'a₃ (x)', d: '1'}, {k: 'b3', l: 'b₃ (y)', d: '2'}, {k: 'c3', l: 'c₃ (z)', d: '-1'}, {k: 'd3', l: 'd₃ (=)', d: '2'}],
+   calc(v) {
+     need(v, 'a1', 'b1', 'c1', 'd1', 'a2', 'b2', 'c2', 'd2', 'a3', 'b3', 'c3', 'd3');
+     const A = [[v.a1, v.b1, v.c1], [v.a2, v.b2, v.c2], [v.a3, v.b3, v.c3]], d = [v.d1, v.d2, v.d3];
+     const D = det3(A);
+     if (Math.abs(D) < 1e-12) throw new Error('No single answer — the equations depend on each other.');
+     const col = j => det3(A.map((r, i) => r.map((x, k) => k === j ? d[i] : x))) / D;
+     return {rows: [['x', n(col(0), 6), 1], ['y', n(col(1), 6), 1], ['z', n(col(2), 6), 1]]};
+   }},
+  {id: 'pyth', g: 'stu', name: 'Right-angled triangle (Pythagoras)', desc: 'Type any two sides, leave one box empty.', f: 'c² = a² + b²   (c = hypotenuse)', cols: 3,
+   in: [{k: 'a', l: 'Side a', d: '3'}, {k: 'b', l: 'Side b', d: '4'}, {k: 'c', l: 'Hypotenuse c', d: ''}],
+   calc(v) {
+     let {a, b, c} = v; const got = [a, b, c].filter(x => x !== null).length;
+     if (got !== 2) throw new Error('Type exactly two sides and leave one box empty.');
+     if ([a, b, c].some(x => x !== null && x <= 0)) throw new Error('Sides must be more than 0.');
+     if (c === null) c = Math.hypot(a, b);
+     else { if ((a ?? b) >= c) throw new Error('The hypotenuse c must be the longest side.'); if (a === null) a = Math.sqrt(c * c - b * b); else b = Math.sqrt(c * c - a * a); }
+     return {rows: [['a', n(a, 6)], ['b', n(b, 6)], ['c (hypotenuse)', n(c, 6), 1], ['Angle A (opposite a)', n(deg(Math.atan2(a, b)), 4) + '°'], ['Angle B (opposite b)', n(deg(Math.atan2(b, a)), 4) + '°'], ['Area', n(a * b / 2, 6)], ['Perimeter', n(a + b + c, 6)]]};
+   }},
+  {id: 'tri', g: 'stu', name: 'Any triangle from 3 sides', desc: 'Area (Heron\'s formula) and all three angles (cosine rule).', f: 'Area = √(s(s−a)(s−b)(s−c)),  s = (a+b+c) ÷ 2', cols: 3,
+   in: [{k: 'a', l: 'Side a', d: '5'}, {k: 'b', l: 'Side b', d: '6'}, {k: 'c', l: 'Side c', d: '7'}],
+   calc(v) {
+     need(v, 'a', 'b', 'c'); pos(v, 'a', 'b', 'c'); const {a, b, c} = v;
+     if (a + b <= c || a + c <= b || b + c <= a) throw new Error('These sides cannot make a triangle (two sides together must be longer than the third).');
+     const s = (a + b + c) / 2, A = deg(Math.acos((b * b + c * c - a * a) / (2 * b * c))), B = deg(Math.acos((a * a + c * c - b * b) / (2 * a * c)));
+     return {rows: [['Area', n(Math.sqrt(s * (s - a) * (s - b) * (s - c)), 6), 1], ['Perimeter', n(2 * s, 6)], ['Angle A (opposite a)', n(A, 4) + '°'], ['Angle B (opposite b)', n(B, 4) + '°'], ['Angle C (opposite c)', n(180 - A - B, 4) + '°']]};
+   }},
+  {id: 'circ', g: 'stu', name: 'Circle, sphere & cone', desc: 'From the radius: area, circumference, volumes, surface.', f: 'A = πr²,  C = 2πr,  V(sphere) = 4⁄3πr³,  V(cone) = 1⁄3πr²h', cols: 2,
+   in: [{k: 'r', l: 'Radius r', d: '7'}, {k: 'h', l: 'Height h (for cylinder / cone)', d: '10', o: 1}],
+   calc(v) {
+     need(v, 'r'); pos(v, 'r'); const {r, h} = v, P = Math.PI;
+     const rows = [['Diameter', n(2 * r, 6)], ['Circle area', n(P * r * r, 6), 1], ['Circumference', n(2 * P * r, 6)], ['Sphere volume', n(4 / 3 * P * r ** 3, 6)], ['Sphere surface', n(4 * P * r * r, 6)]];
+     if (h > 0) rows.push(['Cylinder volume', n(P * r * r * h, 6)], ['Cylinder total surface', n(2 * P * r * (r + h), 6)], ['Cone volume', n(P * r * r * h / 3, 6)], ['Cone slant height', n(Math.hypot(r, h), 6)]);
+     return {rows};
+   }},
+  /* ---------- engineers ---------- */
+  {id: 'ohm', g: 'eng', name: 'Ohm\'s law & power', desc: 'Type any two of V, I, R, P — leave two empty.', f: 'V = I × R,   P = V × I = I²R = V²/R', cols: 4,
+   in: [{k: 'V', l: 'Voltage V (volts)', d: '230'}, {k: 'I', l: 'Current I (amps)', d: '5'}, {k: 'R', l: 'Resistance R (Ω)', d: ''}, {k: 'P', l: 'Power P (watts)', d: ''}],
+   calc(v) {
+     let {V, I, R, P} = v;
+     if ([V, I, R, P].filter(x => x !== null).length !== 2) throw new Error('Type exactly two values and leave the other two empty.');
+     if (V !== null && I !== null) { R = V / I; P = V * I; }
+     else if (V !== null && R !== null) { I = V / R; P = V * I; }
+     else if (V !== null && P !== null) { I = P / V; R = V / I; }
+     else if (I !== null && R !== null) { V = I * R; P = V * I; }
+     else if (I !== null && P !== null) { V = P / I; R = V / I; }
+     else { if (P / R < 0) throw new Error('P and R must have the same sign.'); V = Math.sqrt(P * R); I = V / R; }
+     if (![V, I, R, P].every(isFinite)) throw new Error('Cannot divide by 0 — check the values.');
+     return {rows: [['Voltage V', n(V, 4) + ' V', 1], ['Current I', n(I, 4) + ' A', 1], ['Resistance R', n(R, 4) + ' Ω', 1], ['Power P', n(P, 4) + ' W  (' + n(P / 1000, 4) + ' kW)', 1]]};
+   }},
+  {id: 'pwr', g: 'eng', name: 'Single / three-phase power', desc: 'kW, kVA and kVAr from voltage, current and power factor.', f: 'P = √3 × V × I × pf  (three-phase),   P = V × I × pf  (single)', cols: 4,
+   in: [{k: 'ph', l: 'Supply', t: 'sel', opts: [['1', 'Single-phase'], ['3', 'Three-phase']], d: '3'}, {k: 'V', l: 'Voltage (V, line)', d: '400'}, {k: 'I', l: 'Current (A)', d: '32'}, {k: 'pf', l: 'Power factor', d: '0.85'}],
+   calc(v) {
+     need(v, 'V', 'I', 'pf'); pos(v, 'V', 'I', 'pf'); if (v.pf > 1) throw new Error('Power factor is between 0 and 1.');
+     const k = v.ph === '3' ? Math.sqrt(3) : 1, S2 = k * v.V * v.I / 1000, P = S2 * v.pf;
+     return {rows: [['Real power P', n(P, 3) + ' kW', 1], ['Apparent power S', n(S2, 3) + ' kVA'], ['Reactive power Q', n(Math.sqrt(Math.max(0, S2 * S2 - P * P)), 3) + ' kVAr'], ['Energy in 1 hour', n(P, 3) + ' kWh (units)']],
+             note: 'Sri Lanka: 230 V single-phase, 400 V three-phase (line to line).'};
+   }},
+  {id: 'vdrop', g: 'eng', name: 'Cable voltage drop', desc: 'Check if a cable size is OK for the length and current.', f: 'Vd = 2·L·I·ρ ÷ A (single),   Vd = √3·L·I·ρ ÷ A (three-phase)', cols: 3,
+   in: [{k: 'ph', l: 'Supply', t: 'sel', opts: [['1', 'Single-phase'], ['3', 'Three-phase']], d: '1'}, {k: 'V', l: 'Supply voltage (V)', d: '230'}, {k: 'mat', l: 'Conductor', t: 'sel', opts: [['cu', 'Copper'], ['al', 'Aluminium']], d: 'cu'},
+        {k: 'L', l: 'Cable length, one way (m)', d: '30'}, {k: 'I', l: 'Current (A)', d: '20'}, {k: 'A', l: 'Cable size (mm²)', d: '2.5'}],
+   calc(v) {
+     need(v, 'V', 'L', 'I', 'A'); pos(v, 'V', 'L', 'I', 'A');
+     const rho = v.mat === 'al' ? 0.036 : 0.0225, k = v.ph === '3' ? Math.sqrt(3) : 2;
+     const vd = k * v.L * v.I * rho / v.A, pc = vd / v.V * 100;
+     return {rows: [['Voltage drop', n(vd, 2) + ' V', 1], ['Drop as % of supply', n(pc, 2) + ' %', 1], ['Voltage at the far end', n(v.V - vd, 1) + ' V'], ['Verdict', pc <= 3 ? '✅ OK even for lighting (≤ 3%)' : pc <= 5 ? '🟡 OK for power circuits (≤ 5%), not lighting' : '❌ Too high — use a bigger cable']],
+             note: 'Estimate using resistance only (ρ at about 70 °C). Many wiring codes (e.g. IET wiring regulations) allow about 3% for lighting and 5% for other circuits — check your local rules and a qualified electrician.'};
+   }},
+  {id: 'beam', g: 'eng', name: 'Simply supported beam', desc: 'Reactions, bending moment and deflection — study and first estimates.', f: 'UDL: M = wL²/8, δ = 5wL⁴/384EI   ·   Centre point load: M = PL/4, δ = PL³/48EI', cols: 3,
+   in: [{k: 'type', l: 'Load type', t: 'sel', opts: [['udl', 'Even load along the beam (UDL)'], ['pt', 'Point load at the centre']], d: 'udl'}, {k: 'w', l: 'Load (kN/m for UDL, kN for point)', d: '10'}, {k: 'L', l: 'Span L (m)', d: '5'},
+        {k: 'E', l: 'E (GPa) — steel 200, concrete ~25, timber ~10', d: '200'}, {k: 'I', l: 'Second moment I (cm⁴)', d: '8000'}],
+   calc(v) {
+     need(v, 'w', 'L', 'E', 'I'); pos(v, 'w', 'L', 'E', 'I');
+     const EI = v.E * 1e9 * v.I * 1e-8, udl = v.type === 'udl';
+     const R = udl ? v.w * v.L / 2 : v.w / 2, M = udl ? v.w * v.L ** 2 / 8 : v.w * v.L / 4;
+     const d = (udl ? 5 * v.w * 1e3 * v.L ** 4 / (384 * EI) : v.w * 1e3 * v.L ** 3 / (48 * EI)) * 1000;
+     const lim = v.L * 1000 / 360;
+     return {rows: [['Reaction at each support', n(R, 3) + ' kN'], ['Maximum shear', n(R, 3) + ' kN'], ['Maximum bending moment', n(M, 3) + ' kNm', 1], ['Maximum deflection (mid-span)', n(d, 2) + ' mm', 1], ['Span ÷ deflection', 'L/' + n(v.L * 1000 / d, 0)], ['Common limit L/360', n(lim, 1) + ' mm → ' + (d <= lim ? '✅ within' : '❌ more than') + ' L/360']],
+             note: 'For learning and quick checks only. Self-weight is not added. A qualified structural engineer must design and approve real structures.'};
+   }},
+  {id: 'tank', g: 'eng', name: 'Water tank volume', desc: 'Round or rectangular tank: m³, litres and gallons.', f: 'Round: V = π × (D/2)² × H   ·   Rectangular: V = L × W × H', cols: 2,
+   in: [{k: 'sh', l: 'Tank shape', t: 'sel', opts: [['cyl', 'Round (cylinder)'], ['rect', 'Rectangular']], d: 'cyl'}, {k: 'a', l: 'Diameter (round) or length (m)', d: '1.2'}, {k: 'b', l: 'Width (m) — rectangular only', d: '', o: 1}, {k: 'h', l: 'Water depth / height (m)', d: '1.5'}],
+   calc(v) {
+     need(v, 'a', 'h'); pos(v, 'a', 'h');
+     let V; if (v.sh === 'rect') { if (!(v.b > 0)) throw new Error('Type the width for a rectangular tank.'); V = v.a * v.b * v.h; } else V = Math.PI * (v.a / 2) ** 2 * v.h;
+     return {rows: [['Volume', n(V, 3) + ' m³'], ['Litres', n(V * 1000, 0) + ' L', 1], ['Imperial gallons', n(V * 219.969, 0)], ['US gallons', n(V * 264.172, 0)]]};
+   }},
+  {id: 'conc', g: 'eng', name: 'Concrete for a slab or floor', desc: 'Volume in m³ and cubes, with cement bags, sand and metal (Sri Lankan units).', f: 'Wet volume × 1.54 = dry volume, shared by the mix ratio. 1 cube = 100 ft³ = 2.832 m³. Cement 1,440 kg/m³, 50 kg bags.', cols: 2,
+   in: [{k: 'L', l: 'Length (m)', d: '6'}, {k: 'W', l: 'Width (m)', d: '4'}, {k: 't', l: 'Thickness (mm) — 125 mm ≈ 5 inches', d: '125'},
+        {k: 'mix', l: 'Mix (cement : sand : metal)', t: 'sel', opts: [['1:1.5:3', '1 : 1.5 : 3 (M20 — slabs, beams)'], ['1:2:4', '1 : 2 : 4 (M15 — general)'], ['1:3:6', '1 : 3 : 6 (M10 — floors, blinding)']], d: '1:2:4'}, {k: 'waste', l: 'Extra for wastage (%)', d: '5'}],
+   calc(v) {
+     need(v, 'L', 'W', 't'); pos(v, 'L', 'W', 't');
+     const wet = v.L * v.W * v.t / 1000 * (1 + (v.waste || 0) / 100), dry = wet * 1.54;
+     const [c, s, m] = v.mix.split(':').map(Number), tot = c + s + m;
+     const cement = dry * c / tot, sand = dry * s / tot, metal = dry * m / tot;
+     return {rows: [['Concrete volume', n(wet, 3) + ' m³  (' + n(wet / 2.832, 2) + ' cubes)', 1], ['Cement', n(cement * 1440 / 50, 1) + ' bags (50 kg)', 1], ['Sand', n(sand, 2) + ' m³  (' + n(sand / 2.832, 2) + ' cubes)'], ['Metal (aggregate)', n(metal, 2) + ' m³  (' + n(metal / 2.832, 2) + ' cubes)'], ['Water (about ½ of cement weight)', n(cement * 1440 * 0.5, 0) + ' litres']],
+             note: 'Estimate for planning and buying. Your engineer / mason decides the final mix and steel.'};
+   }},
+  /* ---------- finance ---------- */
+  {id: 'npv', g: 'fin', name: 'NPV, IRR & payback', desc: 'Is the project worth it? Net present value, internal rate of return, payback period.', f: 'NPV = −C₀ + Σ CFₜ ÷ (1 + r)ᵗ    ·    IRR = rate where NPV = 0', cols: 2,
+   in: [{k: 'C0', l: 'Investment today (LKR)', d: '1000000'}, {k: 'r', l: 'Discount rate (% per year)', d: '12'}, {k: 'cf', l: 'Cash in each year (LKR) — one per year, in order', t: 'list', d: '300000\n350000\n400000\n450000'}],
+   calc(v) {
+     need(v, 'C0', 'r'); if (!v.cf.length) throw new Error('Type the cash flows, one per year.');
+     const r = v.r / 100, cf = [-v.C0, ...v.cf];
+     const pv = v.cf.reduce((s, c, t) => s + c / Math.pow(1 + r, t + 1), 0), npv = pv - v.C0, i = irr(cf);
+     const pay = disc => { let acc = -v.C0; for (let t = 0; t < v.cf.length; t++) { const c = disc ? v.cf[t] / Math.pow(1 + r, t + 1) : v.cf[t]; if (acc + c >= 0) return t + (-acc / c); acc += c; } return null; };
+     const p1 = pay(false), p2 = pay(true);
+     return {rows: [['NPV at ' + n(v.r, 2) + '%', 'LKR ' + n(npv, 0), 1], ['Verdict', npv >= 0 ? '✅ Earns more than ' + n(v.r, 2) + '% — worth considering' : '❌ Earns less than ' + n(v.r, 2) + '%'], ['IRR', i === null ? 'not found' : n(i * 100, 2) + ' %', 1], ['Payback period', p1 === null ? 'not within these years' : n(p1, 2) + ' years'], ['Discounted payback', p2 === null ? 'not within these years' : n(p2, 2) + ' years'], ['Profitability index', n(pv / v.C0, 3)]],
+             table: {head: ['Year', 'Cash flow', 'Present value'], rows: v.cf.map((c, t) => [String(t + 1), n(c, 0), n(c / Math.pow(1 + r, t + 1), 0)])}};
+   }},
+  {id: 'dep', g: 'fin', name: 'Depreciation schedule', desc: 'Straight-line or reducing balance, year by year.', f: 'Straight-line = (Cost − Salvage) ÷ Life   ·   Reducing balance rate = 1 − (Salvage ÷ Cost)^(1/Life)', cols: 3,
+   in: [{k: 'C', l: 'Cost (LKR)', d: '2500000'}, {k: 'S', l: 'Salvage / scrap value (LKR)', d: '250000'}, {k: 'N', l: 'Useful life (years)', d: '5'},
+        {k: 'm', l: 'Method', t: 'sel', opts: [['sl', 'Straight-line'], ['rb', 'Reducing balance']], d: 'sl'}, {k: 'rate', l: 'Rate % (reducing balance, optional)', d: '', o: 1}],
+   calc(v) {
+     need(v, 'C', 'S', 'N'); pos(v, 'C', 'N');
+     if (v.S < 0 || v.S >= v.C) throw new Error('Salvage must be 0 or more, and less than the cost.');
+     const N = Math.round(v.N); if (N > 60) throw new Error('Life up to 60 years.');
+     const rows = []; let bv = v.C, total = 0, rate;
+     if (v.m === 'rb') { rate = v.rate > 0 ? v.rate / 100 : (v.S > 0 ? 1 - Math.pow(v.S / v.C, 1 / N) : null); if (!rate) throw new Error('Type a rate % (salvage is 0).'); }
+     for (let y = 1; y <= N; y++) { const d = v.m === 'rb' ? bv * rate : (v.C - v.S) / N; bv -= d; total += d; rows.push([String(y), n(d, 0), n(bv, 0)]); }
+     return {rows: [[v.m === 'rb' ? 'Rate used' : 'Depreciation per year', v.m === 'rb' ? n(rate * 100, 2) + ' %' : 'LKR ' + n((v.C - v.S) / N, 0), 1], ['Total over ' + N + ' years', 'LKR ' + n(total, 0)], ['Book value at the end', 'LKR ' + n(bv, 0)]],
+             table: {head: ['Year', 'Depreciation', 'Book value (end)'], rows}};
+   }},
+  {id: 'fv', g: 'fin', name: 'Future value & CAGR', desc: 'Grow a sum at a rate — or find the yearly growth between two values.', f: 'FV = PV × (1 + r/m)^(m·n)   ·   CAGR = (End ÷ Start)^(1/years) − 1', cols: 3,
+   in: [{k: 'PV', l: 'Start value (LKR)', d: '500000'}, {k: 'r', l: 'Rate (% per year)', d: '10'}, {k: 'y', l: 'Years', d: '5'}, {k: 'm', l: 'Compounding', t: 'sel', opts: [['1', 'Yearly'], ['2', 'Half-yearly'], ['4', 'Quarterly'], ['12', 'Monthly']], d: '12'}, {k: 'end', l: 'End value — to find CAGR instead (optional)', d: '', o: 1}],
+   calc(v) {
+     need(v, 'PV', 'y'); pos(v, 'PV', 'y');
+     if (v.end !== null) { pos(v, 'end'); const c = Math.pow(v.end / v.PV, 1 / v.y) - 1; return {rows: [['CAGR (growth per year)', n(c * 100, 2) + ' %', 1], ['Total growth', n((v.end / v.PV - 1) * 100, 2) + ' %'], ['Times bigger', n(v.end / v.PV, 3) + '×']]}; }
+     need(v, 'r'); const m = +v.m, FV = v.PV * Math.pow(1 + v.r / 100 / m, m * v.y);
+     return {rows: [['Future value', 'LKR ' + n(FV, 0), 1], ['Interest earned', 'LKR ' + n(FV - v.PV, 0)], ['Effective yearly rate', n((Math.pow(1 + v.r / 100 / m, m) - 1) * 100, 3) + ' %'], ['Years to double (rule of 72)', n(72 / v.r, 1)]]};
+   }},
+  {id: 'be', g: 'fin', name: 'Break-even point', desc: 'How many units must you sell to cover your costs?', f: 'Break-even units = Fixed costs ÷ (Price − Variable cost per unit)', cols: 2,
+   in: [{k: 'F', l: 'Fixed costs per month (LKR) — rent, salaries…', d: '150000'}, {k: 'P', l: 'Selling price per unit (LKR)', d: '2500'}, {k: 'Vc', l: 'Variable cost per unit (LKR) — materials…', d: '1400'}, {k: 'T', l: 'Target profit per month (optional)', d: '', o: 1}],
+   calc(v) {
+     need(v, 'F', 'P', 'Vc'); pos(v, 'P');
+     const cm = v.P - v.Vc; if (cm <= 0) throw new Error('Price must be higher than the variable cost — otherwise every sale loses money.');
+     const u = v.F / cm, rows = [['Margin per unit', 'LKR ' + n(cm, 2) + ' (' + n(cm / v.P * 100, 1) + ' %)'], ['Break-even units', n(Math.ceil(u), 0) + ' units / month', 1], ['Break-even sales', 'LKR ' + n(u * v.P, 0)], ['Per day (26 working days)', n(Math.ceil(u / 26), 0) + ' units']];
+     if (v.T > 0) rows.push(['Units for target profit', n(Math.ceil((v.F + v.T) / cm), 0) + ' units', 1]);
+     return {rows};
+   }},
+  /* ---------- medical ---------- */
+  {id: 'dose', g: 'med', name: 'Dose by body weight', desc: 'mg/kg dose, volume of liquid medicine to give, daily total.', f: 'Dose = weight (kg) × mg/kg   ·   Volume = dose ÷ strength (mg per mL)', cols: 3,
+   in: [{k: 'wt', l: 'Weight (kg)', d: '18'}, {k: 'mgkg', l: 'Dose (mg per kg, each time)', d: '15'}, {k: 'times', l: 'Times per day', d: '4'}, {k: 'max', l: 'Max single dose (mg)', d: '1000', o: 1}, {k: 'smg', l: 'Liquid strength: mg', d: '250', o: 1}, {k: 'sml', l: '… per mL', d: '5', o: 1}],
+   calc(v) {
+     need(v, 'wt', 'mgkg'); pos(v, 'wt', 'mgkg');
+     let d = v.wt * v.mgkg; const capped = v.max > 0 && d > v.max; if (capped) d = v.max;
+     const rows = [['Dose each time', n(d, 1) + ' mg' + (capped ? '  (capped at the max)' : ''), 1]];
+     if (v.smg > 0 && v.sml > 0) rows.push(['Volume each time', n(d / (v.smg / v.sml), 2) + ' mL', 1], ['Strength', n(v.smg / v.sml, 3) + ' mg per mL']);
+     if (v.times > 0) rows.push(['Total per day', n(d * v.times, 1) + ' mg  (' + n(d * v.times / v.wt, 1) + ' mg/kg/day)']);
+     return {rows, med: 1};
+   }},
+  {id: 'iv', g: 'med', name: 'IV drip rate', desc: 'mL per hour for a pump, drops per minute for a gravity set.', f: 'mL/h = volume ÷ hours   ·   drops/min = volume × drop factor ÷ minutes', cols: 2,
+   in: [{k: 'vol', l: 'Volume to give (mL)', d: '1000'}, {k: 'h', l: 'Time — hours', d: '8'}, {k: 'min', l: '… and minutes', d: '0', o: 1}, {k: 'df', l: 'Giving set (drop factor)', t: 'sel', opts: [['20', '20 drops/mL (standard adult set)'], ['15', '15 drops/mL'], ['10', '10 drops/mL (blood set)'], ['60', '60 drops/mL (micro / paediatric)']], d: '20'}],
+   calc(v) {
+     need(v, 'vol', 'h'); pos(v, 'vol');
+     const mins = v.h * 60 + (v.min || 0); if (!(mins > 0)) throw new Error('Time must be more than 0.');
+     const dpm = v.vol * (+v.df) / mins;
+     return {rows: [['Pump rate', n(v.vol / mins * 60, 1) + ' mL/hour', 1], ['Gravity drip rate', n(Math.round(dpm), 0) + ' drops/minute', 1], ['Drops in 15 seconds (to count)', n(dpm / 4, 1)], ['One drop every', n(60 / dpm, 2) + ' seconds']], med: 1};
+   }},
+  {id: 'bsa', g: 'med', name: 'Body surface area (BSA) & BMI', desc: 'Mosteller BSA — used for chemotherapy and some drug doses.', f: 'BSA (m²) = √(height cm × weight kg ÷ 3600)   ·   BMI = kg ÷ m²', cols: 2,
+   in: [{k: 'ht', l: 'Height (cm)', d: '165'}, {k: 'wt', l: 'Weight (kg)', d: '62'}],
+   calc(v) {
+     need(v, 'ht', 'wt'); pos(v, 'ht', 'wt');
+     const bsa = Math.sqrt(v.ht * v.wt / 3600), bmi = v.wt / (v.ht / 100) ** 2;
+     return {rows: [['BSA (Mosteller)', n(bsa, 2) + ' m²', 1], ['BMI', n(bmi, 1) + ' kg/m²'], ['BMI group (Asian cut-offs)', bmi < 18.5 ? 'Underweight' : bmi < 23 ? 'Normal' : bmi < 27.5 ? 'Overweight' : 'Obese']], med: 1};
+   }},
+  {id: 'crcl', g: 'med', name: 'Creatinine clearance (Cockcroft-Gault)', desc: 'Kidney function estimate for adjusting drug doses.', f: 'CrCl = (140 − age) × weight × (0.85 if female) ÷ (72 × creatinine mg/dL)', cols: 3,
+   in: [{k: 'age', l: 'Age (years)', d: '60'}, {k: 'wt', l: 'Weight (kg)', d: '70'}, {k: 'sex', l: 'Sex', t: 'sel', opts: [['m', 'Male'], ['f', 'Female']], d: 'm'}, {k: 'cr', l: 'Serum creatinine', d: '100'}, {k: 'u', l: 'Unit', t: 'sel', opts: [['umol', 'µmol/L'], ['mg', 'mg/dL']], d: 'umol'}],
+   calc(v) {
+     need(v, 'age', 'wt', 'cr'); pos(v, 'age', 'wt', 'cr');
+     if (v.age < 18) throw new Error('Cockcroft-Gault is for adults (18 and over).');
+     const mg = v.u === 'mg' ? v.cr : v.cr / 88.4, c = (140 - v.age) * v.wt * (v.sex === 'f' ? 0.85 : 1) / (72 * mg);
+     return {rows: [['Creatinine clearance', n(c, 0) + ' mL/min', 1], ['Creatinine in mg/dL', n(mg, 2)], ['Band', c >= 90 ? '≥ 90 — normal' : c >= 60 ? '60–89 — mildly reduced' : c >= 30 ? '30–59 — moderately reduced' : c >= 15 ? '15–29 — severely reduced' : '< 15 — kidney failure range']],
+             med: 1, note: 'Uses actual body weight. Many protocols use ideal or adjusted weight in obesity.'};
+   }},
+  {id: 'fluid', g: 'med', name: 'Maintenance fluids (4-2-1 rule)', desc: 'Holliday-Segar hourly maintenance fluid by weight.', f: '4 mL/kg/h for the first 10 kg + 2 mL/kg/h for the next 10 kg + 1 mL/kg/h above 20 kg', cols: 2,
+   in: [{k: 'wt', l: 'Weight (kg)', d: '24'}],
+   calc(v) {
+     need(v, 'wt'); pos(v, 'wt'); const w = v.wt;
+     const h = Math.min(w, 10) * 4 + Math.min(Math.max(w - 10, 0), 10) * 2 + Math.max(w - 20, 0) * 1;
+     return {rows: [['Maintenance rate', n(h, 1) + ' mL/hour', 1], ['Per 24 hours', n(h * 24, 0) + ' mL']], med: 1, note: 'Many hospitals now use isotonic fluids and may restrict volume in sick children — follow your local protocol.'};
+   }}
+];
+
+let fGroup = 'all';
+function viewFormulas(g) {
+  if (g && (G[g] || g === 'all')) fGroup = g;
+  app.innerHTML = `
+  <h2>📐 Formulas &amp; solvers</h2>
+  <p class="dim small" style="margin:0">Ready formulas for students, engineers, consultants, doctors and nurses. Type numbers — or sums like <code>2*3.5</code> — and the answer appears at once.</p>
+  <div class="chips" id="fg"><button data-g="all">All</button>${Object.entries(G).map(([k, t]) => `<button data-g="${k}">${t}</button>`).join('')}</div>
+  <input type="search" id="fq" placeholder="🔎 Search formulas — e.g. voltage, dose, NPV, triangle" aria-label="Search formulas">
+  <div id="fw"></div>
+  <div class="fl" id="fl"></div>`;
+  const draw = () => {
+    const q = $('#fq').value.trim().toLowerCase();
+    $('#fg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.g === fGroup));
+    $('#fw').innerHTML = fGroup === 'med' ? `<div class="warn med">${esc(MEDWARN)}</div>` : '';
+    const list = F.filter(f => (fGroup === 'all' || f.g === fGroup) && (!q || (f.name + ' ' + f.desc + ' ' + f.f).toLowerCase().includes(q)));
+    $('#fl').innerHTML = list.length ? list.map(f => `<a class="fc" href="#f/${f.id}"><b>${esc(f.name)}</b><span>${esc(f.desc)}</span><small>${G[f.g]}</small></a>`).join('') : '<div class="empty">No formula found. Tell us on WhatsApp which one you need — we add new ones often.</div>';
+  };
+  $('#fg').onclick = e => { const b = e.target.closest('button'); if (b) { fGroup = b.dataset.g; history.replaceState(null, '', '#formulas/' + fGroup); draw(); } };
+  $('#fq').oninput = draw;
+  draw();
+}
+function readVal(inp, def) {
+  const raw = inp.value.trim();
+  if (def.t === 'sel') return inp.value;
+  if (def.t === 'list') return nums(raw).filter(x => true);
+  if (!raw) return null;
+  const clean = /^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(raw) ? raw.replace(/,/g, '') : raw;
+  try { return evaluate(clean); } catch (e) { throw new Error('"' + raw + '" is not a number.'); }
+}
+function viewFormula(id) {
+  const f = F.find(x => x.id === id);
+  if (!f) { location.hash = '#formulas'; return; }
+  const field = d => {
+    const lab = esc(d.l) + (d.o ? ' <em>(optional)</em>' : '');
+    if (d.t === 'sel') return `<label>${lab}<select data-k="${d.k}">${d.opts.map(o => `<option value="${esc(o[0])}" ${o[0] === d.d ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select></label>`;
+    if (d.t === 'list') return `<label class="wide">${lab}<textarea data-k="${d.k}" style="min-height:110px">${esc(d.d)}</textarea></label>`;
+    return `<label>${lab}<input data-k="${d.k}" inputmode="decimal" autocomplete="off" value="${esc(d.d)}"></label>`;
+  };
+  app.innerHTML = `
+  <a class="back" href="#formulas/${f.g}">← ${G[f.g]}</a>
+  <h2>${esc(f.name)}</h2>
+  <p class="dim" style="margin:0">${esc(f.desc)}</p>
+  <div class="formula">${esc(f.f)}</div>
+  ${f.g === 'med' ? `<div class="warn med">${esc(MEDWARN)}</div>` : ''}
+  <div class="f ${f.cols === 3 ? 'c3' : f.cols === 4 ? 'c4' : ''}" id="fi">${f.in.map(field).join('')}</div>
+  <div id="fo"></div>
+  <div class="row" style="margin-top:10px"><button class="btn sm" id="fCopy">📋 Copy answer</button><button class="btn sm" id="fReset">Clear boxes</button><button class="btn sm" id="fEx">Show example</button></div>`;
+  const run = () => {
+    const out = $('#fo'), v = {};
+    try {
+      for (const d of f.in) v[d.k] = readVal(document.querySelector(`#fi [data-k="${d.k}"]`), d);
+      const r = f.calc(v);
+      out.className = 'out';
+      out.innerHTML = '<table>' + r.rows.map(x => `<tr class="${x[2] ? 'big' : ''}"><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('') + '</table>'
+        + (r.table ? `<table class="sched"><thead><tr>${r.table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${r.table.rows.map(rw => `<tr>${rw.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '')
+        + (r.note ? `<p class="small dim" style="margin:10px 0 0">ℹ️ ${esc(r.note)}</p>` : '')
+        + (r.med ? `<p class="small" style="margin:10px 0 0;color:#991b1b;font-weight:600">Check with your hospital protocol before giving any medicine.</p>` : '');
+    } catch (e) {
+      out.className = 'out bad'; out.textContent = e instanceof CalcErr ? 'Check the numbers — ' + e.message : e.message;
+    }
+  };
+  $('#fi').addEventListener('input', run);
+  $('#fi').addEventListener('change', run);
+  $('#fCopy').onclick = () => {
+    const vals = f.in.map(d => { const el = document.querySelector(`#fi [data-k="${d.k}"]`); const val = d.t === 'sel' ? el.options[el.selectedIndex].text : el.value.trim().replace(/\n/g, ', '); return val ? d.l + ': ' + val : ''; }).filter(Boolean);
+    const res = [...document.querySelectorAll('#fo tr')].map(r => r.cells.length === 2 ? r.cells[0].textContent + ': ' + r.cells[1].textContent : [...r.cells].map(c => c.textContent).join(' | ')).join('\n');
+    const txt = f.name + '\n' + vals.join('\n') + '\n—\n' + res + (f.g === 'med' ? '\n(Check with hospital protocol.)' : '') + '\n\nWork Toolkit Scientific Calculator · ' + (window.BRAND && BRAND.url || location.origin);
+    navigator.clipboard?.writeText(txt).then(() => toast('Answer copied'), () => toast('Could not copy'));
+  };
+  $('#fReset').onclick = () => { document.querySelectorAll('#fi input, #fi textarea').forEach(x => x.value = ''); run(); };
+  $('#fEx').onclick = () => { f.in.forEach(d => { const el = document.querySelector(`#fi [data-k="${d.k}"]`); el.value = d.d; }); run(); };
+  run();
+}
+
+route();
+</script>
+</body>
+</html>

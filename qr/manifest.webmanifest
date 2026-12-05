@@ -1,0 +1,29 @@
+{
+  "id": "/qr/",
+  "name": "QR Code Maker · Work Toolkit",
+  "short_name": "QR",
+  "description": "QR codes for links, WhatsApp, phone, Wi-Fi and bank details — download PNG, never expires.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f6",
+  "theme_color": "#f3f6f6",
+  "icons": [
+    {
+      "src": "../icons/qr-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/qr-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/qr-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "/",
+  "name": "Work Toolkit by Rathna Kumara",
+  "short_name": "Work Toolkit",
+  "description": "Free tools for work and everyday life",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6f1",
+  "theme_color": "#faf6f1",
+  "icons": [
+    {
+      "src": "icons/kit-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/kit-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/kit-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Prompt Library",
+      "url": "./prompts/",
+      "icons": [
+        {
+          "src": "icons/prompts-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Teleprompter",
+      "url": "./teleprompter/",
+      "icons": [
+        {
+          "src": "icons/teleprompter-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Business Docs",
+      "url": "./docs/",
+      "icons": [
+        {
+          "src": "icons/docs-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Scientific Calculator",
+      "url": "./scientific/",
+      "icons": [
+        {
+          "src": "icons/scientific-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Screen Recorder",
+      "url": "./recorder/",
+      "icons": [
+        {
+          "src": "icons/recorder-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Calculators",
+      "url": "./calculators/",
+      "icons": [
+        {
+          "src": "icons/calculators-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Study & Work Planner",
+      "url": "./planner/",
+      "icons": [
+        {
+          "src": "icons/planner-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "QR Code Maker",
+      "url": "./qr/",
+      "icons": [
+        {
+          "src": "icons/qr-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Photo for Forms",
+      "url": "./photo/",
+      "icons": [
+        {
+          "src": "icons/photo-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "PDF Kit",
+      "url": "./pdf/",
+      "icons": [
+        {
+          "src": "icons/pdf-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Sticky Notes",
+      "url": "./notes/",
+      "icons": [
+        {
+          "src": "icons/notes-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Focus Timer",
+      "url": "./focus/",
+      "icons": [
+        {
+          "src": "icons/focus-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Take a Break",
+      "url": "./break/",
+      "icons": [
+        {
+          "src": "icons/break-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

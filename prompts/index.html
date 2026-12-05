@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Library</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/prompts-192.png">
+<link rel="apple-touch-icon" href="../icons/prompts-192.png">
+<style>
+  :root{--bg:#faf6f1;--card:#fff;--line:#ece4da;--ink:#1d1d1f;--dim:#6f6f75;--accent:#f26b1d;--soft:#fff3ea;--indigo:#4f46e5}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
+  button,input,select,textarea{font:inherit;color:var(--ink)}
+  header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:#fffdf9;border-bottom:1px solid var(--line)}
+  .home{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700;margin:0 6px 0 0;white-space:nowrap;background:none;border:0;padding:4px 6px;border-radius:8px;cursor:pointer}
+  .home:hover{background:#f6efe6}
+  #q{flex:1 1 200px;min-width:120px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+  .btn:hover{border-color:#d6ccbf}
+  .primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  /* tabs + breadcrumb */
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fffdf9}
+  .tabs{display:inline-flex;background:#f1ebe3;border-radius:999px;padding:3px;gap:2px}
+  .tabs button{border:0;background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;color:var(--dim);white-space:nowrap}
+  .tabs button .n{font-weight:400;opacity:.75;margin-left:4px}
+  .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  .crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--dim)}
+  .crumbs a{color:var(--dim);text-decoration:none;cursor:pointer}
+  .crumbs a:hover{color:var(--ink);text-decoration:underline}
+  .crumbs b{color:var(--ink)}
+  .back{margin-left:auto;background:var(--indigo);border-color:var(--indigo);color:#fff;font-weight:600}
+  .back:hover{filter:brightness(1.1);border-color:var(--indigo)}
+  .wrap{flex:1;display:flex;min-height:0}
+  nav{width:200px;flex:none;border-right:1px solid var(--line);padding:10px;overflow:auto;background:#fffdf9}
+  nav .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:4px 10px 6px}
+  nav .f{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:8px;cursor:pointer}
+  nav .f:hover{background:#f6efe6}
+  nav .f.on{background:var(--soft);font-weight:600}
+  nav .f .n{margin-left:auto;color:var(--dim);font-size:12px;font-weight:400}
+  nav .add{margin-top:8px;width:100%;color:var(--dim);border-style:dashed}
+  main{flex:1;overflow:auto;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;align-content:start}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+  .p h3{margin:0;font-size:15px}
+  .p .meta{display:flex;align-items:center;gap:6px;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+  .p .folder{color:var(--accent)}
+  .p .kind{margin-left:auto;text-transform:none;letter-spacing:0;font-size:11.5px;padding:1px 8px;border-radius:999px}
+  .p .kind.r{background:#eef0ff;color:var(--indigo)}
+  .p .kind.m{background:#eaf7ef;color:#1f8a4c}
+  .p details.res{margin:10px 0 0;border:1px solid #e9e2ff;background:#faf8ff;border-radius:12px;padding:8px 12px}
+  .p details.res summary{cursor:pointer;font-weight:700;color:#5b21b6;min-height:32px;display:flex;align-items:center}
+  .p details.res pre{max-height:none;-webkit-mask-image:none;color:#1f2937;margin:8px 0 10px}
+  .p details.res .rimg{display:block;margin:8px 0 10px}
+  .p details.res .rimg img{display:block;width:100%;max-width:520px;height:auto;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .p details.res .rsrc{font-size:12px;color:#7c6f99;margin-top:4px}
+  .p pre{margin:0;white-space:pre-wrap;font:13px/1.45 "Segoe UI",sans-serif;color:var(--dim);max-height:7.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+  .p .acts{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+  .p .acts .btn{padding:4px 9px;font-size:13px}
+  @media (pointer:coarse),(max-width:700px){.p .acts .btn{min-height:40px;padding:6px 12px}.home{min-height:40px}.crumbs a{display:inline-block;padding:9px 2px}}
+  .p .copy{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .p.flash{outline:2px solid #3ec486}
+  .empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:44px 16px}
+  .empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+  .empty .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  dialog{border:1px solid var(--line);border-radius:14px;padding:18px;width:min(92vw,560px)}
+  dialog::backdrop{background:rgba(0,0,0,.35)}
+  dialog h3{margin:0 0 4px}
+  dialog .sub{font-size:13px;color:var(--dim);margin:0 0 6px}
+  dialog label{display:block;font-size:12px;color:var(--dim);margin:10px 0 4px}
+  dialog input,dialog select,dialog textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  dialog textarea{min-height:220px;resize:vertical;font:13px/1.5 Consolas,"Segoe UI",monospace}
+  dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+  dialog .hint{font-size:12px;color:var(--dim);margin-top:6px}
+  #toast{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+  #toast.show{opacity:1}
+  @media (max-width:700px){
+    #q{order:3;flex-basis:100%}
+    .home{flex:1}
+    .tabs{width:100%}.tabs button{flex:1;padding:7px 6px}
+    .back{margin-left:0}
+    .wrap{flex-direction:column}
+    nav{width:auto;display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px 10px;flex:none}
+    nav .lbl{display:none}
+    nav .f{width:auto;flex:none;white-space:nowrap;padding:6px 10px;border:1px solid var(--line);background:#fff}
+    nav .f.on{border-color:var(--accent)}
+    nav .add{width:auto;margin:0;flex:none}
+    main{grid-template-columns:1fr;padding:12px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <button class="home" id="home" title="Prompt Library home">📚 Prompt Library</button>
+  <input type="search" id="q" placeholder="Search prompts…">
+  <button class="btn primary" id="new">+ My prompt</button>
+  <button class="btn" id="more" title="Backup / restore your prompts">⋯</button>
+  <span id="kit-slot"></span>
+</header>
+<div class="bar">
+  <div class="tabs" id="tabs">
+    <button data-t="ready">⭐ Ready-made<span class="n" id="nReady"></span></button>
+    <button data-t="mine">✏️ My prompts<span class="n" id="nMine"></span></button>
+    <button data-t="all">All<span class="n" id="nAll"></span></button>
+  </div>
+  <div class="crumbs" id="crumbs"></div>
+</div>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="list"></main>
+</div>
+
+<dialog id="ed">
+  <h3 id="edT">New prompt</h3>
+  <p class="sub" id="edSub"></p>
+  <label>Title</label><input id="fTitle" maxlength="80">
+  <label>Folder</label><select id="fFolder"></select>
+  <label>Prompt</label><textarea id="fText"></textarea>
+  <div class="hint">Tip: write <b>{{topic}}</b> (any word in double curly brackets) and you'll be asked to fill it in when you copy.</div>
+  <div class="row"><button class="btn" id="edDel" style="margin-right:auto;color:#c0392b">Delete</button><button class="btn" id="edCancel">Cancel</button><button class="btn primary" id="edSave">Save</button></div>
+</dialog>
+
+<dialog id="fill">
+  <h3>Fill in the blanks</h3>
+  <div id="fillFields"></div>
+  <div class="row"><button class="btn" id="fillCancel">Cancel</button><button class="btn primary" id="fillOk">Copy</button></div>
+</dialog>
+
+<div id="toast"></div>
+<input type="file" id="file" accept=".json" hidden>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='prompt-library-v1';
+// ===== Ready-made prompts (ship with the app; updates reach everyone) =====
+const SEED={folders:['Real examples','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
+ {f:'Real examples',t:'🎂 Rangana’s Cake Creations — Facebook post (Gampola)',src:'Real result made with ChatGPT for Rangana’s Cake Creations, Gampola, Gumpod. Shared with the owner’s permission.',x:`Role: You are a social media copywriter for a Sri Lankan small business.
+Task: Write a Facebook post for {{shop name}} about {{cakes, e.g. birthday cake, wedding cake}}.
+Context: Audience is local customers in {{town}}; tone warm and simple. Include a WhatsApp call to action with {{WhatsApp number}}.
+Format: Post in English, then the same post in Sinhala, then 5 hashtags.
+
+Example: shop name = Rangana's Cake Creations · cakes = birthday cake, wedding cake · town = Gampola, Gumpod · WhatsApp number = +94712369463`,r:`🎂 Make Every Celebration Extra Special with a Beautiful Cake! 💕
+
+Looking for the perfect cake for your special occasion?
+
+Whether it's a birthday, wedding, anniversary, or any happy celebration, we create beautiful and delicious cakes made with love! ❤️
+
+🎉 Birthday Cakes – Make their special day unforgettable.
+💍 Wedding Cakes – Add sweetness and elegance to your big day.
+🎂 Beautiful designs to match your occasion.
+❤️ Made with care, love, and attention to detail.
+
+Let us make your special moments even sweeter!
+
+📲 Ready to place your order? Contact Rangana's Cake Creations on WhatsApp +94712369463 (Gampola, Gumpod) to discuss your cake design, flavours and prices.
+
+---
+
+🎂 ඔබේ සෑම සැමරුමක්ම රසවත් මතකයක් කරගන්න! 💕
+
+ඔබේ විශේෂ අවස්ථාවට ගැළපෙන ලස්සන කේක් එකක් සොයනවාද?
+
+උපන්දිනයක්, විවාහ මංගල්‍යයක්, සංවත්සරයක් හෝ වෙනත් ඕනෑම සතුටුදායක අවස්ථාවක් සඳහා ආදරයෙන් සහ සැලකිල්ලෙන් නිර්මාණය කරන රසවත් කේක් අපෙන් ලබාගන්න. ❤️
+
+🎉 උපන්දින කේක් – ඔබේ ආදරණීයයන්ගේ උපන්දිනය තවත් විශේෂ කරන්න.
+💍 විවාහ මංගල කේක් – ඔබේ ජීවිතයේ සුන්දරම දවසට අලංකාරයක් එක් කරන්න.
+🎂 ඔබේ කැමැත්තට ගැළපෙන ලස්සන නිර්මාණ.
+❤️ ආදරයෙන්, සැලකිල්ලෙන් සහ උසස් නිමාවකින් යුතුව.
+
+ඔබේ විශේෂ දවස තවත් මිහිරි කරන්න අපට ඉඩ දෙන්න!
+
+📲 ඔබේ කේක් ඇණවුම ලබාදීමට අදම WhatsApp +94712369463 (ගම්පොළ) හරහා Rangana's Cake Creations සමඟ සම්බන්ධ වන්න. ඔබ කැමති නිර්මාණය, රස සහ මිල ගණන් ගැන කතා කරමු!
+
+#RanganasCakeCreations #GampolaCakes #BirthdayCake #WeddingCake #SriLankaCakes`},
+ {f:'Real examples',t:'💻 Web design — Facebook post',src:'Example result for Rathna Kumara Web Design',x:`Role: You are a social media copywriter for a Sri Lankan web design business.
+Task: Write a Facebook post that makes small shop owners want a website from {{my business}}.
+Context: Offer: {{what I offer}}. Audience: small business owners who sell mainly on WhatsApp and Facebook. Tone friendly and confident, no prices. Include a WhatsApp call to action with {{WhatsApp number}}.
+Format: Post in English, then the same post in Sinhala, then 5 hashtags.
+
+Example: my business = Rathna Kumara Web Design · what I offer = phone-friendly websites and online shops with WhatsApp ordering, in Sinhala, Tamil and English · WhatsApp number = +94701500743`,r:`💻 Is your business on Google yet? 🚀
+
+Today, customers search on their phones before they buy. If they can't find you, they buy from someone else.
+
+We build simple, beautiful websites for Sri Lankan small businesses:
+
+🛒 Online shop with WhatsApp ordering – customers order in one tap
+📱 Looks perfect on every phone
+🌐 Sinhala, Tamil and English
+🔍 Easy to find on Google and Google Maps
+⚡ Fast, safe and easy to update
+
+Cake shops, hardware stores, salons, tuition classes, hotels – we help your business look professional online.
+
+📲 Message Rathna Kumara Web Design on WhatsApp +94701500743 for a free chat about your website. Let's grow your business together!
+
+---
+
+💻 ඔබේ ව්‍යාපාරය Google හි තිබේද? 🚀
+
+අද පාරිභෝගිකයන් මිලදී ගැනීමට පෙර දුරකථනයෙන් සොයා බලනවා. ඔබව හමු නොවුණොත්, ඔවුන් වෙනත් අයෙකුගෙන් මිලදී ගන්නවා.
+
+ශ්‍රී ලාංකික කුඩා ව්‍යාපාර සඳහා අපි සරල, ලස්සන වෙබ් අඩවි නිර්මාණය කරනවා:
+
+🛒 WhatsApp හරහා ඇණවුම් ලබාගත හැකි ඔන්ලයින් සාප්පුවක් – එක ක්ලික් එකකින් ඇණවුම්
+📱 ඕනෑම දුරකථනයක ලස්සනට පෙනේ
+🌐 සිංහල, දෙමළ සහ ඉංග්‍රීසි භාෂාවලින්
+🔍 Google සහ Google Maps හි පහසුවෙන් සොයාගත හැකියි
+⚡ වේගවත්, ආරක්ෂිත සහ පහසුවෙන් යාවත්කාලීන කළ හැකියි
+
+කේක් සාප්පු, හාඩ්වෙයාර්, සැලෝන්, ටියුෂන් පන්ති, හෝටල් – ඔබේ ව්‍යාපාරය ඔන්ලයින් වෘත්තීයමය ලෙස පෙන්වීමට අපි උදව් කරනවා.
+
+📲 ඔබේ වෙබ් අඩවිය ගැන නොමිලේ කතා කිරීමට අදම WhatsApp +94701500743 හරහා Rathna Kumara Web Design වෙත පණිවිඩයක් එවන්න. එකට ඔබේ ව්‍යාපාරය දියුණු කරමු!
+
+#SriLanka #WebDesign #SmallBusiness #OnlineShop #WhatsAppOrdering`},
+ {f:'Image prompts',t:'🖼️ Picture formula (any business)',x:`Role: You are a graphic designer who makes social media ads for small businesses in Sri Lanka.
+Task: Create an image: a {{type of post, e.g. Facebook ad}} for my {{business}}.
+Context: We are in {{town}}. We sell {{products}}. Colours: {{colours}}. Show {{main picture}}. Write this text exactly, spelled correctly: "{{headline}}", "Order on WhatsApp {{number}}".
+Format: {{shape: square 1:1 / tall 4:5 / story 9:16 / wide 16:9}}. {{style, e.g. flat illustration}}. Big, readable text. No other text.
+
+Paste into ChatGPT. Then ask for one change at a time, e.g. "Keep everything the same, only make the headline bigger."`},
+ {f:'Image prompts',t:'🎂 Cake shop — Facebook ad picture',x:`Role: You are a graphic designer who makes Facebook ads for small Sri Lankan shops.
+Task: Create an image: a Facebook ad for my home cake shop, "{{shop name, e.g. Rangana's Cake Creations}}".
+Context: We are in {{town}}. We make {{cakes, e.g. birthday, wedding and anniversary}} cakes. Soft pink and white colours. Show one big 3-tier cake with a candle in the middle. Write this text exactly:
+"{{shop name, e.g. Rangana's Cake Creations}}"
+"Cakes made with love"
+"Birthday · Wedding · Anniversary"
+"Order on WhatsApp {{WhatsApp number}}"
+Format: Tall 4:5. Flat illustration style. Headline at the top, phone number large in a dark band at the bottom. No other text.`},
+ {f:'Image prompts',t:'💻 Web design — Facebook ad picture',x:`Role: You are a graphic designer for a small web design business in Sri Lanka.
+Task: Create an image: a Facebook ad for "{{business name}}".
+Context: We build simple websites for small shops. Dark navy background with orange highlights. On the right, a phone showing a simple shop website with an "Order on WhatsApp" button. On the left, 4 short points with icons. Write this text exactly:
+"Is your shop on Google?"
+"WhatsApp ordering · Looks great on phones · Sinhala · Tamil · English · Found on Google Maps"
+"{{WhatsApp number}}"
+Format: Tall 4:5. Modern, clean, premium. Big headline. No prices.`},
+ {f:'Image prompts',t:'📱 Website phone screens (show a client)',x:`Role: You are a mobile UI designer who designs simple shop websites.
+Task: Create an image: 3 phone screens side by side for a {{type of business}} website called "{{shop name}}".
+Context: Screen 1 = Home: a big banner "{{headline}}", a green "Order on WhatsApp" button, 4 popular products. Screen 2 = Product list with filter chips. Screen 3 = Order form with name, date, pickup or delivery, phone, and a green "Send order on WhatsApp" button.
+Format: Wide 16:9. Clean modern app design, {{colours}}, rounded cards, soft shadows. Label the screens 1 Home, 2 Products, 3 Order form.`},
+ {f:'Image prompts',t:'📷 Clean up my product photo',x:`Role: You are a product photographer for an online shop.
+Task: Edit my attached photo of a {{product}}.
+Context: Keep the product exactly the same, with the same shape, colour and decoration. Do not add or remove anything on the product.
+Format: Put it on a clean {{white / soft pink / wooden table}} background with soft studio light. Square 1:1. No text.
+
+First tap + in ChatGPT and attach your photo.`},
+ {f:'Image prompts',t:'📲 WhatsApp Status picture (with space for QR)',x:`Role: You are a designer who makes eye-catching WhatsApp Status pictures.
+Task: Create an image: a tall promo for "{{business}}".
+Context: {{colours}} background. Headline "{{headline}}". Under it, {{3–6}} rounded tiles with icons: {{what you offer}}. A black pill that says "{{offer, e.g. 10% OFF this week}}".
+Format: Tall 9:16. Bold, friendly, lots of space. Keep text in the middle. Leave an empty square at the bottom for a QR code.
+
+Then make a real QR code free in Work Toolkit → QR code and place it in the empty square.`},
+ {f:"Study: See inside it",t:"📱 See inside it: all 24 styles at a glance",img:"../media/see-inside/poster-phone.jpg",src:"Real results made with ChatGPT: all 24 prompts in this folder, used for the mobile phone",x:"How to use this folder (students and teachers):\n1. Pick any of the 24 prompts below. Each one shows the inside of a thing in a different way: exploded view, blueprint, cross section, X-ray glass, labelled diagram and more.\n2. Tap Copy and paste it into ChatGPT. Start with \"Create an image:\" if ChatGPT answers with text.\n3. For the same look every time, add the image settings line at the end:\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage.\n4. To study a different subject, swap \"mobile phone\" and its parts for your subject (see the next card: the human brain).\n\nGreat for: science lessons, project books, classroom posters, revision cards and YouTube Shorts."},
+ {f:"Study: See inside it",t:"🧠 Any subject: same 24 styles (human brain example)",img:"../media/see-inside/poster-brain.jpg",src:"Real results made with ChatGPT: the same 24 styles used for the human brain",x:"Role: You are a science illustrator who makes clear, accurate pictures for school students.\nTask: Create an image: an ultra-realistic exploded view of {{subject, e.g. the human brain, the heart, a volcano, a car engine}}, with every main part floating separately in mid-air.\nContext: This is for a {{grade or class, e.g. Grade 10 science}} lesson. Label each part with a thin pointer line and its correct name. Keep the science accurate.\nFormat: Image settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage.\n\nTip: Use any of the 24 prompts in this folder. Change \"mobile phone\" to your subject and change the list of parts (for the brain: cerebrum, cerebellum, brainstem, thalamus, hippocampus)."},
+ {f:"Study: See inside it",t:"01 /revealparts · Exploded view",img:"../media/see-inside/phone-01.jpg",src:"Real result made with ChatGPT",x:"Create an ultra-realistic exploded view of a mobile phone, with every individual component (screen, battery, motherboard, camera modules, speakers, buttons and casing) floating separately in mid-air. Professional technical 3D illustration, dark background, cinematic lighting, highly detailed.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"02 /bluecopy · Technical blueprint",img:"../media/see-inside/phone-02.jpg",src:"Real result made with ChatGPT",x:"Create a technical blueprint drawing of a mobile phone on cyan engineering paper, with precise white measurement lines, dimensions, component outlines, engineering schematics and grid marks.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"03 /layerpeel · Layer separation",img:"../media/see-inside/phone-03.jpg",src:"Real result made with ChatGPT",x:"Show a mobile phone separated into vertically stacked layers, including glass, display, touch layer, battery, motherboard and rear casing. Each layer floating with clear gaps, realistic 3D technical visualization.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"04 /oldpatent · Vintage patent",img:"../media/see-inside/phone-04.jpg",src:"Real result made with ChatGPT",x:"Create a vintage patent illustration of a mobile phone on aged yellow paper, intricate black technical line art, formal typography, engineering annotations and an official-looking patent seal.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"05 /gridflat · Flat component layout",img:"../media/see-inside/phone-05.jpg",src:"Real result made with ChatGPT",x:"Show all components of a mobile phone completely disassembled and laid flat from a top-down view, arranged neatly in a precise grid on a clean neutral background.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"06 /sidecut · Cross section",img:"../media/see-inside/phone-06.jpg",src:"Real result made with ChatGPT",x:"Create a clean cross-section cut through the exact middle of a mobile phone, revealing the display, battery, motherboard, internal connectors and structural layers. Photorealistic technical illustration.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"07 /grainzoom · Extreme macro",img:"../media/see-inside/phone-07.jpg",src:"Real result made with ChatGPT",x:"Create an extreme macro close-up of a mobile phone's surface, showing microscopic material textures, glass edges, metal frame details, tiny speaker holes and manufacturing precision.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"08 /topdown · Top view",img:"../media/see-inside/phone-08.jpg",src:"Real result made with ChatGPT",x:"Create an architectural top-down technical view of a mobile phone, showing the spatial layout of its internal components, camera modules, battery, motherboard and dimensions.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"09 /partsfloat · Floating components",img:"../media/see-inside/phone-09.jpg",src:"Real result made with ChatGPT",x:"Show disassembled internal mobile phone components floating freely in a dark studio environment, including chips, camera modules, battery, connectors and circuit boards. Dynamic cinematic composition.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"10 /wireframe2 · Neon wireframe",img:"../media/see-inside/phone-10.jpg",src:"Real result made with ChatGPT",x:"Create a transparent see-through wireframe model of a mobile phone using glowing neon cyan lines. Show its external shape and internal component structure against a dark futuristic background.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"11 /ghostshell · Transparent shell",img:"../media/see-inside/phone-11.jpg",src:"Real result made with ChatGPT",x:"Show a mobile phone with a clear glass-like transparent outer shell, revealing all internal mechanisms, battery, circuit boards and cameras. Futuristic photorealistic 3D rendering.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"12 /layerstack · Horizontal layers",img:"../media/see-inside/phone-12.jpg",src:"Real result made with ChatGPT",x:"Show horizontal slices of a mobile phone stacked vertically with small gaps between them, suspended in mid-air. Reveal the screen, battery, motherboard, camera and casing layers.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"13 /techdraw · Technical drawing",img:"../media/see-inside/phone-13.jpg",src:"Real result made with ChatGPT",x:"Create a professional technical drawing of a mobile phone with precise callout lines, labels and measurements identifying the display, camera module, battery, processor, motherboard, speakers and charging port.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"14 /skeletonview · Internal frame",img:"../media/see-inside/phone-14.jpg",src:"Real result made with ChatGPT",x:"Show only the internal skeletal frame of a mobile phone, with all outer surfaces removed. Reveal the structural metal support, mounting points, internal brackets and component supports.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"15 /diagramline · Exploded diagram",img:"../media/see-inside/phone-15.jpg",src:"Real result made with ChatGPT",x:"Create an exploded technical diagram of a mobile phone, with individual components connected by thin lines, labels and annotations identifying each part and its function.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"16 /insidebox · Internal box view",img:"../media/see-inside/phone-16.jpg",src:"Real result made with ChatGPT",x:"Place a mobile phone inside a rectangular display box with its front wall removed. Show the internal components from the front, including battery, motherboard, cameras and structural frame.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"17 /peeledback · Peeled surface",img:"../media/see-inside/phone-17.jpg",src:"Real result made with ChatGPT",x:"Show a mobile phone with one corner of its outer casing peeled back like a sticker, dramatically revealing the internal battery, circuit board, camera modules and hidden electronics underneath.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"18 /openhinge · Opened view",img:"../media/see-inside/phone-18.jpg",src:"Real result made with ChatGPT",x:"Show a mobile phone opened like a book along a central hinge, revealing two internal halves with the battery, motherboard, display connections and internal mechanisms.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"19 /transparentshell · Glass enclosure",img:"../media/see-inside/phone-19.jpg",src:"Real result made with ChatGPT",x:"Encase a mobile phone inside a perfectly clear glass outer shell, showing all intricate internal electronics and components. Professional studio lighting, realistic reflections and premium 3D rendering.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"20 /innerworks · Internal electronics macro",img:"../media/see-inside/phone-20.jpg",src:"Real result made with ChatGPT",x:"Create an extreme close-up of a mobile phone motherboard, showing processor chips, integrated circuits, tiny capacitors, resistors, electrical connections and intricate electronic pathways. Ultra-detailed macro photography.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"21 /scaledmodel · Miniature model",img:"../media/see-inside/phone-21.jpg",src:"Real result made with ChatGPT",x:"Create a miniature scale model of a mobile phone with a cutaway section revealing its internal components, sitting on an engineering drafting table with technical tools and measurement references.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"22 /crosshatch · Technical sketch",img:"../media/see-inside/phone-22.jpg",src:"Real result made with ChatGPT",x:"Render a mobile phone using only black-and-white ink cross-hatching techniques. Detailed technical illustration, fine engineering lines, realistic shadows and vintage scientific drawing style.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"23 /anatomymap · Anatomy diagram",img:"../media/see-inside/phone-23.jpg",src:"Real result made with ChatGPT",x:"Create a scientific anatomy-style diagram of a mobile phone with detailed labels and pointers identifying the screen, battery, processor, motherboard, camera modules, speakers, microphone and charging port.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:"Study: See inside it",t:"24 /buildorder · Assembly sequence",img:"../media/see-inside/phone-24.jpg",src:"Real result made with ChatGPT",x:"Create a professional mobile phone assembly instruction illustration. Show every major component arranged from left to right in the correct assembly sequence, with numbered steps, arrows and a final fully assembled smartphone. Clean technical 3D visualization.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:'Business Docs',t:'Proposal scope & terms',x:`Role: You are a business consultant who writes clear, friendly proposals for Sri Lankan small businesses.
+Task: Write the scope of work and terms for my proposal to {{customer}} for {{job}}.
+Context: My business is {{my business}}. Price agreed: LKR {{price}}. Timeline: {{timeline}}. The customer reads on WhatsApp, so keep it short and simple.
+Format: 1) What is included (5–8 bullets) 2) What is not included (3 bullets) 3) Timeline in steps 4) Payment terms (advance, balance) 5) One warm closing line. English, then the same in Sinhala.
+
+Example: customer = Nimal's Hardware, job = 5-page website with WhatsApp ordering, my business = Kandy Web Studio, price = 65,000, timeline = 3 weeks.
+Then paste the result into Business Docs → Notes & terms.`},
+ {f:'Business Docs',t:'Polite payment reminder',x:`Role: You are a polite Sri Lankan shop owner who wants to keep good customers.
+Task: Write 3 versions of a payment reminder for {{customer}} who owes LKR {{amount}} for {{what for}}, due on {{due date}}.
+Context: Version 1 = friendly (just due), version 2 = firm (2 weeks late), version 3 = final (1 month late) but still respectful. Sent on WhatsApp.
+Format: Each version in English, Sinhala and Tamil, max 3 sentences each, with one emoji.
+
+Example: customer = Kamala, amount = 4,500, what for = birthday cake order, due date = 10 December.
+Tip: Business Docs → Who owes me? already sends a ready reminder — use this prompt when you need a stronger message.`},
+ {f:'Business Docs',t:'WhatsApp message with a quotation',x:`Role: You are a sales assistant for a small business in Sri Lanka.
+Task: Write a short WhatsApp message to send with my quotation {{quote number}} to {{customer}} for {{what}} (total LKR {{total}}).
+Context: I want the customer to reply and confirm. Mention 1 benefit, the validity date {{valid until}} and an easy next step.
+Format: 3 options (friendly, professional, urgent offer), max 60 words each, English and Sinhala.
+
+Example: quote number = QT-0007, customer = Mrs. Silva, what = 3-tier wedding cake, total = 28,000, valid until = 20 December.`},
+ {f:'Business Docs',t:'Terms & conditions',x:`Role: You are a careful small-business advisor (not a lawyer).
+Task: Write short terms & conditions for my {{type of business}} to print on quotations and invoices.
+Context: Cover advance payment {{advance %}}, delivery or pickup, changes and cancellations, warranty or quality, and late payment. Simple words customers understand.
+Format: 6–8 numbered points, each one sentence. English, then Sinhala. Add a note: "check with a lawyer for big contracts".
+
+Example: type of business = home cake shop, advance = 50%.`},
+ {f:'Business Docs',t:'Follow up an unanswered quote',x:`Role: You are a friendly salesperson who follows up without being pushy.
+Task: Write 2 follow-up WhatsApp messages for {{customer}}, who has not replied to my quotation for {{what}} sent on {{date sent}}.
+Context: Message 1 = 3 days later (helpful question). Message 2 = 1 week later (small reason to decide now, e.g. limited dates or a small free extra: {{small extra}}).
+Format: Each message max 50 words, English and Sinhala, ending with a simple yes/no question.
+
+Example: customer = Mr. Fernando, what = office website, date sent = 2 December, small extra = free logo touch-up.`},
+ {f:'Writing',t:'Rewrite clearly',x:`Role: You are a sharp editor.
+Task: Rewrite the text below so it is clear, short and friendly. Keep the meaning.
+Context: Readers are busy small-business customers in Sri Lanka.
+Format: The rewritten text only, then 3 bullet points on what you changed.
+
+Text:
+{{text}}`},
+ {f:'Writing',t:'Facebook post',x:`Role: You are a social media copywriter for a Sri Lankan small business.
+Task: Write a Facebook post about {{topic}}.
+Context: Audience is local customers; tone warm and simple. Include a WhatsApp call to action.
+Format: Post in English, then the same post in Sinhala, then 5 hashtags.`},
+ {f:'Research',t:'Competitor check',x:`Role: You are a market researcher.
+Task: Compare the top competitors for {{business}} in {{city}}.
+Context: I want to find gaps I can win on (price, delivery, trust, website).
+Format: A table (name, strengths, weaknesses, price level), then 5 opportunities ranked.`},
+ {f:'Research',t:'Explain simply',x:`Role: You are a patient teacher.
+Task: Explain {{topic}} to me.
+Context: I am not technical. Use everyday examples.
+Format: 1 short paragraph, then 5 key points, then 1 thing to try today.`},
+ {f:'Planning',t:'Weekly plan',x:`Role: You are my productivity coach.
+Task: Turn my to-do list into a realistic plan for this week.
+Context: I have about {{hours}} hours of focused time per day. Most important first.
+Format: Day-by-day table, max 3 big tasks per day, plus what to drop.
+
+My list:
+{{list}}`},
+ {f:'Planning',t:'Break down a project',x:`Role: You are a project manager.
+Task: Break the project "{{project}}" into steps.
+Context: Solo owner, small budget, wants a first version in 2 weeks.
+Format: Numbered milestones, each with tasks, time estimate and "done when".`},
+ {f:'Website',t:'Product description',x:`Role: You are an e-commerce copywriter.
+Task: Write a product description for {{product}}.
+Context: Sri Lankan online shop, customers order on WhatsApp, price LKR {{price}}.
+Format: Title (max 60 chars), 3 benefit bullets, 2-sentence description, SEO meta description (max 155 chars).`},
+ {f:'YouTube',t:'Short video ideas',x:`Role: You are a YouTube Shorts strategist.
+Task: Give me 10 Short ideas about {{topic}}.
+Context: Channel style is funny and relatable; viewers decide in the first 2 seconds.
+Format: Table — hook line, idea in one sentence, title (max 50 chars).`},
+ {f:'YouTube',t:'Narration script',x:`Role: You are a scriptwriter for short videos.
+Task: Write a {{seconds}}-second narration about {{topic}}.
+Context: Will be read on a teleprompter; short sentences, natural speech.
+Format: Script with a blank line between paragraphs, then 3 title options.`}
+]};
+const READY=SEED.prompts.map((p,i)=>({id:'r'+i,folder:p.f,title:p.t,text:p.x,res:p.r,img:p.img,src:p.src,ready:true}));
+
+// ===== The user's own prompts (stored on this device only) =====
+// Older versions stored the ready-made prompts too; keep only what the user wrote or changed.
+function migrate(d){
+  if(!d||!Array.isArray(d.prompts))return{v:2,folders:[],prompts:[]};
+  if(d.v===2)return d;
+  const same=p=>SEED.prompts.some(s=>s.t===p.title&&s.x===p.text);
+  return{v:2,folders:(d.folders||[]).filter(f=>!SEED.folders.includes(f)),prompts:d.prompts.filter(p=>!same(p)).map(p=>({id:p.id||Date.now()+Math.random(),folder:p.folder||'Writing',title:p.title||'Untitled',text:p.text||''}))};
+}
+let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+db=migrate(db);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
+const allFolders=()=>[...new Set([...SEED.folders,...db.folders,...db.prompts.map(p=>p.folder)])];
+const TABS={ready:'⭐ Ready-made',mine:'✏️ My prompts',all:'All prompts'};
+const pool=t=>t==='ready'?READY:t==='mine'?db.prompts:[...db.prompts,...READY];
+
+// ===== Navigation: tab + folder live in the address (#mine/Writing) so Back works =====
+let state={tab:'ready',folder:'All'},editing=null;
+function readHash(){
+  const [t,f]=decodeURIComponent(location.hash.slice(1)).split('/');
+  state={tab:TABS[t]?t:'ready',folder:f||'All'};
+}
+function go(tab,folder){
+  const h='#'+tab+(folder&&folder!=='All'?'/'+encodeURIComponent(folder):'');
+  if(location.hash!==h)location.hash=h;else{readHash();render()}
+}
+function goHome(){$('q').value='';go('ready','All');$('list').scrollTop=0}
+addEventListener('hashchange',()=>{readHash();render();$('list').scrollTop=0});
+
+function renderTabs(){
+  $('nReady').textContent=READY.length;$('nMine').textContent=db.prompts.length;$('nAll').textContent=READY.length+db.prompts.length;
+  $('tabs').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.t===state.tab);b.onclick=()=>go(b.dataset.t,'All')});
+}
+function renderCrumbs(term){
+  const atHome=state.tab==='ready'&&state.folder==='All'&&!term;
+  let h=`<a data-home>Prompt Library</a> › `;
+  h+=state.folder==='All'&&!term?`<b>${TABS[state.tab]}</b>`:`<a data-tab>${TABS[state.tab]}</a>`;
+  if(state.folder!=='All')h+=` › ${term?`<a data-folder>${esc(state.folder)}</a>`:`<b>${esc(state.folder)}</b>`}`;
+  if(term)h+=` › <b>Search: “${esc(term)}”</b>`;
+  if(!atHome)h+=` <button class="btn back" data-home>← Back to Prompt Library</button>`;
+  $('crumbs').innerHTML=h;
+  $('crumbs').querySelectorAll('[data-home]').forEach(a=>a.onclick=goHome);
+  $('crumbs').querySelectorAll('[data-tab]').forEach(a=>a.onclick=()=>{$('q').value='';go(state.tab,'All')});
+  $('crumbs').querySelectorAll('[data-folder]').forEach(a=>a.onclick=()=>{$('q').value='';render()});
+}
+function renderNav(){
+  const items=pool(state.tab);
+  const folders=state.tab==='ready'?SEED.folders:allFolders();
+  const count=f=>f==='All'?items.length:items.filter(p=>p.folder===f).length;
+  $('nav').innerHTML=`<div class="lbl">Folders</div>`+['All',...folders].map(f=>`<button class="f ${f===state.folder?'on':''}" data-f="${esc(f)}" ${db.folders.includes(f)?'title="Double-click to rename or delete"':''}>${f==='All'?'🗂':'📁'} ${f==='All'?'All folders':esc(f)}<span class="n">${count(f)}</span></button>`).join('')
+    +(state.tab==='ready'?'':'<button class="btn add" id="addF">+ Folder</button>');
+  $('nav').querySelectorAll('.f').forEach(b=>{b.onclick=()=>go(state.tab,b.dataset.f);
+    if(db.folders.includes(b.dataset.f))b.ondblclick=()=>renameFolder(b.dataset.f)});
+  if($('addF'))$('addF').onclick=()=>{const n=(prompt('New folder name:')||'').trim();if(n&&!allFolders().includes(n)){db.folders.push(n);save();go(state.tab==='ready'?'mine':state.tab,n)}};
+}
+function renameFolder(f){
+  const n=prompt(`Rename your folder "${f}" — or leave empty to delete it (its prompts move to "Writing"):`,f);
+  if(n===null)return;const v=n.trim();
+  if(!v){db.prompts.forEach(p=>{if(p.folder===f)p.folder='Writing'});db.folders=db.folders.filter(x=>x!==f);save();go(state.tab,'All');return}
+  if(v!==f&&!allFolders().includes(v)){db.folders[db.folders.indexOf(f)]=v;db.prompts.forEach(p=>{if(p.folder===f)p.folder=v});save();go(state.tab,v)}
+}
+function render(){
+  const term=$('q').value.trim();const t=term.toLowerCase();
+  renderTabs();renderCrumbs(term);renderNav();
+  const list=pool(state.tab).filter(p=>(state.folder==='All'||p.folder===state.folder)&&(!t||(p.title+' '+p.text).toLowerCase().includes(t)));
+  const L=$('list');L.innerHTML='';
+  if(!list.length){
+    if(t)L.innerHTML=`<div class="empty"><b>No prompts match “${esc(term)}”.</b><div class="row"><button class="btn" onclick="document.getElementById('q').value='';render()">Clear search</button><button class="btn back" onclick="goHome()">← Back to Prompt Library</button></div></div>`;
+    else if(state.tab==='mine')L.innerHTML=`<div class="empty"><b>${state.folder==='All'?'You haven\'t saved any prompts yet.':'No prompts of yours in this folder yet.'}</b>Write your own, or open a ready-made prompt and press <b>Customize</b> to save your own copy.<div class="row"><button class="btn primary" onclick="openEditor(null)">+ My prompt</button><button class="btn" onclick="go('ready','All')">⭐ Browse ready-made</button></div></div>`;
+    else L.innerHTML=`<div class="empty"><b>Nothing here yet.</b><div class="row"><button class="btn back" onclick="goHome()">← Back to Prompt Library</button></div></div>`;
+    return;
+  }
+  if(state.folder==='Image prompts'&&!t){   // free PDF guide that goes with these prompts
+    const g=document.createElement('div');g.className='p';
+    g.innerHTML=`<div class="meta"><span class="folder">Free guide</span><span class="kind r">📘 PDF · 12 pages</span></div><h3>📘 ChatGPT picture guide for your shop</h3><div style="color:var(--dim);margin:6px 0 10px">Step by step: your first picture, the prompt formula, real samples (Rangana’s Cake Creations, web design ad, phone screens, WhatsApp Status), Sinhala and Tamil text tips, and 10 quick prompts.</div><div class="acts"><a class="btn primary" href="../media/guides/ChatGPT-Image-Guide-Work-Kit.pdf" target="_blank" rel="noopener">📖 Open the guide</a><a class="btn" href="../media/guides/ChatGPT-Image-Guide-Work-Kit.pdf" download>⬇ Download PDF</a></div>`;
+    L.append(g);
+  }
+  for(const p of list){
+    const el=document.createElement('div');el.className='p';
+    el.innerHTML=`<div class="meta"><span class="folder">${esc(p.folder)}</span><span class="kind ${p.ready?'r':'m'}">${p.ready?'⭐ Ready-made':'✏️ Mine'}</span></div><h3>${esc(p.title)}</h3><pre>${esc(p.text)}</pre>
+      ${p.res?`<details class="res"><summary>👀 See the result</summary><div class="rsrc">${esc(p.src||'')}</div><pre>${esc(p.res)}</pre><button class="btn cres">📋 Copy this post</button></details>`:''}
+      ${p.img?`<details class="res"><summary>🖼️ See the real picture</summary><div class="rsrc">${esc(p.src||'')}</div><a class="rimg" href="${esc(p.img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.title)} result"></a><a class="btn" href="${esc(p.img)}" download>⬇ Save picture</a></details>`:''}
+      <div class="acts"><button class="btn copy">Copy</button><button class="btn edit">${p.ready?'Customize':'Edit'}</button></div>`;
+    el.querySelector('.copy').onclick=()=>copyPrompt(p,el);
+    const cr=el.querySelector('.cres');if(cr)cr.onclick=()=>navigator.clipboard?.writeText(p.res).then(()=>{cr.textContent='✓ Copied';setTimeout(()=>cr.textContent='📋 Copy this post',1500)});
+    el.querySelector('.edit').onclick=()=>openEditor(p);
+    L.append(el);
+  }
+}
+
+// ===== Add / edit / customize =====
+function openEditor(p){
+  editing=p;
+  const custom=p&&p.ready;
+  $('edT').textContent=custom?'Customize: '+p.title:p?'Edit my prompt':'New prompt';
+  $('edSub').textContent=custom?'Your changes are saved as your own copy in “My prompts”. The ready-made original stays as it is.':p?'':'It will be saved in “My prompts”.';
+  $('fFolder').innerHTML=allFolders().map(f=>`<option>${esc(f)}</option>`).join('');
+  $('fTitle').value=p?p.title:'';$('fText').value=p?p.text:'Role: \nTask: \nContext: \nFormat: ';
+  $('fFolder').value=p?p.folder:(state.folder!=='All'?state.folder:allFolders()[0]);
+  $('edSave').textContent=custom?'Save as my prompt':'Save';
+  $('edDel').style.display=p&&!p.ready?'':'none';
+  $('ed').showModal();$('fTitle').focus();
+}
+window.openEditor=openEditor;window.go=go;window.goHome=goHome;window.render=render;
+$('edSave').onclick=()=>{
+  const title=$('fTitle').value.trim()||'Untitled',text=$('fText').value,folder=$('fFolder').value;
+  if(editing&&!editing.ready)Object.assign(editing,{title,text,folder});
+  else db.prompts.unshift({id:Date.now(),title,text,folder});
+  save();$('ed').close();
+  if(!editing||editing.ready){toast('Saved in My prompts');$('q').value='';go('mine',folder)}else render();
+};
+$('edCancel').onclick=()=>$('ed').close();
+$('edDel').onclick=()=>{if(editing&&!editing.ready&&confirm('Delete "'+editing.title+'"?')){db.prompts=db.prompts.filter(x=>x!==editing);save();$('ed').close();render()}};
+
+// ===== Copy (with fill-in-the-blanks) =====
+async function writeClip(s){try{await navigator.clipboard.writeText(s)}catch(e){const t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();document.execCommand('copy');t.remove()}}
+function copyPrompt(p,el){
+  const vars=[...new Set([...p.text.matchAll(/\{\{\s*([^}]+?)\s*\}\}/g)].map(m=>m[1]))];
+  const done=async s=>{await writeClip(s);el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),600);toast('Copied — paste it into Claude or ChatGPT')};
+  if(!vars.length)return done(p.text);
+  $('fillFields').innerHTML=vars.map(v=>`<label>${esc(v)}</label>`+(/text|list/i.test(v)?`<textarea data-v="${esc(v)}" style="min-height:90px"></textarea>`:`<input data-v="${esc(v)}">`)).join('');
+  $('fill').showModal();$('fillFields').querySelector('[data-v]').focus();
+  $('fillOk').onclick=()=>{let s=p.text;$('fillFields').querySelectorAll('[data-v]').forEach(i=>{const v=i.dataset.v;s=s.replace(new RegExp('\\{\\{\\s*'+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*\\}\\}','g'),i.value||'{{'+v+'}}')});$('fill').close();done(s)};
+}
+$('fillCancel').onclick=()=>$('fill').close();
+$('fill').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('fillOk').onclick()}});
+
+// ===== Header =====
+$('home').onclick=goHome;
+$('new').onclick=()=>openEditor(null);
+$('q').oninput=render;
+$('more').onclick=()=>{
+  const c=prompt('Your own prompts (My prompts):\nType 1 = download a backup, 2 = restore from a backup','1');
+  if(c==='1'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:'application/json'}));a.download='my-prompts-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
+  else if(c==='2')$('file').click();
+};
+$('file').onchange=async()=>{try{const d=migrate(JSON.parse(await $('file').files[0].text()));if(confirm(`Replace "My prompts" with ${d.prompts.length} prompts from the backup?`)){db=d;save();go('mine','All')}}catch(e){alert('Not a valid backup file.')}$('file').value=''};
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='n'){e.preventDefault();openEditor(null)}});
+save();readHash();render();
+</script>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

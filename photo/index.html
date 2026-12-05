@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo for Forms — resize to KB, passport photo</title>
+<meta name="description" content="Free: make a photo or signature smaller than 20 KB, 50 KB, 100 KB or any size for online applications, and make passport and visa photos (35×45 mm, 2×2 inch) with a print sheet. Works on your phone, nothing is uploaded.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0369a1">
+<link rel="icon" type="image/png" href="../icons/photo-192.png">
+<link rel="apple-touch-icon" href="../icons/photo-192.png">
+<style>
+  :root{--bg:#f2f6f9;--line:#d8e2ea;--ink:#14202b;--dim:#5b6b78;--acc:#0369a1;--acc2:#075985;--soft:#e0f2fe}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,"Nirmala UI",sans-serif}
+  button,input,select{font:inherit;color:inherit}
+  header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ffl{font-size:12px;font-weight:700;color:#065f46;background:#d1fae5;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  main{max-width:1000px;margin:0 auto;padding:14px 14px 30px}
+  .intro{margin:0 0 12px;color:var(--dim)}
+  .si{display:inline-block;background:#fff7d6;border:1px solid #f3e2a0;color:#5a4a00;border-radius:999px;padding:1px 10px;font-size:13px;margin-top:4px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .tabs button{min-height:54px;border:1px solid var(--line);background:#fff;border-radius:14px;cursor:pointer;font-weight:700;font-size:15px}
+  .tabs button small{display:block;font-weight:400;font-size:12px;color:var(--dim)}
+  .tabs button.on{border-color:var(--acc);background:var(--soft);color:var(--acc2);box-shadow:inset 0 0 0 1px var(--acc)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+  h2{margin:0 0 6px;font-size:17px}
+  .dim{color:var(--dim)} .small{font-size:13px}
+  .pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed #b6c8d6;border-radius:14px;padding:22px 12px;text-align:center;cursor:pointer;background:#f8fbfd}
+  .pick:hover,.pick.drag{border-color:var(--acc);background:var(--soft)}
+  .pick b{font-size:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:13.5px;min-height:38px}
+  .chips button.on{border-color:var(--acc);background:var(--soft);color:var(--acc2);font-weight:600}
+  .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+  .f label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#33434f}
+  .f em{font-style:normal;font-weight:400;color:var(--dim)}
+  .f input,.f select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer;color:var(--ink);text-decoration:none}
+  .btn:hover{border-color:#9fb3c2}
+  .pri{background:var(--acc);border-color:var(--acc);color:#fff} .pri:hover{background:var(--acc2)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .res{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .it{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fafcfd}
+  .it img{width:58px;height:58px;object-fit:cover;border-radius:8px;background:#eee;flex:none}
+  .it .t{flex:1;min-width:0;font-size:13.5px}
+  .it .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+  .ok{color:#047857;font-weight:600} .warn{color:#b45309;font-weight:600} .bad{color:#b91c1c;font-weight:600}
+  .msg{min-height:20px;font-size:13.5px;margin-top:8px}
+  .tip{background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:12px}
+  .tip ul{margin:4px 0 0;padding-left:18px}
+  /* passport */
+  .pp{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+  .stage{position:relative;background:#e8eef3;border-radius:12px;padding:10px;display:flex;justify-content:center}
+  #crop{touch-action:none;cursor:grab;border-radius:4px;box-shadow:0 1px 6px rgba(0,0,0,.2);max-width:100%;background:#fff}
+  #crop:active{cursor:grabbing}
+  .sl{display:grid;grid-template-columns:90px 1fr;gap:6px 10px;align-items:center;margin-top:10px;font-size:13px}
+  .sl input{width:100%}
+  #sheetPrev{max-width:100%;border:1px solid var(--line);border-radius:8px;margin-top:10px;display:none}
+  .hide{display:none!important}
+  @media (max-width:760px){ .pp{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:480px){ header h1{white-space:normal;font-size:16px;line-height:1.2} .ffl{display:none} main{padding:10px 10px 24px} .tabs button{font-size:14px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>🖼️ Photo for Forms</h1>
+  <span class="ffl">Free for life</span>
+  <span id="kit-slot"></span>
+</header>
+<main>
+  <p class="intro">Make photos and signatures the exact size online forms ask for, and make passport and visa photos at home. Everything happens on your phone or computer. Nothing is uploaded.<br><span class="si">අයදුම්පත් සඳහා ඡායාරූප — KB ප්‍රමාණයට සහ passport photo</span></p>
+
+  <div class="tabs" role="tablist">
+    <button id="tabKb" class="on" role="tab">📏 Resize to KB<small>Photo, signature, document</small></button>
+    <button id="tabPp" role="tab">🪪 Passport photo<small>35×45 mm, 2×2 in, print sheet</small></button>
+  </div>
+
+  <!-- ============ RESIZE TO KB ============ -->
+  <section id="kb">
+    <div class="card">
+      <label class="pick" id="kbPick"><b>📷 Choose photos</b><span class="dim small">One or many. JPG, PNG or WebP. You can also drop them here.</span>
+        <input type="file" id="kbFile" accept="image/*" multiple hidden></label>
+      <h2 style="margin-top:14px">What is it for?</h2>
+      <div class="chips" id="presets"></div>
+      <div class="f">
+        <label>Maximum size <em>(KB)</em><input type="number" id="maxKb" min="5" max="20000" inputmode="numeric"></label>
+        <label>Minimum size <em>(KB, if the form asks)</em><input type="number" id="minKb" min="0" max="20000" inputmode="numeric" placeholder="none"></label>
+        <label>Picture size
+          <select id="sizeMode">
+            <option value="keep">Keep the same shape</option>
+            <option value="long">Longest side up to…</option>
+            <option value="exact">Exact width × height (crops)</option>
+          </select></label>
+        <label id="longL" class="hide">Longest side <em>(pixels)</em><input type="number" id="longPx" min="50" max="8000" inputmode="numeric"></label>
+        <label id="wL" class="hide">Width <em>(pixels)</em><input type="number" id="wPx" min="20" max="8000" inputmode="numeric"></label>
+        <label id="hL" class="hide">Height <em>(pixels)</em><input type="number" id="hPx" min="20" max="8000" inputmode="numeric"></label>
+      </div>
+      <div class="row"><button class="btn pri" id="kbGo" disabled>Make them smaller</button><button class="btn hide" id="kbZip">⬇ Download all (ZIP)</button></div>
+      <div class="msg" id="kbMsg"></div>
+      <div class="res" id="kbRes"></div>
+    </div>
+    <div class="tip"><b>Tips</b>
+      <ul>
+        <li>Read the form: it usually says something like <i>"JPG, less than 50 KB, 200 × 230 pixels"</i>. Type those numbers above.</li>
+        <li><b>Signature:</b> sign with a black pen on white paper, take the photo in good light, then use the "Signature" button.</li>
+        <li>iPhone photos (HEIC) open in Safari. In other browsers, change the iPhone camera setting to "Most Compatible" first.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PASSPORT PHOTO ============ -->
+  <section id="pp" class="hide">
+    <div class="card">
+      <label class="pick" id="ppPick"><b>🤳 Choose a photo of your face</b><span class="dim small">Face the camera, plain light wall behind you, good light from the front.</span>
+        <input type="file" id="ppFile" accept="image/*" hidden></label>
+      <div class="pp hide" id="ppWork" style="margin-top:14px">
+        <div>
+          <div class="stage"><canvas id="crop"></canvas></div>
+          <div class="sl">
+            <span>🔍 Zoom</span><input type="range" id="zoom" min="0" max="100" value="20">
+            <span>↻ Straighten</span><input type="range" id="rot" min="-15" max="15" step="0.5" value="0">
+            <span>☀ Brightness</span><input type="range" id="bri" min="70" max="140" value="100">
+          </div>
+          <p class="dim small" style="margin:6px 0 0">Drag the photo to move it. Put the top of your head on the upper line and your chin on the lower line.</p>
+        </div>
+        <div>
+          <div class="f">
+            <label>Photo size
+              <select id="ppSize">
+                <option value="35x45">35 × 45 mm: passports and visas (most countries)</option>
+                <option value="50.8x50.8">2 × 2 inch (51 × 51 mm): USA, India visa</option>
+                <option value="33x48">33 × 48 mm: China visa</option>
+                <option value="custom">Other size…</option>
+              </select></label>
+            <label id="cwL" class="hide">Width <em>(mm)</em><input type="number" id="cw" min="10" max="150" value="35"></label>
+            <label id="chL" class="hide">Height <em>(mm)</em><input type="number" id="ch" min="10" max="150" value="45"></label>
+            <label>Maximum size <em>(KB, for online forms)</em><input type="number" id="ppKb" min="10" max="5000" placeholder="no limit" inputmode="numeric"></label>
+          </div>
+          <div class="row">
+            <button class="btn pri" id="ppOne">⬇ Photo (JPG)</button>
+            <button class="btn" id="pp4r">🖨 Print sheet 4×6 in</button>
+            <button class="btn" id="ppA4">🖨 Print sheet A4</button>
+          </div>
+          <div class="msg" id="ppMsg"></div>
+          <img id="sheetPrev" alt="Print sheet preview">
+          <div class="tip"><b>Before you use it</b>
+            <ul>
+              <li>Every office has its own rules (size, white or light background, no glasses, both ears showing). <b>Check the rules on the form or the embassy website.</b></li>
+              <li><b>To print:</b> take the 4×6 in sheet (also called 4R) to any photo shop and ask them to print it <i>"actual size, no fit or crop"</i>. Then cut along the grey lines.</li>
+              <li>This tool does not change your background. Stand in front of a plain white or light wall.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="../kit/img.js"></script>
+<script src="../kit/zip.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const I = KitImg;
+const store = {get(k, d){try{const v=localStorage.getItem('ph-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}}, set(k,v){try{localStorage.setItem('ph-'+k,JSON.stringify(v))}catch(e){}}};
+
+// ---------- tabs
+function tab(t){ $('kb').classList.toggle('hide', t!=='kb'); $('pp').classList.toggle('hide', t!=='pp');
+  $('tabKb').classList.toggle('on', t==='kb'); $('tabPp').classList.toggle('on', t==='pp'); store.set('tab', t);
+  if (t==='pp') drawCrop(); }
+$('tabKb').onclick = () => tab('kb'); $('tabPp').onclick = () => tab('pp');
+
+// ---------- RESIZE TO KB
+const PRESETS = [
+  {id:'sig',   label:'✍️ Signature (20 KB)',   max:20,  mode:'long', long:600},
+  {id:'photo', label:'🙂 Photo (50 KB)',       max:50,  mode:'long', long:800},
+  {id:'form',  label:'📝 Form photo (100 KB)', max:100, mode:'long', long:1200},
+  {id:'doc',   label:'📄 Document (200 KB)',   max:200, mode:'long', long:2000},
+  {id:'wa',    label:'💬 Share / email (500 KB)', max:500, mode:'long', long:2560},
+  {id:'custom',label:'⚙ My own numbers'},
+];
+let files = [], results = [], preset = store.get('preset', 'photo');
+function applyPreset(id){
+  preset = id; store.set('preset', id);
+  const p = PRESETS.find(x => x.id === id);
+  if (p && p.max){ $('maxKb').value = p.max; $('sizeMode').value = p.mode; $('longPx').value = p.long; $('minKb').value = ''; }
+  else { const c = store.get('custom', {max:100, mode:'keep'}); $('maxKb').value = c.max; $('minKb').value = c.min || ''; $('sizeMode').value = c.mode; $('longPx').value = c.long || 1200; $('wPx').value = c.w || ''; $('hPx').value = c.h || ''; }
+  [...$('presets').children].forEach(b => b.classList.toggle('on', b.dataset.id === id));
+  sizeUI();
+}
+$('presets').innerHTML = PRESETS.map(p => `<button data-id="${p.id}">${p.label}</button>`).join('');
+$('presets').onclick = e => { const b = e.target.closest('button'); if (b) applyPreset(b.dataset.id); };
+function sizeUI(){ const m = $('sizeMode').value; $('longL').classList.toggle('hide', m!=='long'); $('wL').classList.toggle('hide', m!=='exact'); $('hL').classList.toggle('hide', m!=='exact'); }
+['maxKb','minKb','sizeMode','longPx','wPx','hPx'].forEach(id => $(id).addEventListener('input', () => {
+  sizeUI();
+  if (preset !== 'custom') { preset = 'custom'; [...$('presets').children].forEach(b => b.classList.toggle('on', b.dataset.id === 'custom')); }
+  store.set('custom', {max:+$('maxKb').value, min:+$('minKb').value||0, mode:$('sizeMode').value, long:+$('longPx').value, w:+$('wPx').value, h:+$('hPx').value});
+}));
+applyPreset(preset);
+
+function setFiles(list){
+  files = [...list].filter(f => f.type.startsWith('image/') || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name));
+  $('kbGo').disabled = !files.length;
+  $('kbMsg').innerHTML = files.length ? `${files.length} photo${files.length>1?'s':''} chosen. Now press <b>Make them smaller</b>.` : '';
+  $('kbRes').innerHTML = ''; $('kbZip').classList.add('hide'); results = [];
+}
+$('kbFile').onchange = e => setFiles(e.target.files);
+const dz = $('kbPick');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag'); setFiles(e.dataTransfer.files); });
+
+$('kbGo').onclick = async () => {
+  const maxKB = +$('maxKb').value || 0, minKB = +$('minKb').value || 0, mode = $('sizeMode').value;
+  if (minKB && maxKB && minKB >= maxKB) { $('kbMsg').innerHTML = '<span class="bad">The minimum must be smaller than the maximum.</span>'; return; }
+  if (mode === 'exact' && (!+$('wPx').value || !+$('hPx').value)) { $('kbMsg').innerHTML = '<span class="bad">Type the width and height in pixels.</span>'; return; }
+  $('kbGo').disabled = true; $('kbRes').innerHTML = ''; results = [];
+  for (let n = 0; n < files.length; n++) {
+    const f = files[n];
+    $('kbMsg').textContent = `Working… ${n+1} of ${files.length}`;
+    const row = document.createElement('div'); row.className = 'it'; $('kbRes').append(row);
+    let src;
+    try { src = await I.load(f); } catch (e) {
+      row.innerHTML = `<div class="t"><b>${esc(f.name)}</b><span class="bad">Could not open this picture.</span> ${/heic|heif/i.test(f.name+f.type)?'iPhone HEIC photo: open this page in Safari, or set the camera to "Most Compatible".':''}</div>`; continue; }
+    const sw = I.W(src), sh = I.H(src);
+    let bw, bh, how = 'fit';
+    if (mode === 'exact') { bw = +$('wPx').value; bh = +$('hPx').value; how = 'cover'; }
+    else { const lim = mode === 'long' ? (+$('longPx').value || 1200) : 4000, s = Math.min(1, lim / Math.max(sw, sh)); bw = Math.round(sw * s); bh = Math.round(sh * s); }
+    // exact size: never change the pixel size; only quality. Others may shrink further to hit the KB.
+    let exactC = null;
+    const r = await I.fit(sc => mode === 'exact' ? (exactC || (exactC = I.draw(src, bw, bh, 'cover'))) : I.draw(src, Math.max(16, Math.round(bw * sc)), Math.max(16, Math.round(bh * sc)), how), maxKB, minKB);
+    const blob = await I.dpi(r.blob, 300);
+    const name = f.name.replace(/\.[^.]+$/, '') + (maxKB ? `-${maxKB}kb` : '') + '.jpg';
+    results.push({name, blob});
+    const tooBig = maxKB && blob.size > maxKB * 1024, tooSmall = minKB && blob.size < minKB * 1024;
+    const note = tooBig ? `<span class="bad">Still ${I.kb(blob.size)}: could not get under ${maxKB} KB at this pixel size. Try a smaller width × height.</span>`
+      : tooSmall ? `<span class="warn">${I.kb(blob.size)}: smaller than the ${minKB} KB minimum. Try a bigger pixel size.</span>`
+      : `<span class="ok">✓ ${I.kb(blob.size)}</span>`;
+    const url = URL.createObjectURL(blob);
+    row.innerHTML = `<img src="${url}" alt=""><div class="t"><b>${esc(name)}</b>${note} <span class="dim">· ${r.w} × ${r.h} px · was ${I.kb(f.size)}</span></div>`;
+    const dl = document.createElement('button'); dl.className = 'btn'; dl.textContent = '⬇ Save'; dl.onclick = () => I.save(blob, name); row.append(dl);
+    if (src.close) src.close();
+  }
+  $('kbMsg').innerHTML = results.length ? `<span class="ok">Done.</span> Press <b>⬇ Save</b> on each one${results.length>1?', or download them all as one ZIP':''}.` : '';
+  $('kbZip').classList.toggle('hide', results.length < 2);
+  $('kbGo').disabled = false;
+};
+$('kbZip').onclick = async () => I.save(await makeZip(results), 'photos-for-forms.zip');
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+// ---------- PASSPORT PHOTO
+const cv = $('crop'), g = cv.getContext('2d');
+let img = null, view = {cx:0, cy:0, z:1, base:1}, PW = 300, PH = 386;
+function mm(){ const v = $('ppSize').value; if (v === 'custom') return [+$('cw').value || 35, +$('ch').value || 45]; const [a, b] = v.split('x').map(Number); return [a, b]; }
+function layout(){
+  const [w, h] = mm(), maxW = Math.min(320, cv.parentElement.clientWidth - 20 || 320);
+  PW = maxW; PH = Math.round(maxW * h / w);
+  if (PH > 420) { PH = 420; PW = Math.round(420 * w / h); }
+  const d = devicePixelRatio || 1; cv.width = PW * d; cv.height = PH * d; cv.style.width = PW + 'px'; cv.style.height = PH + 'px';
+  if (img) view.base = Math.max(PW / I.W(img), PH / I.H(img));
+}
+const zoomVal = () => view.base * Math.pow(4, +$('zoom').value / 100);   // 1× to 4× of "fill"
+function paint(ctx, w, h, guides){
+  ctx.save(); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+  if (img) {
+    const k = w / PW;
+    ctx.filter = `brightness(${$('bri').value}%)`;
+    ctx.translate(w / 2, h / 2); ctx.rotate(+$('rot').value * Math.PI / 180); ctx.scale(zoomVal() * k, zoomVal() * k);
+    ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, -view.cx, -view.cy);
+  }
+  ctx.restore();
+  if (guides) {
+    // head guide: crown about 9% from the top, chin about 80% (head = about 70–75% of the height, as passport rules ask)
+    const top = h * 0.09, chin = h * 0.80, hh = chin - top;
+    ctx.save(); ctx.strokeStyle = 'rgba(3,105,161,.9)'; ctx.lineWidth = 2 * (devicePixelRatio || 1); ctx.setLineDash([8, 6]);
+    ctx.beginPath(); ctx.moveTo(0, top); ctx.lineTo(w, top); ctx.moveTo(0, chin); ctx.lineTo(w, chin); ctx.stroke();
+    ctx.setLineDash([]); ctx.strokeStyle = 'rgba(255,255,255,.85)';
+    ctx.beginPath(); ctx.ellipse(w / 2, top + hh / 2, hh * 0.37, hh / 2, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(3,105,161,.9)'; ctx.font = `${11 * (devicePixelRatio || 1)}px Segoe UI, sans-serif`;
+    ctx.fillText('top of head', 6, top - 5); ctx.fillText('chin', 6, chin - 5);
+    ctx.restore();
+  }
+}
+function drawCrop(){ if (!img) return; layout(); paint(g, cv.width, cv.height, true); }
+$('ppFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { img = await I.load(f); } catch (err) { $('ppMsg').innerHTML = '<span class="bad">Could not open this picture.</span>'; return; }
+  $('ppWork').classList.remove('hide'); $('ppMsg').textContent = ''; $('sheetPrev').style.display = 'none';
+  view.cx = I.W(img) / 2; view.cy = I.H(img) * 0.45; $('zoom').value = 20; $('rot').value = 0; $('bri').value = 100;
+  drawCrop(); e.target.value = '';
+};
+['zoom','rot','bri'].forEach(id => $(id).addEventListener('input', drawCrop));
+$('ppSize').onchange = () => { const c = $('ppSize').value === 'custom'; $('cwL').classList.toggle('hide', !c); $('chL').classList.toggle('hide', !c); drawCrop(); };
+['cw','ch'].forEach(id => $(id).addEventListener('input', drawCrop));
+addEventListener('resize', drawCrop);
+// drag + pinch
+const ptr = new Map(); let pinch0 = 0, zoom0 = 0;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = +$('zoom').value; } });
+cv.addEventListener('pointermove', e => {
+  if (!ptr.has(e.pointerId) || !img) return;
+  const p = ptr.get(e.pointerId), dx = e.clientX - p.x, dy = e.clientY - p.y; ptr.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+    $('zoom').value = Math.max(0, Math.min(100, zoom0 + Math.log(d / pinch0) / Math.log(4) * 100)); drawCrop(); return; }
+  const r = -(+$('rot').value) * Math.PI / 180, z = zoomVal();
+  view.cx -= (dx * Math.cos(r) - dy * Math.sin(r)) / z; view.cy -= (dx * Math.sin(r) + dy * Math.cos(r)) / z;
+  view.cx = Math.max(0, Math.min(I.W(img), view.cx)); view.cy = Math.max(0, Math.min(I.H(img), view.cy));
+  drawCrop();
+});
+['pointerup','pointercancel'].forEach(t => cv.addEventListener(t, e => ptr.delete(e.pointerId)));
+cv.addEventListener('wheel', e => { e.preventDefault(); $('zoom').value = Math.max(0, Math.min(100, +$('zoom').value - Math.sign(e.deltaY) * 4)); drawCrop(); }, {passive:false});
+
+const px = m => Math.round(m / 25.4 * 300);   // mm → pixels at 300 dpi
+function photoCanvas(){ const [w, h] = mm(); const c = document.createElement('canvas'); c.width = px(w); c.height = px(h); paint(c.getContext('2d'), c.width, c.height, false); return c; }
+function sizeName(){ const [w, h] = mm(); return `${w}x${h}mm`; }
+$('ppOne').onclick = async () => {
+  if (!img) return;
+  const c = photoCanvas(), maxKB = +$('ppKb').value || 0;
+  const r = await I.fit(sc => sc === 1 ? c : I.draw(c, Math.round(c.width * sc), Math.round(c.height * sc)), maxKB, 0);
+  const b = await I.dpi(r.blob, Math.round(300 * r.w / c.width));
+  I.save(b, `passport-photo-${sizeName()}.jpg`);
+  $('ppMsg').innerHTML = `<span class="ok">✓ Saved: ${r.w} × ${r.h} px, ${I.kb(b.size)}.</span>` + (maxKB && b.size > maxKB * 1024 ? ' <span class="bad">Still over the KB limit.</span>' : '');
+};
+async function sheet(kind){
+  if (!img) return;
+  const one = photoCanvas(), SW = kind === 'a4' ? px(210) : px(152.4), SH = kind === 'a4' ? px(297) : px(101.6);   // 4×6 in landscape
+  let m = kind === 'a4' ? px(8) : px(3), gap = px(2);
+  const fitN = (W, H, w, h, m, gap) => [Math.floor((W - 2 * m + gap) / (w + gap)), Math.floor((H - 2 * m + gap) / (h + gap))];
+  const best = (m, gap) => { const a = fitN(SW, SH, one.width, one.height, m, gap), b = fitN(SH, SW, one.width, one.height, m, gap);
+    return b[0] * b[1] > a[0] * a[1] ? [b[0], b[1], SH, SW] : [a[0], a[1], SW, SH]; };
+  let [cols, rows, W, H] = best(m, gap);
+  // photos that only fit edge to edge (e.g. 2×2 in on a 4×6 in photo print). A4 office printers need their margin.
+  const tm = kind === 'a4' ? m : 0, tight = best(tm, 0);
+  if (tight[0] * tight[1] > cols * rows) { [cols, rows, W, H] = tight; m = tm; gap = 0; }
+  if (!cols || !rows) { $('ppMsg').innerHTML = '<span class="bad">This photo size is too big for the sheet.</span>'; return; }
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  const gw = cols * one.width + (cols - 1) * gap, gh = rows * one.height + (rows - 1) * gap, x0 = Math.round((W - gw) / 2), y0 = Math.round((H - gh) / 2);
+  for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) ctx.drawImage(one, x0 + k * (one.width + gap), y0 + r * (one.height + gap));
+  ctx.strokeStyle = '#bbb'; ctx.lineWidth = 2;   // cut lines
+  for (let k = 0; k <= cols; k++) { const x = x0 + k * (one.width + gap) - gap / 2; ctx.beginPath(); ctx.moveTo(x, y0 - m / 2); ctx.lineTo(x, y0 + gh + m / 2); ctx.stroke(); }
+  for (let r = 0; r <= rows; r++) { const y = y0 + r * (one.height + gap) - gap / 2; ctx.beginPath(); ctx.moveTo(x0 - m / 2, y); ctx.lineTo(x0 + gw + m / 2, y); ctx.stroke(); }
+  const b = await I.dpi(await I.jpeg(c, 0.92), 300);
+  I.save(b, `passport-photos-${sizeName()}-${kind === 'a4' ? 'A4' : '4x6in'}.jpg`);
+  $('sheetPrev').src = URL.createObjectURL(b); $('sheetPrev').style.display = 'block';
+  $('ppMsg').innerHTML = `<span class="ok">✓ Saved ${kind === 'a4' ? 'an A4' : 'a 4×6 inch (4R)'} sheet with ${cols * rows} photos.</span> Print it at actual size, then cut along the grey lines.`;
+}
+$('pp4r').onclick = () => sheet('4r'); $('ppA4').onclick = () => sheet('a4');
+
+tab(store.get('tab', 'kb') === 'pp' ? 'pp' : 'kb');
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky Notes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/notes-192.png">
+<link rel="apple-touch-icon" href="../icons/notes-192.png">
+<style>
+  :root{--bg:#faf6f1;--ink:#1d1d1f;--muted:#6b6b70;--line:#e8e1d8;--accent:#f26b1d;
+    --yellow:#fbe99a;--pink:#f9c9d4;--blue:#c7e6f7;--green:#cdeec4;--purple:#ddd2f7;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+  header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fffdf9;border-bottom:1px solid var(--line)}
+  h1{font-size:16px;margin:0 8px 0 0;white-space:nowrap}
+  input[type=search]{flex:1;min-width:80px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+  button:hover{border-color:#cfc5b8}
+  .add{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  .add:hover{filter:brightness(1.05)}
+  main{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;padding:16px}
+  .note{position:relative;border-radius:4px 4px 18px 4px;padding:10px 10px 30px;min-height:170px;box-shadow:0 2px 6px rgba(0,0,0,.08);display:flex;flex-direction:column}
+  .note.pinned{outline:2px solid var(--accent)}
+  .note textarea{flex:1;border:0;background:transparent;resize:none;font:15px/1.4 "Segoe Print","Segoe UI",sans-serif;color:var(--ink);outline:none;min-height:120px}
+  .note .bar{position:absolute;left:8px;right:8px;bottom:6px;display:flex;gap:4px;align-items:center;opacity:.35;transition:opacity .15s}
+  .note:hover .bar,.note:focus-within .bar{opacity:1}
+  .bar .dot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.2);padding:0}
+  .bar .sp{flex:1}
+  .bar .ib{border:0;background:transparent;padding:2px 5px;font-size:14px}
+  .bar time{font-size:11px;color:var(--muted)}
+  @media (pointer:coarse),(max-width:600px){.note{padding-bottom:8px}.note .bar{position:static;opacity:1;flex-wrap:wrap;gap:6px;margin-top:6px}.bar .dot{width:28px;height:28px;flex:none}.bar .ib{min-width:38px;min-height:38px;font-size:17px}}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
+  .tip{font-size:12px;color:var(--muted);padding:0 16px 16px}
+  @media (max-width:600px){header{flex-wrap:wrap}h1{flex:1}input[type=search]{order:3;flex-basis:100%}main{padding:12px;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📝 Sticky Notes</h1>
+  <input type="search" id="q" placeholder="Search notes…">
+  <button class="add" id="add" title="New note (Ctrl+N)">+ New</button>
+  <button id="more" title="Backup / restore">⋯</button>
+  <span id="kit-slot"></span>
+</header>
+<main id="board"></main>
+<div class="tip">Saves automatically. Ctrl+N new note · 📌 pin to top · ⋯ backup/restore.</div>
+<input type="file" id="file" accept=".json" hidden>
+<script>
+const KEY='sticky-notes-v1';
+const COLORS=['yellow','pink','blue','green','purple'];
+let notes=[];
+try{notes=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+if(!notes.length)notes=[{id:Date.now(),text:'Welcome! Type anything here.\n\nClick a colour dot to change colour.',color:'yellow',pinned:false,t:Date.now()}];
+const board=document.getElementById('board'),q=document.getElementById('q');
+let saveTimer;
+function save(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(notes))}catch(e){}},250)}
+function fmt(t){const d=new Date(t);return d.toLocaleDateString(undefined,{day:'numeric',month:'short'})}
+function render(focusId){
+  const term=q.value.trim().toLowerCase();
+  const list=notes.filter(n=>!term||n.text.toLowerCase().includes(term))
+    .sort((a,b)=>(b.pinned-a.pinned)||(b.t-a.t));
+  board.innerHTML='';
+  if(!list.length){board.innerHTML='<div class="empty">'+(term?'No notes match.':'No notes yet — click + New.')+'</div>';return}
+  for(const n of list){
+    const el=document.createElement('div');
+    el.className='note'+(n.pinned?' pinned':'');
+    el.style.background=`var(--${n.color})`;
+    const ta=document.createElement('textarea');
+    ta.value=n.text;ta.placeholder='Write a note…';
+    ta.oninput=()=>{n.text=ta.value;n.t=Date.now();save()};
+    const bar=document.createElement('div');bar.className='bar';
+    for(const c of COLORS){const b=document.createElement('button');b.className='dot';b.title=c;b.style.background=`var(--${c})`;
+      b.onclick=()=>{n.color=c;save();render()};bar.append(b)}
+    const sp=document.createElement('span');sp.className='sp';bar.append(sp);
+    const tm=document.createElement('time');tm.textContent=fmt(n.t);bar.append(tm);
+    const pin=document.createElement('button');pin.className='ib';pin.textContent='📌';pin.title=n.pinned?'Unpin':'Pin to top';
+    pin.onclick=()=>{n.pinned=!n.pinned;save();render()};
+    const del=document.createElement('button');del.className='ib';del.textContent='🗑';del.title='Delete';
+    del.onclick=()=>{if(!n.text.trim()||confirm('Delete this note?')){notes=notes.filter(x=>x!==n);save();render()}};
+    bar.append(pin,del);
+    el.append(ta,bar);board.append(el);
+    if(n.id===focusId)setTimeout(()=>ta.focus());
+  }
+}
+function addNote(){q.value='';const n={id:Date.now(),text:'',color:COLORS[notes.length%COLORS.length],pinned:false,t:Date.now()};notes.push(n);save();render(n.id)}
+document.getElementById('add').onclick=addNote;
+q.oninput=()=>render();
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='n'){e.preventDefault();addNote()}});
+const file=document.getElementById('file');
+document.getElementById('more').onclick=()=>{
+  const c=prompt('Type 1 = download backup, 2 = restore from backup','1');
+  if(c==='1'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(notes,null,1)],{type:'application/json'}));
+    a.download='sticky-notes-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
+  else if(c==='2')file.click();
+};
+file.onchange=async()=>{try{const d=JSON.parse(await file.files[0].text());if(Array.isArray(d)&&confirm('Replace current notes with '+d.length+' notes from backup?')){notes=d;save();render()}}catch(e){alert('Not a valid backup file.')}file.value=''};
+window.addEventListener('beforeunload',()=>{try{localStorage.setItem(KEY,JSON.stringify(notes))}catch(e){}});
+render();
+</script>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

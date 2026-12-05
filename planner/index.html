@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study & Work Planner</title>
+<meta name="description" content="Free planner for students and workers: tasks and homework with due dates, reminders with Google Calendar, and a saved-links library by subject. Works offline, no sign-up.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6d28d9">
+<link rel="icon" type="image/png" href="../icons/planner-192.png">
+<link rel="apple-touch-icon" href="../icons/planner-192.png">
+<style>
+  :root{--bg:#f6f4fb;--line:#e3def0;--ink:#1d1830;--dim:#6b6580;--acc:#6d28d9;--acc2:#5b21b6;--soft:#f1ebff;--red:#dc2626;--green:#16a34a;--amber:#b45309}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,"Nirmala UI",sans-serif}
+  button,input,select,textarea{font:inherit;color:inherit}
+  header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ffl{font-size:12px;font-weight:700;color:#065f46;background:#d1fae5;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  nav.tabs{display:flex;gap:6px;padding:10px 14px 0;max-width:900px;margin:0 auto}
+  nav.tabs a{flex:1;text-align:center;white-space:nowrap;text-decoration:none;color:var(--dim);font-weight:700;padding:10px 8px;border-radius:12px 12px 0 0;border:1px solid transparent;border-bottom:0;min-height:44px}
+  nav.tabs a.on{background:#fff;color:var(--acc);border-color:var(--line)}
+  nav.tabs a .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--soft);color:var(--acc);font-size:12px}
+  main{max-width:900px;margin:0 auto;padding:0 14px 30px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:0 0 16px 16px;padding:16px;min-height:340px}
+  .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .top input[type=search]{flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;min-height:44px;background:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .btn:hover{border-color:#c4b8e3}
+  .pri{background:var(--acc);border-color:var(--acc);color:#fff} .pri:hover{background:var(--acc2)}
+  .sm{min-height:36px;padding:5px 10px;font-size:13px;border-radius:9px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+  .chips button{min-height:36px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:13px}
+  .chips button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  .chips button.add{border-style:dashed;color:var(--dim)}
+  h3.sec{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:18px 0 8px}
+  .list{display:flex;flex-direction:column;gap:8px}
+  .it{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;display:flex;gap:12px;align-items:flex-start}
+  .it.done{opacity:.6} .it.done .tt{text-decoration:line-through}
+  .chk{width:26px;height:26px;border-radius:8px;border:2px solid #b9aedb;background:#fff;cursor:pointer;flex:none;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;padding:0}
+  .chk.on{background:var(--green);border-color:var(--green)}
+  .bd{flex:1;min-width:0}
+  .tt{font-weight:700;overflow-wrap:anywhere}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:13px;color:var(--dim)}
+  .tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;background:var(--soft);color:var(--acc)}
+  .due{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;background:#eef2ff;color:#3730a3}
+  .due.today{background:#fef3c7;color:#92400e} .due.late{background:#fee2e2;color:#991b1b} .due.soon{background:#dcfce7;color:#166534}
+  .note{font-size:13.5px;color:#4b4560;margin-top:4px;white-space:pre-line;overflow-wrap:anywhere}
+  .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .ib{border:1px solid var(--line);background:#fff;border-radius:9px;min-width:36px;min-height:36px;cursor:pointer;font-size:14px;padding:4px 9px;font-weight:600;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:4px}
+  .ib:hover{border-color:#c4b8e3}
+  .ib.g{border-color:#bfdbfe;background:#eff6ff;color:#1d4ed8}
+  .ib.ok{border-color:#bbf7d0;background:#f0fdf4;color:#166534}
+  .fav{border:0;background:none;font-size:20px;cursor:pointer;min-width:36px;min-height:36px;padding:0;color:#d1c7ea}
+  .fav.on{color:#f59e0b}
+  .tile{width:40px;height:40px;border-radius:11px;background:var(--soft);color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:none;text-transform:uppercase}
+  .dom{font-size:12.5px;color:var(--dim);overflow-wrap:anywhere}
+  .empty{text-align:center;color:var(--dim);padding:34px 12px}
+  .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+  details.old{margin-top:14px} details.old summary{cursor:pointer;font-weight:700;color:var(--dim);min-height:36px}
+  .tip{background:#f5f3ff;border:1px solid #e9e2ff;border-radius:12px;padding:10px 12px;font-size:13px;color:#4c1d95;margin-top:16px}
+  .foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  dialog{border:0;border-radius:18px;padding:0;width:min(520px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  dialog::backdrop{background:rgba(20,10,40,.45)}
+  .dh{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800;font-size:17px;display:flex;align-items:center}
+  .dh span{flex:1}
+  .db{padding:14px 16px;display:grid;gap:12px;max-height:70vh;overflow-y:auto}
+  .db label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#4b4560}
+  .db em{font-style:normal;font-weight:400;color:var(--dim)}
+  .db input,.db select,.db textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
+  .db textarea{min-height:80px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .df{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1830;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .3s;opacity:0;pointer-events:none}
+  @media (max-width:560px){ nav.tabs a{font-size:13.5px;padding:10px 4px} .panel{padding:12px} .ffl{display:none} .two{grid-template-columns:1fr} .it{padding:11px 12px;gap:10px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>🗓️ Study &amp; Work Planner</h1>
+  <span class="ffl">Free for life</span>
+  <span id="kit-slot"></span>
+</header>
+<nav class="tabs">
+  <a href="#tasks" data-t="tasks">✅ Tasks<span class="n" id="nT"></span></a>
+  <a href="#rem" data-t="rem">⏰ Reminders<span class="n" id="nR"></span></a>
+  <a href="#links" data-t="links">🔗 Links<span class="n" id="nL"></span></a>
+</nav>
+<main><div class="panel" id="app"></div></main>
+<dialog id="dlg"><form method="dialog" id="frm"><div class="dh"><span id="dT"></span><button class="ib" value="cancel" formnovalidate aria-label="Close">✕</button></div><div class="db" id="dB"></div><div class="df"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn pri" value="ok" id="dOk">Save</button></div></form></dialog>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden>
+<div class="toast" id="toast"></div>
+
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+/* ================= data ================= */
+const KEY = 'planner-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const EMPTY = {v: 1, subjects: ['Study', 'Work', 'Home'], tasks: [], rem: [], links: []};
+let db;
+try { db = Object.assign(structuredClone(EMPTY), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); } catch (e) { db = structuredClone(EMPTY); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast('Could not save — phone storage is full?'); } counts(); };
+let subj = 'all', q = '';
+
+/* ================= dates (local time, not UTC) ================= */
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => ymd(new Date());
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const days = s => Math.round((parse(s) - parse(today())) / 864e5);
+const fmtD = s => parse(s).toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', year: parse(s).getFullYear() === new Date().getFullYear() ? undefined : 'numeric'});
+const fmtT = t => { if (!t) return ''; const [h, m] = t.split(':').map(Number); return (h % 12 || 12) + ':' + pad(m) + (h < 12 ? ' am' : ' pm'); };
+function chip(date, pre) {
+  if (!date) return '';
+  const n = days(date);
+  const [cls, txt] = n < 0 ? ['late', (pre === 'due' ? 'Late by ' : 'Overdue ') + -n + (n === -1 ? ' day' : ' days')] : n === 0 ? ['today', pre === 'due' ? 'Due today' : 'Today'] : n === 1 ? ['soon', pre === 'due' ? 'Due tomorrow' : 'Tomorrow'] : n <= 7 ? ['soon', 'In ' + n + ' days'] : ['', 'In ' + n + ' days'];
+  return `<span class="due ${cls}">${txt}</span>`;
+}
+function addMonths(s, k) { const d = parse(s), day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + k); const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); d.setDate(Math.min(day, last)); return ymd(d); }
+function nextDate(s, rep) {
+  if (rep === 'daily') { const d = parse(s); d.setDate(d.getDate() + 1); return ymd(d); }
+  if (rep === 'weekly') { const d = parse(s); d.setDate(d.getDate() + 7); return ymd(d); }
+  if (rep === 'monthly') return addMonths(s, 1);
+  if (rep === 'yearly') return addMonths(s, 12);
+  return s;
+}
+const REP = {none: 'Does not repeat', daily: 'Every day', weekly: 'Every week', monthly: 'Every month', yearly: 'Every year'};
+
+/* ================= calendar links ================= */
+const TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Colombo'; } catch (e) { return 'Asia/Colombo'; } })();
+function calTimes(x) {
+  if (!x.time) { const d = parse(x.date); d.setDate(d.getDate() + 1); return {allDay: true, s: x.date.replace(/-/g, ''), e: ymd(d).replace(/-/g, '')}; }
+  const [h, m] = x.time.split(':').map(Number), st = parse(x.date); st.setHours(h, m); const en = new Date(st.getTime() + 30 * 6e4);
+  const f = d => ymd(d).replace(/-/g, '') + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00';
+  return {allDay: false, s: f(st), e: f(en)};
+}
+function gcal(x) {
+  const t = calTimes(x);
+  const p = new URLSearchParams({action: 'TEMPLATE', text: x.title, dates: t.s + '/' + t.e, details: (x.note ? x.note + '\n\n' : '') + 'Added from Work Toolkit Planner', ctz: TZ});
+  if (x.rep && x.rep !== 'none') p.set('recur', 'RRULE:FREQ=' + x.rep.toUpperCase());
+  return 'https://calendar.google.com/calendar/render?' + p.toString();
+}
+function ics(x) {
+  const t = calTimes(x), e = s => String(s || '').replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n');
+  const now = new Date(), stamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + 'T' + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + '00Z';
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Work Toolkit//Planner//EN', 'BEGIN:VEVENT', 'UID:' + x.id + '@work-kit', 'DTSTAMP:' + stamp,
+    t.allDay ? 'DTSTART;VALUE=DATE:' + t.s : 'DTSTART:' + t.s, t.allDay ? 'DTEND;VALUE=DATE:' + t.e : 'DTEND:' + t.e,
+    'SUMMARY:' + e(x.title), 'DESCRIPTION:' + e((x.note ? x.note + '\n\n' : '') + 'Added from Work Toolkit Planner')];
+  if (x.rep && x.rep !== 'none') L.push('RRULE:FREQ=' + x.rep.toUpperCase());
+  L.push('BEGIN:VALARM', 'TRIGGER:' + (t.allDay ? '-PT15H' : '-PT15M'), 'ACTION:DISPLAY', 'DESCRIPTION:' + e(x.title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n')], {type: 'text/calendar'}));
+  a.download = (x.title.replace(/[^\w඀-෿஀-௿ -]+/g, '').trim().slice(0, 40) || 'reminder') + '.ics';
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ================= common bits ================= */
+function toast(m) { const t = $('#toast'); t.textContent = m; t.style.opacity = '1'; clearTimeout(t._h); t._h = setTimeout(() => t.style.opacity = '0', 1900); }
+const match = x => (subj === 'all' || x.subj === subj) && (!q || [x.title, x.note, x.url, x.subj].join(' ').toLowerCase().includes(q));
+function counts() {
+  const t = db.tasks.filter(x => x.status !== 'done').length, r = db.rem.filter(x => !x.done && days(x.date) <= 0).length;
+  $('#nT').textContent = t || ''; $('#nT').hidden = !t;
+  $('#nR').textContent = r || ''; $('#nR').hidden = !r; $('#nR').title = 'Due today or overdue';
+  $('#nL').textContent = db.links.length || ''; $('#nL').hidden = !db.links.length;
+}
+function topBar(addLabel, ph) {
+  return `<div class="top"><input type="search" id="q" placeholder="${ph}" value="${esc(q)}" aria-label="Search"><button class="btn pri" id="add">${addLabel}</button></div>
+  <div class="chips" id="subs"><button data-s="all" class="${subj === 'all' ? 'on' : ''}">All</button>${db.subjects.map(s => `<button data-s="${esc(s)}" class="${subj === s ? 'on' : ''}">${esc(s)}</button>`).join('')}<button class="add" id="addSub">+ Subject</button></div>`;
+}
+function wireTop(draw, onAdd) {
+  $('#q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(true); };
+  $('#add').onclick = onAdd;
+  $('#subs').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'addSub') { const n = prompt('New subject or topic (e.g. Chemistry, Office, Business):'); if (n && n.trim() && !db.subjects.includes(n.trim())) { db.subjects.push(n.trim().slice(0, 30)); save(); } draw(); return; }
+    subj = b.dataset.s; draw();
+  };
+  $('#subs').oncontextmenu = e => { const b = e.target.closest('[data-s]'); if (!b || b.dataset.s === 'all') return; e.preventDefault(); removeSub(b.dataset.s, draw); };
+}
+function removeSub(s, draw) {
+  if (!confirm(`Remove the subject "${s}"? Items keep their text but lose this label.`)) return;
+  db.subjects = db.subjects.filter(x => x !== s);
+  for (const k of ['tasks', 'rem', 'links']) db[k].forEach(x => { if (x.subj === s) x.subj = ''; });
+  if (subj === s) subj = 'all'; save(); draw();
+}
+const subjOpts = v => `<option value="">— none —</option>` + db.subjects.map(s => `<option ${s === v ? 'selected' : ''}>${esc(s)}</option>`).join('');
+const subjTag = s => s ? `<span class="tag">${esc(s)}</span>` : '';
+
+/* ---------- form dialog ---------- */
+function form(title, html, onSave) {
+  $('#dT').textContent = title; $('#dB').innerHTML = html;
+  const d = $('#dlg');
+  d.onclose = () => { if (d.returnValue === 'ok') onSave(new FormData($('#frm'))); };
+  d.returnValue = ''; d.showModal();
+  const first = $('#dB').querySelector('input,textarea'); if (first) setTimeout(() => first.focus(), 50);
+}
+$('#frm').addEventListener('submit', e => {      // block save when the required box is empty
+  const req = $('#dB').querySelector('[data-req]');
+  if (e.submitter && e.submitter.value === 'ok' && req && !req.value.trim()) { e.preventDefault(); req.focus(); req.style.borderColor = '#dc2626'; toast('Please fill in: ' + req.dataset.req); }
+});
+
+/* ================= TASKS ================= */
+function viewTasks(keepFocus) {
+  const list = db.tasks.filter(match);
+  const open = list.filter(x => x.status !== 'done'), done = list.filter(x => x.status === 'done');
+  const groups = [['⚠️ Late', x => x.due && days(x.due) < 0], ['📌 Today', x => x.due && days(x.due) === 0], ['📆 This week', x => x.due && days(x.due) > 0 && days(x.due) <= 7], ['🗂 Later', x => x.due && days(x.due) > 7], ['📝 No due date', x => !x.due]];
+  const sorted = open.slice().sort((a, b) => (a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : 0);
+  let body = '';
+  for (const [h, fn] of groups) { const g = sorted.filter(fn); if (g.length) body += `<h3 class="sec">${h} · ${g.length}</h3><div class="list">${g.map(taskHTML).join('')}</div>`; }
+  if (!open.length) body += db.tasks.length ? `<div class="empty"><b>🎉 Nothing left to do${subj !== 'all' || q ? ' here' : ''}!</b>Add a task, or check the finished ones below.</div>` : emptyAll();
+  if (done.length) body += `<details class="old"><summary>✅ Finished · ${done.length}</summary><div class="list" style="margin-top:8px">${done.map(taskHTML).join('')}</div><button class="btn sm" id="clearDone" style="margin-top:10px">Delete finished tasks</button></details>`;
+  $('#app').innerHTML = topBar('+ New task', '🔎 Search tasks, homework, notes') + body + footer();
+  wireTop(viewTasks, () => taskForm());
+  if (keepFocus) { const s = $('#q'); s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
+  $('#clearDone') && ($('#clearDone').onclick = () => { if (confirm('Delete all finished tasks?')) { db.tasks = db.tasks.filter(x => x.status !== 'done'); save(); viewTasks(); } });
+  wireFoot();
+}
+function taskHTML(x) {
+  const st = x.status === 'doing' ? '<span class="tag" style="background:#fef3c7;color:#92400e">In progress</span>' : '';
+  return `<div class="it ${x.status === 'done' ? 'done' : ''}" data-id="${x.id}">
+    <button class="chk ${x.status === 'done' ? 'on' : ''}" data-a="tdone" aria-label="Mark done">${x.status === 'done' ? '✓' : ''}</button>
+    <div class="bd"><div class="tt">${esc(x.title)}</div>
+      <div class="meta">${subjTag(x.subj)}${x.status !== 'done' ? chip(x.due, 'due') : ''}${x.due ? `<span>${fmtD(x.due)}${x.time ? ' · ' + fmtT(x.time) : ''}</span>` : ''}${st}</div>
+      ${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}
+      <div class="acts">${x.status !== 'done' && x.status !== 'doing' ? '<button class="ib" data-a="tdoing">▶ Start</button>' : ''}${x.due ? `<a class="ib g" target="_blank" rel="noopener" href="${esc(gcal({title: x.title, date: x.due, time: x.time, note: x.note}))}">📅 Google Calendar</a>` : ''}<button class="ib" data-a="tedit" aria-label="Edit">✏️</button><button class="ib" data-a="tdel" aria-label="Delete">🗑</button></div>
+    </div></div>`;
+}
+function taskForm(x) {
+  const n = !x; x = x || {title: '', subj: subj !== 'all' ? subj : '', due: '', time: '', status: 'todo', note: ''};
+  form(n ? 'New task' : 'Edit task', `
+    <label>Task<input name="title" data-req="Task" maxlength="120" placeholder="e.g. Chemistry assignment — chapter 4" value="${esc(x.title)}"></label>
+    <div class="two"><label>Subject / topic<select name="subj">${subjOpts(x.subj)}</select></label>
+    <label>Status<select name="status"><option value="todo">To do</option><option value="doing" ${x.status === 'doing' ? 'selected' : ''}>In progress</option><option value="done" ${x.status === 'done' ? 'selected' : ''}>Done</option></select></label></div>
+    <div class="two"><label>Due date <em>(optional)</em><input type="date" name="due" value="${esc(x.due)}"></label><label>Time <em>(optional)</em><input type="time" name="time" value="${esc(x.time)}"></label></div>
+    <label>Note <em>(optional)</em><textarea name="note" maxlength="1000" placeholder="Pages, links, what the teacher said…">${esc(x.note)}</textarea></label>`,
+  f => {
+    const o = {title: f.get('title').trim(), subj: f.get('subj'), due: f.get('due'), time: f.get('time'), status: f.get('status'), note: f.get('note').trim()};
+    if (!o.title) return;
+    if (n) db.tasks.push(Object.assign({id: uid(), created: Date.now()}, o)); else Object.assign(x, o);
+    save(); viewTasks(); toast(n ? '✅ Task added' : 'Saved');
+  });
+}
+
+/* ================= REMINDERS ================= */
+function viewRem(keepFocus) {
+  const list = db.rem.filter(match);
+  const open = list.filter(x => !x.done).sort((a, b) => (a.date + (a.time || '99')) < (b.date + (b.time || '99')) ? -1 : 1), done = list.filter(x => x.done);
+  let body = '';
+  if (open.length) body += `<div class="list" style="margin-top:4px">${open.map(remHTML).join('')}</div>`;
+  else body += db.rem.length ? `<div class="empty"><b>No reminders here.</b>Add one — bills, exams, renewals, birthdays.</div>` : emptyAll();
+  if (done.length) body += `<details class="old"><summary>✔ Done · ${done.length}</summary><div class="list" style="margin-top:8px">${done.map(remHTML).join('')}</div></details>`;
+  body += `<div class="tip">🔔 <b>How you get the alert:</b> tap <b>📅 Google Calendar</b> once and save — Google then reminds you on your phone, even when this app is closed. On iPhone or Outlook use <b>📥 Calendar file</b>. A website alone cannot ring your phone reliably.</div>`;
+  $('#app').innerHTML = topBar('+ New reminder', '🔎 Search reminders') + body + footer();
+  wireTop(viewRem, () => remForm());
+  if (keepFocus) { const s = $('#q'); s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
+  wireFoot();
+}
+function remHTML(x) {
+  return `<div class="it ${x.done ? 'done' : ''}" data-id="${x.id}">
+    <div class="tile" style="font-size:20px">${x.rep && x.rep !== 'none' ? '🔁' : '⏰'}</div>
+    <div class="bd"><div class="tt">${esc(x.title)}</div>
+      <div class="meta">${!x.done ? chip(x.date) : ''}<span>${fmtD(x.date)}${x.time ? ' · ' + fmtT(x.time) : ''}</span>${x.rep && x.rep !== 'none' ? `<span>🔁 ${REP[x.rep]}</span>` : ''}${subjTag(x.subj)}</div>
+      ${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}
+      <div class="acts">${!x.done ? `<button class="ib ok" data-a="rdone">✓ Done</button>` : '<button class="ib" data-a="rundo">↺ Not done</button>'}<a class="ib g" target="_blank" rel="noopener" href="${esc(gcal(x))}">📅 Google Calendar</a><button class="ib" data-a="rics" title="For iPhone, Outlook and other calendars">📥 Calendar file</button><button class="ib" data-a="redit" aria-label="Edit">✏️</button><button class="ib" data-a="rdel" aria-label="Delete">🗑</button></div>
+    </div></div>`;
+}
+function remForm(x) {
+  const n = !x; x = x || {title: '', date: today(), time: '09:00', rep: 'none', note: '', subj: subj !== 'all' ? subj : ''};
+  form(n ? 'New reminder' : 'Edit reminder', `
+    <label>Remind me to…<input name="title" data-req="Reminder" maxlength="120" placeholder="e.g. Pay electricity bill" value="${esc(x.title)}"></label>
+    <div class="two"><label>Date<input type="date" name="date" value="${esc(x.date)}"></label><label>Time <em>(optional)</em><input type="time" name="time" value="${esc(x.time)}"></label></div>
+    <div class="two"><label>Repeat<select name="rep">${Object.entries(REP).map(([k, t]) => `<option value="${k}" ${x.rep === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label>Subject / topic<select name="subj">${subjOpts(x.subj)}</select></label></div>
+    <label>Note <em>(optional)</em><textarea name="note" maxlength="1000" placeholder="Account number, amount, place…">${esc(x.note)}</textarea></label>`,
+  f => {
+    const o = {title: f.get('title').trim(), date: f.get('date') || today(), time: f.get('time'), rep: f.get('rep'), note: f.get('note').trim(), subj: f.get('subj')};
+    if (!o.title) return;
+    if (n) db.rem.push(Object.assign({id: uid(), done: false, created: Date.now()}, o)); else Object.assign(x, o);
+    save(); viewRem(); toast(n ? '⏰ Reminder added — tap 📅 Google Calendar to get the alert' : 'Saved');
+  });
+}
+
+/* ================= LINKS ================= */
+function domain(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+function normUrl(u) { u = (u || '').trim(); if (!u) return ''; if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u; return u; }
+function viewLinks(keepFocus) {
+  const list = db.links.filter(match).sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || b.created - a.created);
+  let body = list.length ? `<div class="list" style="margin-top:4px">${list.map(linkHTML).join('')}</div>`
+    : db.links.length ? `<div class="empty"><b>No links found.</b>Try another word or subject.</div>` : emptyAll();
+  $('#app').innerHTML = topBar('+ Save a link', '🔎 Search links, notes, websites') + body + footer();
+  wireTop(viewLinks, () => linkForm());
+  if (keepFocus) { const s = $('#q'); s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
+  wireFoot();
+}
+function linkHTML(x) {
+  const d = domain(x.url), yt = /youtube\.com|youtu\.be/.test(d);
+  return `<div class="it" data-id="${x.id}">
+    <div class="tile" ${yt ? 'style="background:#fee2e2;color:#dc2626"' : ''}>${yt ? '▶' : esc((d || '?')[0])}</div>
+    <div class="bd"><div class="tt">${esc(x.title || d)}</div><div class="dom">${esc(d)}</div>
+      <div class="meta">${subjTag(x.subj)}</div>
+      ${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}
+      <div class="acts"><a class="ib g" href="${esc(x.url)}" target="_blank" rel="noopener">↗ Open</a><button class="ib" data-a="lcopy">📋 Copy</button><button class="ib" data-a="ledit" aria-label="Edit">✏️</button><button class="ib" data-a="ldel" aria-label="Delete">🗑</button></div>
+    </div>
+    <button class="fav ${x.fav ? 'on' : ''}" data-a="lfav" aria-label="Favourite">★</button></div>`;
+}
+function linkForm(x, preset) {
+  const n = !x; x = x || {url: preset || '', title: '', subj: subj !== 'all' ? subj : '', note: '', fav: false};
+  form(n ? 'Save a link' : 'Edit link', `
+    <label>Link (URL)<div style="display:flex;gap:6px"><input name="url" data-req="Link" inputmode="url" placeholder="Paste a YouTube, website or Google Drive link" value="${esc(x.url)}"><button type="button" class="btn sm" id="paste" style="min-height:44px">📋 Paste</button></div></label>
+    <label>Title <em>(optional — we use the website name if empty)</em><input name="title" maxlength="120" placeholder="e.g. Organic chemistry — revision video" value="${esc(x.title)}"></label>
+    <label>Subject / topic<select name="subj">${subjOpts(x.subj)}</select></label>
+    <label>Note <em>(optional)</em><textarea name="note" maxlength="1000" placeholder="Why it is useful, which minute to watch…">${esc(x.note)}</textarea></label>`,
+  f => {
+    const url = normUrl(f.get('url')); if (!url) return;
+    const o = {url, title: f.get('title').trim() || domain(url), subj: f.get('subj'), note: f.get('note').trim()};
+    if (n) { if (db.links.some(l => l.url === url) && !confirm('You already saved this link. Save it again?')) return; db.links.push(Object.assign({id: uid(), fav: false, created: Date.now()}, o)); }
+    else Object.assign(x, o);
+    save(); viewLinks(); toast(n ? '🔗 Link saved' : 'Saved');
+  });
+  $('#paste').onclick = async () => { try { const t = await navigator.clipboard.readText(); if (t) $('#dB [name=url]').value = t.trim(); } catch (e) { toast('Long-press the box and choose Paste'); } };
+}
+
+/* ================= shared: empty state, backup, actions ================= */
+function emptyAll() {
+  return `<div class="empty"><b>Plan your study and work in one place 🗓️</b>Tasks and homework with due dates, reminders that go to Google Calendar, and all your useful links by subject. Everything stays on this phone.<br><br><button class="btn" id="demo">✨ Show me examples</button></div>`;
+}
+function footer() { return `<div class="foot"><button class="btn sm" id="bk">💾 Backup</button><button class="btn sm" id="rs">📂 Restore</button></div>`; }
+function wireFoot() {
+  $('#bk').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 1)], {type: 'application/json'})); a.download = 'planner-backup-' + today() + '.json'; document.body.append(a); a.click(); a.remove(); toast('Backup file saved — keep it in Google Drive or email'); };
+  $('#rs').onclick = () => $('#restoreFile').click();
+  const d = $('#demo'); if (d) d.onclick = demo;
+}
+$('#restoreFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const o = JSON.parse(await f.text()); if (!o || !Array.isArray(o.tasks) || !Array.isArray(o.rem) || !Array.isArray(o.links)) throw 0;
+    if (!confirm('Replace everything in the Planner with this backup?')) return;
+    db = Object.assign(structuredClone(EMPTY), o); save(); route(); toast('Backup restored');
+  } catch (err) { toast('This is not a Planner backup file'); }
+};
+function demo() {
+  const d = n => { const x = new Date(); x.setDate(x.getDate() + n); return ymd(x); };
+  if (!db.subjects.includes('Chemistry')) db.subjects.unshift('Chemistry');
+  db.tasks.push({id: uid(), created: Date.now(), title: 'Chemistry assignment — chapter 4 questions', subj: 'Chemistry', due: d(3), time: '', status: 'todo', note: 'Questions 1–12. Hand in to Mr. Perera.'},
+    {id: uid(), created: Date.now(), title: 'Send monthly sales report', subj: 'Work', due: d(0), time: '16:00', status: 'doing', note: ''});
+  db.rem.push({id: uid(), created: Date.now(), done: false, title: 'Pay electricity bill', date: d(6), time: '09:00', rep: 'monthly', note: 'CEB account no. on the bill', subj: 'Home'},
+    {id: uid(), created: Date.now(), done: false, title: 'A/L exam registration closes', date: d(12), time: '', rep: 'none', note: '', subj: 'Study'});
+  db.links.push({id: uid(), created: Date.now(), fav: true, url: 'https://www.doenets.lk', title: 'Department of Examinations — results & applications', subj: 'Study', note: 'Exam results and online applications'},
+    {id: uid(), created: Date.now(), fav: false, url: 'https://www.youtube.com/results?search_query=organic+chemistry+sinhala', title: 'Organic chemistry lessons (YouTube)', subj: 'Chemistry', note: ''});
+  save(); route(); toast('✨ Examples added — edit or delete them any time');
+}
+$('#app').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const id = b.closest('[data-id]')?.dataset.id, a = b.dataset.a;
+  const T = db.tasks.find(x => x.id === id), R = db.rem.find(x => x.id === id), Lk = db.links.find(x => x.id === id);
+  switch (a) {
+    case 'tdone': T.status = T.status === 'done' ? 'todo' : 'done'; T.doneAt = Date.now(); save(); viewTasks(); if (T.status === 'done') toast('🎉 Well done!'); break;
+    case 'tdoing': T.status = 'doing'; save(); viewTasks(); break;
+    case 'tedit': taskForm(T); break;
+    case 'tdel': if (confirm('Delete this task?')) { db.tasks = db.tasks.filter(x => x !== T); save(); viewTasks(); } break;
+    case 'rdone':
+      if (R.rep && R.rep !== 'none') { let n = nextDate(R.date, R.rep); while (days(n) < 0) n = nextDate(n, R.rep); R.date = n; toast('🔁 Next time: ' + fmtD(n)); }
+      else { R.done = true; toast('✔ Done'); }
+      save(); viewRem(); break;
+    case 'rundo': R.done = false; save(); viewRem(); break;
+    case 'rics': ics(R); break;
+    case 'redit': remForm(R); break;
+    case 'rdel': if (confirm('Delete this reminder?\n(If you added it to Google Calendar, delete it there too.)')) { db.rem = db.rem.filter(x => x !== R); save(); viewRem(); } break;
+    case 'lcopy': navigator.clipboard?.writeText(Lk.url).then(() => toast('Link copied'), () => toast('Could not copy')); break;
+    case 'lfav': Lk.fav = !Lk.fav; save(); viewLinks(); break;
+    case 'ledit': linkForm(Lk); break;
+    case 'ldel': if (confirm('Delete this link?')) { db.links = db.links.filter(x => x !== Lk); save(); viewLinks(); } break;
+  }
+});
+
+/* ================= router ================= */
+function route() {
+  const t = (location.hash || '#tasks').slice(1);
+  document.querySelectorAll('nav.tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === t));
+  if (t === 'rem') viewRem(); else if (t === 'links') viewLinks(); else viewTasks();
+  counts();
+}
+addEventListener('hashchange', () => { q = ''; route(); });
+// opened from the phone share menu (?url=… / ?text=…) → save a link
+(() => { const p = new URLSearchParams(location.search), u = p.get('url') || (p.get('text') || '').match(/https?:\/\/\S+/)?.[0];
+  if (u) { history.replaceState(null, '', location.pathname + '#links'); route(); linkForm(null, u); } else route(); })();
+</script>
+</body>
+</html>

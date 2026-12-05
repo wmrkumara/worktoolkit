@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Toolkit — Rathna Kumara</title>
+<meta name="description" content="Prompt library, teleprompter, screen recorder (MP4, 9:16 Shorts) and free everyday calculators (loans, leasing, gold, BMI, school marks, money home from Korea and the Gulf), plus notes and timers. Free, offline, private.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="icons/kit-192.png">
+<link rel="apple-touch-icon" href="icons/kit-192.png">
+<style>
+  :root{--bg:#faf6f1;--card:#fff;--line:#ece4da;--ink:#1d1d1f;--dim:#6b6b70;--accent:#f26b1d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 16px 40px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+  .brand img{width:28px;height:28px;border-radius:7px}
+  h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:18px 0 8px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lead{color:var(--dim);font-size:17px;margin:0 0 18px;max-width:560px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{font:600 15px inherit;font-family:inherit;border-radius:999px;padding:11px 20px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+  .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.pri:hover{filter:brightness(1.06)}
+  .note{font-size:13px;color:var(--dim)}
+  .launch{display:inline-flex;gap:8px;align-items:flex-start;margin:16px 0 0;padding:10px 14px;border-radius:12px;background:#fff;border:1px dashed var(--accent);font-size:14px;max-width:560px}
+  .launch[hidden]{display:none}
+  .quick{display:grid;grid-template-columns:repeat(11,1fr);gap:8px;margin:22px 0 0;max-width:1100px}
+  .quick a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:600;text-align:center;transition:transform .12s,box-shadow .12s}
+  .quick a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.07)}
+  .quick img{width:44px;height:44px;border-radius:11px}
+  @media (max-width:820px){.quick{grid-template-columns:repeat(6,1fr)}}
+  @media (max-width:520px){.quick{grid-template-columns:repeat(4,1fr);gap:6px}.quick a{font-size:11px;padding:8px 2px}.quick img{width:40px;height:40px}}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px;margin:30px 0}
+  .tool{flex-direction:column}
+  .tool{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+  .tool:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+  .tool img{width:56px;height:56px;flex:none;border-radius:13px}
+  .tool b{display:block;font-size:16px}
+  .tool span{color:var(--dim);font-size:14px}
+  /* featured (hero) tool */
+  .hero{grid-column:1/-1;display:flex;gap:22px;align-items:center;padding:22px 24px;border-radius:20px;text-decoration:none;color:#fff;
+    background:linear-gradient(135deg,#4f46e5 0%,#6d5ce8 55%,#8b6cf0 100%);box-shadow:0 10px 30px rgba(79,70,229,.25);transition:transform .12s,box-shadow .12s;position:relative;overflow:hidden}
+  .hero:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(79,70,229,.33)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .hero img{width:96px;height:96px;flex:none;border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.2);border:3px solid rgba(255,255,255,.4)}
+  .hero .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px;margin-bottom:6px}
+  .hero h2{margin:0 0 4px;font-size:clamp(22px,3.4vw,28px);letter-spacing:-.01em}
+  .hero p{margin:0 0 12px;opacity:.92;font-size:15px;max-width:560px}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .hero .chips span{font-size:12.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:3px 10px;border-radius:999px}
+  .hero.tp{background:linear-gradient(135deg,#111827 0%,#1f2937 55%,#374151 100%);box-shadow:0 10px 30px rgba(17,24,39,.25)}
+  .hero.tp:hover{box-shadow:0 14px 36px rgba(17,24,39,.33)}
+  .hero.tp .go{color:#111827}
+  .hero.bd{background:linear-gradient(135deg,#1e3a8a 0%,#2c4fb8 55%,#3b82f6 100%);box-shadow:0 10px 30px rgba(30,58,138,.25)}
+  .hero.bd:hover{box-shadow:0 14px 36px rgba(30,58,138,.33)}
+  .hero.bd .go{color:#1e3a8a}
+  .hero.sc{background:linear-gradient(135deg,#1b1e24 0%,#2f343d 55%,#c2410c 130%);box-shadow:0 10px 30px rgba(27,30,36,.25)}
+  .hero.sc:hover{box-shadow:0 14px 36px rgba(27,30,36,.33)}
+  .hero.sc .go{color:#c2410c}
+  .ffl{font-style:normal;font-size:11px;font-weight:700;color:#0f8a7e;background:#e3f5f2;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:2px;white-space:nowrap}
+  .hero .go{display:inline-block;background:#fff;color:#4338ca;font-weight:700;padding:9px 18px;border-radius:999px;font-size:14px}
+  @media (max-width:600px){.tool{flex-direction:row}.hero{flex-direction:column;align-items:flex-start;padding:20px}.hero img{width:72px;height:72px;border-radius:17px}}
+  .wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff!important;text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;box-shadow:0 4px 12px rgba(37,211,102,.3)}
+  .wa:hover{background:#1ebe5b}
+  .wa svg{width:18px;height:18px;fill:#fff}
+  .sharebox{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 24px}
+  .sharebox b{display:block;font-size:16px}
+  .sharebox span{color:var(--dim);font-size:14px}
+  .perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:28px}
+  .perk{background:#fff7ef;border:1px solid #f6dcc8;border-radius:12px;padding:12px 14px;font-size:14px}
+  .perk b{display:block}
+  .srcs{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 24px;font-size:14px}
+  .srcs b{display:block;font-size:16px}
+  .srcs>span{color:var(--dim)}
+  .srcs ul{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 16px}
+  .srcs a{color:#0f8a7e;text-decoration:none;font-weight:600}
+  .srcs a:hover{text-decoration:underline}
+  .srcs li::before{content:"↗ ";color:var(--dim)}
+  .srcs a{display:inline-block;padding:7px 0}
+  .vid{display:flex;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin:22px 0 0}
+  .vplayer{flex:none;width:200px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+  .vplayer iframe{width:100%;height:100%;border:0;display:block}
+  .vposter{all:unset;cursor:pointer;display:block;position:relative;width:100%;height:100%}
+  .vposter img{width:100%;height:100%;object-fit:cover;display:block}
+  .vbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(225,29,72,.92);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;padding-left:5px;box-sizing:border-box;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .vposter:hover .vbtn,.vposter:focus-visible .vbtn{transform:translate(-50%,-50%) scale(1.08)}
+  .vtext{display:flex;flex-direction:column;gap:6px}
+  .vtag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e11d48}
+  .vtext b{font-size:clamp(20px,3vw,26px);line-height:1.15}
+  .vtext>span{color:var(--dim);font-size:15px;max-width:520px}
+  .vtext .vsi{color:#c2410c;font-weight:700;font-family:"Nirmala UI","Iskoola Pota",inherit}
+  .vtext .cta{margin-top:6px}
+  @media (max-width:600px){.vid{flex-direction:column;align-items:stretch}.vplayer{width:min(100%,300px);margin:0 auto}}
+  footer{border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--dim);display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="icons/kit-192.png" alt=""><span id="bBrand"></span></div>
+  <h1 id="bTitle"></h1>
+  <p class="lead" id="bTag"></p>
+  <div class="cta">
+    <button class="btn pri" id="installBtn" onclick="kitInstall()">⬇ Install the kit</button>
+    <button class="btn" onclick="kitShare()">📤 Share with a friend</button>
+    <span class="note" id="installNote">Works on Windows, Mac, Android &amp; iPhone. Free.</span>
+  </div>
+  <p class="launch" id="bLaunch" hidden><span>🎁</span><span id="bLaunchText"></span></p>
+
+  <nav class="quick" aria-label="All tools">
+    <a href="prompts/"><img src="icons/prompts-192.png" alt=""><span>Prompts</span></a>
+    <a href="teleprompter/"><img src="icons/teleprompter-192.png" alt=""><span>Teleprompter</span></a>
+    <a href="docs/"><img src="icons/docs-192.png" alt=""><span>Invoices</span></a>
+    <a href="scientific/"><img src="icons/scientific-192.png" alt=""><span>Scientific</span></a>
+    <a href="calculators/"><img src="icons/calculators-192.png" alt=""><span>Calculators</span></a>
+    <a href="recorder/"><img src="icons/recorder-192.png" alt=""><span>Recorder</span></a>
+    <a href="photo/"><img src="icons/photo-192.png" alt=""><span>Photo KB</span></a>
+    <a href="pdf/"><img src="icons/pdf-192.png" alt=""><span>PDF</span></a>
+    <a href="qr/"><img src="icons/qr-192.png" alt=""><span>QR code</span></a>
+    <a href="planner/"><img src="icons/planner-192.png" alt=""><span>Planner</span></a>
+    <a href="notes/"><img src="icons/notes-192.png" alt=""><span>Notes</span></a>
+    <a href="focus/"><img src="icons/focus-192.png" alt=""><span>Focus</span></a>
+    <a href="break/"><img src="icons/break-192.png" alt=""><span>Break</span></a>
+  </nav>
+
+  <section class="vid" aria-labelledby="vidH">
+    <div class="vplayer" id="vplayer">
+      <button class="vposter" id="vplay" aria-label="Play the Work Toolkit video"><img src="img/promo-2026.jpg" alt="Work Toolkit 2026 video: 11 free tools"><span class="vbtn">▶</span></button>
+    </div>
+    <div class="vtext">
+      <span class="vtag">▶ New video · 2 minutes</span>
+      <b id="vidH">See all 11 free tools in action</b>
+      <span>Invoices, WhatsApp QR codes, AI prompts, 40 calculators, the planner and more. Watch it, then share it with a friend who runs a shop or a business.</span>
+      <span class="vsi">වැඩට නොමිලේ මෙවලම් — වීඩියෝව බලන්න</span>
+      <div class="cta">
+        <button class="btn pri" onclick="document.getElementById('vplay').click()">▶ Watch here</button>
+        <a class="btn" href="https://youtube.com/shorts/7jqyLMG0a_0" target="_blank" rel="noopener">Open on YouTube ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <a class="hero" href="prompts/">
+      <img src="icons/prompts-192.png" alt="">
+      <div>
+        <span class="tag">⭐ Featured</span>
+        <h2>Prompt Library</h2>
+        <p>Ready-made AI prompts for your business — posts, product descriptions, plans, video scripts. Fill in the blanks, copy, paste into Claude or ChatGPT.</p>
+        <div class="chips"><span>Ready-made business prompts</span><span>Fill-in-the-blanks</span><span>One-tap copy</span><span>Add your own</span></div>
+        <span class="go">Open Prompt Library →</span>
+      </div>
+    </a>
+    <a class="hero tp" href="teleprompter/">
+      <img src="icons/teleprompter-192.png" alt="">
+      <div>
+        <span class="tag">⭐ Featured</span>
+        <h2>Teleprompter</h2>
+        <p>Read your script while you look at the camera — for YouTube, TikTok, Facebook videos, online classes and presentations.</p>
+        <div class="chips"><span>Smooth auto-scroll</span><span>Speed &amp; text size</span><span>Mirror mode</span><span>Full screen</span></div>
+        <span class="go">Open Teleprompter →</span>
+      </div>
+    </a>
+    <a class="hero bd" href="docs/">
+      <img src="icons/docs-192.png" alt="">
+      <div>
+        <span class="tag">⭐ Featured · New</span>
+        <h2>Business Docs</h2>
+        <p>Make a quotation, turn it into a proforma or invoice with one tap, and send it on WhatsApp. "Who owes me?" tracks unpaid bills and sends polite reminders in Sinhala, Tamil or English.</p>
+        <div class="chips"><span>Quotation → Invoice</span><span>WhatsApp &amp; PDF</span><span>Who owes me? (ණය පොත)</span><span>සිංහල · தமிழ் · English</span></div>
+        <span class="go">Open Business Docs →</span>
+      </div>
+    </a>
+    <a class="hero sc" href="scientific/">
+      <img src="icons/scientific-192.png" alt="">
+      <div>
+        <span class="tag">⭐ Featured · New</span>
+        <h2>Scientific Calculator</h2>
+        <p>Works like the Casio fx-82 / fx-991 you use in exams — plus a history tape, statistics, equation solver and ready formulas for students, engineers, consultants, doctors and nurses.</p>
+        <div class="chips"><span>A/L &amp; university</span><span>Statistics &amp; regression</span><span>Equation solver</span><span>Engineering · Finance · Medical</span></div>
+        <span class="go">Open Scientific Calculator →</span>
+      </div>
+    </a>
+    <a class="tool" href="photo/"><img src="icons/photo-192.png" alt=""><div><b>Photo for Forms <em class="ffl">New</em></b><span>Make a photo or signature under 20, 50 or 100 KB for online applications, and passport or visa photos (35×45 mm, 2×2 in) with a print sheet.</span></div></a>
+    <a class="tool" href="pdf/"><img src="icons/pdf-192.png" alt=""><div><b>PDF Kit <em class="ffl">New</em></b><span>Photos of documents to one PDF, join PDFs, make a PDF smaller than 200 KB, PDF pages to JPG. Nothing is uploaded.</span></div></a>
+    <a class="tool" href="calculators/"><img src="icons/calculators-192.png" alt=""><div><b>Calculators <em class="ffl">Free for life</em></b><span>Loans, leasing, gold, FD, BMI, school marks, university GPA, land — and money home from Korea &amp; the Gulf.</span></div></a>
+    <a class="tool" href="recorder/"><img src="icons/recorder-192.png" alt=""><div><b>Screen Recorder <em class="ffl">Free for life</em></b><span>Record your screen in widescreen or 9:16 for Shorts. Cut, split into parts and save as MP4. No watermark.</span></div></a>
+    <a class="tool" href="planner/"><img src="icons/planner-192.png" alt=""><div><b>Study &amp; Work Planner <em class="ffl">Free for life</em></b><span>Tasks and homework with due dates, reminders that go to Google Calendar, and all your useful links saved by subject.</span></div></a>
+    <a class="tool" href="qr/"><img src="icons/qr-192.png" alt=""><div><b>QR Code Maker <em class="ffl">Free for life</em></b><span>QR codes for your link, WhatsApp, phone, Wi-Fi or bank details. Add your shop name and "Scan to order", download and print. Never expires.</span></div></a>
+    <a class="tool" href="media/guides/ChatGPT-Image-Guide-Work-Kit.pdf" target="_blank" rel="noopener"><img src="icons/prompts-192.png" alt=""><div><b>Free guide: ChatGPT pictures <em class="ffl">PDF</em></b><span>12 pages: make ad pictures for your shop with ChatGPT. Real samples, ready prompts, Sinhala and Tamil text tips.</span></div></a>
+    <a class="tool" href="notes/"><img src="icons/notes-192.png" alt=""><div><b>Sticky Notes</b><span>Colourful notes that save as you type. Pin, search, back up.</span></div></a>
+    <a class="tool" href="focus/"><img src="icons/focus-192.png" alt=""><div><b>Focus Timer</b><span>25-minute focus sessions with breaks and a daily count.</span></div></a>
+    <a class="tool" href="break/"><img src="icons/break-192.png" alt=""><div><b>Take a Break</b><span>Gentle reminders to stand, stretch, drink water and rest your eyes.</span></div></a>
+  </div>
+
+  <div class="perks">
+    <div class="perk"><b>🔒 Private</b>Your notes and numbers stay on your device. No account, nothing uploaded.</div>
+    <div class="perk"><b>✈ Works offline</b>Once opened, every tool works without internet.</div>
+    <div class="perk"><b>⚡ Always up to date</b>Improvements arrive automatically when you are online.</div>
+  </div>
+
+  <div class="sharebox">
+    <div><b>Know someone who'd love this?</b><span>Share the kit with a friend, family member or colleague — it's free.</span></div>
+    <button class="btn pri" onclick="kitShare()">📤 Share with a friend</button>
+  </div>
+
+  <section class="srcs" aria-labelledby="srcH">
+    <b id="srcH">📚 Sources we check against</b>
+    <span>Rates and rules in our calculators are checked with these sources. Always confirm with the official office before you decide.</span>
+    <ul>
+      <li><a href="https://www.taxadvisor.lk/calculators" target="_blank" rel="noopener">taxadvisor.lk — Sri Lanka tax calculators</a></li>
+      <li><a href="https://www.dailymirror.lk/news/Sri-Lankas-withholding-tax-remains-among-lowest-in-the-world-Verit%C3%A9-Research/239-340212" target="_blank" rel="noopener">Daily Mirror — withholding tax in Sri Lanka</a></li>
+      <li><a href="https://www.ceb.lk/" target="_blank" rel="noopener">CEB — Ceylon Electricity Board</a></li>
+      <li><a href="https://www.pucsl.gov.lk/?p=13763" target="_blank" rel="noopener">PUCSL — electricity tariffs</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span id="bCredit"></span>
+    <span id="bLinks"></span>
+  </footer>
+</div>
+<script src="kit/brand.js"></script>
+<script src="kit/kit.js" data-home="1"></script>
+<script>
+  const B=window.BRAND,esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.title=B.product+' — '+B.brand;
+  document.getElementById('bBrand').textContent=B.brand;
+  document.getElementById('bTitle').innerHTML=esc(B.product)+'.<br><span>Two star tools. Free calculators for life.</span>';
+  document.getElementById('bTag').textContent=B.tagline+' — AI prompt library, teleprompter, everyday calculators, screen recorder, sticky notes, focus timer and break reminder.';
+  document.getElementById('bCredit').textContent=B.brand===B.creator?`© ${B.year} ${B.creator}, ${B.title}`:`© ${B.year} ${B.brand} · Created by ${B.creator}, ${B.title}`;
+  document.getElementById('bLinks').innerHTML=[B.website&&`<a href="${esc(B.website)}" target="_blank" rel="noopener">${esc(B.website.replace(/^https?:\/\//,''))}</a>`,
+    B.whatsapp&&`<a class="wa" href="https://wa.me/${esc(B.whatsapp)}" target="_blank" rel="noopener">${window.KIT_WA_ICON}WhatsApp us</a>`,B.email&&`<a href="mailto:${esc(B.email)}">${esc(B.email)}</a>`].filter(Boolean).join(' · ');
+  if(B.launchNote){document.getElementById('bLaunchText').textContent=B.launchNote;document.getElementById('bLaunch').hidden=false}
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){
+    document.getElementById('installBtn').hidden=true;document.getElementById('installNote').textContent='✓ Installed. Pick a tool below.';
+  }
+</script>
+</body>
+</html>

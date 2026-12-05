@@ -1,0 +1,29 @@
+{
+  "id": "/focus/",
+  "name": "Focus Timer · Work Toolkit",
+  "short_name": "Focus",
+  "description": "Focus sessions with breaks.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#161719",
+  "theme_color": "#161719",
+  "icons": [
+    {
+      "src": "../icons/focus-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/focus-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/focus-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

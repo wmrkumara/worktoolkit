@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus Timer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#161719">
+<link rel="icon" type="image/png" href="../icons/focus-192.png">
+<link rel="apple-touch-icon" href="../icons/focus-192.png">
+<style>
+  :root{--bg:#161719;--panel:#1f2023;--line:#2e2f33;--ink:#f4f4f5;--dim:#8d8e94;--accent:#f26b1d;--green:#3ec486;--blue:#4aa8ff}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;user-select:none}
+  button,input{font:inherit;color:var(--ink)}
+  .modes{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:999px;border:1px solid var(--line)}
+  .modes button{background:transparent;border:0;padding:6px 14px;border-radius:999px;cursor:pointer;color:var(--dim)}
+  .modes button.on{background:#2d2e33;color:var(--ink)}
+  .ring{position:relative;width:min(70vw,260px);aspect-ratio:1}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:9}
+  .ring .track{stroke:#2a2b2f}
+  .ring .bar{stroke:var(--c,var(--accent));stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #time{font-size:min(15vw,62px);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:1px}
+  #label{color:var(--dim)}
+  .ctrl{display:flex;gap:18px;align-items:center}
+  .round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:18px}
+  .round:hover{background:#2a2b2f}
+  .big{width:60px;height:60px;background:var(--c,var(--accent));border:0;font-size:22px;color:#fff}
+  .big:hover{filter:brightness(1.1);background:var(--c,var(--accent))}
+  .dots{display:flex;gap:6px;color:var(--dim);font-size:13px;align-items:center}
+  .dots i{width:9px;height:9px;border-radius:50%;background:#34353a;display:inline-block}
+  .dots i.done{background:var(--accent)}
+  #task{width:min(80vw,320px);text-align:center;background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px;outline:none;color:var(--ink)}
+  #task::placeholder{color:#5c5d63}
+  dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px;width:280px}
+  dialog::backdrop{background:rgba(0,0,0,.5)}
+  dialog h3{margin:0 0 12px}
+  dialog label{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+  dialog input[type=number]{width:70px;background:#26272b;border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+  dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+  dialog button{background:#2b2c31;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+  dialog .ok{background:var(--accent);border-color:var(--accent);color:#fff}
+  /* floating window (Document Picture-in-Picture, Chrome/Edge on computers) */
+  #app{display:contents}
+  #float{display:none}
+  .can-float #float{display:inline-block}
+  body.pipmode{gap:10px;padding:10px}
+  body.pipmode .ring{width:min(46vw,150px)}
+  body.pipmode #time{font-size:34px}
+  body.pipmode #label{font-size:12px}
+  body.pipmode .modes button{padding:4px 9px;font-size:12px}
+  body.pipmode .round{width:36px;height:36px;font-size:15px}
+  body.pipmode .big{width:46px;height:46px;font-size:18px}
+  body.pipmode #task{font-size:13px;padding:3px}
+  body.pipmode .dots{font-size:11.5px}
+  #floatNote{display:none;color:var(--dim);text-align:center;max-width:320px}
+  body.floating #floatNote{display:block}
+</style>
+</head>
+<body>
+  <p id="floatNote">⧉ The timer is in the small floating window, on top of your other apps.<br>Close it to bring the timer back here.</p>
+  <div id="app">
+  <div class="modes">
+    <button data-m="focus" class="on">Focus</button>
+    <button data-m="short">Short break</button>
+    <button data-m="long">Long break</button>
+  </div>
+  <div class="ring">
+    <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44"/><circle class="bar" id="bar" cx="50" cy="50" r="44"/></svg>
+    <div class="center"><div id="time">25:00</div><div id="label">Focus</div></div>
+  </div>
+  <input id="task" placeholder="What are you working on?" maxlength="80">
+  <div class="ctrl">
+    <button class="round" id="reset" title="Reset (R)">↺</button>
+    <button class="round big" id="go" title="Start / pause (Space)">▶</button>
+    <button class="round" id="skip" title="Skip to next (S)">⏭</button>
+    <button class="round" id="gear" title="Settings">⚙</button>
+    <button class="round" id="float" title="Float on top of other apps (small window)">⧉</button>
+  </div>
+  <div class="dots" id="dots"></div>
+
+  <dialog id="dlg">
+    <h3>Settings</h3>
+    <label>Focus (min) <input type="number" id="sFocus" min="1" max="180"></label>
+    <label>Short break (min) <input type="number" id="sShort" min="1" max="60"></label>
+    <label>Long break (min) <input type="number" id="sLong" min="1" max="90"></label>
+    <label>Long break every <input type="number" id="sEvery" min="2" max="10"></label>
+    <label>Auto-start next <input type="checkbox" id="sAuto"></label>
+    <label>Sound <input type="checkbox" id="sSound"></label>
+    <div class="row"><button id="cancel">Cancel</button><button class="ok" id="save">Save</button></div>
+  </dialog>
+  </div>
+
+<script>
+let pip=null; // the floating window, when open
+const $=id=>document.getElementById(id)||(pip&&pip.document.getElementById(id));
+const ui=()=>pip?pip.document.body:document.body;
+const load=(k,d)=>{try{const v=localStorage.getItem('ft-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const keep=(k,v)=>{try{localStorage.setItem('ft-'+k,JSON.stringify(v))}catch(e){}};
+let cfg=load('cfg',{focus:25,short:5,long:15,every:4,auto:false,sound:true});
+const NAMES={focus:'Focus',short:'Short break',long:'Long break'};
+const COLORS={focus:'var(--accent)',short:'var(--green)',long:'var(--blue)'};
+let mode='focus',total,left,running=false,endAt=0,timer;
+let today=new Date().toDateString(),stats=load('stats',{day:today,done:0});
+if(stats.day!==today)stats={day:today,done:0};
+$('task').value=load('task','');$('task').oninput=e=>keep('task',e.target.value);
+const C=2*Math.PI*44;$('bar').style.strokeDasharray=C;
+
+function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function draw(){
+  $('time').textContent=fmt(left);$('label').textContent=NAMES[mode]+(running?'':' · paused');
+  $('bar').style.strokeDashoffset=C*(1-left/total);
+  ui().style.setProperty('--c',COLORS[mode]);
+  $('go').textContent=running?'❚❚':'▶';
+  document.title=(running?fmt(left)+' · ':'')+'Focus Timer';
+  const n=cfg.every,cur=stats.done%n;
+  $('dots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<cur?'done':''}"></i>`).join('')+` <span>&nbsp;${stats.done} focus session${stats.done==1?'':'s'} today</span>`;
+  $('app').querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+}
+function setMode(m){pause();mode=m;total=left=cfg[m]*60;draw()}
+function start(){if(running)return;running=true;endAt=Date.now()+left*1000;timer=setInterval(tick,250);draw();if(window.Notification&&Notification.permission==='default')Notification.requestPermission().catch(()=>{})}
+function pause(){running=false;clearInterval(timer);draw()}
+function tick(){left=(endAt-Date.now())/1000;if(left<=0){left=0;finish()}else draw()}
+function finish(skipped){
+  pause();
+  const was=mode;
+  if(was==='focus'&&!skipped){stats.done++;keep('stats',stats)}
+  if(!skipped)chime();
+  const next=was==='focus'?(!skipped&&stats.done%cfg.every===0?'long':'short'):'focus';
+  if(!skipped)notify(was==='focus'?'Focus session done — take a break!':'Break over — back to focus.');
+  setMode(next);
+  if(cfg.auto)start();
+}
+function notify(msg){try{if(window.Notification&&Notification.permission==='granted')new Notification('Focus Timer',{body:msg})}catch(e){}
+  $('label').textContent=msg}
+function chime(){if(!cfg.sound)return;try{const a=new AudioContext();[0,.25,.5].forEach((t,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=[660,880,990][i];
+  o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.0001,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,a.currentTime+t+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t+.6);o.start(a.currentTime+t);o.stop(a.currentTime+t+.7)})}catch(e){}}
+
+$('go').onclick=()=>running?pause():start();
+$('reset').onclick=()=>setMode(mode);
+$('skip').onclick=()=>finish(true);
+document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+$('gear').onclick=()=>{$('sFocus').value=cfg.focus;$('sShort').value=cfg.short;$('sLong').value=cfg.long;$('sEvery').value=cfg.every;$('sAuto').checked=cfg.auto;$('sSound').checked=cfg.sound;$('dlg').showModal()};
+$('cancel').onclick=()=>$('dlg').close();
+$('save').onclick=()=>{const n=(id,d)=>Math.max(1,parseInt($(id).value)||d);
+  cfg={focus:n('sFocus',25),short:n('sShort',5),long:n('sLong',15),every:Math.max(2,n('sEvery',4)),auto:$('sAuto').checked,sound:$('sSound').checked};
+  keep('cfg',cfg);$('dlg').close();setMode(mode)};
+function onKey(e){if(e.target.tagName==='INPUT'||$('dlg').open)return;
+  if(e.key===' '){e.preventDefault();$('go').onclick()}else if(e.key.toLowerCase()==='r')$('reset').onclick();else if(e.key.toLowerCase()==='s')$('skip').onclick()}
+document.addEventListener('keydown',onKey);
+
+// Floating window: moves the timer into a small always-on-top window.
+async function toggleFloat(){
+  if(pip){pip.close();return}
+  if(!window.documentPictureInPicture)return;
+  let w;
+  try{w=await documentPictureInPicture.requestWindow({width:300,height:360})}catch(e){return}
+  [...document.styleSheets].forEach(ss=>{try{const st=w.document.createElement('style');st.textContent=[...ss.cssRules].map(r=>r.cssText).join('\n');w.document.head.append(st)}catch(e){}});
+  w.document.title='Focus Timer';
+  const app=$('app');
+  w.document.body.classList.add('pipmode');
+  w.document.body.append(app);
+  pip=w;
+  document.body.classList.add('floating');
+  w.document.addEventListener('keydown',onKey);
+  w.addEventListener('pagehide',()=>{pip=null;document.body.insertBefore(app,$('floatNote').nextSibling);document.body.classList.remove('floating');draw()});
+  draw();
+}
+if(window.documentPictureInPicture)document.documentElement.classList.add('can-float');
+$('float').onclick=toggleFloat;
+setMode('focus');
+</script>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

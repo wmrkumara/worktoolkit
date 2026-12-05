@@ -1,0 +1,29 @@
+{
+  "id": "/calculators/",
+  "name": "Calculators · Work Toolkit",
+  "short_name": "Calculators",
+  "description": "Free everyday calculators — money, working abroad, health, school.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6f1",
+  "theme_color": "#faf6f1",
+  "icons": [
+    {
+      "src": "../icons/calculators-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/calculators-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/calculators-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

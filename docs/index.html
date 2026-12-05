@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Docs</title>
+<meta name="description" content="Free quotation, proforma invoice and invoice maker for Sri Lankan businesses. Send on WhatsApp, track who owes you. Works offline, nothing uploaded.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="icon" type="image/png" href="../icons/docs-192.png">
+<link rel="apple-touch-icon" href="../icons/docs-192.png">
+<style>
+  :root{--bg:#f4f6fb;--card:#fff;--line:#dfe3ec;--ink:#1b2333;--dim:#667085;--blue:#1e3a8a;--blue2:#2c4fb8;--green:#16a34a;--red:#dc2626;--amber:#b45309}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,"Nirmala UI",sans-serif}
+  button,input,select,textarea{font:inherit;color:inherit}
+  header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .star{font-size:12px;font-weight:700;color:#3b2a00;background:#ffe08a;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  nav.tabs{display:flex;gap:6px;padding:10px 14px 0;max-width:960px;margin:0 auto;overflow-x:auto}
+  nav.tabs a{flex:1;text-align:center;white-space:nowrap;text-decoration:none;color:var(--dim);font-weight:700;padding:10px 12px;border-radius:12px 12px 0 0;border:1px solid transparent;border-bottom:0;min-height:44px}
+  nav.tabs a.on{background:#fff;color:var(--blue);border-color:var(--line)}
+  main{max-width:960px;margin:0 auto;padding:0 14px 30px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:0 0 16px 16px;padding:16px;min-height:300px}
+  h2{margin:0 0 6px;font-size:19px}
+  .dim{color:var(--dim)} .small{font-size:13px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+  .btn:hover{border-color:#b8c2d8}
+  .pri{background:var(--blue);border-color:var(--blue);color:#fff}
+  .pri:hover{background:var(--blue2)}
+  .ok{background:var(--green);border-color:var(--green);color:#fff}
+  .wa{background:#25d366;border-color:#25d366;color:#fff}
+  .wa svg{width:18px;height:18px;fill:#fff}
+  .danger{color:var(--red)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+  .chips button{min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:13.5px}
+  .chips button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  input[type=search],.f input,.f select,.f textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
+  .f textarea{min-height:90px;resize:vertical}
+  .f label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#475467}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .wide{grid-column:1/-1}
+  .hint{font-size:12.5px;color:var(--dim);font-weight:400}
+  .list{display:flex;flex-direction:column;gap:8px}
+  .item{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;text-decoration:none;color:inherit}
+  .item:hover{border-color:#b8c2d8;box-shadow:0 4px 14px rgba(20,30,60,.06)}
+  .item .ic{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+  .item .mid{flex:1;min-width:0}
+  .item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .amt{text-align:right;font-weight:700;white-space:nowrap}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:4px}
+  .t-QT{background:#e0e7ff;color:#3730a3} .t-PF{background:#fef3c7;color:#92400e} .t-INV{background:#dcfce7;color:#166534}
+  .s-paid{background:#dcfce7;color:#166534} .s-due{background:#fee2e2;color:#991b1b} .s-part{background:#fef3c7;color:#92400e} .s-plain{background:#eef1f6;color:#475467}
+  .empty{text-align:center;padding:40px 10px;color:var(--dim)}
+  .banner{background:#eef4ff;border:1px solid #c9d8fb;border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px}
+  .banner.warn{background:#fff7e6;border-color:#f6d68f}
+  /* items editor */
+  .items{width:100%;border-collapse:collapse;margin:6px 0}
+  .items th{font-size:12.5px;color:#475467;text-align:left;padding:4px}
+  .items td{padding:4px;vertical-align:top}
+  .items input{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;min-height:42px}
+  .items .n{width:90px} .items .p{width:130px} .items .a{width:120px;text-align:right;padding-top:12px;font-weight:600;white-space:nowrap}
+  .items .x{width:40px} .items .x button{min-height:42px;width:40px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;color:var(--red)}
+  .tot{margin-left:auto;max-width:340px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:15px}
+  .tot .big{font-size:18px;font-weight:800}
+  .bar{position:sticky;bottom:0;background:rgba(244,246,251,.96);padding:10px 0;margin-top:14px;border-top:1px solid var(--line)}
+  /* the document (paper) */
+  .paperwrap{overflow-x:auto;padding:6px 0}
+  .paper{width:760px;max-width:none;margin:0 auto;background:#fff;color:#111827;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 30px rgba(20,30,60,.08);padding:40px 44px;font:14px/1.45 "Segoe UI","Nirmala UI","Iskoola Pota",Arial,sans-serif}
+  @media (max-width:640px){nav.tabs{padding:8px 8px 0;gap:3px}nav.tabs a{padding:10px 4px;font-size:13.5px}main{padding:0 8px 30px}.panel{padding:12px}.acts{display:grid;grid-template-columns:1fr 1fr}.acts .btn,.acts select{width:100%;padding:8px 6px}.items thead{display:none}.items tr{display:grid;grid-template-columns:1fr 80px 110px 40px;gap:6px;padding:8px 0;border-bottom:1px dashed var(--line)}.items td{padding:0}.items .d{grid-column:1/-1}.items .a{display:none}.items .n,.items .p{width:auto}header h1{font-size:16px}.star{display:none}.paper{transform-origin:top left}}
+  @media print{body{background:#fff}header,nav.tabs,.bar,.noprint,.kit-help,.kit-float,.kit-btn,.kit-home{display:none!important}main{padding:0;max-width:none}.panel{border:0;padding:0}.paperwrap{overflow:visible;padding:0}.paper{border:0;box-shadow:none;width:auto;padding:0}@page{margin:14mm}}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>📄 Business Docs</h1>
+  <span class="star">⭐ Free during launch</span>
+  <span id="kit-slot"></span>
+</header>
+<nav class="tabs">
+  <a href="#list" data-t="list">📄 Documents</a>
+  <a href="#owes" data-t="owes">👥 Who owes me</a>
+  <a href="#biz" data-t="biz">🏪 My business</a>
+</nav>
+<main><div class="panel" id="app"></div></main>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden>
+
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="../kit/qr.js"></script>
+<script>
+/* ============ data ============ */
+const KEY = 'business-docs-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const today = () => new Date().toISOString().slice(0, 10);
+const addDays = (d, n) => { const x = new Date(d + 'T00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+const fmtD = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) : '';
+const num = v => { const n = parseFloat(String(v).replace(/,/g, '')); return isFinite(n) ? n : 0; };
+const money = (n, cur) => (cur ?? db.biz.cur ?? 'Rs') + ' ' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const daysTo = d => Math.round((new Date(d + 'T00:00') - new Date(today() + 'T00:00')) / 864e5);
+function waNum(p) { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.length === 10 && d[0] === '0') d = '94' + d.slice(1); else if (d.length === 9 && d[0] === '7') d = '94' + d; return d; }
+
+const EMPTY = {v: 1, biz: {name: '', addr: '', phone: '', email: '', vatNo: '', bank: '', terms: '50% advance to confirm the order. Balance on delivery.', vat: 18, cur: 'Rs', lang: 'en'}, docs: [], debts: [], n: {QT: 0, PF: 0, INV: 0}};
+let db;
+try { db = Object.assign(structuredClone(EMPTY), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); db.biz = Object.assign(structuredClone(EMPTY.biz), db.biz); }
+catch (e) { db = structuredClone(EMPTY); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { alert('Could not save — your browser storage may be full. Download a backup.'); } };
+
+const TYPES = {QT: {name: 'Quotation', ic: '📝', meaning: 'Price offer for a customer'}, PF: {name: 'Proforma invoice', ic: '📋', meaning: 'Price estimate before the sale'}, INV: {name: 'Invoice', ic: '🧾', meaning: 'Request for payment'}};
+
+/* labels printed on the document, in the customer's language */
+const L = {
+  en: {QT: 'QUOTATION', PF: 'PROFORMA INVOICE', INV: 'INVOICE', no: 'No.', date: 'Date', valid: 'Valid until', due: 'Due date', to: 'To', item: 'Description', qty: 'Qty', price: 'Unit price', amt: 'Amount', sub: 'Subtotal', disc: 'Discount', vat: 'VAT', total: 'Total', paid: 'Paid', bal: 'Balance due', notes: 'Notes & terms', pay: 'Payment details', ref: 'Ref', thanks: 'Thank you for your business!', vatNo: 'VAT / TIN'},
+  si: {QT: 'මිල ගණන් පත්‍රය', PF: 'ප්‍රෝෆෝමා ඉන්වොයිසිය', INV: 'ඉන්වොයිසිය', no: 'අංකය', date: 'දිනය', valid: 'වලංගු දිනය', due: 'ගෙවිය යුතු දිනය', to: 'පාරිභෝගිකයා', item: 'විස්තරය', qty: 'ප්‍රමාණය', price: 'ඒකක මිල', amt: 'මුදල', sub: 'එකතුව', disc: 'වට්ටම', vat: 'VAT', total: 'මුළු මුදල', paid: 'ගෙවූ මුදල', bal: 'ගෙවිය යුතු ශේෂය', notes: 'සටහන් සහ කොන්දේසි', pay: 'ගෙවීම් විස්තර', ref: 'යොමුව', thanks: 'ඔබේ ව්‍යාපාරයට ස්තූතියි!', vatNo: 'VAT / TIN'},
+  ta: {QT: 'விலைப்புள்ளி', PF: 'முன் விலைப்பட்டியல்', INV: 'விலைப்பட்டியல்', no: 'எண்', date: 'தேதி', valid: 'செல்லுபடி தேதி', due: 'செலுத்த வேண்டிய தேதி', to: 'வாடிக்கையாளர்', item: 'விவரம்', qty: 'அளவு', price: 'அலகு விலை', amt: 'தொகை', sub: 'உப மொத்தம்', disc: 'தள்ளுபடி', vat: 'VAT', total: 'மொத்தம்', paid: 'செலுத்தியது', bal: 'நிலுவைத் தொகை', notes: 'குறிப்புகள் & நிபந்தனைகள்', pay: 'கட்டண விவரங்கள்', ref: 'குறிப்பு', thanks: 'உங்கள் வணிகத்திற்கு நன்றி!', vatNo: 'VAT / TIN'},
+};
+
+function totals(d) {
+  const sub = d.items.reduce((t, i) => t + num(i.q) * num(i.p), 0);
+  const disc = Math.min(sub, d.discMode === '%' ? sub * num(d.disc) / 100 : num(d.disc));
+  const base = sub - disc, vat = d.vatOn ? base * num(d.vat) / 100 : 0, total = base + vat;
+  const paid = (d.pays || []).reduce((t, p) => t + num(p.amt), 0);
+  return {sub, disc, vat, total, paid, bal: Math.max(0, total - paid)};
+}
+function invStatus(d) {
+  if (d.cancelled) return ['Cancelled', 's-plain'];
+  const t = totals(d);
+  if (d.type !== 'INV') return [d.status || 'Draft', d.status === 'Accepted' ? 's-paid' : d.status === 'Declined' ? 's-due' : 's-plain'];
+  if (t.total > 0 && t.bal <= 0.005) return ['Paid', 's-paid'];
+  if (d.until && daysTo(d.until) < 0) return ['Overdue', 's-due'];
+  return [t.paid > 0 ? 'Part paid' : 'Unpaid', t.paid > 0 ? 's-part' : 's-due'];
+}
+function nextNo(type) { db.n[type] = (db.n[type] || 0) + 1; return type + '-' + String(db.n[type]).padStart(4, '0'); }
+function newDoc(type, from) {
+  const d = {id: uid(), type, no: nextNo(type), date: today(), until: addDays(today(), type === 'INV' ? 14 : 30), cust: {name: '', phone: '', addr: ''},
+    items: [{d: '', q: 1, p: ''}], discMode: '%', disc: 0, vatOn: false, vat: db.biz.vat, notes: db.biz.terms || '', lang: db.biz.lang || 'en', pays: [], status: 'Draft', ref: ''};
+  if (from) Object.assign(d, {cust: {...from.cust}, items: from.items.map(i => ({...i})), discMode: from.discMode, disc: from.disc, vatOn: from.vatOn, vat: from.vat, notes: from.notes, lang: from.lang, ref: from.no});
+  return d;
+}
+
+/* ============ router ============ */
+addEventListener('hashchange', render);
+function go(h) { if (location.hash === h) render(); else location.hash = h; }
+function render() {
+  const [view, id] = (location.hash.slice(1) || 'list').split('/');
+  document.querySelectorAll('nav.tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === (['edit', 'view'].includes(view) ? 'list' : view)));
+  const app = $('#app'); scrollTo(0, 0);
+  if (view === 'owes') return viewOwes(app);
+  if (view === 'biz') return viewBiz(app);
+  if (view === 'new') { const from = db.docs.find(x => x.id === id?.split(':')[1]); const d = newDoc(id?.split(':')[0] || 'QT', from); draft = d; return viewEdit(app, d, true); }
+  if (view === 'edit') { const d = db.docs.find(x => x.id === id); if (d) { draft = structuredClone(d); return viewEdit(app, draft, false); } }
+  if (view === 'view') { const d = db.docs.find(x => x.id === id); if (d) return viewDoc(app, d); }
+  viewList(app);
+}
+
+/* ============ documents list ============ */
+let filter = 'all', q = '';
+function viewList(app) {
+  const setup = !db.biz.name ? `<div class="banner warn">👋 First, add your business name and WhatsApp number in <a href="#biz"><b>🏪 My business</b></a> — they print on every document.</div>` : '';
+  const docs = db.docs.filter(d => (filter === 'all' || d.type === filter || (filter === 'unpaid' && d.type === 'INV' && !d.cancelled && totals(d).bal > 0.005))
+    && (!q || (d.no + ' ' + d.cust.name + ' ' + d.cust.phone + ' ' + d.items.map(i => i.d).join(' ')).toLowerCase().includes(q))).sort((a, b) => (b.date + b.no).localeCompare(a.date + a.no));
+  app.innerHTML = `${setup}
+    <h2>Make a document</h2>
+    <p class="dim small" style="margin:0 0 10px">Start with a quotation. When the customer agrees, turn it into a proforma or an invoice with one tap — nothing typed twice.</p>
+    <div class="row">${Object.entries(TYPES).map(([k, t]) => `<a class="btn ${k === 'QT' ? 'pri' : ''}" href="#new/${k}">${t.ic} New ${t.name.toLowerCase()}</a>`).join('')}</div>
+    <div class="chips" id="chips">${[['all', 'All'], ['QT', 'Quotations'], ['PF', 'Proforma'], ['INV', 'Invoices'], ['unpaid', 'Unpaid']].map(([k, n]) => `<button data-f="${k}" class="${filter === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <input type="search" id="q" placeholder="Search customer, number or item…" value="${esc(q)}">
+    <div class="list" style="margin-top:10px">${docs.length ? docs.map(d => { const t = totals(d), [st, cls] = invStatus(d);
+      return `<a class="item" href="#view/${d.id}"><span class="ic t-${d.type}">${TYPES[d.type].ic}</span><span class="mid"><b>${esc(d.cust.name || 'No customer name')}</b><span class="small dim">${esc(d.no)} · ${fmtD(d.date)}</span><span class="tag ${cls}">${st}</span></span><span class="amt">${money(t.total)}${d.type === 'INV' && t.bal > 0.005 && !d.cancelled ? `<br><span class="small" style="color:var(--red)">due ${money(t.bal)}</span>` : ''}</span></a>`; }).join('')
+      : `<div class="empty">${db.docs.length ? 'Nothing matches.' : '📄 No documents yet.<br>Tap <b>New quotation</b> to make your first one.'}</div>`}</div>
+    <div class="row noprint" style="margin-top:18px"><button class="btn" id="bk">💾 Backup</button><button class="btn" id="rs">📂 Restore</button><span class="hint">Your documents are saved only on this device. Download a backup now and then.</span></div>`;
+  $('#chips').onclick = e => { const b = e.target.closest('button'); if (b) { filter = b.dataset.f; render(); } };
+  $('#q').oninput = e => { q = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const i = $('#q'); i.focus(); i.setSelectionRange(pos, pos); };
+  $('#bk').onclick = backup; $('#rs').onclick = () => $('#restoreFile').click();
+}
+
+/* ============ editor ============ */
+let draft = null;
+function viewEdit(app, d, isNew) {
+  const L0 = L.en, untilLbl = d.type === 'INV' ? L0.due : L0.valid;
+  app.innerHTML = `<div class="row" style="justify-content:space-between"><h2>${TYPES[d.type].ic} ${isNew ? 'New' : 'Edit'} ${TYPES[d.type].name.toLowerCase()}</h2><span class="tag t-${d.type}">${TYPES[d.type].meaning}</span></div>
+    ${d.ref ? `<p class="small dim">Made from ${esc(d.ref)}</p>` : ''}
+    <div class="f grid" style="margin-top:10px">
+      <label>Number<input id="e_no" value="${esc(d.no)}"></label>
+      <label>Date<input type="date" id="e_date" value="${esc(d.date)}"></label>
+      <label>${untilLbl}<input type="date" id="e_until" value="${esc(d.until)}"></label>
+      <label>Language on the document<select id="e_lang"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select></label>
+      <label>Customer name<input id="e_cn" value="${esc(d.cust.name)}" placeholder="e.g. Nimal Perera" list="custList"></label>
+      <label>Customer WhatsApp / phone<input id="e_cp" value="${esc(d.cust.phone)}" inputmode="tel" placeholder="07X XXX XXXX"></label>
+      <label class="wide">Customer address (optional)<input id="e_ca" value="${esc(d.cust.addr)}"></label>
+    </div>
+    <datalist id="custList">${[...new Map(db.docs.map(x => [x.cust.name, x.cust])).values()].filter(c => c.name).map(c => `<option value="${esc(c.name)}">`).join('')}</datalist>
+    <h3 style="margin:18px 0 4px;font-size:16px">Items</h3>
+    <table class="items"><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th style="text-align:right">Amount</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <button class="btn" id="addRow">+ Add item</button>
+    <div class="f grid" style="margin-top:14px">
+      <label>Discount<span class="row" style="flex-wrap:nowrap"><select id="e_dm" style="width:90px"><option value="%">%</option><option value="amt">${esc(db.biz.cur)}</option></select><input id="e_disc" inputmode="decimal" value="${esc(d.disc)}"></span></label>
+      <label>VAT<span class="row" style="flex-wrap:nowrap"><select id="e_vo" style="width:110px"><option value="0">No VAT</option><option value="1">Add VAT</option></select><input id="e_vat" inputmode="decimal" value="${esc(d.vat)}" style="width:90px"><b>%</b></span><span class="hint">Only add VAT if your business is VAT-registered (18% in Sri Lanka).</span></label>
+      <label class="wide">Notes &amp; terms<textarea id="e_notes">${esc(d.notes)}</textarea><span class="hint">e.g. delivery date, warranty, advance payment, bank details are added from My business.</span></label>
+    </div>
+    <div class="tot" id="tot"></div>
+    <div class="bar row"><button class="btn pri" id="saveDoc">✓ Save &amp; preview</button><a class="btn" href="${isNew ? '#list' : '#view/' + d.id}">Cancel</a></div>`;
+  $('#e_lang').value = d.lang; $('#e_dm').value = d.discMode; $('#e_vo').value = d.vatOn ? '1' : '0';
+  const rows = $('#rows');
+  const drawRows = () => {
+    rows.innerHTML = d.items.map((it, i) => `<tr data-i="${i}"><td class="d"><input data-k="d" value="${esc(it.d)}" placeholder="Item or service"></td><td class="n"><input data-k="q" inputmode="decimal" value="${esc(it.q)}" placeholder="Qty"></td><td class="p"><input data-k="p" inputmode="decimal" value="${esc(it.p)}" placeholder="Price"></td><td class="a">${money(num(it.q) * num(it.p))}</td><td class="x"><button title="Remove item" aria-label="Remove item">✕</button></td></tr>`).join('');
+  };
+  const read = () => {
+    Object.assign(d, {no: $('#e_no').value.trim() || d.no, date: $('#e_date').value || today(), until: $('#e_until').value, lang: $('#e_lang').value,
+      cust: {name: $('#e_cn').value.trim(), phone: $('#e_cp').value.trim(), addr: $('#e_ca').value.trim()},
+      discMode: $('#e_dm').value, disc: num($('#e_disc').value), vatOn: $('#e_vo').value === '1', vat: num($('#e_vat').value), notes: $('#e_notes').value});
+  };
+  const drawTot = () => { read(); const t = totals(d);
+    $('#tot').innerHTML = `<span>Subtotal</span><span>${money(t.sub)}</span>${t.disc ? `<span>Discount</span><span>− ${money(t.disc)}</span>` : ''}${d.vatOn ? `<span>VAT ${d.vat}%</span><span>${money(t.vat)}</span>` : ''}<span class="big">Total</span><span class="big">${money(t.total)}</span>`;
+    rows.querySelectorAll('tr').forEach(tr => { const it = d.items[tr.dataset.i]; tr.querySelector('.a').textContent = money(num(it.q) * num(it.p)); }); };
+  drawRows(); drawTot();
+  rows.oninput = e => { const tr = e.target.closest('tr'); if (!tr) return; d.items[tr.dataset.i][e.target.dataset.k] = e.target.value; drawTot(); };
+  rows.onclick = e => { if (!e.target.closest('.x button')) return; const i = +e.target.closest('tr').dataset.i; d.items.splice(i, 1); if (!d.items.length) d.items.push({d: '', q: 1, p: ''}); drawRows(); drawTot(); };
+  $('#addRow').onclick = () => { d.items.push({d: '', q: 1, p: ''}); drawRows(); drawTot(); rows.querySelector('tr:last-child input').focus(); };
+  app.querySelectorAll('.f input, .f select, .f textarea').forEach(el => el.addEventListener('input', drawTot));
+  $('#e_cn').addEventListener('change', () => { const c = db.docs.find(x => x.cust.name === $('#e_cn').value.trim()); if (c && !$('#e_cp').value) { $('#e_cp').value = c.cust.phone; $('#e_ca').value = c.cust.addr; } });
+  $('#saveDoc').onclick = () => {
+    read(); d.items = d.items.filter(i => i.d.trim() || num(i.p));
+    if (!d.items.length) { alert('Add at least one item with a description or price.'); d.items.push({d: '', q: 1, p: ''}); drawRows(); return; }
+    if (db.docs.some(x => x.no === d.no && x.id !== d.id) && !confirm(`Another document already uses number ${d.no}. Save anyway?`)) return;
+    const i = db.docs.findIndex(x => x.id === d.id); if (i >= 0) db.docs[i] = d; else db.docs.push(d);
+    save(); go('#view/' + d.id);
+  };
+}
+
+/* ============ the printed document ============ */
+function paperHTML(d) {
+  const b = db.biz, l = L[d.lang] || L.en, t = totals(d), cur = b.cur || 'Rs';
+  const accent = {QT: '#3730a3', PF: '#92400e', INV: '#166534'}[d.type];
+  const cell = 'padding:8px 6px;border-bottom:1px solid #e5e7eb';
+  return `<div style="display:flex;justify-content:space-between;gap:20px;align-items:flex-start">
+      <div><div style="font-size:22px;font-weight:800;color:#111827">${esc(b.name || 'Your business name')}</div>
+        <div style="color:#4b5563;white-space:pre-line;font-size:13px">${esc(b.addr)}</div>
+        <div style="color:#4b5563;font-size:13px">${[b.phone && '📞 ' + esc(b.phone), b.email && '✉ ' + esc(b.email)].filter(Boolean).join(' &nbsp; ')}</div>
+        ${b.vatNo ? `<div style="color:#4b5563;font-size:13px">${l.vatNo}: ${esc(b.vatNo)}</div>` : ''}</div>
+      <div style="text-align:right"><div style="font-size:24px;font-weight:800;color:${accent};letter-spacing:.5px">${l[d.type]}</div>
+        <div style="font-size:13px;margin-top:4px">${l.no}: <b>${esc(d.no)}</b><br>${l.date}: ${fmtD(d.date)}${d.until ? `<br>${d.type === 'INV' ? l.due : l.valid}: ${fmtD(d.until)}` : ''}${d.ref ? `<br>${l.ref}: ${esc(d.ref)}` : ''}</div></div>
+    </div>
+    <div style="margin:22px 0 14px;padding:10px 14px;background:#f9fafb;border-radius:8px;font-size:13.5px"><span style="color:#6b7280">${l.to}:</span> <b>${esc(d.cust.name || '—')}</b>${d.cust.phone ? ' · ' + esc(d.cust.phone) : ''}${d.cust.addr ? '<br>' + esc(d.cust.addr) : ''}</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+      <tr style="background:${accent};color:#fff"><th style="padding:8px 6px;text-align:left">${l.item}</th><th style="padding:8px 6px;text-align:right;width:60px">${l.qty}</th><th style="padding:8px 6px;text-align:right;width:120px">${l.price}</th><th style="padding:8px 6px;text-align:right;width:130px">${l.amt}</th></tr>
+      ${d.items.map(i => `<tr><td style="${cell}">${esc(i.d)}</td><td style="${cell};text-align:right">${esc(num(i.q))}</td><td style="${cell};text-align:right">${money(num(i.p), cur)}</td><td style="${cell};text-align:right">${money(num(i.q) * num(i.p), cur)}</td></tr>`).join('')}
+    </table>
+    <table style="margin:12px 0 0 auto;font-size:14px;border-collapse:collapse;min-width:280px">
+      <tr><td style="padding:3px 10px;color:#4b5563">${l.sub}</td><td style="padding:3px 0;text-align:right">${money(t.sub, cur)}</td></tr>
+      ${t.disc ? `<tr><td style="padding:3px 10px;color:#4b5563">${l.disc}${d.discMode === '%' ? ' ' + num(d.disc) + '%' : ''}</td><td style="padding:3px 0;text-align:right">− ${money(t.disc, cur)}</td></tr>` : ''}
+      ${d.vatOn ? `<tr><td style="padding:3px 10px;color:#4b5563">${l.vat} ${num(d.vat)}%</td><td style="padding:3px 0;text-align:right">${money(t.vat, cur)}</td></tr>` : ''}
+      <tr><td style="padding:8px 10px;font-weight:800;font-size:16px;border-top:2px solid ${accent}">${l.total}</td><td style="padding:8px 0;text-align:right;font-weight:800;font-size:16px;border-top:2px solid ${accent}">${money(t.total, cur)}</td></tr>
+      ${d.type === 'INV' && t.paid ? `<tr><td style="padding:3px 10px;color:#4b5563">${l.paid}</td><td style="padding:3px 0;text-align:right">${money(t.paid, cur)}</td></tr><tr><td style="padding:3px 10px;font-weight:700;color:#b91c1c">${l.bal}</td><td style="padding:3px 0;text-align:right;font-weight:700;color:#b91c1c">${money(t.bal, cur)}</td></tr>` : ''}
+    </table>
+    ${d.notes ? `<div style="margin-top:20px;font-size:13px"><b>${l.notes}</b><div style="white-space:pre-line;color:#374151">${esc(d.notes)}</div></div>` : ''}
+    ${b.bank && d.type !== 'QT' ? `<div style="margin-top:12px;font-size:13px"><b>${l.pay}</b><div style="white-space:pre-line;color:#374151">${esc(b.bank)}</div></div>` : ''}
+    <div style="margin-top:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px">
+      <div style="font-size:14px;color:${accent};font-weight:700">${l.thanks}</div>
+      <div id="docQR"></div>
+    </div>
+    <div style="margin-top:18px;padding-top:8px;border-top:1px solid #e5e7eb;text-align:center;font-size:11px;color:#9ca3af">Made with Work Toolkit · free invoice maker · worktoolkit.app</div>`;
+}
+
+function viewDoc(app, d) {
+  const t = totals(d), [st, cls] = invStatus(d), T = TYPES[d.type];
+  const convert = d.type === 'QT' ? `<a class="btn" href="#new/PF:${d.id}">📋 Make proforma</a><a class="btn" href="#new/INV:${d.id}">🧾 Make invoice</a>`
+    : d.type === 'PF' ? `<a class="btn" href="#new/INV:${d.id}">🧾 Make invoice</a>` : '';
+  const statusSel = d.type !== 'INV' ? `<select id="st" class="btn">${['Draft', 'Sent', 'Accepted', 'Declined'].map(s => `<option ${d.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>` : '';
+  app.innerHTML = `<div class="row noprint" style="justify-content:space-between;margin-bottom:8px"><a href="#list" class="btn">← Documents</a><span><span class="tag t-${d.type}">${T.name}</span><span class="tag ${cls}">${st}</span></span></div>
+    ${d.type === 'INV' && !d.cancelled ? `<div class="banner noprint">${t.bal > 0.005 ? `Balance due <b>${money(t.bal)}</b>${d.until ? ` · due ${fmtD(d.until)}` : ''}` : '✅ Fully paid'}${(d.pays || []).length ? `<br><span class="small dim">Payments: ${d.pays.map(p => `${fmtD(p.date)} ${money(num(p.amt))}`).join(' · ')}</span>` : ''}</div>` : ''}
+    <div class="row noprint acts" style="margin-bottom:10px">
+      <button class="btn wa" id="sendWa">${window.KIT_WA_ICON || ''}Send on WhatsApp</button>
+      <button class="btn pri" id="shareImg">📤 Share as image</button>
+      <button class="btn" id="print">🖨 Print / Save PDF</button>
+      ${d.type === 'INV' && !d.cancelled && t.bal > 0.005 ? '<button class="btn ok" id="pay">💵 Record payment</button>' : ''}
+    </div>
+    <div class="row noprint acts" style="margin-bottom:12px">${convert}<a class="btn" href="#edit/${d.id}">✏️ Edit</a><button class="btn" id="dup">⧉ Copy</button>${statusSel}
+      ${d.type === 'INV' ? `<button class="btn" id="cancel">${d.cancelled ? '↺ Restore' : '⊘ Cancel invoice'}</button>` : ''}<button class="btn danger" id="del">🗑 Delete</button></div>
+    <p class="hint noprint" id="imgHint">On a phone, <b>Share as image</b> sends the document picture straight to WhatsApp. <b>Send on WhatsApp</b> sends a short message with the total.</p>
+    <div class="paperwrap"><div class="paper" id="paper">${paperHTML(d)}</div></div>`;
+  drawQR(d);
+  fitPaper();
+  $('#print').onclick = () => { const old = document.title; document.title = d.no + ' ' + (d.cust.name || ''); print(); document.title = old; };
+  $('#sendWa').onclick = () => {
+    const b = db.biz, msg = docMessage(d);
+    const ph = waNum(d.cust.phone); open(`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`, '_blank');
+    if (d.type !== 'INV' && d.status === 'Draft') { d.status = 'Sent'; save(); }
+  };
+  $('#shareImg').onclick = () => shareImage(d);
+  if ($('#pay')) $('#pay').onclick = () => { const a = prompt(`Amount received (balance ${money(t.bal)}):`, (Math.round(t.bal * 100) / 100).toString()); if (a === null) return; const v = num(a); if (v <= 0) return alert('Please type an amount above 0.');
+    (d.pays = d.pays || []).push({date: today(), amt: v}); save(); render(); };
+  $('#dup').onclick = () => { const c = newDoc(d.type, d); c.ref = ''; db.docs.push(c); save(); go('#edit/' + c.id); };
+  if ($('#st')) $('#st').onchange = e => { d.status = e.target.value; save(); render(); };
+  if ($('#cancel')) $('#cancel').onclick = () => { d.cancelled = !d.cancelled; save(); render(); };
+  $('#del').onclick = () => { if (confirm(`Delete ${d.no}? This cannot be undone.`)) { db.docs = db.docs.filter(x => x.id !== d.id); save(); go('#list'); } };
+}
+function docMessage(d) {
+  const b = db.biz, t = totals(d), n = TYPES[d.type].name;
+  const dueLine = d.type === 'INV' ? (t.bal > 0.005 ? `Amount due: ${money(t.bal)}${d.until ? ' by ' + fmtD(d.until) : ''}.` : 'Fully paid — thank you!') : (d.until ? `Valid until ${fmtD(d.until)}.` : '');
+  return `Dear ${d.cust.name || 'customer'},\nHere is your ${n.toLowerCase()} ${d.no} from ${b.name || 'us'}.\n${d.items.slice(0, 6).map(i => `• ${i.d} × ${num(i.q)} = ${money(num(i.q) * num(i.p))}`).join('\n')}${d.items.length > 6 ? '\n• …' : ''}\nTotal: ${money(t.total)}. ${dueLine}${b.bank && d.type !== 'QT' ? '\nPayment: ' + b.bank.replace(/\n/g, ', ') : ''}\nThank you! 🙏${b.phone ? '\n' + b.name + ' · ' + b.phone : ''}`;
+}
+// make the A4 paper fit small screens without sideways scrolling
+function fitPaper() {
+  const p = $('#paper'), w = $('.paperwrap'); if (!p) return; p.style.transform = ''; p.style.marginBottom = ''; p.style.marginRight = '';
+  const k = Math.min(1, (w.clientWidth - 2) / p.offsetWidth);
+  if (k < 1) { p.style.transform = `scale(${k})`; p.style.transformOrigin = 'top left'; p.style.marginBottom = -(p.offsetHeight * (1 - k)) + 'px'; p.style.marginLeft = '0'; p.style.marginRight = -(p.offsetWidth * (1 - k)) + 'px'; }
+}
+addEventListener('resize', fitPaper);
+function drawQR(d) {   // QR on the document → opens the business WhatsApp (added when the QR maker is available)
+  const box = $('#docQR'); if (!box || !window.KitQR || !db.biz.phone) return;
+  const svg = KitQR.svg('https://wa.me/' + waNum(db.biz.phone), {size: 96, margin: 2});
+  if (svg) box.innerHTML = `<div style="text-align:center;font-size:10px;color:#6b7280">${svg}<div>WhatsApp us</div></div>`;
+}
+
+/* document → PNG picture (for WhatsApp on phones) */
+async function docBlob(d) {
+  const W = 800, holder = document.createElement('div');
+  holder.style.cssText = `position:fixed;left:-10000px;top:0;width:${W}px;background:#fff;padding:40px 44px;box-sizing:border-box;font:14px/1.45 "Segoe UI","Nirmala UI","Iskoola Pota",Arial,sans-serif;color:#111827`;
+  holder.innerHTML = paperHTML(d); document.body.append(holder);
+  const qr = holder.querySelector('#docQR'); if (qr && window.KitQR && db.biz.phone) qr.innerHTML = $('#docQR')?.innerHTML || '';
+  const H = Math.ceil(holder.scrollHeight);
+  holder.style.position = 'static'; holder.style.left = '0';   // inside the picture it must sit at the top-left
+  const xhtml = new XMLSerializer().serializeToString(holder); holder.remove();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject width="100%" height="100%">${xhtml}</foreignObject></svg>`;
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await img.decode();
+  const c = document.createElement('canvas'), k = 2; c.width = W * k; c.height = H * k;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.scale(k, k); g.drawImage(img, 0, 0);
+  return await new Promise(r => c.toBlob(r, 'image/png'));
+}
+async function shareImage(d) {
+  try {
+    const blob = await docBlob(d); if (!blob) throw new Error('no image');
+    const file = new File([blob], `${d.no}${d.cust.name ? ' ' + d.cust.name : ''}.png`.replace(/[\\/:*?"<>|]/g, ''), {type: 'image/png'});
+    if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: d.no, text: docMessage(d)}).catch(() => {}); }
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      $('#imgHint').innerHTML = '✅ Picture downloaded. Attach it in WhatsApp (📎 → Gallery / Document), or use <b>Print / Save PDF</b>.'; }
+    if (d.type !== 'INV' && d.status === 'Draft') { d.status = 'Sent'; save(); }
+  } catch (e) { window.kitError ? kitError('img', 'shareImage: ' + (e.message || e)) : alert('Could not make the picture. Use Print / Save PDF instead.'); }
+}
+
+/* ============ who owes me (credit book) ============ */
+const REM = {
+  en: (n, b, a, due, refs) => `Dear ${n}, this is a friendly reminder from ${b}. Your balance of ${a}${refs ? ' (' + refs + ')' : ''}${due ? ' was due on ' + due : ' is pending'}. Please pay when convenient. Thank you! 🙏`,
+  si: (n, b, a, due, refs) => `හිතවත් ${n}, ${b} වෙතින් කාරුණික මතක් කිරීමක්. ඔබ ගෙවිය යුතු ශේෂය ${a}${refs ? ' (' + refs + ')' : ''}${due ? '. ගෙවිය යුතු දිනය ' + due : ''}. පහසු වෙලාවක ගෙවන්න. ස්තූතියි! 🙏`,
+  ta: (n, b, a, due, refs) => `அன்புள்ள ${n}, ${b} இலிருந்து ஒரு அன்பான நினைவூட்டல். உங்கள் நிலுவைத் தொகை ${a}${refs ? ' (' + refs + ')' : ''}${due ? '. செலுத்த வேண்டிய தேதி ' + due : ''}. வசதியான நேரத்தில் செலுத்தவும். நன்றி! 🙏`,
+};
+let remLang = 'en';
+function owed() {
+  const map = new Map();
+  const add = (name, phone, row) => { const k = (name || '?').trim().toLowerCase(); const c = map.get(k) || {name: name || 'No name', phone: '', rows: [], total: 0}; if (phone && !c.phone) c.phone = phone; c.rows.push(row); c.total += row.bal; map.set(k, c); };
+  db.docs.filter(d => d.type === 'INV' && !d.cancelled).forEach(d => { const t = totals(d); if (t.bal > 0.005) add(d.cust.name, d.cust.phone, {kind: 'inv', id: d.id, label: d.no, bal: t.bal, due: d.until}); });
+  db.debts.forEach(x => { const bal = num(x.amt) - (x.pays || []).reduce((t, p) => t + num(p.amt), 0); if (bal > 0.005) add(x.name, x.phone, {kind: 'credit', id: x.id, label: x.note || 'Credit', bal, due: x.due}); });
+  return [...map.values()].sort((a, b) => b.total - a.total);
+}
+function viewOwes(app) {
+  const list = owed(), all = list.reduce((t, c) => t + c.total, 0);
+  app.innerHTML = `<h2>👥 Who owes me <span class="dim" style="font-weight:400;font-size:15px">· ණය පොත</span></h2>
+    <p class="dim small" style="margin:0 0 10px">Unpaid invoices appear here automatically. Add credit (ණය) for customers who buy without an invoice.</p>
+    <div class="banner"><b style="font-size:20px">${money(all)}</b> <span class="dim">owed to you by ${list.length} customer${list.length === 1 ? '' : 's'}</span></div>
+    <div class="row" style="margin-bottom:10px"><button class="btn pri" id="addCredit">+ Add credit (ණය)</button>
+      <label class="small dim row" style="gap:6px">Reminder language <select id="rl" class="btn" style="min-height:40px"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select></label></div>
+    <form id="cf" class="f grid banner" hidden style="background:#fff">
+      <label>Customer name<input name="name" required list="custList2"></label><label>WhatsApp / phone<input name="phone" inputmode="tel"></label>
+      <label>Amount (${esc(db.biz.cur)})<input name="amt" inputmode="decimal" required></label><label>Pay by (optional)<input type="date" name="due"></label>
+      <label class="wide">What for?<input name="note" placeholder="e.g. Rice 5 kg, 2 Dec"></label>
+      <div class="row wide"><button class="btn pri">Save credit</button><button type="button" class="btn" id="cfX">Cancel</button></div></form>
+    <datalist id="custList2">${[...new Set([...db.docs.map(d => d.cust.name), ...db.debts.map(x => x.name)].filter(Boolean))].map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+    <div class="list">${list.length ? list.map((c, ci) => {
+      const oldest = c.rows.map(r => r.due).filter(Boolean).sort()[0], late = oldest && daysTo(oldest) < 0;
+      return `<div class="item" style="cursor:default;flex-wrap:wrap" data-c="${ci}"><span class="ic" style="background:${late ? '#fee2e2' : '#eef1f6'}">${late ? '⏰' : '👤'}</span>
+        <span class="mid"><b>${esc(c.name)}</b><span class="small dim">${esc(c.phone || 'no phone')}${oldest ? ` · ${late ? `<span style="color:var(--red);font-weight:700">${-daysTo(oldest)} days late</span>` : 'due ' + fmtD(oldest)}` : ''}</span></span>
+        <span class="amt">${money(c.total)}</span>
+        <div style="flex-basis:100%;margin-top:8px">${c.rows.map((r, ri) => `<div class="row small" style="justify-content:space-between;border-top:1px dashed var(--line);padding:6px 0"><span>${r.kind === 'inv' ? `<a href="#view/${r.id}">🧾 ${esc(r.label)}</a>` : '📒 ' + esc(r.label)}${r.due ? ' · ' + fmtD(r.due) : ''}</span><span class="row"><b>${money(r.bal)}</b><button class="btn" style="min-height:36px;padding:4px 10px" data-pay="${ci}:${ri}">💵 Paid</button></span></div>`).join('')}
+          <div class="row" style="margin-top:6px"><button class="btn wa" data-rem="${ci}">${window.KIT_WA_ICON || ''}Send polite reminder</button></div></div></div>`; }).join('')
+      : `<div class="empty">🎉 Nobody owes you money right now.</div>`}</div>`;
+  $('#rl').value = remLang; $('#rl').onchange = e => remLang = e.target.value;
+  $('#addCredit').onclick = () => { $('#cf').hidden = false; $('#cf').querySelector('[name=name]').focus(); };
+  $('#cfX').onclick = () => $('#cf').hidden = true;
+  $('#cf').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), amt = num(f.get('amt'));
+    if (amt <= 0) return alert('Please type an amount above 0.');
+    db.debts.push({id: uid(), name: f.get('name').trim(), phone: f.get('phone').trim(), amt, due: f.get('due'), note: f.get('note').trim(), date: today(), pays: []}); save(); render(); };
+  app.querySelectorAll('[data-rem]').forEach(b => b.onclick = () => {
+    const c = list[b.dataset.rem], oldest = c.rows.map(r => r.due).filter(Boolean).sort()[0];
+    const refs = c.rows.filter(r => r.kind === 'inv').map(r => r.label).join(', ');
+    const msg = REM[remLang](c.name, db.biz.name || 'us', money(c.total), oldest ? fmtD(oldest) : '', refs);
+    open(`https://wa.me/${waNum(c.phone)}?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+  app.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => {
+    const [ci, ri] = b.dataset.pay.split(':').map(Number), r = list[ci].rows[ri];
+    const a = prompt(`Amount received for ${r.label} (owed ${money(r.bal)}):`, (Math.round(r.bal * 100) / 100).toString()); if (a === null) return;
+    const v = num(a); if (v <= 0) return alert('Please type an amount above 0.');
+    const target = r.kind === 'inv' ? db.docs.find(d => d.id === r.id) : db.debts.find(x => x.id === r.id);
+    (target.pays = target.pays || []).push({date: today(), amt: Math.min(v, r.bal)}); save(); render();
+  });
+}
+
+/* ============ my business ============ */
+function viewBiz(app) {
+  const b = db.biz;
+  app.innerHTML = `<h2>🏪 My business</h2><p class="dim small" style="margin:0 0 12px">These details print on every quotation and invoice. Saved only on this device.</p>
+    <form class="f grid" id="bf">
+      <label>Business name<input name="name" value="${esc(b.name)}" placeholder="e.g. Sweet Bites Cakes"></label>
+      <label>WhatsApp / phone<input name="phone" value="${esc(b.phone)}" inputmode="tel" placeholder="07X XXX XXXX"></label>
+      <label>Email (optional)<input name="email" value="${esc(b.email)}" type="email"></label>
+      <label>VAT / TIN number (optional)<input name="vatNo" value="${esc(b.vatNo)}"></label>
+      <label class="wide">Address<textarea name="addr" style="min-height:60px">${esc(b.addr)}</textarea></label>
+      <label class="wide">Payment details (bank, account, eZ Cash…)<textarea name="bank" style="min-height:70px" placeholder="Bank: …&#10;Account name: …&#10;Account no: …">${esc(b.bank)}</textarea><span class="hint">Printed on proforma invoices and invoices.</span></label>
+      <label class="wide">Default notes &amp; terms<textarea name="terms">${esc(b.terms)}</textarea></label>
+      <label>Currency sign<input name="cur" value="${esc(b.cur)}" maxlength="5"></label>
+      <label>Default VAT %<input name="vat" value="${esc(b.vat)}" inputmode="decimal"></label>
+      <label>Default document language<select name="lang"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select></label>
+      <div class="wide row"><button class="btn pri">✓ Save</button><span id="saved" class="small" style="color:var(--green)" hidden>Saved ✓</span></div>
+    </form>
+    <h3 style="margin:24px 0 6px;font-size:16px">💾 Backup</h3>
+    <p class="dim small" style="margin:0 0 8px">Your documents live only in this browser. If you clear it or change phone, they are gone — so download a backup now and then, and keep it in Google Drive or email it to yourself.</p>
+    <div class="row"><button class="btn" id="bk2">💾 Download backup</button><button class="btn" id="rs2">📂 Restore from backup</button></div>`;
+  $('#bf').querySelector('[name=lang]').value = b.lang || 'en';
+  $('#bf').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target);
+    for (const k of ['name', 'phone', 'email', 'vatNo', 'addr', 'bank', 'terms', 'cur', 'lang']) b[k] = String(f.get(k) || '').trim();
+    b.cur = b.cur || 'Rs'; b.vat = num(f.get('vat')) || 18; save(); $('#saved').hidden = false; setTimeout(() => { const x = $('#saved'); if (x) x.hidden = true; }, 1800); };
+  $('#bk2').onclick = backup; $('#rs2').onclick = () => $('#restoreFile').click();
+}
+
+function backup() {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 1)], {type: 'application/json'}));
+  a.download = 'business-docs-backup-' + today() + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+$('#restoreFile').onchange = async e => {
+  try { const d = JSON.parse(await e.target.files[0].text()); if (!d || !Array.isArray(d.docs)) throw 0;
+    if (confirm(`Replace everything here with the backup (${d.docs.length} documents, ${(d.debts || []).length} credits)?`)) { db = Object.assign(structuredClone(EMPTY), d); db.biz = Object.assign(structuredClone(EMPTY.biz), d.biz); save(); go('#list'); } }
+  catch (x) { alert('This is not a Business Docs backup file.'); }
+  e.target.value = '';
+};
+
+render();
+</script>
+</body>
+</html>

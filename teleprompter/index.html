@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111214">
+<link rel="icon" type="image/png" href="../icons/teleprompter-192.png">
+<link rel="apple-touch-icon" href="../icons/teleprompter-192.png">
+<style>
+  :root{--bg:#111214;--panel:#1b1c1f;--line:#2c2d31;--ink:#f4f4f5;--dim:#8a8b91;--accent:#f26b1d}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+  button,select{font:inherit;color:var(--ink);background:#26272b;border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+  button:hover{background:#303136}
+  .play{background:var(--accent);border-color:var(--accent);font-weight:600;min-width:84px}
+  .play:hover{background:#ff7a2c}
+  /* editor */
+  #editor{flex:1;display:flex;flex-direction:column;padding:14px;gap:10px;min-height:0}
+  #editor .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #editor h1{font-size:16px;margin:0;flex:1}
+  #script{flex:1;width:100%;resize:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;font:17px/1.6 "Segoe UI",sans-serif;outline:none}
+  #script:focus{border-color:#45464c}
+  .meta{font-size:12px;color:var(--dim)}
+  /* prompter */
+  #prompter{flex:1;display:none;flex-direction:column;min-height:0}
+  #stage{position:relative;flex:1;overflow:hidden}
+  #scroller{position:absolute;inset:0;overflow-y:scroll;scrollbar-width:none}
+  #scroller::-webkit-scrollbar{display:none}
+  #text{padding:45vh 7% 70vh;font-weight:600;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+  #text.mirror{transform:scaleX(-1)}
+  #text p{margin:0 0 .8em}
+  .guide{position:absolute;left:0;right:0;top:40%;height:3.2em;pointer-events:none;border-top:1px solid rgba(242,107,29,.55);border-bottom:1px solid rgba(242,107,29,.25);background:rgba(242,107,29,.06)}
+  .guide::before{content:"▶";position:absolute;left:6px;top:.6em;color:var(--accent);font-size:20px}
+  .fade-t,.fade-b{position:absolute;left:0;right:0;height:22%;pointer-events:none}
+  .fade-t{top:0;background:linear-gradient(var(--bg),transparent)}
+  .fade-b{bottom:0;background:linear-gradient(transparent,var(--bg))}
+  #count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:140px;font-weight:700;color:var(--accent);background:rgba(0,0,0,.55)}
+  .controls{display:flex;gap:6px;align-items:center;justify-content:center;padding:10px;background:var(--panel);border-top:1px solid var(--line);flex-wrap:wrap}
+  .controls .lbl{color:var(--dim);font-size:13px;min-width:70px;text-align:center}
+  .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+  .on{border-color:var(--accent);color:var(--accent)}
+  #progress{height:3px;background:var(--accent);width:0}
+  body.hide-ui .controls{opacity:0;transition:opacity .4s}
+  body.hide-ui .controls:hover{opacity:1}
+  /* floating window (Document Picture-in-Picture, Chrome/Edge on computers) */
+  .float-btn{display:none}
+  .can-float .float-btn{display:inline-block}
+  body.pipmode .controls{gap:4px;padding:6px}
+  body.pipmode .controls button{padding:4px 8px}
+  body.pipmode .controls .lbl{min-width:52px;font-size:12px}
+  body.pipmode .sep,body.pipmode #full,body.pipmode #help2{display:none}
+  body.pipmode #count{font-size:90px}
+  #floatNote{display:none;margin:0;padding:8px 12px;border:1px solid rgba(242,107,29,.4);background:rgba(242,107,29,.08);border-radius:10px;font-size:13.5px}
+  body.floating #floatNote{display:block}
+  /* how-to guide */
+  #guide{background:#1b1c1f;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:0;width:min(94vw,620px);max-height:88vh}
+  #guide::backdrop{background:rgba(0,0,0,.6)}
+  #guide .gh{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#1b1c1f;border-bottom:1px solid var(--line)}
+  #guide .gh b{font-size:17px}
+  #guide .gb{padding:4px 18px 18px;font-size:14.5px;line-height:1.55}
+  #guide h4{margin:18px 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+  #guide ol,#guide ul{margin:0;padding-left:20px}
+  #guide li{margin:4px 0}
+  #guide table{width:100%;border-collapse:collapse;font-size:14px}
+  #guide td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  #guide td:first-child{white-space:nowrap;width:1%}
+  #guide kbd{display:inline-block;min-width:22px;text-align:center;background:#2b2c31;border:1px solid #3a3b40;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:12.5px Consolas,monospace;color:#fff}
+  #guide .eg{background:#121315;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;white-space:pre-wrap;color:#cfd0d4}
+</style>
+</head>
+<body>
+
+<section id="editor">
+  <div class="top">
+    <h1>🎬 Teleprompter</h1>
+    <button id="help" title="How to use (?)">❓ How to use</button>
+    <button id="openFile" title="Load a .txt script">Open .txt</button>
+    <button id="clear">Clear</button>
+    <button class="float-btn" id="float" title="Open in a small window that stays on top of other apps">⧉ Float on top</button>
+    <button class="play" id="start">▶ Start</button>
+  <span id="kit-slot"></span>
+  </div>
+  <p id="floatNote">⧉ Your script is in the small floating window. Drag it under your webcam. Edit here and press ▶ Start to send the new script to it. Close the small window to bring it back.</p>
+  <textarea id="script" placeholder="Paste or type your script here…&#10;&#10;Leave a blank line between paragraphs — the ⏮ ⏭ buttons jump between them."></textarea>
+  <div class="meta" id="stats"></div>
+</section>
+
+<section id="prompter">
+  <div id="progress"></div>
+  <div id="stage">
+    <div id="scroller"><div id="text"></div></div>
+    <div class="fade-t"></div><div class="fade-b"></div>
+    <div class="guide"></div>
+    <div id="count"></div>
+  </div>
+  <div class="controls">
+    <button id="edit" title="Back to editor (Esc)">✎ Edit</button>
+    <span class="sep"></span>
+    <button id="prev" title="Previous paragraph (←)">⏮</button>
+    <button class="play" id="toggle" title="Play / pause (Space)">▶ Play</button>
+    <button id="next" title="Next paragraph (→)">⏭</button>
+    <span class="sep"></span>
+    <button id="slower" title="Slower (↓)">−</button>
+    <span class="lbl" id="speedLbl"></span>
+    <button id="faster" title="Faster (↑)">+</button>
+    <span class="sep"></span>
+    <button id="smaller" title="Smaller text (-)">A−</button>
+    <span class="lbl" id="sizeLbl"></span>
+    <button id="bigger" title="Bigger text (+)">A+</button>
+    <span class="sep"></span>
+    <button id="mirror" title="Mirror for glass rigs (M)">⇋ Mirror</button>
+    <button class="float-btn" id="float2" title="Small window on top of other apps">⧉</button>
+    <button id="full" title="Full screen (F)">⛶</button>
+    <button id="help2" title="How to use (?)">?</button>
+  </div>
+</section>
+<input type="file" id="file" accept=".txt,.md,text/plain" hidden>
+
+<dialog id="guide">
+  <div class="gh"><b>🎬 How to use the Teleprompter</b><button id="guideClose" title="Close (Esc)">✕</button></div>
+  <div class="gb">
+    <h4>1 · Add your script</h4>
+    <ol>
+      <li>Type or paste your script into the big box — or click <b>Open .txt</b> to load a file.</li>
+      <li><b>Leave a blank line between paragraphs.</b> That lets you jump paragraph by paragraph.</li>
+      <li>Below the box you'll see the word count and roughly how long it takes to read. Your script saves automatically.</li>
+    </ol>
+    <div class="eg">Hi everyone. Today I'll show you three quick tips.
+
+First tip: keep your sentences short.
+
+Second tip: …</div>
+
+    <h4>2 · Start reading</h4>
+    <ol>
+      <li>Click <b>▶ Start</b> (or press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>). A 3‑2‑1 countdown gives you time to look at the camera.</li>
+      <li>The text scrolls up by itself. <b>Read the line next to the orange ▶ marker.</b></li>
+      <li>Buttons hide while it plays — move the mouse to bring them back.</li>
+    </ol>
+
+    <h4>3 · Controls while reading</h4>
+    <table>
+      <tr><td><kbd>Space</kbd></td><td>Pause / play — pause at the end of a paragraph to breathe</td></tr>
+      <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Faster / slower (speed 1–15; most people talk at 3–5)</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Back to previous paragraph / skip to next</td></tr>
+      <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Bigger / smaller text</td></tr>
+      <tr><td><kbd>F</kbd></td><td>Full screen</td></tr>
+      <tr><td><kbd>M</kbd></td><td>Mirror text (only for a glass teleprompter rig)</td></tr>
+      <tr><td><kbd>Home</kbd></td><td>Back to the top</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Back to editing</td></tr>
+      <tr><td>Mouse wheel</td><td>Scroll by hand at any time</td></tr>
+    </table>
+    <p style="margin:8px 0 0;color:var(--dim)">On a phone or tablet, use the on‑screen buttons instead of keys, and you can swipe to scroll.</p>
+
+    <h4>Tips for looking natural on camera</h4>
+    <ul>
+      <li><b>Put the window right under your webcam</b> — at the top of the screen, not too wide — so your eyes stay close to the lens.</li>
+      <li><b>Sit back a little</b> and make the text big enough to read without leaning in. The further away you sit, the less your eyes visibly move.</li>
+      <li><b>Do one practice run</b> to find your speed, then keep it. Speed and text size are remembered next time.</li>
+      <li><b>Write how you talk</b>: short sentences, one idea per paragraph.</li>
+      <li>Pause with <kbd>Space</kbd> to smile, point at something, or show a product — then carry on.</li>
+      <li>Need a script fast? The <b>Prompt Library</b> has a “Narration script” prompt that writes one with the paragraph breaks already in place.</li>
+    </ul>
+  </div>
+</dialog>
+
+<script>
+let pip=null; // the floating window, when open
+const $=id=>document.getElementById(id)||(pip&&pip.document.getElementById(id));
+const ui=()=>pip?pip.document.body:document.body;
+const store={get(k,d){try{const v=localStorage.getItem('tp-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+             set(k,v){try{localStorage.setItem('tp-'+k,JSON.stringify(v))}catch(e){}}};
+const script=$('script'),text=$('text'),scroller=$('scroller');
+let speed=store.get('speed',3), size=store.get('size',innerWidth<600?32:48), mirror=store.get('mirror',false);
+let playing=false,last=0,acc=0,hideTimer;
+
+script.value=store.get('script',"Here's the key idea...\n\nFirst, let's look at the problem.\n\nThen I'll show you the solution.\n\nTap Pause or press Space to stop. Use the minus and plus buttons, or the arrow keys, to change speed. Tap the question mark any time for help.");
+function stats(){const w=(script.value.match(/\S+/g)||[]).length;$('stats').textContent=`${w} words · about ${Math.max(1,Math.round(w/140))} min at normal talking pace · saves automatically`}
+script.oninput=()=>{store.set('script',script.value);stats()};stats();
+
+function apply(){
+  text.style.fontSize=size+'px';text.classList.toggle('mirror',mirror);
+  $('speedLbl').textContent='Speed '+speed;$('sizeLbl').textContent=size+'px';
+  $('mirror').classList.toggle('on',mirror);
+  store.set('speed',speed);store.set('size',size);store.set('mirror',mirror);
+}
+function paras(){return [...text.querySelectorAll('p')]}
+
+function openPrompter(){
+  text.innerHTML='';
+  script.value.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean).forEach(s=>{const p=document.createElement('p');p.textContent=s;text.append(p)});
+  if(!text.children.length){script.focus();return}
+  if(!pip)$('editor').style.display='none';
+  $('prompter').style.display='flex';
+  apply();scroller.scrollTop=0;countdown();
+}
+function closePrompter(){if(pip)pip.close();pause();$('prompter').style.display='none';$('editor').style.display='flex';ui().classList.remove('hide-ui');if(document.fullscreenElement)document.exitFullscreen()}
+
+// Floating window: moves the prompter into a small always-on-top window.
+async function toggleFloat(){
+  if(pip){pip.close();return}
+  if(!window.documentPictureInPicture)return;
+  const pr=$('prompter');
+  if(pr.style.display!=='flex'){openPrompter();if(pr.style.display!=='flex')return}
+  let w;
+  try{w=await documentPictureInPicture.requestWindow({width:520,height:300})}catch(e){return}
+  [...document.styleSheets].forEach(ss=>{try{const st=w.document.createElement('style');st.textContent=[...ss.cssRules].map(r=>r.cssText).join('\n');w.document.head.append(st)}catch(e){}});
+  w.document.title='Teleprompter';
+  w.document.body.classList.add('pipmode');
+  w.document.body.append(pr);
+  pip=w;
+  document.body.classList.add('floating');document.body.classList.remove('hide-ui');
+  $('editor').style.display='flex';
+  w.document.addEventListener('keydown',onKey);
+  w.document.addEventListener('mousemove',autoHide);
+  w.addEventListener('pagehide',()=>{
+    pip=null;
+    document.body.insertBefore(pr,$('file'));
+    document.body.classList.remove('floating');
+    if(pr.style.display==='flex')$('editor').style.display='none';
+    autoHide();
+  });
+  autoHide();
+}
+
+let cdTimer;
+function countdown(){
+  clearInterval(cdTimer);let n=3;const c=$('count');c.style.display='flex';c.textContent=n;
+  cdTimer=setInterval(()=>{n--;if(n<=0){clearInterval(cdTimer);c.style.display='none';play()}else c.textContent=n},800);
+}
+function play(){if(playing)return;playing=true;last=performance.now();$('toggle').textContent='❚❚ Pause';requestAnimationFrame(tick);autoHide()}
+function pause(){playing=false;clearInterval(cdTimer);$('count').style.display='none';$('toggle').textContent='▶ Play';ui().classList.remove('hide-ui')}
+function tick(now){
+  if(!playing)return;
+  const dt=Math.min(100,now-last);last=now;
+  acc+=speed*12*(size/48)*dt/1000; // speed 1-15 → pixels/sec, scaled with text size
+  if(acc>=1){const px=Math.floor(acc);acc-=px;scroller.scrollTop+=px}
+  if(scroller.scrollTop+scroller.clientHeight>=scroller.scrollHeight-2){pause()}
+  requestAnimationFrame(tick);
+}
+function progress(){const m=scroller.scrollHeight-scroller.clientHeight;$('progress').style.width=(m>0?scroller.scrollTop/m*100:0)+'%'}
+scroller.addEventListener('scroll',progress);
+
+function jump(dir){
+  const guideY=scroller.getBoundingClientRect().top+scroller.clientHeight*0.4;
+  const ps=paras();let idx=0;
+  ps.forEach((p,i)=>{if(p.getBoundingClientRect().top<=guideY+5)idx=i});
+  const target=ps[Math.max(0,Math.min(ps.length-1,idx+dir))];
+  if(target)scroller.scrollTop+=target.getBoundingClientRect().top-guideY+4;
+}
+function autoHide(){clearTimeout(hideTimer);document.body.classList.remove('hide-ui');ui().classList.remove('hide-ui');if(playing)hideTimer=setTimeout(()=>{if(playing)ui().classList.add('hide-ui')},2500)}
+document.addEventListener('mousemove',autoHide);
+
+$('start').onclick=openPrompter;$('edit').onclick=closePrompter;
+$('toggle').onclick=()=>playing?pause():play();
+$('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);
+$('slower').onclick=()=>{speed=Math.max(1,speed-1);apply()};$('faster').onclick=()=>{speed=Math.min(15,speed+1);apply()};
+$('smaller').onclick=()=>{size=Math.max(20,size-4);apply()};$('bigger').onclick=()=>{size=Math.min(140,size+4);apply()};
+$('mirror').onclick=()=>{mirror=!mirror;apply()};
+if(window.documentPictureInPicture)document.documentElement.classList.add('can-float');
+$('float').onclick=toggleFloat;$('float2').onclick=toggleFloat;
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('clear').onclick=()=>{if(confirm('Clear the script?')){script.value='';script.oninput();script.focus()}};
+$('openFile').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(f){script.value=await f.text();script.oninput()}e.target.value=''};
+scroller.addEventListener('wheel',()=>{acc=0});
+
+function openGuide(){pause();$('guide').showModal()}
+$('help').onclick=openGuide;$('help2').onclick=openGuide;$('guideClose').onclick=()=>$('guide').close();
+$('guide').addEventListener('click',e=>{if(e.target===$('guide'))$('guide').close()});
+try{if(!localStorage.getItem('tp-seen-guide')){localStorage.setItem('tp-seen-guide','1');setTimeout(openGuide,400)}}catch(e){}
+
+function onKey(e){
+  if($('guide').open)return;
+  if(e.key==='?'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();openGuide();return}
+  if($('prompter').style.display!=='flex'){if(e.ctrlKey&&e.key==='Enter')openPrompter();return}
+  const k=e.key;
+  if(k===' '){e.preventDefault();playing?pause():play()}
+  else if(k==='ArrowUp'){e.preventDefault();$('faster').onclick()}
+  else if(k==='ArrowDown'){e.preventDefault();$('slower').onclick()}
+  else if(k==='ArrowLeft'){e.preventDefault();jump(-1)}
+  else if(k==='ArrowRight'){e.preventDefault();jump(1)}
+  else if(k==='+'||k==='='){$('bigger').onclick()}
+  else if(k==='-'){$('smaller').onclick()}
+  else if(k.toLowerCase()==='m'){$('mirror').onclick()}
+  else if(k.toLowerCase()==='f'){$('full').onclick()}
+  else if(k==='Home'){scroller.scrollTop=0}
+  else if(k==='Escape'&&!document.fullscreenElement){closePrompter()}
+}
+// While floating, keys typed on the main page are for the editor (except Ctrl+Enter = send script).
+document.addEventListener('keydown',e=>{if(pip){if(e.ctrlKey&&e.key==='Enter')openPrompter();return}onKey(e)});
+apply();
+</script>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

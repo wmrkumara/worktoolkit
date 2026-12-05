@@ -1,0 +1,29 @@
+{
+  "id": "/photo/",
+  "name": "Photo for Forms · Work Toolkit",
+  "short_name": "Photo",
+  "description": "Make photos and signatures under 20, 50 or 100 KB for online forms, and passport or visa photos with a print sheet.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f6f9",
+  "theme_color": "#f2f6f9",
+  "icons": [
+    {
+      "src": "../icons/photo-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/photo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/photo-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

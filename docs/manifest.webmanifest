@@ -1,0 +1,29 @@
+{
+  "id": "/docs/",
+  "name": "Business Docs · Work Toolkit",
+  "short_name": "Docs",
+  "description": "Quotations, proforma invoices and invoices — send on WhatsApp, track who owes you.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#f4f6fb",
+  "icons": [
+    {
+      "src": "../icons/docs-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/docs-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/docs-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

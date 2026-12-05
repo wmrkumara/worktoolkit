@@ -1,0 +1,29 @@
+{
+  "id": "/pdf/",
+  "name": "PDF Kit · Work Toolkit",
+  "short_name": "PDF",
+  "description": "Photos to PDF, join PDFs, make a PDF smaller than 200 KB, PDF pages to JPG. Nothing is uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f4f4",
+  "theme_color": "#f8f4f4",
+  "icons": [
+    {
+      "src": "../icons/pdf-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/pdf-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/pdf-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

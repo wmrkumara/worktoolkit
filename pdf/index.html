@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Kit — photos to PDF, merge, make smaller</title>
+<meta name="description" content="Free PDF tools on your phone: turn photos of documents into one PDF, join PDFs, make a PDF smaller than 200 KB or any size, and save PDF pages as JPG. Nothing is uploaded, no ads.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b91c1c">
+<link rel="icon" type="image/png" href="../icons/pdf-192.png">
+<link rel="apple-touch-icon" href="../icons/pdf-192.png">
+<style>
+  :root{--bg:#f8f4f4;--line:#eadada;--ink:#231616;--dim:#6f5a5a;--acc:#b91c1c;--acc2:#991b1b;--soft:#fdecec}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,"Nirmala UI",sans-serif}
+  button,input,select{font:inherit;color:inherit}
+  header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ffl{font-size:12px;font-weight:700;color:#065f46;background:#d1fae5;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  main{max-width:900px;margin:0 auto;padding:14px 14px 30px}
+  .intro{margin:0 0 12px;color:var(--dim)}
+  .si{display:inline-block;background:#fff7d6;border:1px solid #f3e2a0;color:#5a4a00;border-radius:999px;padding:1px 10px;font-size:13px;margin-top:4px}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .tabs button{min-height:62px;border:1px solid var(--line);background:#fff;border-radius:14px;cursor:pointer;font-weight:700;font-size:14px;padding:6px 4px}
+  .tabs button span{display:block;font-size:20px;line-height:1.2}
+  .tabs button.on{border-color:var(--acc);background:var(--soft);color:var(--acc2);box-shadow:inset 0 0 0 1px var(--acc)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+  h2{margin:0 0 4px;font-size:17px}
+  .dim{color:var(--dim)} .small{font-size:13px}
+  .pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed #dcbcbc;border-radius:14px;padding:20px 12px;text-align:center;cursor:pointer;background:#fdf9f9;margin-top:10px}
+  .pick:hover,.pick.drag{border-color:var(--acc);background:var(--soft)}
+  .pick b{font-size:16px}
+  .list{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+  .it{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:6px 8px;background:#fdfafa}
+  .it img,.it .ph{width:46px;height:58px;object-fit:cover;border-radius:6px;background:#eee;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px}
+  .it .t{flex:1;min-width:0;font-size:13.5px}
+  .it .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+  .it button{border:1px solid var(--line);background:#fff;border-radius:9px;min-width:38px;min-height:38px;cursor:pointer;font-size:15px}
+  .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+  .f label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#4a3434}
+  .f em{font-style:normal;font-weight:400;color:var(--dim)}
+  .f input,.f select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer;color:var(--ink)}
+  .btn:hover{border-color:#c9a9a9}
+  .pri{background:var(--acc);border-color:var(--acc);color:#fff} .pri:hover{background:var(--acc2)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:13.5px;min-height:38px}
+  .chips button.on{border-color:var(--acc);background:var(--soft);color:var(--acc2);font-weight:600}
+  .msg{min-height:20px;font-size:13.5px;margin-top:10px}
+  .ok{color:#047857;font-weight:600} .warn{color:#b45309;font-weight:600} .bad{color:#b91c1c;font-weight:600}
+  .tip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
+  .tip ul{margin:4px 0 0;padding-left:18px}
+  .hide{display:none!important}
+  @media (max-width:520px){ header h1{white-space:normal;font-size:16px;line-height:1.2} .ffl{display:none} main{padding:10px 10px 24px} .tabs{gap:5px} .tabs button{font-size:12px;min-height:58px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>📄 PDF Kit</h1>
+  <span class="ffl">Free for life</span>
+  <span id="kit-slot"></span>
+</header>
+<main>
+  <p class="intro">Turn photos of documents into a PDF, join PDFs, and make a PDF small enough for online forms. Everything happens on your phone or computer. Nothing is uploaded and there are no ads.<br><span class="si">ඡායාරූප PDF කරන්න, PDF එකතු කරන්න, PDF කුඩා කරන්න</span></p>
+
+  <div class="tabs" role="tablist">
+    <button data-t="img" class="on"><span>🖼️➜📄</span>Photos to PDF</button>
+    <button data-t="merge"><span>📄➕📄</span>Join PDFs</button>
+    <button data-t="small"><span>🗜️</span>Make smaller</button>
+    <button data-t="jpg"><span>📄➜🖼️</span>PDF to JPG</button>
+  </div>
+
+  <section class="card" id="work">
+    <h2 id="tTitle"></h2>
+    <p class="dim small" id="tHelp" style="margin:0"></p>
+    <label class="pick" id="pick"><b id="pickTxt"></b><span class="dim small" id="pickSub"></span><input type="file" id="file" multiple hidden></label>
+    <div class="list" id="list"></div>
+
+    <div class="f" id="optImg">
+      <label>Page size
+        <select id="page"><option value="a4">A4 (most forms)</option><option value="letter">Letter (USA)</option><option value="fit">Same as each photo</option></select></label>
+      <label>Quality
+        <select id="qual"><option value="small">Small file (good for forms)</option><option value="normal" selected>Normal</option><option value="high">High (for printing)</option></select></label>
+      <label>Maximum size <em>(KB, optional)</em><input type="number" id="imgKb" min="20" inputmode="numeric" placeholder="no limit"></label>
+    </div>
+
+    <div id="optSmall" class="hide">
+      <div class="chips" id="kbChips"></div>
+      <div class="f"><label>Make it smaller than <em>(KB)</em><input type="number" id="smallKb" min="20" value="200" inputmode="numeric"></label></div>
+      <p class="dim small" style="margin:8px 0 0">To make it small, each page is turned into a picture. The PDF looks the same, but you can't select or copy the text afterwards.</p>
+    </div>
+
+    <div class="row"><button class="btn pri" id="go" disabled></button><button class="btn hide" id="save2"></button></div>
+    <div class="msg" id="msg"></div>
+  </section>
+
+  <div class="tip"><b>Tips</b>
+    <ul>
+      <li><b>Photos of documents:</b> put the paper on a dark table, take the photo from straight above in daylight, and fill the screen with the paper.</li>
+      <li>Most forms ask for a PDF under <b>200 KB, 500 KB, 1 MB or 2 MB</b>. Use "Make smaller" with the number from your form.</li>
+      <li>Your files never leave your device, so it is safe for ID cards, certificates and bank papers.</li>
+    </ul>
+  </div>
+</main>
+
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="../kit/img.js"></script>
+<script src="../kit/zip.js"></script>
+<script>
+const $ = id => document.getElementById(id), I = KitImg;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const loaded = {};
+const lib = src => loaded[src] || (loaded[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete loaded[src]; rej(new Error('Could not load ' + src + '. Connect to the internet once, then try again.')); }; document.head.append(s); }));
+const pdfLib = () => lib('../media/lib/pdf-lib.min.js').then(() => window.PDFLib);
+const pdfJs = () => lib('../media/lib/pdf.min.js').then(() => { pdfjsLib.GlobalWorkerOptions.workerSrc = '../media/lib/pdf.worker.min.js'; return pdfjsLib; });
+const openPdf = async file => (await pdfJs()).getDocument({data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false}).promise;
+
+const TABS = {
+  img:   {title:'Photos to one PDF', help:'Pick photos of your pages (NIC, certificates, letters…). Put them in order, then make one PDF.', pick:'📷 Choose photos', sub:'Or take photos with the camera. JPG, PNG or WebP.', accept:'image/*', multi:true, go:'Make PDF'},
+  merge: {title:'Join PDFs into one', help:'Pick two or more PDFs (photos are fine too). Put them in order, then join them.', pick:'📄 Choose PDFs', sub:'You can mix PDFs and photos.', accept:'application/pdf,image/*', multi:true, go:'Join into one PDF'},
+  small: {title:'Make a PDF smaller', help:'For forms that say "PDF less than 200 KB" (or any size).', pick:'📄 Choose a PDF', sub:'One PDF at a time.', accept:'application/pdf', multi:false, go:'Make it smaller'},
+  jpg:   {title:'Save PDF pages as JPG pictures', help:'Each page becomes a JPG picture. Good for sharing on WhatsApp.', pick:'📄 Choose a PDF', sub:'One PDF at a time.', accept:'application/pdf', multi:false, go:'Make JPG pictures'},
+};
+let T = 'img', items = [], out = null;
+function setTab(t){
+  T = t; const d = TABS[t];
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  $('tTitle').textContent = d.title; $('tHelp').textContent = d.help; $('pickTxt').textContent = d.pick; $('pickSub').textContent = d.sub;
+  $('file').accept = d.accept; $('file').multiple = d.multi; $('go').textContent = d.go;
+  $('optImg').classList.toggle('hide', t !== 'img'); $('optSmall').classList.toggle('hide', t !== 'small');
+  items = []; out = null; render(); $('msg').textContent = ''; $('save2').classList.add('hide');
+  try { localStorage.setItem('pk-tab', t); } catch (e) {}
+}
+document.querySelector('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.t); };
+$('kbChips').innerHTML = [100, 200, 500, 1000, 2000].map(k => `<button data-k="${k}">${k >= 1000 ? k / 1000 + ' MB' : k + ' KB'}</button>`).join('');
+$('kbChips').onclick = e => { const b = e.target.closest('button'); if (b) { $('smallKb').value = b.dataset.k; chipOn(); } };
+const chipOn = () => [...$('kbChips').children].forEach(b => b.classList.toggle('on', b.dataset.k === $('smallKb').value));
+$('smallKb').oninput = chipOn; chipOn();
+
+const isPdf = f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+function add(list){
+  const ok = [...list].filter(f => TABS[T].accept.includes('image') && (f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic)$/i.test(f.name)) || TABS[T].accept.includes('pdf') && isPdf(f));
+  if (!TABS[T].multi) items = ok.slice(0, 1).map(f => ({f, rot: 0})); else items.push(...ok.map(f => ({f, rot: 0})));
+  if (ok.length < list.length) $('msg').innerHTML = '<span class="warn">Some files were skipped (wrong type).</span>'; else $('msg').textContent = '';
+  out = null; $('save2').classList.add('hide'); render();
+}
+function render(){
+  const L = $('list'); L.innerHTML = '';
+  items.forEach((x, i) => {
+    const r = document.createElement('div'); r.className = 'it';
+    const thumb = isPdf(x.f) ? '<div class="ph">📄</div>' : `<img src="${x.url || (x.url = URL.createObjectURL(x.f))}" style="transform:rotate(${x.rot}deg)" alt="">`;
+    r.innerHTML = `${thumb}<div class="t"><b>${i + 1}. ${esc(x.f.name)}</b><span class="dim">${I.kb(x.f.size)}</span></div>`;
+    if (TABS[T].multi) {
+      const mk = (txt, title, fn) => { const b = document.createElement('button'); b.textContent = txt; b.title = title; b.onclick = fn; r.append(b); };
+      if (!isPdf(x.f)) mk('↻', 'Turn', () => { x.rot = (x.rot + 90) % 360; render(); });
+      mk('↑', 'Move up', () => { if (i) { [items[i - 1], items[i]] = [items[i], items[i - 1]]; render(); } });
+      mk('↓', 'Move down', () => { if (i < items.length - 1) { [items[i + 1], items[i]] = [items[i], items[i + 1]]; render(); } });
+      mk('✕', 'Remove', () => { items.splice(i, 1); render(); });
+    }
+    L.append(r);
+  });
+  const need = T === 'merge' ? 2 : 1;
+  $('go').disabled = items.length < need;
+  if (T === 'merge' && items.length === 1) $('msg').innerHTML = 'Add one more file to join.';
+  $('pickTxt').textContent = items.length && TABS[T].multi ? '➕ Add more' : TABS[T].pick;
+}
+$('file').onchange = e => { add(e.target.files); e.target.value = ''; };
+const dz = $('pick');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag'); add(e.dataTransfer.files); });
+
+const MM = 72 / 25.4, PAGES = {a4: [210 * MM, 297 * MM], letter: [612, 792]};
+// A photo → JPEG bytes for the PDF (turned, limited to maxSide pixels)
+async function photoJpeg(x, maxSide, q){
+  const src = await I.load(x.f), sw = I.W(src), sh = I.H(src), s = Math.min(1, maxSide / Math.max(sw, sh));
+  const w = Math.round(sw * s), h = Math.round(sh * s), turn = x.rot % 180 !== 0;
+  const c = document.createElement('canvas'); c.width = turn ? h : w; c.height = turn ? w : h;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high';
+  g.translate(c.width / 2, c.height / 2); g.rotate(x.rot * Math.PI / 180); g.drawImage(src, -w / 2, -h / 2, w, h);
+  if (src.close) src.close();
+  return {bytes: new Uint8Array(await (await I.jpeg(c, q)).arrayBuffer()), w: c.width, h: c.height};
+}
+function placeImage(doc, jpg, emb, pageKind){
+  if (pageKind === 'fit') { const W = jpg.w * 72 / 150, H = jpg.h * 72 / 150, p = doc.addPage([W, H]); p.drawImage(emb, {x: 0, y: 0, width: W, height: H}); return; }
+  let [W, H] = PAGES[pageKind]; if (jpg.w > jpg.h) [W, H] = [H, W];   // landscape photo → landscape page
+  const m = 10 * MM, s = Math.min((W - 2 * m) / jpg.w, (H - 2 * m) / jpg.h), w = jpg.w * s, h = jpg.h * s, p = doc.addPage([W, H]);
+  p.drawImage(emb, {x: (W - w) / 2, y: (H - h) / 2, width: w, height: h});
+}
+async function photosPdf(list, maxSide, q, pageKind){
+  const {PDFDocument} = await pdfLib(), doc = await PDFDocument.create();
+  for (let i = 0; i < list.length; i++) { $('msg').textContent = `Adding page ${i + 1} of ${list.length}…`; const j = await photoJpeg(list[i], maxSide, q); placeImage(doc, j, await doc.embedJpg(j.bytes), pageKind); }
+  return new Blob([await doc.save()], {type: 'application/pdf'});
+}
+// Render PDF pages as JPEG pictures at a given dpi
+async function pagesAsJpeg(file, dpi, q, onPage){
+  const pdf = await openPdf(file), res = [];
+  for (let n = 1; n <= pdf.numPages; n++) {
+    onPage && onPage(n, pdf.numPages);
+    const page = await pdf.getPage(n), vp = page.getViewport({scale: dpi / 72});
+    const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    await page.render({canvasContext: g, viewport: vp}).promise;
+    res.push({canvas: c, wPt: page.getViewport({scale: 1}).width, hPt: page.getViewport({scale: 1}).height});
+    page.cleanup();
+  }
+  return res;
+}
+async function rebuild(pages, q){
+  const {PDFDocument} = await pdfLib(), doc = await PDFDocument.create();
+  for (const p of pages) { const b = new Uint8Array(await (await I.jpeg(p.canvas, q)).arrayBuffer()), e = await doc.embedJpg(b), pg = doc.addPage([p.wPt, p.hPt]); pg.drawImage(e, {x: 0, y: 0, width: p.wPt, height: p.hPt}); }
+  return new Blob([await doc.save()], {type: 'application/pdf'});
+}
+const base = () => (items[0] ? items[0].f.name.replace(/\.[^.]+$/, '') : 'document');
+function done(blob, name, extra){
+  out = {blob, name}; I.save(blob, name);
+  $('save2').textContent = '⬇ Save again'; $('save2').classList.remove('hide'); $('save2').onclick = () => I.save(blob, name);
+  $('msg').innerHTML = `<span class="ok">✓ Saved "${esc(name)}": ${I.kb(blob.size)}.</span> ${extra || ''}`;
+}
+
+$('go').onclick = async () => {
+  $('go').disabled = true;
+  try {
+    if (T === 'img') {
+      const Q = {small: [1400, 0.6], normal: [2000, 0.75], high: [3000, 0.88]}[$('qual').value], maxKB = +$('imgKb').value || 0;
+      let blob = await photosPdf(items, Q[0], Q[1], $('page').value);
+      // shrink until it fits the KB limit
+      const steps = [[1600, 0.6], [1400, 0.5], [1200, 0.45], [1000, 0.4], [850, 0.35], [700, 0.3]];
+      for (const [s, q] of steps) { if (!maxKB || blob.size <= maxKB * 1024) break; if (s >= Q[0] && q >= Q[1]) continue; $('msg').textContent = 'Making it smaller…'; blob = await photosPdf(items, s, q, $('page').value); }
+      done(blob, base() + '.pdf', maxKB && blob.size > maxKB * 1024 ? `<span class="bad">Still over ${maxKB} KB. Try fewer pages or "Small file".</span>` : `${items.length} page${items.length > 1 ? 's' : ''}.`);
+    }
+    else if (T === 'merge') {
+      const {PDFDocument} = await pdfLib(), doc = await PDFDocument.create();
+      for (let i = 0; i < items.length; i++) {
+        const x = items[i]; $('msg').textContent = `Adding ${i + 1} of ${items.length}…`;
+        if (isPdf(x.f)) {
+          let src;
+          try { src = await PDFDocument.load(await x.f.arrayBuffer()); }
+          catch (e) { throw new Error(`"${x.f.name}" has a password or is damaged. Open it, save a copy without a password, and try again.`); }
+          (await doc.copyPages(src, src.getPageIndices())).forEach(p => doc.addPage(p));
+        } else { const j = await photoJpeg(x, 2000, 0.75); placeImage(doc, j, await doc.embedJpg(j.bytes), 'a4'); }
+      }
+      done(new Blob([await doc.save()], {type: 'application/pdf'}), base() + '-joined.pdf', `${doc.getPageCount()} pages.`);
+    }
+    else if (T === 'small') {
+      const f = items[0].f, maxKB = +$('smallKb').value || 200, MAX = maxKB * 1024;
+      if (f.size <= MAX) { $('msg').innerHTML = `<span class="ok">This PDF is already ${I.kb(f.size)}, smaller than ${maxKB} KB.</span> You can use it as it is.`; return; }
+      const tries = [[150, 0.75], [150, 0.55], [120, 0.5], [100, 0.45], [85, 0.4], [72, 0.35], [60, 0.3], [50, 0.25]];
+      let best = null, pages = null, dpiNow = 0;
+      for (const [dpi, q] of tries) {
+        if (dpi !== dpiNow) { pages = await pagesAsJpeg(f, dpi, q, (n, t) => $('msg').textContent = `Reading page ${n} of ${t}…`); dpiNow = dpi; }
+        $('msg').textContent = `Trying a smaller version (${dpi} dpi)…`;
+        const b = await rebuild(pages, q);
+        if (!best || b.size < best.size) best = b;
+        if (b.size <= MAX) break;
+      }
+      const okSize = best.size <= MAX;
+      done(best, base() + `-${maxKB}kb.pdf`, okSize ? `It was ${I.kb(f.size)}.` : `<span class="bad">This is the smallest we could make it while keeping it readable. Try a bigger limit, or split the PDF.</span>`);
+    }
+    else if (T === 'jpg') {
+      const pages = await pagesAsJpeg(items[0].f, 150, 0.85, (n, t) => $('msg').textContent = `Page ${n} of ${t}…`);
+      const files = [];
+      for (let i = 0; i < pages.length; i++) files.push({name: `${base()}-page-${i + 1}.jpg`, blob: await I.dpi(await I.jpeg(pages[i].canvas, 0.85), 150)});
+      if (files.length === 1) done(files[0].blob, files[0].name, '');
+      else done(await makeZip(files), base() + '-pages.zip', `${files.length} pictures in one ZIP file.`);
+    }
+  } catch (e) {
+    const m = String(e && e.message || e);
+    $('msg').innerHTML = `<span class="bad">${/password/i.test(m) ? 'This PDF has a password, so it can\'t be changed here.' : esc(m)}</span>`;
+  } finally { $('go').disabled = false; }
+};
+
+let t0 = 'img'; try { t0 = localStorage.getItem('pk-tab') || 'img'; } catch (e) {}
+setTab(TABS[t0] ? t0 : 'img');
+</script>
+</body>
+</html>

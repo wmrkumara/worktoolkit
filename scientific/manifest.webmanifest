@@ -1,0 +1,29 @@
+{
+  "id": "/scientific/",
+  "name": "Scientific Calculator · Work Toolkit",
+  "short_name": "Scientific",
+  "description": "Casio-style scientific calculator with history, statistics, equation solver and formulas for students, engineers, finance and medicine.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f4f6",
+  "theme_color": "#f3f4f6",
+  "icons": [
+    {
+      "src": "../icons/scientific-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/scientific-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/scientific-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

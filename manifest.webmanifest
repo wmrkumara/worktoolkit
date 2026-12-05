@@ -208,6 +208,16 @@
       ]
     },
     {
+      "name": "SOP Generator",
+      "url": "./sop/",
+      "icons": [
+        {
+          "src": "icons/sop-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Sticky Notes",
       "url": "./notes/",
       "icons": [

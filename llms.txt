@@ -1,6 +1,6 @@
 # Work Toolkit
 
-> Discover 21 free online tools for invoices, PDFs, calculators, photos, QR codes, productivity and more. No sign-up required. Works worldwide.
+> Discover 22 free online tools for invoices, PDFs, calculators, photos, QR codes, productivity and more. No sign-up required. Works worldwide.
 
 Work Toolkit is a free collection of online tools that run in the web browser on Android, iPhone, Windows and Mac. No account or sign-up. After the first visit the tools work offline. What people type, and their photos and files, stay on their own device: nothing is uploaded. Created in Sri Lanka by Rathna Kumara, for people all over the world. It can be installed like an app.
 
@@ -18,6 +18,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Guest Welcome Page](https://worktoolkit.app/welcome/): Free welcome page for guesthouses, homestays and Airbnbs: Wi-Fi, check-out time, house rules, places nearby and weather, with a QR card for every room.
 - [Meals & Shopping List](https://worktoolkit.app/shopping/): Plan the week's meals and get a shopping list sorted by shop. Tick items off as you buy, or send the list on WhatsApp. Free, works offline.
 - [Best Photos Picker](https://worktoolkit.app/best/): Pick 100+ photos from a party or trip. It groups the look-alikes and picks the sharpest in each group. Download the best as a ZIP. Nothing uploaded.
+- [SOP Generator](https://worktoolkit.app/sop/): Write an SOP in minutes: purpose, safety, step-by-step instructions, quality checks, records and approval. PDF or Word, plus checklist and training record.
 - [Meeting Timer](https://worktoolkit.app/meeting/): Give every meeting agenda item its own time. Big countdown, a warning before time is up, and planned against actual time at the end. Free.
 - [Shot List](https://worktoolkit.app/shots/): Plan every shot of your video, then tick them off while you film. Float the current shot on top of your camera app. Free, works offline.
 - [Screenshot Organizer](https://worktoolkit.app/screenshots/): Sort hundreds of screenshots into folders by month, day, app or screen type, with clean names. Skips duplicates. Download as ZIP. Nothing uploaded.
@@ -30,7 +31,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 
 ## Questions and answers
 
-- **What is Work Toolkit?** Work Toolkit is a collection of 21 free online tools for business, education, productivity, financial calculations, document processing and everyday tasks.
+- **What is Work Toolkit?** Work Toolkit is a collection of 22 free online tools for business, education, productivity, financial calculations, document processing and everyday tasks.
 - **Is Work Toolkit free?** Yes. All the tools are free to use, with no account and no sign-up.
 - **Do I need to create an account?** No. You can use every tool without signing up.
 - **Can I use Work Toolkit on my mobile phone?** Yes. Work Toolkit works on Android phones, iPhones, Windows computers and Mac computers.
@@ -38,6 +39,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - **Can I use Work Toolkit without internet?** Yes. After you have opened the website once, the tools keep working offline.
 - **Is my data private?** Yes. What you type, and your photos and files, stay on your own device. Nothing is uploaded.
 - **Can I create invoices and quotations?** Yes. Business Docs makes quotations, proforma invoices and invoices, and you can share them on WhatsApp or as a PDF.
+- **Can I make an SOP (Standard Operating Procedure)?** Yes. The SOP Generator writes an SOP with purpose, scope, responsibilities, safety, step-by-step instructions, quality checkpoints, records, corrective actions and approval. You can print it, save it as PDF or Word, and get a checklist and training record from the same steps.
 - **Can I reduce a photo to 50 KB?** Yes. Photo for Forms resizes photos and signatures to a file-size limit such as 20 KB, 50 KB or 100 KB, and makes passport and visa photos.
 - **Can I combine multiple PDF files?** Yes. The PDF Kit makes PDFs from photos, joins PDF files and makes PDF files smaller.
 - **Can I create a WhatsApp QR code for my business?** Yes. The QR Code Maker makes QR codes for WhatsApp, links, phone numbers, Wi-Fi and bank details. They never expire.

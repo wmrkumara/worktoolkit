@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best Photos Picker</title>
+<meta name="description" content="Pick 100+ photos from a party or trip. It groups the near-duplicates and picks the sharpest in each group. Download the best ones as a ZIP. Free, nothing is uploaded.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#9d174d">
+<link rel="icon" type="image/png" href="../icons/best-192.png">
+<link rel="apple-touch-icon" href="../icons/best-192.png">
+<style>
+  :root{--bg:#fbf5f8;--line:#ecd9e1;--ink:#221419;--dim:#6e5a62;--acc:#9d174d;--acc2:#831843;--soft:#fdf2f6;--ok:#15803d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,"Nirmala UI",sans-serif}
+  button,input,select,textarea{font:inherit;color:inherit}
+  [hidden]{display:none!important}
+  header{position:sticky;top:0;z-index:6;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:18px;flex:1;min-width:0}
+  .ffl{font-size:12px;font-weight:700;color:#065f46;background:#d1fae5;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  main{max-width:1100px;margin:0 auto;padding:14px 14px 50px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+  h2{margin:0 0 4px;font-size:18px}
+  .dim{color:var(--dim)} .small{font-size:13px}
+  .drop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:26px 14px;border:2px dashed #dcb9c8;border-radius:16px;background:var(--soft);cursor:pointer}
+  .drop.over{border-color:var(--acc);background:#fbe3ee}
+  .drop .big{font-size:40px;line-height:1}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:7px 14px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .btn:hover{border-color:#cfa3b6}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .pri{background:var(--acc);border-color:var(--acc);color:#fff} .pri:hover{background:var(--acc2)}
+  .ai{background:#1f2937;border-color:#1f2937;color:#fff}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .steps div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
+  .steps b{display:block;color:var(--acc2)}
+  .note{font-size:13px;background:var(--soft);border:1px solid #f5d0e0;border-radius:12px;padding:10px 12px;margin-top:12px}
+  .warn{background:#fffbeb;border-color:#fde68a}
+  .prog{height:10px;background:#f1dfe7;border-radius:99px;overflow:hidden;margin:10px 0 4px} .prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .15s}
+  /* results */
+  .top{position:sticky;top:61px;z-index:5;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 14px rgba(120,40,80,.08)}
+  .top .sum{flex:1;min-width:190px} .top .sum b{font-size:16px}
+  .opts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 4px}
+  .opts label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#4b3640}
+  .opts select{width:auto;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:38px}
+  .grp{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:12px;padding:10px}
+  .gh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px} .gh .sp{flex:1}
+  .mini{min-height:34px;padding:3px 10px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;font-weight:600}
+  .ths{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+  .th{position:relative;border-radius:12px;overflow:hidden;border:3px solid transparent;background:#f1e5ea;cursor:pointer;aspect-ratio:1/1;outline-offset:2px}
+  .th img{width:100%;height:100%;object-fit:cover;display:block;opacity:.55;transition:opacity .12s}
+  .th.on{border-color:var(--ok)} .th.on img{opacity:1}
+  .ck{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9);border:2px solid #cbb5be;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:15px}
+  .th.on .ck{background:var(--ok);border-color:var(--ok)}
+  .tag{position:absolute;left:6px;top:6px;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;background:#fff;color:var(--acc2);max-width:calc(100% - 44px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tag.best{background:#fef3c7;color:#92400e} .tag.bad{background:#fee2e2;color:#991b1b}
+  .zoom{position:absolute;right:5px;bottom:5px;width:32px;height:32px;border:0;border-radius:10px;background:rgba(255,255,255,.92);cursor:pointer;font-size:15px}
+  h3.sec{margin:22px 0 4px;font-size:16px}
+  dialog{width:min(900px,96vw);max-height:94vh;border:0;border-radius:16px;padding:0;background:#111}
+  dialog::backdrop{background:rgba(10,5,8,.78)}
+  #dView{color:#fff} #vImg{width:100%;max-height:68vh;object-fit:contain;display:block;background:#000}
+  .vb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:#1b1115}
+  .vb .sp{flex:1} .vb .btn{background:#2a1c22;border-color:#4a3139;color:#fff}
+  .vb .btn.on{background:var(--ok);border-color:var(--ok)}
+  #dAi{background:#fff;color:var(--ink);width:min(620px,94vw)}
+  .dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)} .dh h2{margin:0;flex:1;font-size:17px}
+  .db{padding:12px 14px 16px} .db textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);border-radius:10px}
+  .x{border:0;background:none;cursor:pointer;font-size:18px;width:40px;height:40px;border-radius:10px;color:inherit}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:70;max-width:92vw;text-align:center}
+  #toast.on{opacity:1}
+  @media (max-width:640px){ .tag{font-size:10px;padding:1px 5px;max-width:calc(100% - 38px)} .ffl{display:none} main{padding:10px 10px 40px} .steps{grid-template-columns:1fr} .ths{grid-template-columns:repeat(3,1fr);gap:6px} .top{top:57px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ Best Photos Picker</h1>
+  <span class="ffl">Free for life</span>
+  <span id="kit-slot"></span>
+</header>
+<main>
+  <!-- START -->
+  <section id="start">
+    <div class="card">
+      <h2>150 photos from the party? Keep the best.</h2>
+      <p class="dim small" style="margin:0 0 14px">Choose the photos. The tool groups the near-duplicates (the 8 shots of the cake cutting) and picks the <b>sharpest</b> one in each group. You check the picks, then download only the keepers.</p>
+      <label class="drop" id="drop" for="files">
+        <span class="big">📸</span>
+        <b>Tap to choose photos</b>
+        <span class="dim small">or drop them here · many at once is fine</span>
+        <span class="btn pri" style="pointer-events:none">Choose photos</span>
+      </label>
+      <input type="file" id="files" accept="image/*" multiple hidden>
+      <div class="steps">
+        <div><b>1 · Choose</b>Pick the photos from a party, trip or wedding.</div>
+        <div><b>2 · Check</b>Tap a photo to keep or drop it. 🔍 shows it large.</div>
+        <div><b>3 · Save</b>Download the keepers as one ZIP, or share them.</div>
+      </div>
+      <div class="note">🔒 <b>Private.</b> Your photos never leave your phone or computer. Nothing is uploaded.</div>
+    </div>
+  </section>
+
+  <!-- WORKING -->
+  <section id="work" hidden>
+    <div class="card"><b id="wTxt">Looking at your photos…</b><div class="prog"><i id="wBar"></i></div><span class="dim small">Keep this page open. About 1 second per 10 photos.</span></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="res" hidden>
+    <div class="top">
+      <div class="sum"><b id="sumA"></b><div class="dim small" id="sumB"></div></div>
+      <button class="btn pri" id="zip">⬇ Download keepers (ZIP)</button>
+      <button class="btn" id="share">📤 Share</button>
+      <button class="btn ai" id="aiBtn">✨ Ask AI to choose</button>
+    </div>
+    <div class="opts">
+      <label>How alike counts as the same shot
+        <select id="sim"><option value="strict">Very alike only</option><option value="normal">Normal</option><option value="loose">Quite alike</option></select></label>
+      <label>Keep the best
+        <select id="per"><option value="1">1 per group</option><option value="2">2 per group</option><option value="3">3 per group</option></select></label>
+      <label class="add"><span class="btn" style="min-height:38px">＋ Add more photos</span><input type="file" id="more" accept="image/*" multiple hidden></label>
+      <button class="btn" id="again" style="min-height:38px">↺ Start again</button>
+    </div>
+    <div class="note" id="fails" hidden></div>
+    <div id="groups"></div>
+    <div class="note warn" style="margin-top:16px">🧹 This tool cannot delete photos from your phone. After you save the keepers, delete the extras in your Gallery or Photos app yourself.</div>
+    <div class="note">ℹ️ It judges <b>sharpness and light</b>. It cannot see closed eyes or smiles. Check the picks, or tap <b>✨ Ask AI to choose</b> for help with the final choice.</div>
+  </section>
+</main>
+
+<dialog id="dView">
+  <img id="vImg" alt="">
+  <div class="vb"><button class="btn" id="vPrev" aria-label="Previous photo">◀</button><button class="btn" id="vNext" aria-label="Next photo">▶</button>
+    <span id="vInfo" class="small"></span><span class="sp"></span>
+    <button class="btn" id="vKeep">✓ Keep</button><button class="btn" id="vClose">✕ Close</button></div>
+</dialog>
+<dialog id="dAi"><div class="dh"><h2>✨ Ask AI to choose</h2><button class="x" data-close aria-label="Close">✕</button></div>
+  <div class="db">
+    <ol class="small" style="padding-left:20px;margin:0 0 8px"><li>Edit the prompt if you like, then tap <b>Copy prompt</b>.</li><li>Open ChatGPT, Claude or Gemini. Paste it, then attach your keepers (10–20 photos at a time works best).</li><li>The AI can see smiles and closed eyes. Use its answer for your final choice.</li></ol>
+    <textarea id="aiText"></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri" id="aiCopy" style="flex:1">📋 Copy prompt</button></div>
+  </div></dialog>
+<div id="toast"></div>
+
+<script src="../kit/brand.js"></script>
+<script src="../kit/img.js"></script>
+<script src="../kit/zip.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I = KitImg, KEY = 'best-v1';
+const THR = {strict: 14, normal: 24, loose: 36};      // how many of 128 hash bits may differ
+const ABS_BLUR = 18;                                    // a single photo below this sharpness is flagged
+let ST = {sim: 'normal', per: 1}; try { Object.assign(ST, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+if (!THR[ST.sim]) ST.sim = 'normal'; if (![1, 2, 3].includes(+ST.per)) ST.per = 1; ST.per = +ST.per;
+const saveST = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 3200); }
+const tick = () => new Promise(r => setTimeout(r));
+let items = [], groups = [], keep = new Set(), order = [], failed = [], busy = false, seq = 0;
+
+// ---- read the photo's own date (EXIF) so shots from the same moment sit together ----
+async function exifTime(file) {
+  try {
+    const b = new DataView(await file.slice(0, 131072).arrayBuffer());
+    if (b.getUint16(0) !== 0xFFD8) return 0;
+    for (let p = 2; p < b.byteLength - 4;) {
+      const mk = b.getUint16(p), len = b.getUint16(p + 2);
+      if (mk === 0xFFE1 && b.getUint32(p + 4) === 0x45786966) {
+        const t = p + 10, le = b.getUint16(t) === 0x4949, g16 = o => b.getUint16(t + o, le), g32 = o => b.getUint32(t + o, le);
+        const ifd = o => { const n = g16(o), tags = {}; for (let i = 0; i < n; i++) { const e = o + 2 + i * 12; tags[g16(e)] = {type: g16(e + 2), cnt: g32(e + 4), val: g32(e + 8)}; } return tags; };
+        const i0 = ifd(g32(4)), ex = i0[0x8769] ? ifd(i0[0x8769].val) : {}, tg = ex[0x9003] || ex[0x9004] || i0[0x132];
+        if (tg && tg.type === 2 && tg.cnt >= 19) { let s = ''; for (let i = 0; i < 19; i++) s += String.fromCharCode(b.getUint8(t + tg.val + i));
+          const m = s.match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/); if (m) return new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime(); }
+        return 0;
+      }
+      if (mk === 0xFFDA || len < 2) break; p += 2 + len;
+    }
+  } catch (e) {}
+  return 0;
+}
+
+// ---- look at one photo: thumbnail, sharpness, brightness and a "fingerprint" to find look-alikes ----
+async function analyse(file) {
+  const [bmp, et] = await Promise.all([I.load(file), exifTime(file)]);
+  const w = I.W(bmp), h = I.H(bmp), s = Math.min(1, 360 / Math.max(w, h)), tw = Math.max(9, Math.round(w * s)), th = Math.max(9, Math.round(h * s));
+  const c = document.createElement('canvas'); c.width = tw; c.height = th;
+  const g = c.getContext('2d', {willReadFrequently: true}); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, 0, tw, th); if (bmp.close) bmp.close();
+  const d = g.getImageData(0, 0, tw, th).data, gray = new Float32Array(tw * th); let sum = 0;
+  for (let i = 0, j = 0; i < d.length; i += 4, j++) { const v = .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2]; gray[j] = v; sum += v; }
+  let s1 = 0, s2 = 0, n = 0;
+  for (let y = 1; y < th - 1; y++) for (let x = 1; x < tw - 1; x++) { const i = y * tw + x, l = 4 * gray[i] - gray[i - 1] - gray[i + 1] - gray[i - tw] - gray[i + tw]; s1 += l; s2 += l * l; n++; }
+  const sharp = n ? s2 / n - (s1 / n) ** 2 : 0, bright = sum / gray.length;
+  const N = 9, grid = new Float32Array(81);
+  for (let gy = 0; gy < N; gy++) for (let gx = 0; gx < N; gx++) {
+    const x0 = Math.floor(gx * tw / N), x1 = Math.max(x0 + 1, Math.floor((gx + 1) * tw / N)), y0 = Math.floor(gy * th / N), y1 = Math.max(y0 + 1, Math.floor((gy + 1) * th / N)); let a = 0, k = 0;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { a += gray[y * tw + x]; k++; } grid[gy * N + gx] = a / k;
+  }
+  const bits = new Uint8Array(128);
+  for (let gy = 0; gy < 8; gy++) for (let gx = 0; gx < 8; gx++) { bits[gy * 8 + gx] = grid[gy * N + gx] > grid[gy * N + gx + 1] ? 1 : 0; bits[64 + gy * 8 + gx] = grid[gy * N + gx] > grid[(gy + 1) * N + gx] ? 1 : 0; }
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .72));
+  const dark = bright < 45 ? (45 - bright) / 45 : 0, light = bright > 215 ? (bright - 215) / 40 : 0;
+  return {id: ++seq, file, name: file.name, size: file.size, w, h, url: URL.createObjectURL(blob), t: et || file.lastModified || 0, ex: !!et, sharp, bright, bits,
+    score: sharp * Math.max(.4, 1 - Math.max(dark, light) * .6)};
+}
+const dist = (a, b) => { let d = 0; for (let i = 0; i < 128; i++) d += a.bits[i] ^ b.bits[i]; return d; };
+
+// ---- group look-alikes, choose the sharpest ----
+function regroup() {
+  const thr = THR[ST.sim], list = [...items].sort((a, b) => (a.t - b.t) || a.name.localeCompare(b.name, undefined, {numeric: true}));
+  groups = []; let cur = null;
+  for (const it of list) {
+    if (cur) { const last = cur[cur.length - 1], first = cur[0], gapOk = !(it.ex && last.ex) || Math.abs(it.t - last.t) <= 300000;
+      if (gapOk && Math.min(dist(it, last), dist(it, first)) <= thr) { cur.push(it); continue; } }
+    cur = [it]; groups.push(cur);
+  }
+  for (const g of groups) { const best = g.reduce((a, b) => b.score > a.score ? b : a); g.bestId = best.id; g.forEach(x => x.rel = best.score > 0 ? x.score / best.score : 1); }
+  defaults();
+}
+function defaults() {
+  keep = new Set();
+  for (const g of groups) [...g].sort((a, b) => b.score - a.score).slice(0, g.length === 1 ? 1 : ST.per).forEach(x => keep.add(x.id));
+}
+const isBad = (it, g) => g.length > 1 ? it.rel < .55 : it.sharp < ABS_BLUR;
+const tagFor = (it, g) => it.bright < 40 ? ['bad', '🌑 Dark'] : it.bright > 228 ? ['bad', '☀️ Bright'] : isBad(it, g) ? ['bad', '🌫 Blurry'] : g.length > 1 && it.id === g.bestId ? ['best', '★ Best'] : null;
+
+// ---- screen ----
+function thumb(it, g) {
+  const t = tagFor(it, g);
+  return `<div class="th ${keep.has(it.id) ? 'on' : ''}" data-id="${it.id}" tabindex="0" role="checkbox" aria-checked="${keep.has(it.id)}" aria-label="${esc(it.name)}"><img src="${it.url}" alt="" loading="lazy"><span class="ck">✓</span>${t ? `<span class="tag ${t[0]}">${t[1]}</span>` : ''}<button class="zoom" data-zoom="${it.id}" aria-label="View large">🔍</button></div>`;
+}
+function render() {
+  order = []; let html = '', gi = 0;
+  groups.forEach((g, i) => { if (g.length < 2) return; gi++; g.forEach(x => order.push(x));
+    html += `<section class="grp"><div class="gh"><b>Group ${gi}</b><span class="dim small">${g.length} look-alike photos</span><span class="sp"></span><button class="mini" data-act="best" data-g="${i}">Keep best only</button><button class="mini" data-act="all" data-g="${i}">Keep all</button></div><div class="ths">${g.map(x => thumb(x, g)).join('')}</div></section>`; });
+  const singles = groups.filter(g => g.length === 1);
+  if (singles.length) { singles.forEach(g => order.push(g[0]));
+    html += `<h3 class="sec">Single photos <span class="dim small" style="font-weight:400">· ${singles.length} with no look-alike</span></h3><div class="gh"><button class="mini" data-act="unbad">Untick the blurry ones</button><button class="mini" data-act="allsingle">Tick all</button></div><div class="grp"><div class="ths">${singles.map(g => thumb(g[0], g)).join('')}</div></div>`; }
+  $('groups').innerHTML = html; summary();
+}
+function summary() {
+  const ks = items.filter(x => keep.has(x.id)), sz = ks.reduce((a, x) => a + x.size, 0), multi = groups.filter(g => g.length > 1).length;
+  $('sumA').textContent = `Keeping ${ks.length} of ${items.length} photos`;
+  $('sumB').textContent = `${multi} group${multi === 1 ? '' : 's'} of look-alikes · ${I.kb(sz)} to save`;
+  $('zip').disabled = $('share').disabled = !ks.length;
+}
+$('groups').onclick = e => {
+  const z = e.target.closest('[data-zoom]'); if (z) { e.stopPropagation(); openView(order.findIndex(x => x.id === +z.dataset.zoom)); return; }
+  const a = e.target.closest('[data-act]');
+  if (a) { const act = a.dataset.act, g = groups[+a.dataset.g];
+    if (act === 'best') { g.forEach(x => keep.delete(x.id)); keep.add(g.bestId); }
+    else if (act === 'all') g.forEach(x => keep.add(x.id));
+    else if (act === 'unbad') groups.filter(q => q.length === 1).forEach(q => { if (isBad(q[0], q)) keep.delete(q[0].id); });
+    else if (act === 'allsingle') groups.filter(q => q.length === 1).forEach(q => keep.add(q[0].id));
+    render(); return; }
+  const t = e.target.closest('.th'); if (t) toggle(+t.dataset.id);
+};
+$('groups').onkeydown = e => { const t = e.target.closest('.th'); if (t && (e.key === ' ' || e.key === 'Enter') && e.target === t) { e.preventDefault(); toggle(+t.dataset.id); } };
+function toggle(id) { keep.has(id) ? keep.delete(id) : keep.add(id); const el = $('groups').querySelector(`.th[data-id="${id}"]`); if (el) { el.classList.toggle('on', keep.has(id)); el.setAttribute('aria-checked', keep.has(id)); } summary(); if ($('dView').open) viewInfo(); }
+
+// ---- big viewer ----
+let vi = 0, vUrl = '';
+function openView(i) { if (i < 0) return; vi = i; showView(); if (!$('dView').open) $('dView').showModal(); }
+function showView() {
+  const it = order[vi]; if (!it) return; if (vUrl) URL.revokeObjectURL(vUrl); vUrl = URL.createObjectURL(it.file); $('vImg').src = vUrl; viewInfo();
+}
+function viewInfo() {
+  const it = order[vi], g = groups.find(q => q.includes(it)), t = tagFor(it, g);
+  $('vInfo').textContent = `${vi + 1} / ${order.length} · ${it.name} · ${I.kb(it.size)}` + (g.length > 1 ? ` · sharpness ${Math.round(it.rel * 100)}% of the best in its group` : '') + (t ? ' · ' + t[1] : '');
+  $('vKeep').classList.toggle('on', keep.has(it.id)); $('vKeep').textContent = keep.has(it.id) ? '✓ Keeping' : 'Keep this';
+}
+$('vPrev').onclick = () => { vi = (vi - 1 + order.length) % order.length; showView(); };
+$('vNext').onclick = () => { vi = (vi + 1) % order.length; showView(); };
+$('vKeep').onclick = () => toggle(order[vi].id);
+$('vClose').onclick = () => $('dView').close();
+$('dView').addEventListener('close', () => { if (vUrl) URL.revokeObjectURL(vUrl); vUrl = ''; $('vImg').removeAttribute('src'); });
+$('dView').addEventListener('click', e => { if (e.target === $('dView')) $('dView').close(); });
+addEventListener('keydown', e => { if (!$('dView').open) return; if (e.key === 'ArrowLeft') $('vPrev').click(); else if (e.key === 'ArrowRight') $('vNext').click(); else if (e.key === ' ') { e.preventDefault(); $('vKeep').click(); } });
+
+// ---- loading photos ----
+async function addFiles(fileList) {
+  if (busy) return;
+  const have = new Set(items.map(x => x.name + '|' + x.size)), files = [...fileList].filter(f => (/^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(f.name)) && !have.has(f.name + '|' + f.size));
+  if (!files.length) { toast('No new photos found in what you chose.'); return; }
+  if (files.length > 400 && !confirm(files.length + ' photos is a lot. It may be slow on a phone. Continue?')) return;
+  busy = true; $('start').hidden = true; $('res').hidden = true; $('work').hidden = false; failed = [];
+  for (let i = 0; i < files.length; i++) {
+    $('wTxt').textContent = `Looking at photo ${i + 1} of ${files.length}…`; $('wBar').style.width = (i / files.length * 100) + '%';
+    try { items.push(await analyse(files[i])); } catch (e) { failed.push(files[i].name); }
+    if (i % 3 === 2) await tick();
+  }
+  busy = false; $('work').hidden = true;
+  if (!items.length) { $('start').hidden = false; toast('None of those photos could be opened.'); showFails(); return; }
+  regroup(); $('res').hidden = false; render(); showFails(); scrollTo(0, 0);
+}
+function showFails() {
+  const f = $('fails'); f.hidden = !failed.length;
+  if (failed.length) f.innerHTML = `⚠️ <b>${failed.length} file${failed.length > 1 ? 's' : ''} could not be opened</b> (${esc(failed.slice(0, 3).join(', '))}${failed.length > 3 ? '…' : ''}). iPhone HEIC photos do not open in some browsers. Try Safari, or choose them again as JPEG.`;
+}
+$('files').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+$('more').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+const dz = $('drop');
+['dragenter', 'dragover'].forEach(n => dz.addEventListener(n, e => { e.preventDefault(); dz.classList.add('over'); }));
+['dragleave', 'drop'].forEach(n => dz.addEventListener(n, e => { e.preventDefault(); dz.classList.remove('over'); }));
+dz.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+$('again').onclick = () => { if (items.length && !confirm('Start again with new photos? Your picks here will be cleared.')) return; items.forEach(x => URL.revokeObjectURL(x.url)); items = []; groups = []; keep = new Set(); order = []; failed = []; $('res').hidden = true; $('start').hidden = false; };
+$('sim').value = ST.sim; $('per').value = ST.per;
+$('sim').onchange = () => { ST.sim = $('sim').value; saveST(); regroup(); render(); toast('Groups updated — your picks were reset to the sharpest.'); };
+$('per').onchange = () => { ST.per = +$('per').value; saveST(); defaults(); render(); };
+
+// ---- save / share ----
+const chosen = () => items.filter(x => keep.has(x.id)).sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}));
+$('zip').onclick = async () => {
+  const ks = chosen(); if (!ks.length) return; const total = ks.reduce((a, x) => a + x.size, 0);
+  if (total > 700 * 1048576 && !confirm('These photos total ' + I.kb(total) + '. Packing them may be slow or fail on a phone. Continue? (Tip: keep fewer photos.)')) return;
+  const b = $('zip'); b.disabled = true; b.textContent = 'Packing ' + ks.length + ' photos…';
+  try { I.save(await makeZip(ks.map(x => ({name: x.name, blob: x.file}))), 'best-photos.zip'); toast('✅ Saved ' + ks.length + ' photos in best-photos.zip'); }
+  catch (e) { toast('Could not pack the ZIP. Try keeping fewer photos.'); }
+  b.disabled = false; b.textContent = '⬇ Download keepers (ZIP)'; summary();
+};
+$('share').onclick = async () => {
+  const ks = chosen(), files = ks.map(x => x.file);
+  if (navigator.canShare && navigator.canShare({files})) { try { await navigator.share({files, title: 'Best photos'}); } catch (e) {} }
+  else toast('Sharing this many photos is not supported here. Use Download (ZIP).');
+};
+
+// ---- AI helper: a prompt to paste into ChatGPT / Claude / Gemini with the keepers ----
+$('aiBtn').onclick = () => {
+  const n = keep.size || items.length;
+  $('aiText').value = `Role: You are a careful photo editor who picks the best photos for a family album.
+Task: Look at the photos I attached and choose the best ${Math.max(3, Math.round(n / 3))}.
+Context: These are from [my event, e.g. my baby's birthday party]. Many are near-duplicates. I like photos where everyone is looking at the camera, eyes open, natural smiles, in focus and well lit. Number the photos in the order I attached them.
+Format: 1) A list of the best photos by number, best first, with one short line on why. 2) A list of photos to delete, with the reason (blurry, eyes closed, duplicate). Plain text, no tables.`;
+  $('dAi').showModal();
+};
+$('aiCopy').onclick = async () => { try { await navigator.clipboard.writeText($('aiText').value); } catch (e) { $('aiText').select(); document.execCommand('copy'); } toast('✅ Prompt copied — paste it into ChatGPT, Claude or Gemini.'); };
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+</script>
+</body>
+</html>

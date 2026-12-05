@@ -1,0 +1,29 @@
+{
+  "id": "/best/",
+  "name": "Best Photos Picker · Work Toolkit",
+  "short_name": "Best Photos",
+  "description": "Choose 100+ photos from a party or trip. It groups the look-alikes and picks the sharpest in each group. Download the keepers as a ZIP. Nothing is uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdf2f6",
+  "theme_color": "#fdf2f6",
+  "icons": [
+    {
+      "src": "../icons/best-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/best-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/best-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

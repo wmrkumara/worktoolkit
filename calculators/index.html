@@ -125,7 +125,7 @@
 <header>
   <a class="home kit-home" href="../" title="Work Toolkit home — all tools"><span aria-hidden="true">🏠</span><span id="homeLbl">Home</span></a>
   <h1 onclick="location.hash=''" id="h1">🧮 Calculators</h1>
-  <span class="free" id="freeTag" title="Every calculator is free for every user, forever">Free for life</span>
+  <span class="free" id="freeTag" title="Every calculator is free">Free</span>
   <div class="sbox"><input id="q" type="search" placeholder="Search: loan, gold, BMI, perch, Korea…" autocomplete="off"><button id="mic" class="mic" title="Search by voice — uses your browser's speech service and needs internet" hidden>🎤</button></div>
   <label class="langw" title="Language · භාෂාව · மொழி"><span aria-hidden="true">🌐</span><select id="lang" class="lang" aria-label="Language"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select></label>
   <span id="kit-slot"></span>
@@ -731,10 +731,10 @@ const BY = Object.fromEntries(CALCS.map(c => [c.id, c]));
 
 /* ---------- Sinhala & Tamil (names, descriptions, screen text) — please have a native speaker review ---------- */
 const TR = {
-  si: { ui: { home: 'මුල් පිටුව', title: 'ගණක', free: 'සදහටම නොමිලේ', search: 'සොයන්න: ණය, රන්, BMI, පර්චස්, කොරියා…', all: 'සියල්ල', saved: '⭐ සුරැකි', recent: '🕘 මෑතදී භාවිතා කළ',
+  si: { ui: { home: 'මුල් පිටුව', title: 'ගණක', free: 'නොමිලේ', search: 'සොයන්න: ණය, රන්, BMI, පර්චස්, කොරියා…', all: 'සියල්ල', saved: '⭐ සුරැකි', recent: '🕘 මෑතදී භාවිතා කළ',
       back: '← සියලු ගණක', results: 'ප්‍රතිඵල', none: 'ගණකයක් හමු නොවීය. වෙනත් වචනයක් උත්සාහ කරන්න.', related: 'සම්බන්ධිත', how: 'මෙය ගණනය කරන ආකාරය',
       share: 'WhatsApp හි බෙදාගන්න', copy: '📋 පිටපත් කරන්න', copied: '✓ පිටපත් විය', copyFail: 'පිටපත් කළ නොහැක — බෙදාගන්න භාවිතා කරන්න', print: '🖨 මුද්‍රණය', save: '☆ සුරකින්න', isSaved: '★ සුරැකිණි', reset: '↺ උදාහරණයට',
-      intro: n => `<b>ගණක ${n}ක්, සදහටම නොමිලේ.</b> අන්තර්ජාලය නැතිවත් වැඩ කරයි, ලියාපදිංචි වීමක් නැත, ඔබේ අංක මෙම උපාංගයේ පමණි.`,
+      intro: n => `<b>නොමිලේ ගණක ${n}ක්.</b> අන්තර්ජාලය නැතිවත් වැඩ කරයි, ලියාපදිංචි වීමක් නැත, ඔබේ අංක මෙම උපාංගයේ පමණි.`,
       lnote: 'ගණනය කිරීමේ ක්ෂේත්‍ර තවමත් ඉංග්‍රීසියෙන් — සම්පූර්ණ සිංහල ඉක්මනින්.', voice: 'කතා කරන්න…' },
     cats: { money: '💰 මුදල්', abroad: '✈️ විදේශ රැකියා', health: '❤️ සෞඛ්‍යය', school: '🎒 පාසල', uni: '🎓 විශ්වවිද්‍යාල', everyday: '🧰 එදිනෙදා' },
     c: { salary: ['ශුද්ධ වැටුප (Take-home)', 'EPF 8% සහ APIT බද්ද අඩු කළ පසු අතට ලැබෙන වැටුප.'], overtime: ['අතිකාල (OT) දීමනාව', 'ශ්‍රී ලංකාව: මාසික වැටුප ÷ 240 × 1.5. විදේශ රැකියාවක්ද? ඔබේ රට තෝරන්න.'], loan: ['ණය / මාසික වාරිකය', 'මාසික වාරිකය, මුළු පොලිය සහ වාර්ෂික වගුව.'], lease: ['වාහන ලීසිං', 'ස්ථාවර (flat) පොලිය එදිරිව සැබෑ පොලී අනුපාතය.'],
@@ -754,10 +754,10 @@ const TR = {
       split: ['බිල්පත බෙදීම', 'සේවා ගාස්තුව සමඟ බිල බෙදාගන්න.'], fuel: ['ගමනට ඉන්ධන වියදම', 'ලීටර සහ මුදල.'], power: ['විදුලි උපකරණ වියදම', 'ඒකක (kWh) සහ වියදම.'],
       age: ['වයස් ගණකය', 'නිවැරදි වයස සහ ඊළඟ උපන්දිනය.'], dates: ['දින අතර දින ගණන', 'දින දෙකක් අතර දින.'], land: ['ඉඩම්: පර්චස්, අක්කර, වර්ග අඩි', 'පර්චස්, රූඩ්, අක්කර, හෙක්ටයාර.'],
       units: ['ඒකක පරිවර්තකය', 'දිග, බර, පරිමාව, උෂ්ණත්වය.'] } },
-  ta: { ui: { home: 'முகப்பு', title: 'கணிப்பான்கள்', free: 'என்றும் இலவசம்', search: 'தேடுக: கடன், தங்கம், BMI, பேர்ச், கொரியா…', all: 'அனைத்தும்', saved: '⭐ சேமித்தவை', recent: '🕘 சமீபத்தில் பயன்படுத்தியவை',
+  ta: { ui: { home: 'முகப்பு', title: 'கணிப்பான்கள்', free: 'இலவசம்', search: 'தேடுக: கடன், தங்கம், BMI, பேர்ச், கொரியா…', all: 'அனைத்தும்', saved: '⭐ சேமித்தவை', recent: '🕘 சமீபத்தில் பயன்படுத்தியவை',
       back: '← அனைத்து கணிப்பான்கள்', results: 'முடிவுகள்', none: 'கணிப்பான் கிடைக்கவில்லை. வேறு சொல்லை முயற்சிக்கவும்.', related: 'தொடர்புடையவை', how: 'இது எவ்வாறு கணக்கிடப்படுகிறது',
       share: 'WhatsApp இல் பகிர்க', copy: '📋 நகலெடு', copied: '✓ நகலெடுக்கப்பட்டது', copyFail: 'நகலெடுக்க முடியவில்லை — பகிர்வைப் பயன்படுத்தவும்', print: '🖨 அச்சிடு', save: '☆ சேமி', isSaved: '★ சேமிக்கப்பட்டது', reset: '↺ உதாரணத்திற்கு',
-      intro: n => `<b>${n} கணிப்பான்கள், என்றும் இலவசம்.</b> இணையம் இல்லாமலும் இயங்கும், பதிவு தேவையில்லை, உங்கள் எண்கள் இந்தச் சாதனத்தில் மட்டுமே.`,
+      intro: n => `<b>${n} இலவச கணிப்பான்கள்.</b> இணையம் இல்லாமலும் இயங்கும், பதிவு தேவையில்லை, உங்கள் எண்கள் இந்தச் சாதனத்தில் மட்டுமே.`,
       lnote: 'உள்ளீட்டுப் புலங்கள் இன்னும் ஆங்கிலத்தில் — முழுத் தமிழ் விரைவில்.', voice: 'பேசுங்கள்…' },
     cats: { money: '💰 பணம்', abroad: '✈️ வெளிநாட்டு வேலை', health: '❤️ சுகாதாரம்', school: '🎒 பாடசாலை', uni: '🎓 பல்கலைக்கழகம்', everyday: '🧰 அன்றாடம்' },
     c: { salary: ['கையில் கிடைக்கும் சம்பளம்', 'EPF 8% மற்றும் APIT வரி கழித்த பின் சம்பளம்.'], overtime: ['மேலதிக நேர (OT) ஊதியம்', 'இலங்கை: மாதச் சம்பளம் ÷ 240 × 1.5. வெளிநாட்டில் வேலையா? உங்கள் நாட்டைத் தேர்ந்தெடுக்கவும்.'], loan: ['கடன் / மாதத் தவணை', 'மாதத் தவணை, மொத்த வட்டி, ஆண்டு அட்டவணை.'], lease: ['வாகன லீசிங்', 'நிலையான (flat) வட்டி மற்றும் உண்மையான வட்டி விகிதம்.'],
@@ -778,10 +778,10 @@ const TR = {
       age: ['வயதுக் கணிப்பான்', 'சரியான வயது மற்றும் அடுத்த பிறந்தநாள்.'], dates: ['தேதிகளுக்கு இடையிலான நாட்கள்', 'இரண்டு தேதிகளுக்கு இடையில்.'], land: ['நிலம்: பேர்ச், ஏக்கர், சதுர அடி', 'பேர்ச், ரூட், ஏக்கர், ஹெக்டேர்.'],
       units: ['அலகு மாற்றி', 'நீளம், எடை, கொள்ளளவு, வெப்பநிலை.'] } },
 };
-const UI_EN = { home: 'Home', title: 'Calculators', free: 'Free for life', search: 'Search: loan, gold, BMI, perch, Korea…', all: 'All', saved: '⭐ Saved', recent: '🕘 Recently used',
+const UI_EN = { home: 'Home', title: 'Calculators', free: 'Free', search: 'Search: loan, gold, BMI, perch, Korea…', all: 'All', saved: '⭐ Saved', recent: '🕘 Recently used',
   back: '← All calculators', results: 'Results for', none: 'No calculator found. Try another word — or tell us what to add on WhatsApp (☰ menu).', related: 'Related', how: 'How this is worked out',
   share: 'Share on WhatsApp', copy: '📋 Copy', copied: '✓ Copied', copyFail: 'Could not copy — use Share', voiceLang: 'Voice search in this language is not available on this phone. Please type, or switch to English.', voiceErr: 'Voice search did not work. Please type instead.', print: '🖨 Print', save: '☆ Save', isSaved: '★ Saved', reset: '↺ Reset to example',
-  intro: n => `<b>${n} calculators, free for life.</b> Works offline, nothing to sign up for, your numbers stay on this device. Every answer shows how it was worked out.`, lnote: '', voice: 'Listening…' };
+  intro: n => `<b>${n} free calculators.</b> Works offline, nothing to sign up for, your numbers stay on this device. Every answer shows how it was worked out.`, lnote: '', voice: 'Listening…' };
 let L = localStorage.getItem('calc-lang') || 'en';
 const ui = k => (L !== 'en' && TR[L].ui[k]) || UI_EN[k];
 const nm = c => (L !== 'en' && TR[L].c[c.id]?.[0]) || c.name;

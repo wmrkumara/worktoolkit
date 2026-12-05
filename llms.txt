@@ -31,7 +31,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 ## Questions and answers
 
 - **What is Work Toolkit?** Work Toolkit is a collection of 21 free online tools for business, education, productivity, financial calculations, document processing and everyday tasks.
-- **Is Work Toolkit free?** Yes. You can use the tools without paying and without an account. Calculators, the screen recorder, notes, the focus timer and break reminders are free for life. The Prompt Library and Teleprompter are free during launch.
+- **Is Work Toolkit free?** Yes. All the tools are free to use, with no account and no sign-up.
 - **Do I need to create an account?** No. You can use every tool without signing up.
 - **Can I use Work Toolkit on my mobile phone?** Yes. Work Toolkit works on Android phones, iPhones, Windows computers and Mac computers.
 - **Can I install Work Toolkit like an app?** Yes. You can install the website on supported devices and open it like an app.

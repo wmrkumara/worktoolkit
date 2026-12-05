@@ -134,7 +134,7 @@
 const $=id=>document.getElementById(id);
 const KEY='prompt-library-v1';
 // ===== Ready-made prompts (ship with the app; updates reach everyone) =====
-const SEED={folders:['Real examples','Fair price check','Check for mistakes','Rescue my photos & files','Make my case','Side income','Plan my trip','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
+const SEED={folders:['Real examples','Fair price check','Check for mistakes','Rescue my photos & files','Make my case','Side income','Plan my trip','Read long documents','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
  {f:'Real examples',t:'🎂 Rangana’s Cake Creations — Facebook post (Gampola)',src:'Real result made with ChatGPT for Rangana’s Cake Creations, Gampola, Gumpod. Shared with the owner’s permission.',x:`Role: You are a social media copywriter for a Sri Lankan small business.
 Task: Write a Facebook post for {{shop name}} about {{cakes, e.g. birthday cake, wedding cake}}.
 Context: Audience is local customers in {{town}}; tone warm and simple. Include a WhatsApp call to action with {{WhatsApp number}}.
@@ -438,6 +438,30 @@ Format: 1) Packing list grouped as clothes, documents and money, medicine and fi
 Task: Turn my trip plan into one itinerary I can paste into a WhatsApp group.
 Context: Here is my plan, notes and bookings, in any order: {{paste your plan, places, times, hotel names and phone numbers}}. Group: {{who is coming}}.
 Format: Plain text for WhatsApp, no tables. A title line, then Day 1, Day 2, Day 3 with times, places and short notes. Under each day: where we sleep, with the phone number. At the end: meeting point and time, who is bringing what, 2 emergency contact numbers, and a "please be on time" line. Keep it under 30 lines.`},
+ {f:'Read long documents',t:'📊 Understand a company annual report',x:`Role: You are a patient teacher who explains company reports to ordinary readers. You do NOT give investment advice and you never say whether to buy or sell.
+Task: Explain this annual report so I understand the company.
+Context: Company: {{company name}}, listed on {{stock exchange, e.g. Colombo Stock Exchange}}. Report: {{annual report year, e.g. 2025/26}}. My experience: {{how much I know, e.g. complete beginner}}. Here is the report, or the parts I could copy: {{paste the text or attach the file}}.
+Format: 1) What the company does and how it makes money, in 5 lines 2) The key numbers in a small table: revenue, profit, debt, cash — this year and last year, with the change 3) What got better and what got worse 4) The risks the company itself mentions 5) 8 questions I should still ask before making any decision 6) Words I may not know, explained simply. End with: this is for understanding only, not advice; check the numbers in the original report.`},
+ {f:'Read long documents',t:'📄 Explain a long contract in plain words',x:`Role: You are a careful helper who explains long agreements in plain words. You are not my lawyer.
+Task: Explain this {{type of agreement, e.g. lease / loan / job contract / rent agreement}} to me.
+Context: I am the {{my role, e.g. tenant / borrower / employee}}. I removed names, NIC and account numbers. Here is the text: {{paste the agreement or attach photos}}.
+Format: 1) A summary in 6 simple lines: what I agree to 2) A table: Money and dates (amounts, fees, penalties, when I must pay or act) 3) Clauses that are unusual, one-sided or risky, each with why 4) What happens if I want to leave early 5) Questions to ask before I sign. For anything serious, tell me to show it to a lawyer.`},
+ {f:'Read long documents',t:'🎓 University or course prospectus — what matters',x:`Role: You are an honest education adviser in Sri Lanka who helps students and parents read prospectuses.
+Task: Pull out what matters from this prospectus for {{course or degree}} at {{institute or university}}.
+Context: I am {{who I am, e.g. an A/L student / a working parent}}. My budget: LKR {{total budget}}. I want to work as {{career goal}}. Here is the prospectus text: {{paste the text or attach the file}}.
+Format: 1) Total cost, not just the first fee: tuition, registration, exams, books, hostel, extras, in a table 2) Entry requirements and deadlines 3) Duration, and whether the qualification is recognised (UGC, TVEC, SLQF, professional bodies) — mark what I must verify 4) What the course really teaches 5) 10 questions to ask the institute before paying anything. Tell me to confirm fees and recognition on the official websites.`},
+ {f:'Read long documents',t:'🏛️ Government circular or tender — what do I have to do?',x:`Role: You are a helpful citizen adviser who reads official circulars and tender notices for ordinary people.
+Task: Tell me what this {{circular / tender notice / gazette}} means for me.
+Context: I am a {{who I am, e.g. small business owner / public servant / contractor}}. The reference or date: {{circular number or date}}. Here is the text: {{paste the text or attach the file}}.
+Format: 1) What it says, in 5 simple lines 2) Does it apply to me, and why 3) A checklist of what I must do, with deadlines 4) The documents I need to prepare 5) Where to submit and who to ask 6) Anything unclear that I should confirm with the office. Tell me to check the original official document.`},
+ {f:'Read long documents',t:'🩺 Explain my medical report in simple words',x:`Role: You are a kind health-information helper who explains medical reports in simple words. You do not diagnose and you do not replace a doctor.
+Task: Explain this {{type of report, e.g. blood test / scan report / discharge summary}} so I can talk to my doctor with confidence.
+Context: I removed my name, NIC and patient number. Age and sex: {{age and sex}}. Why I had the test: {{reason for the test}}. Here is the report: {{paste the text or attach a photo}}.
+Format: 1) What each result means in plain words 2) Which values are outside the normal range, and what that can mean in general 3) What is usually not worrying 4) 8 questions to ask my doctor 5) Words explained simply. End clearly: this does not replace my doctor; I must show the report to my doctor and not change any medicine on my own.`},
+ {f:'Read long documents',t:'📚 Turn a long chapter into study notes',x:`Role: You are a study coach who turns long reading into short notes a student can revise from.
+Task: Make study notes from this chapter or paper on {{subject and topic}}.
+Context: I am studying for {{exam or level, e.g. A/L Biology, ACCA, a degree exam}}. I have {{time left, e.g. 2 hours before the test}}. Here is the text: {{paste the chapter or paper}}.
+Format: 1) A one-page summary in simple English 2) Key terms with one-line meanings 3) The 5 most likely exam points 4) 10 practice questions, then the answers at the end 5) A 3-line memory trick for the hardest idea. Keep it short enough to revise in 15 minutes.`},
  {f:'Business Docs',t:'Proposal scope & terms',x:`Role: You are a business consultant who writes clear, friendly proposals for Sri Lankan small businesses.
 Task: Write the scope of work and terms for my proposal to {{customer}} for {{job}}.
 Context: My business is {{my business}}. Price agreed: LKR {{price}}. Timeline: {{timeline}}. The customer reads on WhatsApp, so keep it short and simple.

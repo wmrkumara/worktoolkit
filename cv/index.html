@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Free CV Maker – Make a CV Online, Download PDF &amp; Word</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="CV Maker">
+<meta name="description" content="Make a professional CV in minutes: Simple, Modern or ATS template, photo, PDF and Word download. Free, no sign-up, no watermark. Nothing is uploaded.">
+<link rel="canonical" href="https://worktoolkit.app/cv/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Free CV Maker – Make a CV Online, Download PDF &amp; Word">
+<meta property="og:description" content="Make a professional CV in minutes: Simple, Modern or ATS template, photo, PDF and Word download. Free, no sign-up, no watermark. Nothing is uploaded.">
+<meta property="og:url" content="https://worktoolkit.app/cv/">
+<meta property="og:image" content="https://worktoolkit.app/icons/cv-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CV Maker","url":"https://worktoolkit.app/cv/","description":"Make a professional CV in minutes: Simple, Modern or ATS template, photo, PDF and Word download. Free, no sign-up, no watermark. Nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f4f6f8">
+<link rel="icon" type="image/png" href="../icons/cv-192.png">
+<link rel="apple-touch-icon" href="../icons/cv-192.png">
+<style>
+  :root{--bg:#f4f6f8;--line:#dfe4ea;--ink:#16202b;--dim:#56616e;--acc:#2f5d8a;--acc2:#234a70;--soft:#eaf1f8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,"Nirmala UI","Iskoola Pota","Latha",sans-serif}
+  button,input,select,textarea{font:inherit;color:inherit}
+  [hidden]{display:none!important}
+  header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:18px;flex:1;min-width:0}
+  .ffl{font-size:12px;font-weight:700;color:#065f46;background:#d1fae5;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  main{max-width:1380px;margin:0 auto;padding:14px 14px 40px}
+  .lay{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:1100px){.lay{grid-template-columns:minmax(0,540px) minmax(0,1fr)} #outCard{position:sticky;top:64px;max-height:calc(100vh - 76px);overflow:auto}}
+  .intro{margin:0 0 12px;color:var(--dim)}
+  .intro .si{font-size:13.5px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .card h2{margin:0 0 4px;font-size:16.5px}
+  .card .sub{margin:0 0 10px;color:var(--dim);font-size:13.5px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:7px 13px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink)}
+  .btn:hover{border-color:#b9c3cf}
+  .btn.sm{min-height:36px;padding:4px 10px;font-size:13.5px}
+  .pri{background:var(--acc);border-color:var(--acc);color:#fff}.pri:hover{background:var(--acc2)}
+  input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:42px}
+  textarea{resize:vertical;min-height:70px;line-height:1.45}
+  input:focus,select:focus,textarea:focus{outline:2px solid #3b82f655;border-color:#3b82f6}
+  label.f{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-bottom:8px}
+  label.f input,label.f select,label.f textarea{margin-top:3px;font-weight:400;color:var(--ink)}
+  .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+  @media(max-width:520px){.g2{grid-template-columns:minmax(0,1fr)}}
+  .full{grid-column:1/-1}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .lib{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .lib select{flex:1;min-width:170px;width:auto}
+  .small{font-size:13px}.dim{color:var(--dim)}
+  /* template + colour pickers */
+  .tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+  .tpls button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 6px;cursor:pointer;text-align:center;font-weight:600;font-size:13.5px;min-height:64px}
+  .tpls button small{display:block;font-weight:400;color:var(--dim);font-size:11.5px;line-height:1.3}
+  .tpls button[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+  .cols{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .cols button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+  .cols button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+  /* photo */
+  .ph{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+  .ph img{width:66px;height:88px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#f1f4f7}
+  .ph .noimg{width:66px;height:88px;border-radius:8px;border:1px dashed #b9c3cf;display:grid;place-items:center;font-size:26px;color:#9aa5b1}
+  /* repeatable items */
+  .it{border:1px solid var(--line);border-radius:12px;padding:10px 10px 2px;margin-bottom:8px;background:#fbfcfd}
+  .it .ih{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+  .it .ih b{flex:1;min-width:0;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .it .ih button{width:34px;height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:13px;padding:0}
+  details.sec{border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:8px;background:#fff}
+  details.sec summary{cursor:pointer;padding:10px 0;font-weight:600}
+  details.sec[open]{padding-bottom:12px}
+  .ai{background:linear-gradient(180deg,#fff 0,#f2f7fc 100%)}
+  .ai ol{margin:6px 0 10px;padding-left:20px}
+  .tipbox{background:#f6faf6;border:1px solid #cfe5cf;border-radius:12px;padding:10px 12px;font-size:13.5px}
+  .tipbox ul{margin:4px 0 0;padding-left:18px}
+  /* output */
+  .outacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .pages{font-size:13px;color:var(--dim);margin-left:auto}
+  .pages.warn{color:#b45309;font-weight:600}
+  .paperwrap{overflow:hidden;background:#e3e8ee;border-radius:14px;padding:12px}
+  .scaler{transform-origin:top left}
+  .paper{width:794px;min-height:1123px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.12);position:relative}
+  .pbreak{position:absolute;left:0;right:0;border-top:2px dashed #e11d48;pointer-events:none}
+  .pbreak span{position:absolute;right:6px;top:-20px;font:11px "Segoe UI",sans-serif;color:#e11d48;background:#fff;padding:0 4px}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#16202b;color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:92vw;text-align:center}
+  #toast.show{opacity:1}
+  .jump{display:none}
+  @media(max-width:1099px){.jump{display:inline-flex}}
+  @media print{
+    body{background:#fff}
+    header,#ed,.intro,.noprint,.kit-help,.kit-float,.kit-btn,.kit-home,#toast,.pbreak{display:none!important}
+    main{padding:0;max-width:none}.lay{display:block}
+    #outCard{position:static;max-height:none;overflow:visible;border:0;padding:0;margin:0;background:none}
+    .paperwrap{background:none;padding:0;overflow:visible;border-radius:0;height:auto!important}
+    .scaler{transform:none!important}
+    .paper{box-shadow:none!important;width:auto!important;min-height:0!important}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+<style id="paperCss"></style>
+<style id="pageCss"></style>
+</head>
+<body>
+<header>
+  <h1>📄 CV Maker</h1>
+  <span class="ffl">Free</span>
+  <span id="kit-slot"></span>
+</header>
+<main>
+  <p class="intro">Make a clean, professional CV in minutes. Pick a template, fill in your details and download it as PDF or Word. No sign-up, no watermark, no payment at the end. Your CV stays on your phone or computer: nothing is uploaded.<br><span class="si">නොමිලේ CV එකක් හදන්න — PDF සහ Word, කිසිවක් upload වෙන්නේ නෑ</span></p>
+  <div class="lay">
+  <section id="ed">
+    <div class="card lib">
+      <select id="pick" aria-label="My CVs"></select>
+      <button class="btn sm" id="new">＋ New CV</button>
+      <select id="ex" aria-label="Start from a sample CV">
+        <option value="">📂 Start from a sample…</option>
+        <option value="leaver">School leaver (A/L), first job</option>
+        <option value="office">Office job, 5 years' experience</option>
+        <option value="worker">Skilled worker, job abroad</option>
+      </select>
+      <button class="btn sm" id="dup" title="Make a copy of this CV">⧉ Copy</button>
+      <button class="btn sm" id="del" title="Delete this CV">🗑 Delete</button>
+    </div>
+
+    <div class="card">
+      <h2>1. Look</h2>
+      <p class="sub">You can change this any time. Your details stay the same.</p>
+      <div class="tpls" id="tpls">
+        <button data-tpl="simple">Simple<small>Clean, one column</small></button>
+        <button data-tpl="modern">Modern<small>Coloured side panel</small></button>
+        <button data-tpl="ats">ATS<small>Plain, for online job portals</small></button>
+      </div>
+      <div class="g2">
+        <label class="f">Where will you send it?
+          <select data-f="style">
+            <option value="local">Sri Lanka, Middle East, Asia (photo and personal details)</option>
+            <option value="intl">UK, Europe, USA, Canada, Australia (no photo, no personal details)</option>
+          </select></label>
+        <label class="f">Headings language
+          <select data-f="lang"><option value="en">English</option><option value="si">සිංහල (Sinhala)</option><option value="ta">தமிழ் (Tamil)</option></select></label>
+      </div>
+      <div class="cols" id="cols" aria-label="Colour"><span class="small dim">Colour:</span></div>
+    </div>
+
+    <div class="card">
+      <h2>2. About you</h2>
+      <p class="sub">Only your name is needed to start.</p>
+      <div class="ph" id="phRow">
+        <span id="phView"></span>
+        <div>
+          <div class="acts"><button class="btn sm" id="phAdd">📷 Add photo</button><button class="btn sm" id="phDel" hidden>Remove</button></div>
+          <p class="small dim" style="margin:4px 0 0" id="phNote">Optional. A plain light background, shoulders up.</p>
+        </div>
+        <input type="file" id="phF" accept="image/*" hidden>
+      </div>
+      <div class="g2">
+        <label class="f full">Full name *<input data-f="fn" placeholder="e.g. Nimal Perera" maxlength="80" autocomplete="name"></label>
+        <label class="f full">Job title or the job you want<input data-f="title" placeholder="e.g. Accounts Assistant" maxlength="80"></label>
+        <label class="f">Phone / WhatsApp<input data-f="phone" placeholder="e.g. +94 77 123 4567" maxlength="40" inputmode="tel"></label>
+        <label class="f">Email<input data-f="email" placeholder="e.g. nimal.perera@gmail.com" maxlength="80" inputmode="email"></label>
+        <label class="f">Town / city<input data-f="loc" placeholder="e.g. Kandy, Sri Lanka" maxlength="80"></label>
+        <label class="f">LinkedIn or website<input data-f="link" placeholder="optional" maxlength="120"></label>
+      </div>
+      <details class="sec" id="persBox"><summary>👤 Personal details (Sri Lanka and Gulf CVs)</summary>
+        <p class="small dim" style="margin-top:0">These show only when "Sri Lanka, Middle East, Asia" is chosen above. Leave empty what you don't want to share.</p>
+        <div class="g2">
+          <label class="f">Date of birth<input data-f="dob" placeholder="e.g. 12 March 2001" maxlength="40"></label>
+          <label class="f">NIC or passport number<input data-f="nic" placeholder="optional" maxlength="40"></label>
+          <label class="f">Nationality<input data-f="nat" placeholder="e.g. Sri Lankan" maxlength="40"></label>
+          <label class="f">Gender<input data-f="gender" placeholder="optional" maxlength="20"></label>
+          <label class="f">Civil status<input data-f="civil" placeholder="e.g. Single" maxlength="20"></label>
+          <label class="f">Driving licence<input data-f="drv" placeholder="e.g. Light vehicle (B)" maxlength="60"></label>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>3. Profile</h2>
+      <p class="sub">2 to 4 sentences: who you are, what you are good at, and the job you want.</p>
+      <textarea data-f="sum" rows="4" maxlength="900" placeholder="e.g. Hard-working accounts assistant with 3 years' experience in invoicing, bank reconciliations and petty cash. Good with Excel and QuickBooks. Looking for a full-time accounts role in a growing company."></textarea>
+    </div>
+
+    <div class="card">
+      <h2>4. Work experience</h2>
+      <p class="sub">Newest job first. No job yet? Add part-time work, volunteering or a school project, or leave this empty.</p>
+      <div id="exp"></div>
+      <button class="btn" id="addExp">＋ Add a job</button>
+    </div>
+
+    <div class="card">
+      <h2>5. Education</h2>
+      <p class="sub">Newest first. For O/L and A/L, add your results in the details box.</p>
+      <div id="edu"></div>
+      <button class="btn" id="addEdu">＋ Add education</button>
+    </div>
+
+    <div class="card">
+      <h2>6. Skills and more</h2>
+      <p class="sub">One item on each line.</p>
+      <div class="g2">
+        <label class="f">Skills<textarea data-f="skills" rows="5" placeholder="MS Excel&#10;Customer service&#10;Team work"></textarea></label>
+        <label class="f">Languages<textarea data-f="langs" rows="5" placeholder="Sinhala – Native&#10;English – Good&#10;Tamil – Basic"></textarea></label>
+        <label class="f full">Courses and certificates<textarea data-f="certs" rows="3" placeholder="Diploma in IT – ESOFT, 2023&#10;NVQ Level 4 Electrician – VTA, 2022"></textarea></label>
+        <label class="f full">Achievements and activities<textarea data-f="acts" rows="3" placeholder="School cricket team captain, 2019&#10;Volunteer, Red Cross blood donation camp"></textarea></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>7. References</h2>
+      <p class="sub">Sri Lankan employers usually ask for two non-related referees. Ask them first.</p>
+      <label class="f">Show
+        <select data-f="refsMode"><option value="list">The people below</option><option value="request">"Available on request"</option><option value="none">No references section</option></select></label>
+      <div id="refs"></div>
+      <button class="btn" id="addRef">＋ Add a referee</button>
+    </div>
+
+    <div class="card ai">
+      <h2>8. ✨ Make it better with AI <span class="dim small" style="font-weight:400">(optional)</span></h2>
+      <p class="sub">Use ChatGPT, Gemini or Claude for free. We make the question from your CV. Nothing is sent from this page.</p>
+      <ol class="small">
+        <li>Choose what you want and press <b>Copy AI question</b>.</li>
+        <li>Open an AI app, paste and send.</li>
+        <li>Copy the parts you like back into your CV. Check every fact: AI can make mistakes.</li>
+      </ol>
+      <label class="f">What do you want?
+        <select id="aiKind">
+          <option value="polish">Improve my profile and job bullet points</option>
+          <option value="match">Match my CV to a job advert</option>
+          <option value="letter">Write a short cover letter or email</option>
+          <option value="interview">Practise interview questions for this job</option>
+        </select></label>
+      <label class="f" id="advBox" hidden>Paste the job advert<textarea id="adv" rows="4" placeholder="Paste the job advert text here"></textarea></label>
+      <div class="acts">
+        <button class="btn pri" id="aiCopy">📋 Copy AI question</button>
+        <a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener" data-ai="https://chatgpt.com/?q=">ChatGPT ↗</a>
+        <a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-ai="">Gemini ↗</a>
+        <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener" data-ai="https://claude.ai/new?q=">Claude ↗</a>
+      </div>
+      <p class="small dim" style="margin:10px 0 0">More ready-made job prompts: <a href="../prompts/#ready/Jobs%20%26%20CV">Jobs &amp; CV prompts</a></p>
+    </div>
+
+    <div class="card tipbox">
+      <b>✅ Good CV tips</b>
+      <ul>
+        <li>Keep it to <b>1 page</b> (school leavers) or <b>2 pages</b> at most.</li>
+        <li>Start job points with an action word: <i>Prepared, Managed, Repaired, Trained, Sold</i>. Add numbers where you can.</li>
+        <li>Use a simple email like <i>name.surname@gmail.com</i>.</li>
+        <li>Applying on a job website? Use the <b>ATS</b> template: computers read it easily.</li>
+        <li>Save as PDF before you send it, so it looks the same on every phone.</li>
+      </ul>
+    </div>
+
+    <div class="card small dim">
+      Your CVs are saved only on this device. Make a backup before you change phones.
+      <div class="acts" style="margin-top:8px"><button class="btn sm" id="bk">💾 Backup all CVs</button><button class="btn sm" id="rs">📂 Restore</button><input type="file" id="rsF" accept=".json,application/json" hidden></div>
+    </div>
+  </section>
+
+  <section id="outCard" class="card">
+    <div class="outacts noprint">
+      <button class="btn pri" id="print">⬇ Save PDF / Print</button>
+      <button class="btn" id="word">📝 Word file</button>
+      <button class="btn" id="copyTxt">📋 Copy text</button>
+      <a class="btn jump" href="#ed">✏️ Edit</a>
+      <span class="pages" id="pages"></span>
+    </div>
+    <p class="small dim noprint" style="margin:0 0 10px">To save a PDF: press <b>Save PDF / Print</b>, then choose <b>Save as PDF</b> as the printer. On a phone, choose <b>Download PDF</b> or <b>Save as PDF</b>.</p>
+    <div class="paperwrap" id="pw"><div class="scaler" id="scaler"><div class="paper" id="paper"></div></div></div>
+  </section>
+  </div>
+</main>
+<div id="toast"></div>
+
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lines = s => String(s || '').split(/\r?\n/).map(x => x.replace(/^\s*[-•*·]\s*/, '').trim()).filter(Boolean);
+const track = (n, p) => window.kitTrack && kitTrack(n, p);
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 3200); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const today = () => new Date().toISOString().slice(0, 10);
+
+const COLORS = ['#2f5d8a', '#0f766e', '#7c2d12', '#6d28d9', '#be123c', '#1f2937'];
+const H = {
+  en: { sum: 'Profile', exp: 'Work Experience', edu: 'Education', skills: 'Skills', langs: 'Languages', certs: 'Courses & Certificates', acts: 'Achievements & Activities', refs: 'References', pers: 'Personal Details', contact: 'Contact',
+        dob: 'Date of birth', nic: 'NIC / Passport No.', nat: 'Nationality', gender: 'Gender', civil: 'Civil status', drv: 'Driving licence', onreq: 'Available on request.', present: 'Present' },
+  si: { sum: 'සාරාංශය', exp: 'සේවා පළපුරුද්ද', edu: 'අධ්‍යාපන සුදුසුකම්', skills: 'කුසලතා', langs: 'භාෂා', certs: 'පාඨමාලා සහ සහතික', acts: 'ජයග්‍රහණ සහ ක්‍රියාකාරකම්', refs: 'නිර්දේශකයින්', pers: 'පෞද්ගලික තොරතුරු', contact: 'සම්බන්ධ කර ගැනීමට',
+        dob: 'උපන් දිනය', nic: 'ජා.හැ.අ. / ගමන් බලපත්‍ර අංකය', nat: 'ජාතිය', gender: 'ස්ත්‍රී/පුරුෂ භාවය', civil: 'විවාහක/අවිවාහක බව', drv: 'රියදුරු බලපත්‍රය', onreq: 'ඉල්ලූ විට ලබා දිය හැක.', present: 'මේ දක්වා' },
+  ta: { sum: 'சுயவிவரம்', exp: 'பணி அனுபவம்', edu: 'கல்வித் தகைமைகள்', skills: 'திறன்கள்', langs: 'மொழிகள்', certs: 'கற்கைநெறிகள் மற்றும் சான்றிதழ்கள்', acts: 'சாதனைகள் மற்றும் செயற்பாடுகள்', refs: 'உசாத்துணையாளர்கள்', pers: 'தனிப்பட்ட விவரங்கள்', contact: 'தொடர்புக்கு',
+        dob: 'பிறந்த திகதி', nic: 'தே.அ.அ. / கடவுச்சீட்டு இல.', nat: 'தேசியம்', gender: 'பால்', civil: 'திருமண நிலை', drv: 'சாரதி அனுமதிப்பத்திரம்', onreq: 'கோரிக்கையின் பேரில் வழங்கப்படும்.', present: 'இதுவரை' },
+};
+const PERS = ['dob', 'nic', 'nat', 'gender', 'civil', 'drv'];
+
+const blank = () => ({ id: uid(), upd: Date.now(), tpl: 'simple', color: COLORS[0], style: 'local', lang: 'en',
+  fn: '', title: '', phone: '', email: '', loc: '', link: '', photo: '', dob: '', nic: '', nat: '', gender: '', civil: '', drv: '',
+  sum: '', exp: [], edu: [], skills: '', langs: '', certs: '', acts: '', refsMode: 'list', refs: [] });
+
+/* ---------- samples (made-up people) ---------- */
+const SAMPLES = {
+  leaver: { tpl: 'simple', color: '#0f766e', style: 'local', fn: 'Tharushi Fernando', title: 'Trainee / Junior Office Assistant', phone: '+94 77 000 0000', email: 'tharushi.fernando@example.com', loc: 'Kurunegala, Sri Lanka',
+    dob: '4 June 2006', nat: 'Sri Lankan', civil: 'Single',
+    sum: 'Motivated school leaver who completed the G.C.E. A/L in the Commerce stream. Good with computers, friendly with customers and quick to learn. Looking for a first job where I can learn and grow, while I continue my studies.',
+    exp: [{ role: 'Cashier (part-time)', org: 'Family grocery shop', place: 'Kurunegala', from: '2024', to: '', pts: 'Served about 80 customers a day and handled cash and card payments\nKept daily sales records in a notebook and in Excel\nHelped to arrange stock and check expiry dates' },
+          { role: 'Volunteer', org: 'School library', place: 'Kurunegala', from: '2022', to: '2023', pts: 'Issued and returned books for 300+ students' }],
+    edu: [{ q: 'G.C.E. Advanced Level (Commerce)', sch: 'Maliyadeva Girls’ College, Kurunegala', yr: '2025', det: 'Accounting – B, Business Studies – B, Economics – C' },
+          { q: 'G.C.E. Ordinary Level', sch: 'Maliyadeva Girls’ College, Kurunegala', yr: '2022', det: '9 passes: 4 A, 3 B, 2 C, including English (B) and Maths (A)' }],
+    skills: 'MS Word and Excel\nTyping in Sinhala and English\nCustomer service and cash handling', langs: 'Sinhala – Native\nEnglish – Good\nTamil – Basic',
+    certs: 'Certificate in Computer Applications, 2024', acts: 'Commerce Society secretary, 2024',
+    refsMode: 'list', refs: [{ n: 'Mrs. K. Jayasinghe', pos: 'Class Teacher', org: 'Maliyadeva Girls’ College', ph: '+94 37 000 0000', em: '' }, { n: 'Rev. Fr. A. Silva', pos: 'Parish Priest', org: 'St. Anne’s Church, Kurunegala', ph: '+94 77 000 0001', em: '' }] },
+  office: { tpl: 'modern', color: '#2f5d8a', style: 'local', fn: 'Nimal Perera', title: 'Accounts Executive', phone: '+94 71 000 0000', email: 'nimal.perera@example.com', loc: 'Colombo, Sri Lanka', link: 'linkedin.com/in/example',
+    dob: '18 January 1996', nat: 'Sri Lankan', civil: 'Married', drv: 'Light vehicle (B)',
+    sum: 'Accounts executive with 5 years’ experience in invoicing, payables, bank reconciliations and month-end closing. Strong in Excel and QuickBooks. Known for accurate, on-time work and clear reports for management.',
+    exp: [{ role: 'Accounts Executive', org: 'Green Leaf Trading (Pvt) Ltd', place: 'Colombo', from: 'Mar 2022', to: '', pts: 'Prepare monthly management accounts for 3 branches\nReduced late customer payments by 30% with a weekly follow-up list\nHandle supplier payments, VAT records and bank reconciliations\nTrained 2 new accounts assistants' },
+          { role: 'Accounts Assistant', org: 'Sunrise Print & Design', place: 'Nugegoda', from: 'Jan 2020', to: 'Feb 2022', pts: 'Issued 150+ invoices a month and recorded receipts\nKept petty cash and staff advance records\nPrepared EPF and ETF payment schedules' }],
+    edu: [{ q: 'B.Com (General)', sch: 'University of Sri Jayewardenepura', yr: '2019', det: 'Second Class (Lower)' }, { q: 'CA Sri Lanka – Business Level', sch: 'CA Sri Lanka', yr: '2021', det: '' }],
+    skills: 'Excel (pivot tables, VLOOKUP)\nQuickBooks\nBank reconciliations\nVAT and EPF/ETF records\nReport writing', langs: 'Sinhala – Native\nEnglish – Fluent',
+    certs: 'Advanced Excel for Accountants, 2023', acts: 'Treasurer, office welfare society',
+    refsMode: 'request', refs: [] },
+  worker: { tpl: 'ats', color: '#1f2937', style: 'local', fn: 'Kasun Bandara', title: 'Electrician', phone: '+94 76 000 0000', email: 'kasun.bandara@example.com', loc: 'Matara, Sri Lanka',
+    dob: '2 September 1993', nic: 'Passport N0000000', nat: 'Sri Lankan', civil: 'Married', drv: 'Light vehicle (B), Motorcycle (A)',
+    sum: 'NVQ Level 4 qualified electrician with 7 years’ experience in house wiring, building projects and maintenance. Safe, careful and able to read drawings. Looking for an electrician job abroad.',
+    exp: [{ role: 'Electrician', org: 'Lanka Builders (Pvt) Ltd', place: 'Galle', from: '2020', to: '', pts: 'Wired 40+ houses and 3 small office buildings\nInstalled distribution boards, earthing and lighting\nFound and repaired faults in motors and pumps\nFollowed safety rules: zero accidents in 5 years' },
+          { role: 'Assistant Electrician', org: 'Southern Electricals', place: 'Matara', from: '2017', to: '2019', pts: 'Helped with house wiring and CCTV installation' }],
+    edu: [{ q: 'NVQ Level 4 – Electrician', sch: 'Vocational Training Authority (VTA)', yr: '2017', det: '' }, { q: 'G.C.E. Ordinary Level', sch: 'Rahula College, Matara', yr: '2009', det: '7 passes' }],
+    skills: 'House and building wiring\nDistribution boards and earthing\nFault finding\nReading electrical drawings\nWork safety', langs: 'Sinhala – Native\nEnglish – Working knowledge',
+    certs: 'First Aid certificate, 2022', acts: '',
+    refsMode: 'list', refs: [{ n: 'Mr. R. Wickrama', pos: 'Site Engineer', org: 'Lanka Builders (Pvt) Ltd', ph: '+94 77 000 0002', em: '' }, { n: 'Mr. S. Dias', pos: 'Owner', org: 'Southern Electricals', ph: '+94 41 000 0000', em: '' }] },
+};
+
+/* ---------- storage ---------- */
+const KEY = 'cv-v1';
+let S = null;
+try { S = JSON.parse(localStorage.getItem(KEY)) } catch (e) {}
+if (!S || !Array.isArray(S.list) || !S.list.length) S = { list: [blank()], cur: null };
+let D = S.list.find(x => x.id === S.cur) || S.list[0];
+const save = () => { D.upd = Date.now(); S.cur = D.id; try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { toast('Could not save on this device (storage full?)') } };
+let tm = 0;
+const changed = () => { clearTimeout(tm); tm = setTimeout(() => { save(); fillPick(); }, 400); render(); };
+
+/* ---------- editor ---------- */
+const fillPick = () => { $('#pick').innerHTML = S.list.slice().sort((a, b) => b.upd - a.upd).map(x => `<option value="${x.id}"${x.id === D.id ? ' selected' : ''}>📄 ${esc(x.fn || 'New CV')}${x.title ? ' – ' + esc(x.title) : ''}</option>`).join(''); };
+const bindFields = () => $$('[data-f]').forEach(el => { el.value = D[el.dataset.f] ?? ''; });
+$$('[data-f]').forEach(el => el.addEventListener('input', () => { D[el.dataset.f] = el.value; if (el.dataset.f === 'style' || el.dataset.f === 'refsMode') uiState(); changed(); }));
+
+const LISTS = {
+  exp: { add: () => ({ role: '', org: '', place: '', from: '', to: '', pts: '' }), name: x => x.role || x.org || 'New job',
+    fields: [['role', 'Job title', 'e.g. Sales Assistant'], ['org', 'Company', 'e.g. ABC (Pvt) Ltd'], ['place', 'Town / country', 'e.g. Colombo'], ['from', 'From', 'e.g. Jan 2022'], ['to', 'To (empty = still working here)', 'e.g. Mar 2024'],
+      ['pts', 'What you did and achieved (one point on each line)', 'Served 100+ customers a day\nTrained 3 new staff', 'ta']] },
+  edu: { add: () => ({ q: '', sch: '', yr: '', det: '' }), name: x => x.q || x.sch || 'New qualification',
+    fields: [['q', 'Qualification', 'e.g. G.C.E. A/L (Science)'], ['sch', 'School / institute', 'e.g. Royal College, Colombo'], ['yr', 'Year', 'e.g. 2024'], ['det', 'Results or details', 'e.g. Biology A, Chemistry B, Physics B', 'full']] },
+  refs: { add: () => ({ n: '', pos: '', org: '', ph: '', em: '' }), name: x => x.n || 'New referee',
+    fields: [['n', 'Name', 'e.g. Mr. A. Silva'], ['pos', 'Position', 'e.g. Manager'], ['org', 'Organisation', 'e.g. ABC Bank, Kandy', 'full'], ['ph', 'Phone', ''], ['em', 'Email', '']] },
+};
+const renderList = k => {
+  const L = LISTS[k], box = $('#' + k);
+  box.innerHTML = D[k].map((x, i) => `<div class="it" data-i="${i}"><div class="ih"><b>${i + 1}. ${esc(L.name(x))}</b>
+    <button data-mv="-1" title="Move up" aria-label="Move up">▲</button><button data-mv="1" title="Move down" aria-label="Move down">▼</button><button data-rm title="Remove" aria-label="Remove">🗑</button></div>
+    <div class="g2">${L.fields.map(([f, lab, ph, kind]) => kind === 'ta'
+      ? `<label class="f full">${lab}<textarea data-k="${f}" rows="4" placeholder="${esc(ph)}">${esc(x[f])}</textarea></label>`
+      : `<label class="f${kind === 'full' ? ' full' : ''}">${lab}<input data-k="${f}" placeholder="${esc(ph)}" value="${esc(x[f])}"></label>`).join('')}</div></div>`).join('');
+};
+['exp', 'edu', 'refs'].forEach(k => {
+  const box = $('#' + k);
+  box.addEventListener('input', e => { const it = e.target.closest('.it'); if (!it || !e.target.dataset.k) return; const x = D[k][+it.dataset.i]; x[e.target.dataset.k] = e.target.value;
+    it.querySelector('.ih b').textContent = `${+it.dataset.i + 1}. ${LISTS[k].name(x)}`; changed(); });
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.closest('.it').dataset.i, A = D[k];
+    if (b.dataset.rm !== undefined) { if (!confirm('Remove this item?')) return; A.splice(i, 1); }
+    else { const j = i + +b.dataset.mv; if (j < 0 || j >= A.length) return; [A[i], A[j]] = [A[j], A[i]]; }
+    renderList(k); changed(); });
+});
+$('#addExp').onclick = () => { D.exp.push(LISTS.exp.add()); renderList('exp'); changed(); $('#exp .it:last-child input').focus(); };
+$('#addEdu').onclick = () => { D.edu.push(LISTS.edu.add()); renderList('edu'); changed(); $('#edu .it:last-child input').focus(); };
+$('#addRef').onclick = () => { D.refs.push(LISTS.refs.add()); renderList('refs'); changed(); $('#refs .it:last-child input').focus(); };
+
+/* template + colour */
+$('#tpls').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; D.tpl = b.dataset.tpl; uiState(); changed(); });
+$('#cols').insertAdjacentHTML('beforeend', COLORS.map(c => `<button data-c="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join(''));
+$('#cols').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; D.color = b.dataset.c; uiState(); changed(); });
+
+/* photo: crop to 3:4 from the centre, keep it small */
+$('#phAdd').onclick = () => $('#phF').click();
+$('#phDel').onclick = () => { D.photo = ''; uiState(); changed(); };
+$('#phF').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => { const W = 300, Hh = 400, r = W / Hh; let sw = img.naturalWidth, sh = img.naturalHeight;
+    if (sw / sh > r) sw = sh * r; else sh = sw / r;
+    const sx = (img.naturalWidth - sw) / 2, sy = Math.max(0, (img.naturalHeight - sh) * 0.3);
+    const c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, Hh);
+    g.drawImage(img, sx, sy, sw, sh, 0, 0, W, Hh); D.photo = c.toDataURL('image/jpeg', 0.85); URL.revokeObjectURL(url); uiState(); changed(); toast('Photo added'); };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('Could not open that photo. Try a JPG or PNG.'); };
+  img.src = url; };
+
+const uiState = () => {
+  $$('#tpls button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tpl === D.tpl));
+  $$('#cols button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === D.color));
+  $('#cols').style.opacity = D.tpl === 'ats' ? .45 : 1;
+  $('#phView').innerHTML = D.photo ? `<img src="${D.photo}" alt="Your photo">` : '<span class="noimg">👤</span>';
+  $('#phDel').hidden = !D.photo;
+  $('#phNote').textContent = D.tpl === 'ats' ? 'The ATS template never shows a photo.' : D.style === 'intl' ? 'Hidden: UK, Europe and US CVs usually have no photo.' : 'Optional. A plain light background, shoulders up.';
+  $('#refs').hidden = $('#addRef').hidden = D.refsMode !== 'list';
+};
+
+/* ---------- the CV document ---------- */
+const PAPER_CSS = c => `
+.paper{font:10pt/1.4 "Segoe UI",Calibri,Arial,"Nirmala UI","Iskoola Pota","Latha",sans-serif;color:#1b1f24}
+.paper *{box-sizing:border-box}
+.cv{padding:13mm 14mm 12mm}
+.cv h1{margin:0;font-size:22pt;line-height:1.15;letter-spacing:-.2px;color:${c}}
+.cv .ttl{margin:2px 0 0;font-size:12pt;color:#3d4650;font-weight:600}
+.cv .ct{margin:6px 0 0;font-size:9.5pt;color:#3d4650}
+.cv h2{margin:11px 0 5px;font-size:11pt;text-transform:uppercase;letter-spacing:.8px;color:${c};border-bottom:1.5px solid ${c};padding-bottom:2px}
+.cv p{margin:0 0 4px}
+.cv ul{margin:2px 0 6px;padding-left:16px}.cv li{margin:0 0 1px}
+.cv .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.cv .row b{font-size:10.5pt}.cv .row span{white-space:nowrap;font-size:9.5pt;color:#4b5563}
+.cv .sub{color:#4b5563;font-size:9.8pt;margin:0 0 2px}
+.cv .item{margin:0 0 6px;break-inside:avoid}
+.cv .two{columns:2;column-gap:18px}.cv .two li{break-inside:avoid}
+.cv table.kv{border-collapse:collapse;font-size:10pt}.cv table.kv td{padding:1px 14px 1px 0;vertical-align:top}.cv table.kv td:first-child{color:#4b5563;white-space:nowrap}
+.cv .sl{display:flex;gap:22px}.cv .sl>div{flex:1;min-width:0}
+.cv .refs{display:flex;flex-wrap:wrap;gap:6px 26px}.cv .refs div{min-width:200px;font-size:10pt}
+/* simple */
+.simple .top{display:flex;gap:16px;align-items:flex-start}.simple .top .nm{flex:1}
+.simple .top img{width:30mm;height:40mm;object-fit:cover;border:1px solid #d6dbe1}
+/* modern */
+.modern{padding:0}
+.modern table.mt{width:100%;border-collapse:collapse;table-layout:fixed;min-height:297mm}
+.modern td.side{width:34%;background:${c};color:#fff;vertical-align:top;padding:13mm 7mm 10mm 8mm}
+.modern td.main{vertical-align:top;padding:13mm 12mm 10mm 9mm}
+.modern td.side img{width:34mm;height:45mm;object-fit:cover;border:3px solid rgba(255,255,255,.85);display:block;margin:0 auto 10px}
+.modern td.side h2{color:#fff;border-color:rgba(255,255,255,.6);font-size:10pt}
+.modern td.side ul{padding-left:14px}.modern td.side .ct{color:#fff;margin:0}.modern td.side .ct p{margin:0 0 5px;word-break:break-word;font-size:9.5pt}
+.modern td.side table.kv td,.modern td.side table.kv td:first-child{color:#fff;font-size:9.3pt;display:block;padding:0}
+.modern td.side table.kv td:first-child{opacity:.8;margin-top:4px}
+.modern td.main h1{color:#1b1f24}.modern td.main h2:first-of-type{margin-top:12px}
+/* ats */
+.ats h1{color:#000;font-size:20pt}.ats .ttl{color:#000}.ats .ct{color:#000}
+.ats h2{color:#000;border-color:#000;border-bottom-width:1px;margin:9px 0 4px}.ats .item{margin:0 0 4px}.ats ul{margin:1px 0 4px}
+.ats .row span,.ats .sub,.ats table.kv td:first-child{color:#222}`;
+
+const fmtRange = (x, t) => { const a = (x.from || '').trim(), b = (x.to || '').trim(); return a || b ? `${a}${a ? ' – ' : ''}${b || t.present}` : ''; };
+const docHTML = () => {
+  const t = H[D.lang] || H.en, c = D.color, local = D.style === 'local', showPhoto = local && D.tpl !== 'ats' && D.photo;
+  const ul = s => { const L = lines(s); return L.length ? `<ul>${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; };
+  const sec = (h, body) => body ? `<h2>${esc(h)}</h2>${body}` : '';
+  const contacts = [D.phone, D.email, D.loc, D.link].map(s => (s || '').trim()).filter(Boolean);
+  const pers = local ? PERS.filter(k => (D[k] || '').trim()).map(k => `<tr><td>${esc(t[k])}</td><td>${esc(D[k])}</td></tr>`).join('') : '';
+  const persT = pers ? `<table class="kv">${pers}</table>` : '';
+  const exp = D.exp.filter(x => x.role || x.org).map(x => `<div class="item"><div class="row"><b>${esc(x.role)}</b><span>${esc(fmtRange(x, t))}</span></div>
+    <p class="sub">${esc([x.org, x.place].filter(Boolean).join(', '))}</p>${ul(x.pts)}</div>`).join('');
+  const edu = D.edu.filter(x => x.q || x.sch).map(x => `<div class="item"><div class="row"><b>${esc(x.q)}</b><span>${esc(x.yr)}</span></div>
+    ${x.sch ? `<p class="sub">${esc(x.sch)}</p>` : ''}${x.det ? `<p>${esc(x.det)}</p>` : ''}</div>`).join('');
+  const refs = D.refsMode === 'request' ? `<p>${esc(t.onreq)}</p>` : D.refsMode === 'list'
+    ? (D.refs.filter(x => x.n).length ? `<div class="refs">${D.refs.filter(x => x.n).map(x => `<div><b>${esc(x.n)}</b><br>${[x.pos, x.org, x.ph, x.em].filter(Boolean).map(esc).join('<br>')}</div>`).join('')}</div>` : '') : '';
+  const sum = D.sum.trim() ? `<p>${esc(D.sum.trim()).replace(/\n/g, '<br>')}</p>` : '';
+  const name = esc(D.fn.trim() || 'Your Name');
+
+  if (D.tpl === 'modern') {
+    const side = `${showPhoto ? `<img src="${D.photo}" alt="">` : ''}
+      ${contacts.length ? `<h2>${esc(t.contact)}</h2><div class="ct">${contacts.map(x => `<p>${esc(x)}</p>`).join('')}</div>` : ''}
+      ${sec(t.pers, persT)}${sec(t.skills, ul(D.skills))}${sec(t.langs, ul(D.langs))}`;
+    const main = `<h1>${name}</h1>${D.title ? `<p class="ttl">${esc(D.title)}</p>` : ''}
+      ${sec(t.sum, sum)}${sec(t.exp, exp)}${sec(t.edu, edu)}${sec(t.certs, ul(D.certs))}${sec(t.acts, ul(D.acts))}${sec(t.refs, refs)}`;
+    return `<div class="cv modern"><table class="mt"><tr><td class="side">${side}</td><td class="main">${main}</td></tr></table></div>`;
+  }
+  const head = `<div class="top"><div class="nm"><h1>${name}</h1>${D.title ? `<p class="ttl">${esc(D.title)}</p>` : ''}
+    ${contacts.length ? `<p class="ct">${contacts.map(esc).join(' &nbsp;|&nbsp; ')}</p>` : ''}</div>${showPhoto ? `<img src="${D.photo}" alt="">` : ''}</div>`;
+  const sk = sec(t.skills, ul(D.skills)), lg = sec(t.langs, ul(D.langs));
+  const skl = D.tpl === 'simple' && sk && lg ? `<div class="sl"><div>${sk}</div><div>${lg}</div></div>` : sk + lg;
+  return `<div class="cv ${D.tpl}">${head}${sec(t.sum, sum)}${sec(t.exp, exp)}${sec(t.edu, edu)}${skl}
+    ${sec(t.certs, ul(D.certs))}${sec(t.acts, ul(D.acts))}${sec(t.pers, persT)}${sec(t.refs, refs)}</div>`;
+};
+
+const plainText = () => {
+  const t = H[D.lang] || H.en, out = [], local = D.style === 'local';
+  out.push((D.fn || 'Your Name').toUpperCase()); if (D.title) out.push(D.title);
+  const ct = [D.phone, D.email, D.loc, D.link].filter(s => (s || '').trim()); if (ct.length) out.push(ct.join(' | '));
+  const sec = (h, arr) => { if (arr.length) out.push('', h.toUpperCase(), ...arr); };
+  sec(t.sum, D.sum.trim() ? [D.sum.trim()] : []);
+  sec(t.exp, D.exp.filter(x => x.role || x.org).flatMap(x => [`${x.role}${fmtRange(x, t) ? ' (' + fmtRange(x, t) + ')' : ''}`, [x.org, x.place].filter(Boolean).join(', '), ...lines(x.pts).map(p => '- ' + p), '']));
+  sec(t.edu, D.edu.filter(x => x.q || x.sch).flatMap(x => [`${x.q}${x.yr ? ' (' + x.yr + ')' : ''}`, ...(x.sch ? [x.sch] : []), ...(x.det ? [x.det] : []), '']));
+  sec(t.skills, lines(D.skills).map(p => '- ' + p)); sec(t.langs, lines(D.langs).map(p => '- ' + p));
+  sec(t.certs, lines(D.certs).map(p => '- ' + p)); sec(t.acts, lines(D.acts).map(p => '- ' + p));
+  if (local) sec(t.pers, PERS.filter(k => (D[k] || '').trim()).map(k => `${t[k]}: ${D[k]}`));
+  if (D.refsMode === 'request') sec(t.refs, [t.onreq]);
+  else if (D.refsMode === 'list') sec(t.refs, D.refs.filter(x => x.n).map(x => [x.n, x.pos, x.org, x.ph, x.em].filter(Boolean).join(', ')));
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+};
+
+/* preview: fit A4 paper to the panel, show page breaks */
+const PAGE_H = 1123;
+const fit = () => {
+  const pw = $('#pw'), sc = $('#scaler'), p = $('#paper'), avail = pw.clientWidth - 24, k = Math.min(1, avail / 794);
+  sc.style.transform = `scale(${k})`; pw.style.height = (p.offsetHeight * k + 24) + 'px';
+};
+const render = () => {
+  $('#paperCss').textContent = PAPER_CSS(D.color);
+  // print: the Modern side panel runs to the paper edge; other templates get a top and bottom margin on every page
+  $('#pageCss').textContent = D.tpl === 'modern' ? '@media print{@page{size:A4;margin:0}}' : '@media print{@page{size:A4;margin:13mm 0 12mm}.cv{padding-top:0!important;padding-bottom:0!important}}';
+  const p = $('#paper'); p.innerHTML = docHTML();
+  const n = Math.max(1, Math.ceil((p.scrollHeight - 4) / PAGE_H));
+  for (let i = 1; i < n; i++) p.insertAdjacentHTML('beforeend', `<div class="pbreak" style="top:${i * PAGE_H}px"><span>Page ${i + 1} starts here</span></div>`);
+  const pg = $('#pages'); pg.textContent = `${n} page${n > 1 ? 's' : ''}${n > 2 ? ' – try to cut to 2' : ''}`; pg.classList.toggle('warn', n > 2);
+  fit();
+};
+window.addEventListener('resize', fit);
+if (window.ResizeObserver) new ResizeObserver(fit).observe($('#pw'));
+
+/* ---------- load / new / copy / delete ---------- */
+const loadDoc = d => { D = d; S.cur = D.id; bindFields(); ['exp', 'edu', 'refs'].forEach(renderList); uiState(); fillPick(); render(); };
+$('#pick').onchange = e => { save(); loadDoc(S.list.find(x => x.id === e.target.value)); };
+$('#new').onclick = () => { const d = blank(); S.list.push(d); loadDoc(d); save(); $('[data-f=fn]').focus(); };
+$('#dup').onclick = () => { const d = JSON.parse(JSON.stringify(D)); d.id = uid(); d.fn = (D.fn || 'CV') + ' (copy)'; S.list.push(d); loadDoc(d); save(); toast('Copy made. Change it for another job.'); };
+$('#del').onclick = () => { if (!confirm(`Delete the CV "${D.fn || 'New CV'}" from this device? This cannot be undone.`)) return;
+  S.list = S.list.filter(x => x.id !== D.id); if (!S.list.length) S.list.push(blank()); loadDoc(S.list[0]); save(); };
+const useSample = k => { const s = SAMPLES[k]; if (!s) return;
+  const d = Object.assign(blank(), JSON.parse(JSON.stringify(s))); d.fn += ' (sample)';
+  const empty = !D.fn && !D.sum && !D.exp.length && !D.edu.length;
+  if (empty) { d.id = D.id; S.list[S.list.indexOf(D)] = d; } else S.list.push(d);
+  loadDoc(d); save(); track('sample_view', { tool: 'cv', sample: k }); toast('Sample loaded. Change it to your own details.'); };
+$('#ex').onchange = e => { useSample(e.target.value); e.target.value = ''; };
+
+/* ---------- export ---------- */
+const fileBase = () => (`CV ${D.fn || ''}`.trim()).replace(/[\\/:*?"<>|]+/g, '-').slice(0, 80);
+$('#print').onclick = () => { if (!D.fn.trim()) { toast('First type your name in step 2'); $('[data-f=fn]').focus(); return; }
+  render(); const old = document.title; document.title = fileBase(); track('cv_export', { method: 'pdf', template: D.tpl }); print(); document.title = old; };
+$('#word').onclick = () => { if (!D.fn.trim()) { toast('First type your name in step 2'); $('[data-f=fn]').focus(); return; }
+  const css = PAPER_CSS(D.color).replace('.cv{padding:13mm 14mm 12mm}', '.cv{padding:0}').replace('min-height:297mm', '');
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8">
+<style>@page{size:21cm 29.7cm;margin:1.5cm}body{margin:0}${css}</style></head><body><div class="paper">${docHTML()}</div></body></html>`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿', html], { type: 'application/msword' }));
+  a.download = fileBase() + '.doc'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  track('cv_export', { method: 'word', template: D.tpl });
+  toast(D.photo && D.style === 'local' && D.tpl !== 'ats' ? 'Word file downloaded. If the photo is missing in Word, add it with Insert → Picture.' : 'Word file downloaded. Open it in Word or Google Docs to edit.'); };
+$('#copyTxt').onclick = async () => { const s = plainText(); track('cv_export', { method: 'text', template: D.tpl });
+  try { await navigator.clipboard.writeText(s); toast('CV text copied. Paste it into a job website form.'); } catch (e) { prompt('Copy your CV text:', s); } };
+
+/* ---------- AI question (RTCF) ---------- */
+$('#aiKind').onchange = () => { $('#advBox').hidden = !['match', 'letter', 'interview'].includes($('#aiKind').value); };
+const aiPrompt = () => {
+  const k = $('#aiKind').value, cv = plainText(), adv = $('#adv').value.trim(), job = D.title || 'the job I want';
+  const advPart = adv ? `\n\nThe job advert:\n"""\n${adv}\n"""` : '';
+  const P = {
+    polish: `Role: You are an experienced recruiter and CV writer.
+Task: Improve the Profile and the job bullet points of my CV for ${job}.
+Context: My CV is below. Keep every fact true: do not add jobs, results, numbers or skills I did not write. If a number would help, write [add number] so I can fill it in.
+Format:
+1) A new Profile of 3–4 sentences.
+2) For each job, 3–5 bullet points that start with an action word (e.g. Prepared, Managed, Repaired).
+3) 3 short tips on what is missing from my CV.
+Example bullet: "Served about 80 customers a day and handled cash and card payments."`,
+    match: `Role: You are an experienced recruiter who screens CVs for this kind of job.
+Task: Compare my CV with the job advert and show me how to match it better.
+Context: My CV and the job advert are below. Keep every fact true: only use what is in my CV.
+Format:
+1) A match score out of 10 and one sentence why.
+2) Keywords from the advert that my CV is missing (only ones I really have, based on my CV).
+3) A new Profile written for this job (3–4 sentences).
+4) Which bullet points to move up, change or add.
+Example: "Keyword missing: 'bank reconciliation' – you did this at Green Leaf Trading, add it to that job."`,
+    letter: `Role: You are a friendly career coach.
+Task: Write a short cover letter I can send as an email with my CV for ${job}.
+Context: My CV is below${adv ? ' with the job advert' : ''}. Use only facts from my CV. Keep it polite, simple and confident.
+Format: A subject line, then 3 short paragraphs (under 180 words in total), then my name and phone number.
+Example subject: "Application for the post of Accounts Assistant – ${D.fn || 'Your Name'}"`,
+    interview: `Role: You are an interviewer for ${job}.
+Task: Help me practise for the interview.
+Context: My CV is below${adv ? ' with the job advert' : ''}.
+Format: Ask me 8 likely questions, one at a time. Wait for my answer. After each answer, give one thing I did well and one way to make it better, then ask the next question.
+Example first question: "Tell me about yourself."`,
+  };
+  return `${P[k]}\n\nMy CV:\n"""\n${cv}\n"""${advPart}`;
+};
+const aiCheck = () => { if (!D.fn.trim() && !D.sum.trim() && !D.exp.length) { toast('First fill in some of your CV'); return false; } return true; };
+$('#aiCopy').onclick = async () => { if (!aiCheck()) return; const q = aiPrompt(); track('cv_ai', { kind: $('#aiKind').value });
+  try { await navigator.clipboard.writeText(q); toast('AI question copied. Open an AI app and paste it.'); } catch (e) { prompt('Copy this AI question:', q); } };
+$$('[data-ai]').forEach(a => a.addEventListener('click', async e => { if (!aiCheck()) { e.preventDefault(); return; }
+  const q = aiPrompt(); try { await navigator.clipboard.writeText(q) } catch (er) {}
+  if (a.dataset.ai && q.length < 6000) { e.preventDefault(); window.open(a.dataset.ai + encodeURIComponent(q), '_blank', 'noopener'); }
+  toast('Question copied too, in case you need to paste it.'); track('cv_ai', { kind: $('#aiKind').value }); }));
+
+/* ---------- backup ---------- */
+$('#bk').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
+  a.download = `CV backup ${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); track('backup_saved', { tool: 'cv' }); };
+$('#rs').onclick = () => $('#rsF').click();
+$('#rsF').onchange = async e => { const f = e.target.files[0]; if (!f) return;
+  try { const x = JSON.parse(await f.text()); if (!Array.isArray(x.list)) throw 0;
+    let n = 0; for (const d of x.list) { if (d && d.id && !S.list.some(y => y.id === d.id)) { S.list.push(Object.assign(blank(), d)); n++; } }
+    save(); fillPick(); toast(`${n} CVs restored`); }
+  catch (er) { toast('That is not a CV backup file'); } e.target.value = ''; };
+
+/* links: ?sample=leaver|office|worker opens a sample (once: the address is cleaned so a reload doesn't add it again) */
+const qs = new URLSearchParams(location.search);
+loadDoc(D);
+if (SAMPLES[qs.get('sample')]) { useSample(qs.get('sample')); history.replaceState(null, '', location.pathname + location.hash); }
+</script>
+</body>
+</html>

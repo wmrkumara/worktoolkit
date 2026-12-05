@@ -1,6 +1,6 @@
 # Work Toolkit
 
-> Discover 22 free online tools for AI prompts, invoices, PDFs, calculators, photos, QR codes, study and more. No sign-up required. Works worldwide.
+> Discover 23 free online tools for AI prompts, CVs, invoices, PDFs, calculators, photos, QR codes, study and more. No sign-up required. Works worldwide.
 
 Work Toolkit is a free collection of online tools that run in the web browser on Android, iPhone, Windows and Mac. No account or sign-up. After the first visit the tools work offline. What people type, and their photos and files, stay on their own device: nothing is uploaded. Created in Sri Lanka by Rathna Kumara, for people all over the world. It can be installed like an app.
 
@@ -18,6 +18,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Guest Welcome Page](https://worktoolkit.app/welcome/): Free welcome page for guesthouses, homestays and Airbnbs: Wi-Fi, check-out time, house rules, places nearby and weather, with a QR card for every room.
 - [Meals & Shopping List](https://worktoolkit.app/shopping/): Plan the week's meals and get a shopping list sorted by shop. Tick items off as you buy, or send the list on WhatsApp. Free, works offline.
 - [Best Photos Picker](https://worktoolkit.app/best/): Pick 100+ photos from a party or trip. It groups the look-alikes and picks the sharpest in each group. Download the best as a ZIP. Nothing uploaded.
+- [CV Maker](https://worktoolkit.app/cv/): Make a professional CV in minutes: Simple, Modern or ATS template, photo, PDF and Word download. Free, no sign-up, no watermark. Nothing is uploaded.
 - [SOP Generator](https://worktoolkit.app/sop/): Write an SOP in minutes: purpose, safety, step-by-step instructions, quality checks, records and approval. PDF or Word, plus checklist and training record.
 - [Meeting Timer](https://worktoolkit.app/meeting/): Give every meeting agenda item its own time. Big countdown, a warning before time is up, and planned against actual time at the end. Free.
 - [Shot List](https://worktoolkit.app/shots/): Plan every shot of your video, then tick them off while you film. Float the current shot on top of your camera app. Free, works offline.
@@ -40,7 +41,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 
 ## Questions and answers
 
-- **What is Work Toolkit?** Work Toolkit is a collection of 22 free online tools for business, education, productivity, financial calculations, document processing and everyday tasks.
+- **What is Work Toolkit?** Work Toolkit is a collection of 23 free online tools for business, education, productivity, financial calculations, document processing and everyday tasks.
 - **Is Work Toolkit free?** Yes. All the tools are free to use, with no account and no sign-up.
 - **Do I need to create an account?** No. You can use every tool without signing up.
 - **Can I use Work Toolkit on my mobile phone?** Yes. Work Toolkit works on Android phones, iPhones, Windows computers and Mac computers.

@@ -29,6 +29,11 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Focus Timer](https://worktoolkit.app/focus/): Free Pomodoro-style focus timer: 25-minute focus sessions with short breaks and a daily count. Works offline in your browser, no sign-up.
 - [Take a Break](https://worktoolkit.app/break/): Gentle break reminders while you work or study: stand up, stretch, drink water and rest your eyes. Free, works offline in your browser.
 
+## Guides
+
+- [10 Money Lessons from the Best Books, for Sri Lanka](https://worktoolkit.app/learn/money-lessons/): Pay yourself first, the real cost of leasing, compound interest, emergency funds and pyramid schemes: ideas from famous money books, with free calculators.
+- [ලෝකයේ හොඳම පොත්වලින් මුදල් පාඩම් 10ක් – සිංහලෙන්](https://worktoolkit.app/learn/money-lessons/si/): මුලින්ම ඔබට ගෙවන්න, leasing වල ඇත්ත පොලිය, පොලියට පොලිය, හදිසි අරමුදල සහ පිරමිඩ ක්‍රම: ප්‍රසිද්ධ මුදල් පොත්වල අදහස්, නොමිලේ calculators එක්ක.
+
 ## Questions and answers
 
 - **What is Work Toolkit?** Work Toolkit is a collection of 22 free online tools for business, education, productivity, financial calculations, document processing and everyday tasks.

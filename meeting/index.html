@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting Timer</title>
+<meta name="description" content="Give every item on your meeting agenda its own time. A big countdown, a warning before time is up, and a summary of planned against actual time at the end. Free, works offline, nothing uploaded.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" type="image/png" href="../icons/meeting-192.png">
+<link rel="apple-touch-icon" href="../icons/meeting-192.png">
+<style>
+  :root{--bg:#f4f6fb;--line:#dde3f0;--ink:#12182b;--dim:#5b6479;--acc:#1d4ed8;--acc2:#1e40af;--soft:#e8eefc;--ok:#15803d;--bad:#dc2626}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,"Nirmala UI",sans-serif}
+  button,input,select,textarea{font:inherit;color:inherit}
+  [hidden]{display:none!important}
+  header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:18px;flex:1;min-width:0}
+  .ffl{font-size:12px;font-weight:700;color:#065f46;background:#d1fae5;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .card h2{margin:0 0 8px;font-size:16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:7px 13px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+  .btn:hover{border-color:#aab7d6}
+  .pri{background:var(--acc);border-color:var(--acc);color:#fff} .pri:hover{background:var(--acc2)}
+  input,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:42px}
+  .dim{color:var(--dim)} .small{font-size:13px}
+  .row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .row .nm{flex:1;min-width:0}
+  .row .mn{width:78px;flex:none;text-align:center}
+  .row .ic{width:38px;min-height:42px;padding:0;flex:none}
+  .presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .presets .btn{min-height:36px;font-size:13.5px;padding:5px 10px}
+  .tot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 12px;font-weight:600}
+  .acts{display:flex;gap:8px;flex-wrap:wrap}
+  /* running screen */
+  #run{background:#0f172a;color:#f8fafc;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;margin-bottom:12px}
+  #run .rc{color:#94a3b8;font-size:13.5px}
+  #rName{font-size:clamp(20px,5vw,30px);font-weight:700;word-break:break-word}
+  #rTime{font-size:clamp(54px,16vw,104px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:1px}
+  #rTime.warn{color:#fbbf24} #rTime.over{color:#f87171}
+  .pb{width:100%;height:10px;border-radius:99px;background:#1e293b;overflow:hidden}
+  .pb i{display:block;height:100%;width:0;background:#60a5fa;transition:width .3s linear}
+  .pb i.warn{background:#fbbf24} .pb i.over{background:#f87171}
+  #rInfo{font-size:14px;color:#cbd5e1}
+  #rInfo b.bad{color:#fca5a5} #rInfo b.good{color:#86efac}
+  .ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+  .ctl button{min-width:48px;min-height:48px;border-radius:14px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:16px;cursor:pointer;padding:0 14px}
+  .ctl button:hover{background:#2b3a52}
+  .ctl .go{background:#2563eb;border-color:#2563eb;min-width:64px}
+  .ctl .go:hover{background:#3b73f0}
+  #rFloat{display:none}
+  .can-float #rFloat{display:inline-block}
+  #rList{width:100%;text-align:left;margin-top:6px;border-top:1px solid #1e293b;padding-top:8px}
+  #rList div{display:flex;gap:8px;padding:5px 2px;font-size:14px;color:#94a3b8}
+  #rList div.cur{color:#fff;font-weight:700}
+  #rList div.done{color:#64748b}
+  #rList span:nth-child(2){flex:1;min-width:0}
+  #rList .t{font-variant-numeric:tabular-nums}
+  body.pipmode{background:#0f172a;margin:0}
+  body.pipmode #run{border-radius:0;min-height:100vh;margin:0;padding:12px;gap:6px;justify-content:center}
+  body.pipmode #rName{font-size:17px}
+  body.pipmode #rTime{font-size:56px}
+  body.pipmode #rList,body.pipmode #rInfo .x{display:none}
+  body.pipmode .ctl button{min-width:40px;min-height:40px;font-size:14px;padding:0 10px}
+  #floatNote{display:none;text-align:center;color:var(--dim);padding:10px}
+  body.floating #floatNote{display:block}
+  /* summary */
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+  th{font-size:12.5px;color:var(--dim)}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .bad{color:var(--bad);font-weight:700} .good{color:var(--ok);font-weight:700}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#12182b;color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+  #toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>⏱️ Meeting Timer</h1>
+  <span class="ffl">Free for life</span>
+  <span id="kit-slot"></span>
+</header>
+<main>
+  <p id="floatNote">⧉ The timer is in the small floating window, on top of your other apps.<br>Close it to bring it back here.</p>
+
+  <!-- 1. set up -->
+  <section id="setup">
+    <div class="card">
+      <h2>Your agenda</h2>
+      <p class="dim small" style="margin-top:0">Give every item its own minutes. The timer counts each one down and tells you when you are running behind.</p>
+      <div class="presets" id="presets"></div>
+      <input id="title" placeholder="Meeting name (optional)" maxlength="60" style="margin-bottom:10px">
+      <div id="items"></div>
+      <button class="btn" id="add">+ Add item</button>
+      <div class="tot"><span id="totTxt"></span><span id="endTxt" class="dim"></span></div>
+      <div class="acts">
+        <button class="btn pri" id="start" style="flex:1">▶ Start meeting</button>
+        <button class="btn" id="copyAg">📋 Copy agenda</button>
+      </div>
+      <label class="small dim" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="sound" style="width:auto;min-height:0"> Play a sound at 1 minute left and at time up</label>
+    </div>
+    <p class="dim small">Everything stays on this device. Your agenda is saved here so it is ready next time.</p>
+  </section>
+
+  <!-- 2. running -->
+  <section id="running" hidden>
+    <div id="run">
+      <div class="rc" id="rCount"></div>
+      <div id="rName"></div>
+      <div id="rTime">00:00</div>
+      <div class="pb"><i id="rBar"></i></div>
+      <div id="rInfo"></div>
+      <div class="ctl">
+        <button id="rPrev" title="Previous item (←)">⏮</button>
+        <button id="rGo" class="go" title="Pause / resume (Space)">❚❚</button>
+        <button id="rNext" title="Next item (N or →)">⏭</button>
+        <button id="rPlus" title="Add 1 minute (+)">+1 min</button>
+        <button id="rFloat" title="Float on top of other apps (small window)">⧉</button>
+        <button id="rEnd" title="End meeting">■ End</button>
+      </div>
+      <div id="rList"></div>
+    </div>
+  </section>
+
+  <!-- 3. summary -->
+  <section id="summary" hidden>
+    <div class="card">
+      <h2 id="sTitle">Meeting finished</h2>
+      <div id="sBody"></div>
+      <div class="acts" style="margin-top:12px">
+        <button class="btn pri" id="sCopy">📋 Copy summary</button>
+        <button class="btn" id="sWa">💬 Send on WhatsApp</button>
+        <button class="btn" id="sAgain">↺ Back to agenda</button>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+let pip = null; // floating window when open
+const $ = id => document.getElementById(id) || (pip && pip.document.getElementById(id));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'meet-v1';
+const PRESETS = {
+  'Daily stand-up (15 min)': ['Quick round: what I did', 'Plans for today', 'Blockers', 'Wrap up'].map((n, i) => ({n, m: [5, 5, 4, 1][i]})),
+  'Team meeting (45 min)': [['Welcome and last week', 5], ['Updates from each person', 15], ['Main topic', 15], ['Decisions and next steps', 8], ['Any other business', 2]].map(([n, m]) => ({n, m})),
+  '1-to-1 (30 min)': [['How are you?', 5], ['Their topics', 10], ['My topics', 10], ['Actions', 5]].map(([n, m]) => ({n, m})),
+  'Client call (30 min)': [['Introductions', 3], ['Their needs', 10], ['Our proposal', 10], ['Price and timing', 5], ['Next steps', 2]].map(([n, m]) => ({n, m})),
+  'Workshop (60 min)': [['Warm-up', 10], ['Teach the idea', 15], ['Practice', 20], ['Share back', 10], ['Close', 5]].map(([n, m]) => ({n, m})),
+};
+let D;
+try { D = JSON.parse(localStorage.getItem(KEY)) } catch (e) {}
+if (!D || !Array.isArray(D.items)) D = {title: '', sound: true, items: PRESETS['Team meeting (45 min)'].map(x => ({...x}))};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)) } catch (e) {} };
+let toastT;
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200) };
+
+const fmtMin = s => { s = Math.round(Math.abs(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(x).padStart(2, '0') };
+const clock = d => d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+const hm = m => m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60 ? m % 60 + ' min' : '') : m + ' min';
+const cleanMin = v => Math.min(240, Math.max(1, Math.round(parseFloat(v)) || 5));
+
+/* ---------- setup ---------- */
+function drawSetup() {
+  $('title').value = D.title || '';
+  $('sound').checked = !!D.sound;
+  $('items').innerHTML = D.items.map((it, i) => `<div class="row">
+    <input class="nm" data-i="${i}" data-f="n" value="${esc(it.n)}" placeholder="Agenda item" maxlength="80">
+    <input class="mn" data-i="${i}" data-f="m" type="number" min="1" max="240" value="${it.m}" title="Minutes" inputmode="numeric">
+    <button class="btn ic" data-up="${i}" title="Move up" ${i ? '' : 'disabled'}>↑</button>
+    <button class="btn ic" data-del="${i}" title="Remove">✕</button></div>`).join('');
+  totals();
+}
+function totals() {
+  const t = D.items.reduce((a, b) => a + b.m, 0);
+  $('totTxt').textContent = `${D.items.length} item${D.items.length == 1 ? '' : 's'} · ${hm(t)}`;
+  $('endTxt').textContent = t ? 'If you start now, it ends at ' + clock(new Date(Date.now() + t * 60000)) : '';
+}
+$('presets').innerHTML = Object.keys(PRESETS).map(k => `<button class="btn" data-p="${esc(k)}">${esc(k)}</button>`).join('');
+$('presets').onclick = e => { const k = e.target.dataset.p; if (!k) return; D.items = PRESETS[k].map(x => ({...x})); if (!D.title) D.title = k.replace(/ \(.*/, ''); save(); drawSetup() };
+$('items').oninput = e => {
+  const i = +e.target.dataset.i, f = e.target.dataset.f; if (isNaN(i) || !D.items[i]) return;
+  if (f === 'n') D.items[i].n = e.target.value; else D.items[i].m = cleanMin(e.target.value);
+  save(); totals();
+};
+$('items').onchange = e => { if (e.target.dataset.f === 'm') e.target.value = D.items[+e.target.dataset.i].m };
+$('items').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.del !== undefined) { D.items.splice(+b.dataset.del, 1); if (!D.items.length) D.items.push({n: '', m: 5}) }
+  else if (b.dataset.up !== undefined) { const i = +b.dataset.up; [D.items[i - 1], D.items[i]] = [D.items[i], D.items[i - 1]] }
+  save(); drawSetup();
+};
+$('add').onclick = () => { D.items.push({n: '', m: 5}); save(); drawSetup(); const n = document.querySelectorAll('#items .nm'); n[n.length - 1].focus() };
+$('title').oninput = e => { D.title = e.target.value; save() };
+$('sound').onchange = e => { D.sound = e.target.checked; save() };
+const agendaText = () => (D.title ? D.title + '\n' : '') + D.items.map((it, i) => `${i + 1}. ${it.n || 'Item ' + (i + 1)} — ${it.m} min`).join('\n') + `\nTotal: ${hm(D.items.reduce((a, b) => a + b.m, 0))}`;
+$('copyAg').onclick = () => navigator.clipboard.writeText(agendaText()).then(() => toast('Agenda copied'), () => toast('Could not copy'));
+
+/* ---------- running ---------- */
+let R = null, tmr = null;
+function view(v) { for (const id of ['setup', 'running', 'summary']) $(id).hidden = id !== v }
+function chime(kind) {
+  if (!D.sound) return;
+  try {
+    const a = new AudioContext(), seq = kind === 'end' ? [[660, 0], [880, .28], [990, .56]] : [[740, 0], [740, .22]];
+    seq.forEach(([f, t]) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; o.connect(g); g.connect(a.destination);
+      g.gain.setValueAtTime(.0001, a.currentTime + t); g.gain.exponentialRampToValueAtTime(.3, a.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + t + .5);
+      o.start(a.currentTime + t); o.stop(a.currentTime + t + .6) });
+  } catch (e) {}
+}
+function startMeeting() {
+  const items = D.items.filter(x => x.n.trim() || true).map((x, i) => ({n: x.n.trim() || 'Item ' + (i + 1), m: x.m}));
+  if (!items.length) return;
+  R = {title: D.title.trim(), n: items.map(x => x.n), plan: items.map(x => x.m * 60), spent: items.map(() => 0), warned: items.map(() => false), over: items.map(() => false),
+       cur: 0, running: true, last: Date.now(), t0: Date.now(), orig: items.reduce((a, b) => a + b.m * 60, 0)};
+  view('running'); clearInterval(tmr); tmr = setInterval(tick, 250); draw();
+  if (window.Notification && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+}
+function tick() {
+  const n = Date.now();
+  if (R.running) {
+    R.spent[R.cur] += (n - R.last) / 1000;
+    const left = R.plan[R.cur] - R.spent[R.cur];
+    if (left <= 60 && !R.warned[R.cur] && R.plan[R.cur] > 90) { R.warned[R.cur] = true; chime('warn') }
+    if (left <= 0 && !R.over[R.cur]) { R.over[R.cur] = true; chime('end'); notify(R.n[R.cur] + ' — time is up') }
+  }
+  R.last = n; draw();
+}
+function notify(msg) { try { if (window.Notification && Notification.permission === 'granted' && document.hidden) new Notification('Meeting Timer', {body: msg}) } catch (e) {} }
+function draw() {
+  if (!R) return;
+  const i = R.cur, left = R.plan[i] - R.spent[i], over = left < 0, warn = !over && left <= 60;
+  $('rCount').textContent = `Item ${i + 1} of ${R.n.length}` + (R.title ? ' · ' + R.title : '');
+  $('rName').textContent = R.n[i];
+  const tm = $('rTime'); tm.textContent = (over ? '+' : '') + fmtMin(left); tm.className = over ? 'over' : warn ? 'warn' : '';
+  const bar = $('rBar'); bar.style.width = Math.min(100, R.spent[i] / R.plan[i] * 100) + '%'; bar.className = over ? 'over' : warn ? 'warn' : '';
+  $('rGo').textContent = R.running ? '❚❚' : '▶';
+  const remain = Math.max(0, left) + R.plan.slice(i + 1).reduce((a, b) => a + b, 0);
+  const fin = new Date(Date.now() + remain * 1000), plannedFin = new Date(R.t0 + R.orig * 1000), diff = Math.round((fin - plannedFin) / 60000);
+  const st = diff > 0 ? `<b class="bad">${diff} min behind</b>` : diff < 0 ? `<b class="good">${-diff} min ahead</b>` : '<b class="good">on time</b>';
+  $('rInfo').innerHTML = `${over ? 'Over by ' + fmtMin(-left) + ' · ' : ''}Ends ${clock(fin)} · ${st}<span class="x"><br>${i + 1 < R.n.length ? 'Next: ' + esc(R.n[i + 1]) + ' (' + Math.round(R.plan[i + 1] / 60) + ' min)' : 'This is the last item'}</span>`;
+  $('rList').innerHTML = R.n.map((n, k) => `<div class="${k === i ? 'cur' : k < i ? 'done' : ''}"><span>${k < i ? '✓' : k === i ? '▶' : '•'}</span><span>${esc(n)}</span><span class="t">${k <= i ? fmtMin(R.spent[k]) + ' / ' : ''}${fmtMin(R.plan[k])}</span></div>`).join('');
+  document.title = (R.running ? fmtMin(left) + (over ? ' over' : '') + ' · ' : '') + 'Meeting Timer';
+  $('rNext').title = i + 1 < R.n.length ? 'Next item (N or →)' : 'Finish meeting';
+}
+const go = d => {
+  if (!R) return;
+  if (d > 0 && R.cur === R.n.length - 1) return finish();
+  if (d < 0 && R.cur === 0) return;
+  R.cur += d; R.last = Date.now(); draw();
+};
+$('rGo').onclick = () => { R.running = !R.running; R.last = Date.now(); draw() };
+$('rNext').onclick = () => go(1);
+$('rPrev').onclick = () => go(-1);
+$('rPlus').onclick = () => { R.plan[R.cur] += 60; R.over[R.cur] = false; R.warned[R.cur] = false; draw() };
+$('rEnd').onclick = () => { if (confirm('End the meeting now?')) finish() };
+function onKey(e) {
+  if (!R || e.target.tagName === 'INPUT') return;
+  if (e.key === ' ') { e.preventDefault(); $('rGo').onclick() }
+  else if (e.key.toLowerCase() === 'n' || e.key === 'ArrowRight') go(1);
+  else if (e.key === 'ArrowLeft') go(-1);
+  else if (e.key === '+') $('rPlus').onclick();
+}
+document.addEventListener('keydown', onKey);
+
+/* ---------- summary ---------- */
+function finish() {
+  clearInterval(tmr); if (pip) pip.close();
+  const r = R; R = null; document.title = 'Meeting Timer';
+  const rows = r.n.map((n, i) => ({n, plan: r.plan[i], act: r.spent[i]})).filter((x, i) => i <= r.cur || x.act > 0);
+  const tp = rows.reduce((a, b) => a + b.plan, 0), ta = rows.reduce((a, b) => a + b.act, 0);
+  const dl = (a, p) => { const d = Math.round(a - p); return Math.abs(d) < 5 ? '<span class="dim">on time</span>' : `<span class="${d > 0 ? 'bad' : 'good'}">${d > 0 ? '+' : '−'}${fmtMin(d)}</span>` };
+  $('sTitle').textContent = (r.title || 'Meeting') + ' — finished';
+  $('sBody').innerHTML = `<table><tr><th>Item</th><th class="n">Planned</th><th class="n">Actual</th><th class="n">Difference</th></tr>` +
+    rows.map(x => `<tr><td>${esc(x.n)}</td><td class="n">${fmtMin(x.plan)}</td><td class="n">${fmtMin(x.act)}</td><td class="n">${dl(x.act, x.plan)}</td></tr>`).join('') +
+    `<tr><td><b>Total</b></td><td class="n"><b>${fmtMin(tp)}</b></td><td class="n"><b>${fmtMin(ta)}</b></td><td class="n">${dl(ta, tp)}</td></tr></table>
+    <p class="dim small" style="margin-bottom:0">Started ${clock(new Date(r.t0))} · finished ${clock(new Date())}</p>`;
+  sumText = `${r.title || 'Meeting'} — summary\n` + rows.map((x, i) => `${i + 1}. ${x.n}: planned ${Math.round(x.plan / 60)} min, actual ${fmtMin(x.act)}`).join('\n') + `\nTotal: planned ${fmtMin(tp)}, actual ${fmtMin(ta)}`;
+  view('summary'); scrollTo(0, 0);
+}
+let sumText = '';
+$('sCopy').onclick = () => navigator.clipboard.writeText(sumText).then(() => toast('Summary copied'), () => toast('Could not copy'));
+$('sWa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(sumText), '_blank', 'noopener');
+$('sAgain').onclick = () => { view('setup'); drawSetup() };
+$('start').onclick = startMeeting;
+
+/* ---------- floating window (computers, Chrome / Edge) ---------- */
+async function toggleFloat() {
+  if (pip) { pip.close(); return }
+  if (!window.documentPictureInPicture) return;
+  let w;
+  try { w = await documentPictureInPicture.requestWindow({width: 320, height: 330}) } catch (e) { return }
+  [...document.styleSheets].forEach(ss => { try { const st = w.document.createElement('style'); st.textContent = [...ss.cssRules].map(r => r.cssText).join('\n'); w.document.head.append(st) } catch (e) {} });
+  w.document.title = 'Meeting Timer';
+  const run = $('run'); w.document.body.classList.add('pipmode'); w.document.body.append(run); pip = w;
+  document.body.classList.add('floating'); $('running').hidden = true;
+  w.document.addEventListener('keydown', onKey);
+  w.addEventListener('pagehide', () => { pip = null; $('running').append(run); document.body.classList.remove('floating'); if (R) { $('running').hidden = false; draw() } });
+  draw();
+}
+if (window.documentPictureInPicture) document.documentElement.classList.add('can-float');
+$('rFloat').onclick = toggleFloat;
+
+drawSetup();
+</script>
+</body>
+</html>

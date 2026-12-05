@@ -148,6 +148,36 @@
       ]
     },
     {
+      "name": "Meeting Timer",
+      "url": "./meeting/",
+      "icons": [
+        {
+          "src": "icons/meeting-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Shot List",
+      "url": "./shots/",
+      "icons": [
+        {
+          "src": "icons/shots-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Screenshot Organizer",
+      "url": "./screenshots/",
+      "icons": [
+        {
+          "src": "icons/screenshots-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Photo for Forms",
       "url": "./photo/",
       "icons": [

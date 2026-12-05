@@ -1,0 +1,29 @@
+{
+  "id": "/screenshots/",
+  "name": "Screenshot Organizer · Work Toolkit",
+  "short_name": "Screenshots",
+  "description": "Sort hundreds of screenshots into folders by month, day, app or screen type, give them clean names and skip exact duplicates. Download as a ZIP. Nothing is uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f7f6",
+  "theme_color": "#f2f7f6",
+  "icons": [
+    {
+      "src": "../icons/screenshots-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/screenshots-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/screenshots-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

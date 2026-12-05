@@ -1,0 +1,29 @@
+{
+  "id": "/shots/",
+  "name": "Shot List · Work Toolkit",
+  "short_name": "Shots",
+  "description": "Plan every shot of your video, then tick them off while you film. Float the current shot on top of your camera app.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf4f6",
+  "theme_color": "#fbf4f6",
+  "icons": [
+    {
+      "src": "../icons/shots-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/shots-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/shots-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

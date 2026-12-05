@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenshot Organizer</title>
+<meta name="description" content="Sort hundreds of screenshots into folders by month, day, app or screen type, give them clean names, and skip exact duplicates. Download as a ZIP. Free, nothing is uploaded.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" type="image/png" href="../icons/screenshots-192.png">
+<link rel="apple-touch-icon" href="../icons/screenshots-192.png">
+<style>
+  :root{--bg:#f2f7f6;--line:#d5e5e2;--ink:#10231f;--dim:#55706b;--acc:#0f766e;--acc2:#115e59;--soft:#e0f4f1}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,"Nirmala UI",sans-serif}
+  button,input,select{font:inherit;color:inherit}
+  [hidden]{display:none!important}
+  header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:18px;flex:1;min-width:0}
+  .ffl{font-size:12px;font-weight:700;color:#065f46;background:#d1fae5;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  main{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:7px 14px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+  .btn:hover{border-color:#8dc3bb}
+  .pri{background:var(--acc);border-color:var(--acc);color:#fff} .pri:hover{background:var(--acc2)}
+  .btn:disabled{opacity:.5;cursor:default}
+  select,input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:42px}
+  .dim{color:var(--dim)} .small{font-size:13px}
+  #drop{border:2px dashed #8dc3bb;border-radius:18px;background:#fff;text-align:center;padding:34px 16px;cursor:pointer}
+  #drop.over{background:var(--soft);border-color:var(--acc)}
+  #drop b{font-size:18px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:10px}
+  .opts label{display:block;font-size:13px;font-weight:700;margin-bottom:3px}
+  .chk{display:flex;gap:8px;align-items:center;margin:6px 0}
+  .chk input{width:18px;height:18px}
+  .tree{font-size:14.5px;max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fbfefd}
+  .fold{margin:4px 0}
+  .fold>summary{cursor:pointer;font-weight:700;padding:3px 0}
+  .fold .n{font-weight:600;color:var(--dim);font-size:13px;margin-left:6px}
+  .file{display:flex;gap:8px;padding:2px 0 2px 22px;font-size:13.5px;color:#2d4540}
+  .file span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+  .file.dup{color:#b45309;text-decoration:line-through}
+  .stats{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+  .stats span{background:var(--soft);border-radius:99px;padding:3px 12px;font-size:13.5px;font-weight:600}
+  .bar{height:10px;border-radius:99px;background:#d5e5e2;overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#10231f;color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+  #toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>🗂️ Screenshot Organizer</h1>
+  <span class="ffl">Free for life</span>
+  <span id="kit-slot"></span>
+</header>
+<main>
+  <div id="drop" tabindex="0" role="button">
+    <div style="font-size:40px">🗂️</div>
+    <b>Choose your screenshots</b>
+    <div class="dim">Tap here, or drop them in. Select as many as you like.<br>Nothing is uploaded. Everything happens on this device.</div>
+  </div>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+
+  <section id="work" hidden>
+    <div class="card" style="margin-top:12px">
+      <div class="stats" id="stats"></div>
+      <div class="opts">
+        <div><label for="by">Make folders by</label>
+          <select id="by"><option value="month">Month (2026-12 December)</option><option value="day">Day (2026-12-05)</option><option value="app">App or source</option><option value="shape">Screen type (Phone / Computer)</option></select></div>
+        <div><label for="by2">Then inside each, by</label>
+          <select id="by2"><option value="">Nothing</option><option value="month">Month</option><option value="day">Day</option><option value="app">App or source</option><option value="shape">Screen type</option></select></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="ren" checked> Give clean names: <span class="dim small" id="renEg"></span></label>
+      <label class="chk"><input type="checkbox" id="skipDup" checked> Leave out exact duplicates</label>
+      <div class="bar" id="bar" hidden><i></i></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn pri" id="zip">⬇ Download folders (ZIP)</button>
+        <button class="btn" id="more">+ Add more</button>
+        <button class="btn" id="clear">✕ Start again</button>
+      </div>
+    </div>
+    <div class="card"><b>How the folders will look</b>
+      <div class="tree" id="tree" style="margin-top:8px"></div>
+      <p class="dim small" style="margin-bottom:0">Your original files are never changed. The ZIP holds organised copies. Unzip it, check, then delete the old messy ones if you like.</p>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script src="../kit/brand.js"></script>
+<script src="../kit/zip.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const p2 = n => String(n).padStart(2, '0');
+let toastT;
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600) };
+
+let items = [], busy = false;
+
+/* date from the file name (phones and computers put it there), else the file's own date */
+function dateFrom(name, mod) {
+  let m = name.match(/(20\d{2}|19\d{2})[-_.]?(0[1-9]|1[0-2])[-_.]?(0[1-9]|[12]\d|3[01])(?:[ _T.\-at]*?(\d{1,2})[.:_\-]?(\d{2})[.:_\-]?(\d{2})?)?/);
+  if (m) {
+    let h = +m[4] || 0, mi = +m[5] || 0, s = +m[6] || 0;
+    if (/PM/i.test(name) && h < 12) h += 12;
+    if (h > 23 || mi > 59 || s > 59) h = mi = s = 0;
+    const d = new Date(+m[1], +m[2] - 1, +m[3], h, mi, s);
+    if (!isNaN(d)) return {d, src: 'name'};
+  }
+  return {d: new Date(mod), src: 'file'};
+}
+function appFrom(name) {
+  const base = name.replace(/\.[^.]+$/, '');
+  let m = base.match(/^Screenshot[_ ]\d{8}[-_]\d{6}[_ ](.+?)(?:\s*\(\d+\))?$/i);
+  if (m) return m[1].replace(/[_]+/g, ' ').trim();
+  m = base.match(/^Screenshot[_ ]\d{4}-\d{2}-\d{2}[ -]\d{2}[-.]\d{2}[-.]\d{2}[_ ](.+)$/i);
+  if (m) return m[1].replace(/[_]+/g, ' ').trim();
+  return 'Other';
+}
+function shapeOf(w, h) {
+  if (!w || !h) return 'Unknown size';
+  const r = Math.max(w, h) / Math.min(w, h);
+  if (h > w && r >= 1.7) return 'Phone';
+  if (h > w) return 'Tablet or portrait';
+  return r >= 1.2 ? 'Computer' : 'Tablet or portrait';
+}
+const safe = s => String(s).replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 60) || 'Other';
+function keyOf(it, mode) {
+  const d = it.date;
+  if (mode === 'month') return `${d.getFullYear()}-${p2(d.getMonth() + 1)} ${MONTHS[d.getMonth()]}`;
+  if (mode === 'day') return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+  if (mode === 'app') return safe(it.app);
+  if (mode === 'shape') return it.shape;
+  return '';
+}
+const stamp = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())} ${p2(d.getHours())}-${p2(d.getMinutes())}-${p2(d.getSeconds())}`;
+
+async function hashOf(file) {
+  try { const b = await file.arrayBuffer(); const h = await crypto.subtle.digest('SHA-256', b); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join('') }
+  catch (e) { return file.size + ':' + file.name }
+}
+async function dims(file) {
+  try { const b = await createImageBitmap(file); const r = [b.width, b.height]; b.close && b.close(); return r } catch (e) { return [0, 0] }
+}
+async function addFiles(list) {
+  if (busy) return;
+  const fs = [...list].filter(f => /^image\//.test(f.type) || /\.(png|jpe?g|webp|gif|bmp|heic)$/i.test(f.name));
+  if (!fs.length) { toast('No pictures found in that selection'); return }
+  busy = true; $('drop').style.opacity = .6;
+  const have = new Set(items.map(x => x.hash));
+  let n = 0;
+  for (const f of fs) {
+    const [w, h] = await dims(f), hash = await hashOf(f), {d, src} = dateFrom(f.name, f.lastModified);
+    const dup = have.has(hash); have.add(hash);
+    items.push({file: f, name: f.name, hash, date: d, dsrc: src, app: appFrom(f.name), w, h, shape: shapeOf(w, h), dup});
+    if (++n % 20 === 0) { $('drop').querySelector('b').textContent = `Reading ${n} of ${fs.length}…`; await new Promise(r => setTimeout(r)) }
+  }
+  $('drop').querySelector('b').textContent = 'Choose your screenshots'; $('drop').style.opacity = 1; busy = false;
+  render();
+}
+
+function plan() {
+  const by = $('by').value, by2 = $('by2').value, ren = $('ren').checked, skip = $('skipDup').checked;
+  const used = new Map(), out = [];
+  const sorted = items.slice().sort((a, b) => a.date - b.date);
+  for (const it of sorted) {
+    if (it.dup && skip) { out.push({it, skipped: true}); continue }
+    const dir = [keyOf(it, by), by2 && by2 !== by ? keyOf(it, by2) : ''].filter(Boolean).join('/');
+    const ext = (it.name.match(/\.[^.]+$/) || ['.png'])[0].toLowerCase();
+    let base = ren ? `${stamp(it.date)}${it.app !== 'Other' ? ' ' + safe(it.app) : ''}` : it.name.replace(/\.[^.]+$/, '');
+    let path = `${dir}/${base}${ext}`, k = used.get(path.toLowerCase()) || 0;
+    used.set(path.toLowerCase(), k + 1);
+    if (k) path = `${dir}/${base} (${k + 1})${ext}`;
+    out.push({it, path, dir});
+  }
+  return out;
+}
+function render() {
+  $('work').hidden = !items.length;
+  if (!items.length) return;
+  const P = plan(), kept = P.filter(x => !x.skipped), dupN = items.filter(x => x.dup).length;
+  const dirs = new Map(); kept.forEach(x => { if (!dirs.has(x.dir)) dirs.set(x.dir, []); dirs.get(x.dir).push(x) });
+  const noDate = items.filter(x => x.dsrc === 'file').length;
+  $('stats').innerHTML = `<span>${items.length} screenshots</span><span>${dirs.size} folder${dirs.size == 1 ? '' : 's'}</span><span>${dupN} duplicate${dupN == 1 ? '' : 's'}</span>` + (noDate ? `<span title="These names have no date, so the file's own date is used">${noDate} dated by file</span>` : '');
+  const ex = items[0]; $('renEg').textContent = `${stamp(ex.date)}${ex.app !== 'Other' ? ' ' + safe(ex.app) : ''}${(ex.name.match(/\.[^.]+$/) || [''])[0].toLowerCase()}`;
+  // two-level tree
+  const top = new Map();
+  [...dirs.keys()].sort().forEach(d => { const [a, ...r] = d.split('/'); if (!top.has(a)) top.set(a, []); top.get(a).push({sub: r.join('/'), files: dirs.get(d)}) });
+  const fileRows = fs => fs.slice(0, 40).map(x => `<div class="file"><span>${esc(x.path.split('/').pop())}</span><span class="dim small">${x.it.shape !== 'Unknown size' ? x.it.shape : ''}</span></div>`).join('') + (fs.length > 40 ? `<div class="file dim">…and ${fs.length - 40} more</div>` : '');
+  let html = '', first = true;
+  for (const [a, subs] of top) {
+    const total = subs.reduce((s, x) => s + x.files.length, 0);
+    html += `<details class="fold" ${first ? 'open' : ''}><summary>📁 ${esc(a)}<span class="n">${total}</span></summary>`;
+    for (const s of subs) html += s.sub ? `<details class="fold" style="margin-left:18px"><summary>📁 ${esc(s.sub)}<span class="n">${s.files.length}</span></summary>${fileRows(s.files)}</details>` : fileRows(s.files);
+    html += '</details>'; first = false;
+  }
+  const sk = P.filter(x => x.skipped);
+  if (sk.length) html += `<details class="fold"><summary>⏭ Left out as duplicates<span class="n">${sk.length}</span></summary>${sk.slice(0, 40).map(x => `<div class="file dup"><span>${esc(x.it.name)}</span></div>`).join('')}</details>`;
+  $('tree').innerHTML = html;
+  $('zip').textContent = `⬇ Download folders (ZIP) — ${kept.length} file${kept.length == 1 ? '' : 's'}`;
+}
+['by', 'by2', 'ren', 'skipDup'].forEach(id => $(id).onchange = render);
+$('drop').onclick = () => $('file').click();
+$('drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click() } };
+$('more').onclick = () => $('file').click();
+$('file').onchange = e => { addFiles(e.target.files); e.target.value = '' };
+['dragover', 'dragenter'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over') }));
+['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over') }));
+$('drop').addEventListener('drop', e => addFiles(e.dataTransfer.files));
+$('clear').onclick = () => { if (!items.length || confirm('Clear the list and start again?')) { items = []; render() } };
+$('zip').onclick = async () => {
+  const kept = plan().filter(x => !x.skipped); if (!kept.length) return;
+  const b = $('zip'); b.disabled = true; b.textContent = 'Packing…'; $('bar').hidden = false;
+  try {
+    const files = [];
+    for (let i = 0; i < kept.length; i++) { files.push({name: kept[i].path, blob: kept[i].it.file}); $('bar').firstElementChild.style.width = ((i + 1) / kept.length * 60) + '%' }
+    const blob = await makeZip(files); $('bar').firstElementChild.style.width = '100%';
+    const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'screenshots-organised.zip'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast(`✅ Saved ${kept.length} screenshots in screenshots-organised.zip`);
+  } catch (e) { toast('Could not pack the ZIP. Try fewer screenshots at a time.') }
+  b.disabled = false; $('bar').hidden = true; render();
+};
+</script>
+</body>
+</html>

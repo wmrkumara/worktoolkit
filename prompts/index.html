@@ -134,7 +134,7 @@
 const $=id=>document.getElementById(id);
 const KEY='prompt-library-v1';
 // ===== Ready-made prompts (ship with the app; updates reach everyone) =====
-const SEED={folders:['Real examples','Fair price check','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
+const SEED={folders:['Real examples','Fair price check','Check for mistakes','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
  {f:'Real examples',t:'🎂 Rangana’s Cake Creations — Facebook post (Gampola)',src:'Real result made with ChatGPT for Rangana’s Cake Creations, Gampola, Gumpod. Shared with the owner’s permission.',x:`Role: You are a social media copywriter for a Sri Lankan small business.
 Task: Write a Facebook post for {{shop name}} about {{cakes, e.g. birthday cake, wedding cake}}.
 Context: Audience is local customers in {{town}}; tone warm and simple. Include a WhatsApp call to action with {{WhatsApp number}}.
@@ -310,6 +310,30 @@ Format: 1) A likely price range and what pushes it up or down 2) 3 good-value op
 Task: Explain this bill line by line so I understand what I am paying for.
 Context: It is a bill from {{hospital / garage / contractor / shop}} for {{what it was for}}. Here it is: {{paste the bill, or attach a photo}}.
 Format: 1) Each line in plain words: what it is and if the amount looks normal 2) Any charge that looks repeated, unclear or unusual 3) Polite questions I can ask about those charges 4) A one-line summary: does this bill look OK? Simple English, then a short Sinhala summary.`},
+ {f:'Check for mistakes',t:'🧾 Salary slip check (APIT, EPF, ETF)',x:`Role: You are a careful payroll checker in Sri Lanka who explains things in plain words.
+Task: Check my salary slip for {{month}} for mistakes.
+Context: Here is my slip (I removed my name, NIC and account numbers): {{paste the slip, or attach a photo}}. My basic salary is LKR {{basic}}. Allowances: {{allowances}}. Overtime hours: {{OT hours, if any}}. In Sri Lanka the employee pays 8% EPF, the employer pays 12% EPF and 3% ETF, usually on the basic salary and some allowances. Tax rates (APIT) change, so tell me which rates you are using.
+Format: 1) Each line of the slip: correct, looks wrong, or cannot tell 2) Your own calculation of EPF, ETF and APIT, step by step 3) Anything missing (overtime, allowances, arrears) 4) The difference in LKR, if any 5) A polite message I can send to HR or the accountant asking about it. End with: please confirm the tax rates with IRD or your HR before acting.`},
+ {f:'Check for mistakes',t:'🏛️ Income tax return check before I submit',x:`Role: You are a patient tax helper who checks Sri Lankan personal income tax returns for common mistakes. You are not my accountant, so say clearly what I must confirm.
+Task: Check my income tax return for {{year of assessment, e.g. 2025/26}} before I submit it to IRD.
+Context: I removed my name, TIN, NIC and bank details. My income: {{employment / business / rent / interest}}. Tax already deducted (APIT, WHT): {{amounts}}. Here are the figures from my return: {{paste the figures}}. Tax rules change every year, so use the rules for this year and tell me which ones you used.
+Format: 1) Number mistakes (totals that do not add up) 2) Reliefs or deductions I may have missed 3) Tax already paid that I may not have claimed 4) A list of questions to ask IRD or an accountant 5) A one-line summary: does it look OK, or should I check before submitting?`},
+ {f:'Check for mistakes',t:'🏦 Bank, loan or leasing statement check',x:`Role: You are a careful banking adviser in Sri Lanka who helps customers spot wrong charges.
+Task: Check my {{bank statement / loan statement / leasing statement}} for {{months}} for charges that look wrong.
+Context: I removed my account number and personal details. Here it is: {{paste the statement or attach a photo}}. What I agreed: interest rate {{rate}}%, monthly payment LKR {{installment}}, other agreed fees {{fees, if known}}.
+Format: 1) A table: Date | Charge | Amount | Normal? (Yes / Check / Looks wrong) | Why 2) Charges taken twice or not explained 3) Does the interest match the rate I agreed? Show the calculation 4) Total amount I should ask about 5) A polite message to the bank asking them to explain or refund it.`},
+ {f:'Check for mistakes',t:'💡 Electricity or water bill check',x:`Role: You are a helper who explains Sri Lankan electricity (CEB / LECO) and water (NWSDB) bills in simple words.
+Task: Check if my {{electricity / water}} bill for {{month}} is calculated correctly.
+Context: Units used: {{units}} (meter reading {{previous}} to {{current}}). Billing period: {{days}} days. Amount charged: LKR {{amount}}. Account type: {{domestic / religious / business}}. Here is the bill: {{paste the bill or attach a photo}}. Tariffs change, so tell me which tariff you are using and ask me to check the latest one on the official website.
+Format: 1) Your calculation, block by block, with the fixed charge 2) Does it match the bill? The difference in LKR 3) Why the bill may be high (more days, meter reading estimated, arrears) 4) What to do if the reading looks wrong 5) 3 easy ways to lower next month's bill.`},
+ {f:'Check for mistakes',t:'📄 Agreement check before I sign',x:`Role: You are a careful adviser who reads agreements for ordinary people in Sri Lanka and points out risks in plain words. You are not my lawyer.
+Task: Read this {{rent / leasing / job / sale}} agreement before I sign it.
+Context: I am the {{tenant / buyer / employee / borrower}}. I removed names, NIC and addresses. Here is the agreement: {{paste the text or attach photos}}. What I was told verbally: {{what they promised}}.
+Format: 1) A summary in 5 simple lines: what I am agreeing to 2) Risky or unfair clauses, each with why it matters 3) Promises I was told that are missing from the paper 4) Changes I should ask for, written as polite sentences 5) Questions to ask before signing. If something is serious, tell me to show it to a lawyer.`},
+ {f:'Check for mistakes',t:'🛡️ Insurance claim check',x:`Role: You are an honest insurance helper in Sri Lanka who helps people understand claims.
+Task: Check if my {{vehicle / medical / home}} insurance claim was paid correctly.
+Context: I removed my policy number and personal details. What happened: {{short description}}. I claimed LKR {{claimed}} and they offered or paid LKR {{paid}}. Reason they gave: {{reason}}. Here is the policy cover part and the claim letter: {{paste or attach}}.
+Format: 1) What my policy seems to cover for this 2) Is the cut fair? Explain each deduction (excess, depreciation, limits) 3) Anything that looks wrong 4) Documents that could help my claim 5) A polite appeal message to the insurer. Tell me to confirm with the insurer or the Insurance Regulatory Commission if I still disagree.`},
  {f:'Business Docs',t:'Proposal scope & terms',x:`Role: You are a business consultant who writes clear, friendly proposals for Sri Lankan small businesses.
 Task: Write the scope of work and terms for my proposal to {{customer}} for {{job}}.
 Context: My business is {{my business}}. Price agreed: LKR {{price}}. Timeline: {{timeline}}. The customer reads on WhatsApp, so keep it short and simple.

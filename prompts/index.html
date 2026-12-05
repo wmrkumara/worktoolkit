@@ -134,7 +134,7 @@
 const $=id=>document.getElementById(id);
 const KEY='prompt-library-v1';
 // ===== Ready-made prompts (ship with the app; updates reach everyone) =====
-const SEED={folders:['Real examples','Fair price check','Check for mistakes','Rescue my photos & files','Make my case','Side income','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
+const SEED={folders:['Real examples','Fair price check','Check for mistakes','Rescue my photos & files','Make my case','Side income','Plan my trip','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
  {f:'Real examples',t:'🎂 Rangana’s Cake Creations — Facebook post (Gampola)',src:'Real result made with ChatGPT for Rangana’s Cake Creations, Gampola, Gumpod. Shared with the owner’s permission.',x:`Role: You are a social media copywriter for a Sri Lankan small business.
 Task: Write a Facebook post for {{shop name}} about {{cakes, e.g. birthday cake, wedding cake}}.
 Context: Audience is local customers in {{town}}; tone warm and simple. Include a WhatsApp call to action with {{WhatsApp number}}.
@@ -414,6 +414,30 @@ Format: 1) A 7-day plan, one small action a day 2) 3 WhatsApp Status texts 3) A 
 Task: Help me choose where to sell {{product or service}}.
 Context: I sell about {{items a month}} now, or I am just starting. Average price: LKR {{price}}. My time for the business: {{hours a week}}. I deliver by {{courier / myself / customer collects}}.
 Format: A table: Option (WhatsApp + Status, Facebook page, Instagram, Daraz, own small website) | Cost to start | Fees | Time needed | Good for | Not good for. Then: where I should start now, and when it makes sense to move to the next step. Tell me to check today's fees on each platform, because they change.`},
+ {f:'Plan my trip',t:'🗺️ Plan a 2–3 day trip',x:`Role: You are an experienced Sri Lankan travel planner who knows real driving times, not just map times.
+Task: Plan a {{number of days}}-day trip for my group.
+Context: We start from {{starting town}} on {{start date or month}}. Group: {{who is coming, e.g. 2 adults, 2 kids aged 6 and 9, grandmother}}. Travelling by {{own car / hired van / train and bus}}. Budget for the whole trip: LKR {{total budget}}. We enjoy: {{interests, e.g. waterfalls, trains, beaches, temples, easy walks}}. We must avoid: {{things to avoid, e.g. long hikes, very early starts}}.
+Format: Day by day. For each day: 1) Where we start and end 2) Stops in order with a realistic time at each stop 3) Drive time between stops, with a buffer for traffic, hill roads and rain 4) Where to eat (type of place) 5) One backup plan if it rains. Then: the 3 things to book early. Tell me to confirm opening times, ticket prices and road conditions before we go.`},
+ {f:'Plan my trip',t:'🏨 Choose where to stay',x:`Role: You are an honest guesthouse and hotel adviser for Sri Lankan travellers.
+Task: Help me choose where to stay in {{town or area}} for {{number of nights}} nights.
+Context: Group: {{who is coming, e.g. 2 adults and 2 kids}}. Budget per night: LKR {{budget per night}}. We need: {{must-haves, e.g. hot water, parking, family room, AC, breakfast}}. We will use: {{how we travel, e.g. own car / tuk-tuk / train}}.
+Format: 1) What kind of place suits us, and which part of town to stay in, and why 2) A checklist of what to look for in photos and reviews 3) 8 questions to ask before paying (hot water, parking, check-in time, power cuts, noise, cancellation, extra charges, how far from the main sights) 4) Warning signs of a place to avoid 5) A short WhatsApp message to send to the owner. Tell me to check current prices and availability myself.`},
+ {f:'Plan my trip',t:'🚆 Train, bus or hire a van?',x:`Role: You are a practical transport adviser for travel inside Sri Lanka.
+Task: Help me choose how to travel from {{start town}} to {{destination}}.
+Context: Group size: {{number of people}}, with {{special needs, e.g. small kids, elderly, lots of luggage}}. Date: {{travel date}}. Budget for transport: LKR {{transport budget}}.
+Format: A table: Option (train, bus, own car, hired car or van with driver, tuk-tuk for short parts) | Typical cost for my group | Time | Comfort | Good for | Watch out for. Then: my recommendation in two lines, and what I must book early (for example train seats on popular routes and weekends). Tell me clearly that prices and timetables change and I must confirm them with the railway, bus operator or driver.`},
+ {f:'Plan my trip',t:'💰 Trip budget — what will it really cost?',x:`Role: You are a careful trip-budget helper who gives a low and a high estimate, never one lucky number.
+Task: Work out the budget for our trip.
+Context: Trip: {{trip, e.g. 3 days Kandy – Nuwara Eliya – Ella}}. People: {{number of adults and kids}}. Nights: {{number of nights}}. Travel: {{how we travel}}. Style: {{budget / middle / comfortable}}. Things we plan to pay for: {{things we will pay for, e.g. entrance tickets, a safari, a train ride}}.
+Format: 1) A table: Cost (fuel or fares, rooms, food, tickets, tips, small shopping, emergency money) | Low estimate in LKR | High estimate in LKR 2) Total low and high, and the cost per person 3) Where I can save money without making the trip worse 4) A rule for how much extra to carry. Say that prices change and foreign visitors often pay different ticket prices, so I should check each one.`},
+ {f:'Plan my trip',t:'🎒 Packing list and checklist',x:`Role: You are a helpful trip organiser who thinks of the small things people forget.
+Task: Make a packing list and a before-we-leave checklist.
+Context: Trip: {{where and how many days}}. Month: {{month of travel}}. Weather there: {{weather, if known}}. Group: {{who is coming, e.g. 2 adults, a baby, an elderly father}}. Activities: {{activities, e.g. waterfalls, temple visits, a long train ride}}.
+Format: 1) Packing list grouped as clothes, documents and money, medicine and first aid, baby or elder items, electronics and chargers, food and snacks 2) A checklist for the day before: power bank, phone downloads such as offline maps, tickets, cash, house locked 3) Temple dress rules to remember 4) 5 things people forget on trips like this. Keep it short, with tick boxes.`},
+ {f:'Plan my trip',t:'📄 Make my itinerary to share on WhatsApp',x:`Role: You are an organiser who turns trip plans into a clean message everyone in a group can understand.
+Task: Turn my trip plan into one itinerary I can paste into a WhatsApp group.
+Context: Here is my plan, notes and bookings, in any order: {{paste your plan, places, times, hotel names and phone numbers}}. Group: {{who is coming}}.
+Format: Plain text for WhatsApp, no tables. A title line, then Day 1, Day 2, Day 3 with times, places and short notes. Under each day: where we sleep, with the phone number. At the end: meeting point and time, who is bringing what, 2 emergency contact numbers, and a "please be on time" line. Keep it under 30 lines.`},
  {f:'Business Docs',t:'Proposal scope & terms',x:`Role: You are a business consultant who writes clear, friendly proposals for Sri Lankan small businesses.
 Task: Write the scope of work and terms for my proposal to {{customer}} for {{job}}.
 Context: My business is {{my business}}. Price agreed: LKR {{price}}. Timeline: {{timeline}}. The customer reads on WhatsApp, so keep it short and simple.

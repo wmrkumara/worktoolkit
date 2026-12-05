@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV Cleaner</title>
+<meta name="description" content="Clean a messy spreadsheet file: remove duplicates and empty rows, trim spaces, fix names, Sri Lankan phone numbers, dates, emails and amounts. Download a clean CSV. Free, nothing is uploaded.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4d7c0f">
+<link rel="icon" type="image/png" href="../icons/csv-192.png">
+<link rel="apple-touch-icon" href="../icons/csv-192.png">
+<style>
+  :root{--bg:#f5f8ef;--line:#dbe5c8;--ink:#1c2610;--dim:#5e6c48;--acc:#4d7c0f;--acc2:#3f6212;--soft:#ecf5d9;--chg:#dcfce7;--bad:#fed7aa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,"Nirmala UI",sans-serif}
+  button,input,select,textarea{font:inherit;color:inherit}
+  [hidden]{display:none!important}
+  header{position:sticky;top:0;z-index:6;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:18px;flex:1;min-width:0}
+  .ffl{font-size:12px;font-weight:700;color:#065f46;background:#d1fae5;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  main{max-width:1000px;margin:0 auto;padding:14px 14px 40px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:7px 14px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+  .btn:hover{border-color:#a4c26a}
+  .pri{background:var(--acc);border-color:var(--acc);color:#fff} .pri:hover{background:var(--acc2)}
+  select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:40px}
+  textarea{min-height:90px;resize:vertical}
+  .dim{color:var(--dim)} .small{font-size:13px}
+  #drop{border:2px dashed #a4c26a;border-radius:18px;background:#fff;text-align:center;padding:30px 16px;cursor:pointer}
+  #drop.over{background:var(--soft);border-color:var(--acc)}
+  #drop b{font-size:18px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 18px}
+  .chk{display:flex;gap:8px;align-items:center;margin:5px 0}
+  .chk input{width:18px;height:18px;flex:none}
+  .sel{display:flex;gap:8px;align-items:center;margin:5px 0}
+  .sel span{flex:none;font-size:14px} .sel select{min-height:36px;padding:4px 8px}
+  .stats{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 4px}
+  .stats span{background:var(--soft);border-radius:99px;padding:3px 12px;font-size:13.5px;font-weight:600}
+  .stats span.w{background:var(--bad)}
+  .wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:520px;background:#fff}
+  table{border-collapse:collapse;font-size:13.5px;min-width:100%}
+  th,td{border-bottom:1px solid #eef2e3;border-right:1px solid #eef2e3;padding:5px 8px;text-align:left;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+  th{background:#f3f8e8;position:sticky;top:0;z-index:2;vertical-align:top;min-width:150px;white-space:normal}
+  th input,th select{min-height:30px;font-size:13px;padding:3px 6px;margin-top:3px;width:100%}
+  th .top{display:flex;gap:4px} th .x{flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;width:30px;margin-top:3px}
+  td.c{background:var(--chg)} td.b{background:var(--bad)}
+  td.rn,th.rn{min-width:44px;color:var(--dim);text-align:right;background:#f8faf2;position:sticky;left:0}
+  th.rn{z-index:3}
+  .legend{font-size:13px;color:var(--dim);margin:6px 0}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1c2610;color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+  #toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧹 CSV Cleaner</h1>
+  <span class="ffl">Free for life</span>
+  <span id="kit-slot"></span>
+</header>
+<main>
+  <div id="drop" tabindex="0" role="button">
+    <div style="font-size:38px">🧹</div>
+    <b>Choose your CSV file</b>
+    <div class="dim">Tap here, or drop the file in. Nothing is uploaded.<br>Using Excel? Choose <b>File → Save As → CSV</b> first, then open that file here.</div>
+    <p style="margin:10px 0 0"><button class="btn" id="paste" type="button">…or paste your rows</button> <button class="btn" id="sample" type="button">Try a messy example</button></p>
+  </div>
+  <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+  <div class="card" id="pasteBox" hidden style="margin-top:12px">
+    <textarea id="pasteTxt" placeholder="Copy rows from Excel or Google Sheets, then paste here"></textarea>
+    <div style="margin-top:8px"><button class="btn pri" id="pasteGo">Use these rows</button></div>
+  </div>
+
+  <section id="work" hidden>
+    <div class="card" style="margin-top:12px">
+      <div class="stats" id="stats"></div>
+      <div class="opts" style="margin-top:8px">
+        <div>
+          <label class="chk"><input type="checkbox" id="head" checked> First row is the headings</label>
+          <label class="chk"><input type="checkbox" id="trim" checked> Trim extra spaces</label>
+          <label class="chk"><input type="checkbox" id="blankRows" checked> Remove empty rows</label>
+          <label class="chk"><input type="checkbox" id="blankCols" checked> Remove empty columns</label>
+        </div>
+        <div>
+          <label class="chk"><input type="checkbox" id="dups" checked> Remove duplicate rows</label>
+          <label class="chk"><input type="checkbox" id="dupCase" checked> …ignoring capital letters</label>
+          <div class="sel"><span>Phone numbers as</span><select id="phoneFmt"><option value="94">+94712345678</option><option value="0">0712345678</option></select></div>
+          <div class="sel"><span>Dates in my file are</span><select id="dateOrder"><option value="dmy">day / month / year</option><option value="mdy">month / day / year</option></select></div>
+        </div>
+      </div>
+      <p class="dim small" style="margin:8px 0 0">Below, choose how to fix each column. Green cells were changed. Orange cells could not be fixed, so check them yourself.</p>
+    </div>
+
+    <div class="card">
+      <div class="legend"><i style="background:var(--chg)"></i>changed &nbsp; <i style="background:var(--bad)"></i>please check &nbsp; <span id="showing"></span></div>
+      <div class="wrap"><table id="tbl"></table></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn pri" id="dl">⬇ Download clean CSV</button>
+        <button class="btn" id="copy">📋 Copy clean data</button>
+        <button class="btn" id="another">+ Open another file</button>
+      </div>
+      <p class="dim small" style="margin-bottom:0">Your original file is not changed. The download opens correctly in Excel, including Sinhala and Tamil text.</p>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT;
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600) };
+
+const FIXES = [['', 'Leave as it is'], ['name', 'Name (Kamal Perera)'], ['lower', 'all small letters'], ['upper', 'ALL CAPITALS'], ['email', 'Email address'], ['phone', 'Phone number (Sri Lanka)'], ['date', 'Date → 2026-12-05'], ['num', 'Amount / number']];
+let raw = [], fixes = [], names = [], drop = new Set(), fileName = 'data';
+let out = null; // cleaned result
+
+/* ---------- parse / write CSV ---------- */
+function detect(text) {
+  const lines = text.split(/\r?\n/).slice(0, 8).join('\n');
+  const c = {',': 0, ';': 0, '\t': 0}; let q = false;
+  for (const ch of lines) { if (ch === '"') q = !q; else if (!q && ch in c) c[ch]++ }
+  return Object.keys(c).sort((a, b) => c[b] - c[a])[0];
+}
+function parse(text) {
+  text = text.replace(/^﻿/, '');
+  const d = detect(text), rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++ } else q = false } else cell += ch }
+    else if (ch === '"' && cell === '') q = true;
+    else if (ch === d) { row.push(cell); cell = '' }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = '' }
+    else cell += ch;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row) }
+  return rows;
+}
+const qcsv = v => /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+const toCSV = rows => rows.map(r => r.map(qcsv).join(',')).join('\r\n');
+
+/* ---------- the fixers: return {v, ok} ---------- */
+const SPACES = /[  -​ 　\t]+/g;
+function fixName(s) { return s.toLowerCase().replace(/(^|[\s\-'’.(])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()) }
+function fixPhone(s, fmt) {
+  if (!s) return {v: s, ok: true};
+  let d = s.replace(/[^\d+]/g, ''); const plus = d.startsWith('+'); d = d.replace(/\D/g, '');
+  if (d.startsWith('0094')) d = d.slice(4); else if (d.startsWith('94') && d.length === 11) d = d.slice(2); else if (plus && d.startsWith('94') && d.length === 11) d = d.slice(2);
+  if (d.startsWith('0') && d.length === 10) d = d.slice(1);
+  if (d.length !== 9) return {v: s, ok: false};
+  return {v: fmt === '0' ? '0' + d : '+94' + d, ok: true};
+}
+const MON = {jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12};
+function fixDate(s, order) {
+  if (!s) return {v: s, ok: true};
+  const t = s.trim().replace(/(\d)(st|nd|rd|th)\b/i, '$1').replace(/[,]/g, ' ').replace(/\s+/g, ' ').replace(/ ?(\d{1,2}:\d{2}.*)$/, '');
+  let y, m, d, x;
+  if (x = t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/)) { y = +x[1]; m = +x[2]; d = +x[3] }
+  else if (x = t.match(/^(\d{1,2})[-\/. ](\d{1,2})[-\/. ](\d{2}|\d{4})$/)) { let a = +x[1], b = +x[2]; y = +x[3]; if (y < 100) y += 2000; if (order === 'mdy') { m = a; d = b } else { d = a; m = b } if (m > 12 && d <= 12) [m, d] = [d, m] }
+  else if (x = t.match(/^(\d{1,2}) ([A-Za-z]{3})[a-z]* (\d{2}|\d{4})$/)) { d = +x[1]; m = MON[x[2].toLowerCase()]; y = +x[3]; if (y < 100) y += 2000 }
+  else if (x = t.match(/^([A-Za-z]{3})[a-z]* (\d{1,2}) (\d{2}|\d{4})$/)) { m = MON[x[1].toLowerCase()]; d = +x[2]; y = +x[3]; if (y < 100) y += 2000 }
+  else return {v: s, ok: false};
+  const dt = new Date(y, m - 1, d);
+  if (!m || dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return {v: s, ok: false};
+  return {v: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, ok: true};
+}
+function fixNum(s) {
+  if (!s) return {v: s, ok: true};
+  let t = s.replace(/(rs\.?|lkr|usd|eur|inr|\$|€|£|රු\.?)/gi, '').replace(/[\s,]/g, '');
+  if (/^\(.*\)$/.test(t)) t = '-' + t.slice(1, -1);
+  if (!/^-?\d*\.?\d+$/.test(t)) return {v: s, ok: false};
+  return {v: String(parseFloat(t)), ok: true};
+}
+function fixEmail(s) {
+  if (!s) return {v: s, ok: true};
+  const v = s.replace(/\s+/g, '').toLowerCase().replace(/^mailto:/, '');
+  return {v, ok: /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)};
+}
+function apply(kind, s, o) {
+  switch (kind) {
+    case 'name': return {v: fixName(s), ok: true};
+    case 'lower': return {v: s.toLowerCase(), ok: true};
+    case 'upper': return {v: s.toUpperCase(), ok: true};
+    case 'email': return fixEmail(s);
+    case 'phone': return fixPhone(s, o.phoneFmt);
+    case 'date': return fixDate(s, o.dateOrder);
+    case 'num': return fixNum(s);
+  }
+  return {v: s, ok: true};
+}
+function guess(h) {
+  h = (h || '').toLowerCase();
+  if (/mail/.test(h)) return 'email';
+  if (/phone|mobile|tel|whatsapp|contact no|cell|දුරකථන/.test(h)) return 'phone';
+  if (/date|dob|birth|joined|created|when|දිනය/.test(h)) return 'date';
+  if (/price|amount|total|cost|salary|fee|balance|paid|රු/.test(h)) return 'num';
+  if (/name|city|town|district|address|නම/.test(h)) return 'name';
+  return '';
+}
+
+/* ---------- clean everything ---------- */
+function clean() {
+  const o = {phoneFmt: $('phoneFmt').value, dateOrder: $('dateOrder').value};
+  const hasHead = $('head').checked, trim = $('trim').checked;
+  const n = Math.max(0, ...raw.map(r => r.length));
+  const body = (hasHead ? raw.slice(1) : raw), cols = [...Array(n).keys()].filter(c => !drop.has(c));
+  let changed = 0, bad = 0, emptyRows = 0, dupRows = 0;
+  let rows = body.map((r, ri) => cols.map(c => {
+    const orig = r[c] ?? ''; let v = orig;
+    if (trim) v = v.replace(SPACES, ' ').replace(/\s+/g, m => m.includes('\n') ? '\n' : ' ').trim();
+    let ok = true;
+    if (fixes[c]) ({v, ok} = apply(fixes[c], v, o));
+    const ch = v !== orig;
+    return {v, ch, bad: !ok && v !== ''};
+  }));
+  if ($('blankRows').checked) { const b = rows.length; rows = rows.filter(r => r.some(x => x.v !== '')); emptyRows = b - rows.length }
+  let keepCols = cols.map((_, i) => i);
+  if ($('blankCols').checked) keepCols = keepCols.filter(i => rows.some(r => r[i].v !== '') || false);
+  const removedCols = cols.length - keepCols.length;
+  rows = rows.map(r => keepCols.map(i => r[i]));
+  if ($('dups').checked) {
+    const seen = new Set(), ic = $('dupCase').checked, b = rows.length;
+    rows = rows.filter(r => { const k = r.map(x => ic ? x.v.toLowerCase() : x.v).join('\u0001'); if (seen.has(k)) return false; seen.add(k); return true });
+    dupRows = b - rows.length;
+  }
+  rows.forEach(r => r.forEach(x => { if (x.ch) changed++; if (x.bad) bad++ }));
+  const head = keepCols.map(i => { const c = cols[i]; return (names[c] ?? '').trim() });
+  out = {head: hasHead ? head : null, rows, cols: keepCols.map(i => cols[i]), emptyRows, dupRows, removedCols, changed, bad, total: body.length};
+  render();
+}
+function render() {
+  const r = out;
+  $('stats').innerHTML = `<span>${r.total} rows in</span><span>${r.rows.length} rows out</span>` +
+    (r.dupRows ? `<span>${r.dupRows} duplicate${r.dupRows == 1 ? '' : 's'} removed</span>` : '') + (r.emptyRows ? `<span>${r.emptyRows} empty row${r.emptyRows == 1 ? '' : 's'} removed</span>` : '') +
+    (r.removedCols ? `<span>${r.removedCols} empty column${r.removedCols == 1 ? '' : 's'} removed</span>` : '') + `<span>${r.changed} cell${r.changed == 1 ? '' : 's'} fixed</span>` +
+    (r.bad ? `<span class="w">${r.bad} to check</span>` : '');
+  const sel = c => `<select data-c="${c}">${FIXES.map(([k, l]) => `<option value="${k}"${fixes[c] === k ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const th = r.cols.map(c => `<th><div class="top"><input type="text" data-n="${c}" value="${esc(names[c] ?? '')}" title="Column heading" placeholder="Heading"><button class="x" data-x="${c}" title="Remove this column">✕</button></div>${sel(c)}</th>`).join('');
+  const show = r.rows.slice(0, 100);
+  $('tbl').innerHTML = `<thead><tr><th class="rn">#</th>${th}</tr></thead><tbody>` +
+    show.map((row, i) => `<tr><td class="rn">${i + 1}</td>${row.map(x => `<td class="${x.bad ? 'b' : x.ch ? 'c' : ''}" title="${esc(x.v)}">${esc(x.v)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  $('showing').textContent = r.rows.length > 100 ? `Showing the first 100 of ${r.rows.length} rows. The download has all of them.` : '';
+}
+$('tbl').onchange = e => { const c = e.target.dataset.c; if (c !== undefined) { fixes[+c] = e.target.value; clean() } };
+$('tbl').onclick = e => { const b = e.target.closest('[data-x]'); if (b) { drop.add(+b.dataset.x); clean() } };
+$('tbl').oninput = e => { const c = e.target.dataset.n; if (c !== undefined) names[+c] = e.target.value };
+['head', 'trim', 'blankRows', 'blankCols', 'dups', 'dupCase', 'phoneFmt', 'dateOrder'].forEach(id => $(id).onchange = () => { if (id === 'head') setup(true); else clean() });
+
+function setup(keepRaw) {
+  const n = Math.max(0, ...raw.map(r => r.length)), hasHead = $('head').checked;
+  fixes = []; names = []; drop = new Set();
+  for (let c = 0; c < n; c++) { names[c] = hasHead ? (raw[0][c] ?? '') : 'Column ' + (c + 1); fixes[c] = hasHead ? guess(raw[0][c]) : '' }
+  clean();
+}
+function load(text, name) {
+  raw = parse(text).filter(r => r.length);
+  if (!raw.length) { toast('That file looks empty'); return }
+  fileName = (name || 'data').replace(/\.[^.]+$/, '');
+  $('work').hidden = false; setup();
+  if (text.includes('�')) toast('Some letters look broken. Re-save the file as "CSV UTF-8" and open it again.');
+  $('work').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+async function readFile(f) {
+  if (!f) return;
+  if (/\.xlsx?$/i.test(f.name)) { toast('Excel files are not supported here. In Excel choose File → Save As → CSV, then open that.'); return }
+  load(await f.text(), f.name);
+}
+$('drop').onclick = e => { if (!e.target.closest('button')) $('file').click() };
+$('another').onclick = () => $('file').click();
+$('file').onchange = e => { readFile(e.target.files[0]); e.target.value = '' };
+['dragover', 'dragenter'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over') }));
+['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over') }));
+$('drop').addEventListener('drop', e => readFile(e.dataTransfer.files[0]));
+$('paste').onclick = () => { $('pasteBox').hidden = !$('pasteBox').hidden; $('pasteTxt').focus() };
+$('pasteGo').onclick = () => { const t = $('pasteTxt').value; if (t.trim()) load(t, 'pasted') };
+$('sample').onclick = () => load(`Name,Phone,Email,Joined,Amount,City
+  kamal PERERA ,0771234567,Kamal@Gmail.com ,05/12/2026,"Rs. 12,500",kandy
+Nimali  Silva,+94 71 234 5678,nimali@@mail,2026-11-30,LKR 8000,COLOMBO
+
+kamal perera,077 123 4567,kamal@gmail.com,5 Dec 2026,12500,Kandy
+Sunil   Fernando,94712345670,sunil@yahoo.com,31/02/2026,"1,200.50",galle
+,,,,,
+Ayesha Begum,011-2345678,ayesha@mail.lk,12-01-26,abc,  matara `, 'sample.csv');
+
+const makeOut = () => { const r = out, rows = (r.head ? [r.cols.map(c => (names[c] ?? '').trim())] : []).concat(r.rows.map(x => x.map(c => c.v))); return rows };
+$('dl').onclick = () => {
+  const url = URL.createObjectURL(new Blob(['﻿' + toCSV(makeOut())], {type: 'text/csv;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url; a.download = fileName.replace(/[^\w\- ]+/g, '') + '-clean.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 3000);
+  toast(`✅ Saved ${out.rows.length} clean rows`);
+};
+$('copy').onclick = () => navigator.clipboard.writeText(makeOut().map(r => r.map(c => c.replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n')).then(() => toast('Copied. Paste it into Excel or Google Sheets.'), () => toast('Could not copy'));
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "id": "/csv/",
+  "name": "CSV Cleaner · Work Toolkit",
+  "short_name": "CSV",
+  "description": "Clean a messy spreadsheet file: remove duplicates and empty rows, trim spaces, and fix names, Sri Lankan phone numbers, dates, emails and amounts. Nothing is uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8ef",
+  "theme_color": "#f5f8ef",
+  "icons": [
+    {
+      "src": "../icons/csv-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/csv-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/csv-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

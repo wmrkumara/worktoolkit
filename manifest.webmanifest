@@ -178,6 +178,16 @@
       ]
     },
     {
+      "name": "CSV Cleaner",
+      "url": "./csv/",
+      "icons": [
+        {
+          "src": "icons/csv-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Photo for Forms",
       "url": "./photo/",
       "icons": [

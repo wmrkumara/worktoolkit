@@ -11,7 +11,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Business Docs](https://worktoolkit.app/docs/): Free quotation, proforma invoice and invoice maker. Send on WhatsApp or as PDF and track who owes you. English, Sinhala and Tamil. Nothing uploaded.
 - [Scientific Calculator](https://worktoolkit.app/scientific/): Free scientific calculator like the Casio fx-82 / fx-991: history tape, statistics, equation solver and ready formulas for students and engineers.
 - [Screen Recorder](https://worktoolkit.app/recorder/): Record your screen in your browser, cut it, make it 9:16 for Shorts or widescreen, and save as MP4. Free, no watermark, nothing uploaded.
-- [Calculators](https://worktoolkit.app/calculators/): Free everyday calculators: loans, leasing, gold, fixed deposits, salary and EPF (Sri Lanka), Korea pay, Gulf gratuity, BMI and school marks. Offline.
+- [Calculators](https://worktoolkit.app/calculators/): Free everyday calculators: loans, leasing, gold, fixed deposits, salary, income tax (APIT) and EPF (Sri Lanka), Korea pay, Gulf gratuity, BMI and school marks. Offline.
 - [Study & Work Planner](https://worktoolkit.app/planner/): Free planner for students and workers: tasks and homework with due dates, reminders with Google Calendar, and saved links by subject. Works offline.
 - [QR Code Maker](https://worktoolkit.app/qr/): Free QR code maker for links, WhatsApp, phone, email, Wi-Fi and bank details. Add a heading and "Scan to order", download PNG. Never expires.
 - [Booking Link](https://worktoolkit.app/booking/): Free booking page for salons, tutors, clinics and repair services. Customers pick a service, day and time, and the booking comes to your WhatsApp.
@@ -24,7 +24,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Screenshot Organizer](https://worktoolkit.app/screenshots/): Sort hundreds of screenshots into folders by month, day, app or screen type, with clean names. Skips duplicates. Download as ZIP. Nothing uploaded.
 - [CSV Cleaner](https://worktoolkit.app/csv/): Clean a messy CSV or spreadsheet: remove duplicates and empty rows, trim spaces, fix names, phone numbers, dates, emails and amounts. Nothing uploaded.
 - [Photo for Forms](https://worktoolkit.app/photo/): Make a photo or signature smaller than 20, 50 or 100 KB for online applications, and passport or visa photos (35×45 mm, 2×2 in) with a print sheet.
-- [PDF Kit](https://worktoolkit.app/pdf/): Turn photos of documents into one PDF, join PDFs, make a PDF smaller than 200 KB or any size, and save pages as JPG. Free, nothing is uploaded.
+- [PDF Kit](https://worktoolkit.app/pdf/): Turn JPG photos or images of documents into one PDF, join PDFs, make a PDF smaller than 200 KB or any size, and save pages as JPG. Free, nothing is uploaded.
 - [Sticky Notes](https://worktoolkit.app/notes/): Colourful sticky notes in your browser that save as you type. Pin, search and back up your notes. Free, works offline, no sign-up.
 - [Focus Timer](https://worktoolkit.app/focus/): Free Pomodoro-style focus timer: 25-minute focus sessions with short breaks and a daily count. Works offline in your browser, no sign-up.
 - [Take a Break](https://worktoolkit.app/break/): Gentle break reminders while you work or study: stand up, stretch, drink water and rest your eyes. Free, works offline in your browser.
@@ -33,6 +33,10 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 
 - [10 Money Lessons from the Best Books, for Sri Lanka](https://worktoolkit.app/learn/money-lessons/): Pay yourself first, the real cost of leasing, compound interest, emergency funds and pyramid schemes: ideas from famous money books, with free calculators.
 - [ලෝකයේ හොඳම පොත්වලින් මුදල් පාඩම් 10ක් – සිංහලෙන්](https://worktoolkit.app/learn/money-lessons/si/): මුලින්ම ඔබට ගෙවන්න, leasing වල ඇත්ත පොලිය, පොලියට පොලිය, හදිසි අරමුදල සහ පිරමිඩ ක්‍රම: ප්‍රසිද්ධ මුදල් පොත්වල අදහස්, නොමිලේ calculators එක්ක.
+- [How to Get or Check Your TIN Number Online in Sri Lanka](https://worktoolkit.app/learn/tin-number/): Who needs a TIN in Sri Lanka, why having one does not mean paying tax, and how to register or check your TIN online with your NIC, free.
+- [TIN අංකය online ලබා ගන්නේ සහ check කරන්නේ කොහොමද? – සිංහලෙන්](https://worktoolkit.app/learn/tin-number/si/): TIN කාටද ඕන, TIN තිබුණා කියලා බදු ගෙවන්න ඕන නෑ, සහ හැඳුනුම්පත එක්ක නොමිලේ online ලියාපදිංචි වෙන හැටි සහ check කරන හැටි.
+- [Passport Size Photo in Sri Lanka: Size, Rules & KB Limits](https://worktoolkit.app/learn/passport-photo/): Passport size is 35 × 45 mm. The photo rules, why a Sri Lankan passport needs an approved studio, and how to make form photos under 50 KB free.
+- [Passport size photo ප්‍රමාණය, නීති සහ KB සීමා – ශ්‍රී ලංකාව](https://worktoolkit.app/learn/passport-photo/si/): Passport size කියන්නේ 35 × 45 mm. Photo නීති, ගමන් බලපත්‍රයට අනුමත studio එකක් ඕන ඇයි, සහ අයදුම්පත් photo 50 KB ට අඩු කරන හැටි.
 
 ## Questions and answers
 

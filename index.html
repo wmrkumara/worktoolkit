@@ -143,8 +143,8 @@
       <span>Invoices, WhatsApp QR codes, AI prompts, 40 calculators, the planner and more. Watch it, then share it with a friend who runs a shop or a business.</span>
       <span class="vsi">වැඩට නොමිලේ මෙවලම් — වීඩියෝව බලන්න</span>
       <div class="cta">
-        <button class="btn pri" onclick="document.getElementById('vplay').click()">▶ Watch here</button>
-        <a class="btn" href="https://youtube.com/shorts/7jqyLMG0a_0" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        <button class="btn pri" id="vWatch" onclick="document.getElementById('vplay').click()" hidden>▶ Watch here</button>
+        <a class="btn" id="vYT" href="#" target="_blank" rel="noopener" hidden>Open on YouTube ↗</a>
       </div>
     </div>
   </section>
@@ -240,6 +240,16 @@
 </div>
 <script src="kit/brand.js"></script>
 <script src="kit/kit.js" data-home="1"></script>
+<script>
+  // Home video: the poster turns into the YouTube player when tapped (nothing loads from YouTube before that).
+  // Put the YouTube video id here (the part after youtu.be/ or shorts/). Empty = buttons stay hidden, poster is just a picture.
+  const PROMO_VIDEO_ID='';
+  if(PROMO_VIDEO_ID){document.getElementById('vWatch').hidden=false;const yt=document.getElementById('vYT');yt.href='https://youtu.be/'+PROMO_VIDEO_ID;yt.hidden=false}
+  document.getElementById('vplay').addEventListener('click',()=>{
+    if(!PROMO_VIDEO_ID)return;
+    document.getElementById('vplayer').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${PROMO_VIDEO_ID}?autoplay=1&rel=0&playsinline=1" title="Work Toolkit video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  });
+</script>
 <script>
   const B=window.BRAND,esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.title=B.product+' — '+B.brand;

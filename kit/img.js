@@ -62,6 +62,7 @@ window.KitImg = (function () {
   function save(blob, name) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    if (window.kitTrack) kitTrack('file_saved', {tool: location.pathname.split('/').filter(Boolean).pop() || 'home', file_type: (name.split('.').pop() || '').toLowerCase()});
   }
   return {load, draw, jpeg, fit, dpi, kb, save, W, H};
 })();

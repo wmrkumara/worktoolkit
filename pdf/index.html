@@ -274,7 +274,8 @@ $('go').onclick = async () => {
         if (b.size <= MAX) break;
       }
       const okSize = best.size <= MAX;
-      done(best, base() + `-${maxKB}kb.pdf`, okSize ? `It was ${I.kb(f.size)}.` : `<span class="bad">This is the smallest we could make it while keeping it readable. Try a bigger limit, or split the PDF.</span>`);
+      done(best, base() + `-${maxKB}kb.pdf`, (okSize ? `It was ${I.kb(f.size)}.` : `<span class="bad">This is the smallest we could make it while keeping it readable. Try a bigger limit, or split the PDF.</span>`) +
+        `<br><span class="dim">Keep your original PDF too: in this smaller copy the text can't be selected or searched.</span>`);
     }
     else if (T === 'jpg') {
       const pages = await pagesAsJpeg(items[0].f, 150, 0.85, (n, t) => $('msg').textContent = `Page ${n} of ${t}…`);
@@ -290,7 +291,11 @@ $('go').onclick = async () => {
 };
 
 let t0 = 'img'; try { t0 = localStorage.getItem('pk-tab') || 'img'; } catch (e) {}
+// Links can open the tool ready to use: ?small=200 (make smaller, limit in KB) or ?tab=img|merge|small|jpg
+const qs = new URLSearchParams(location.search), qSmall = parseInt(qs.get('small'), 10);
+if (qSmall >= 20) t0 = 'small'; else if (TABS[qs.get('tab')]) t0 = qs.get('tab');
 setTab(TABS[t0] ? t0 : 'img');
+if (qSmall >= 20) { $('smallKb').value = qSmall; chipOn(); }
 </script>
 </body>
 </html>

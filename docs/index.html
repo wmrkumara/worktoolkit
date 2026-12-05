@@ -84,7 +84,7 @@
   /* the document (paper) */
   .paperwrap{overflow-x:auto;padding:6px 0}
   .paper{width:760px;max-width:none;margin:0 auto;background:#fff;color:#111827;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 30px rgba(20,30,60,.08);padding:40px 44px;font:14px/1.45 "Segoe UI","Nirmala UI","Iskoola Pota",Arial,sans-serif}
-  @media (max-width:640px){nav.tabs{padding:8px 8px 0;gap:3px}nav.tabs a{padding:10px 4px;font-size:13.5px}main{padding:0 8px 30px}.panel{padding:12px}.acts{display:grid;grid-template-columns:1fr 1fr}.acts .btn,.acts select{width:100%;padding:8px 6px}.items thead{display:none}.items tr{display:grid;grid-template-columns:1fr 80px 110px 40px;gap:6px;padding:8px 0;border-bottom:1px dashed var(--line)}.items td{padding:0}.items .d{grid-column:1/-1}.items .a{display:none}.items .n,.items .p{width:auto}header h1{font-size:16px}.star{display:none}.paper{transform-origin:top left}}
+  @media (max-width:640px){nav.tabs{padding:8px 8px 0;gap:3px}nav.tabs a{padding:10px 4px;font-size:13.5px}main{padding:0 8px 30px}.panel{padding:12px}.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.acts .btn,.acts select{width:100%;padding:8px 6px;white-space:normal}.acts .wide2{grid-column:1/-1}.items thead{display:none}.items tr{display:grid;grid-template-columns:1fr 80px 110px 40px;gap:6px;padding:8px 0;border-bottom:1px dashed var(--line)}.items td{padding:0}.items .d{grid-column:1/-1}.items .a{display:none}.items .n,.items .p{width:auto}header h1{font-size:16px}.star{display:none}.paper{transform-origin:top left}}
   @media print{body{background:#fff}header,nav.tabs,.bar,.noprint,.kit-help,.kit-float,.kit-btn,.kit-home{display:none!important}main{padding:0;max-width:none}.panel{border:0;padding:0}.paperwrap{overflow:visible;padding:0}.paper{border:0;box-shadow:none;width:auto;padding:0}@page{margin:14mm}}
   [hidden]{display:none!important}
 </style>
@@ -117,7 +117,8 @@ const addDays = (d, n) => { const x = new Date(d + 'T00:00'); x.setDate(x.getDat
 const fmtD = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) : '';
 const num = v => { const n = parseFloat(String(v).replace(/,/g, '')); return isFinite(n) ? n : 0; };
 const money = (n, cur) => (cur ?? db.biz.cur ?? 'Rs') + ' ' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-const daysTo = d => Math.round((new Date(d + 'T00:00') - new Date(today() + 'T00:00')) / 864e5);
+const track = (name, p) => window.kitTrack && kitTrack(name, p);   // usage counts only: never names, items or amounts
+const daysTo = d =>Math.round((new Date(d + 'T00:00') - new Date(today() + 'T00:00')) / 864e5);
 function waNum(p) { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.length === 10 && d[0] === '0') d = '94' + d.slice(1); else if (d.length === 9 && d[0] === '7') d = '94' + d; return d; }
 
 const EMPTY = {v: 1, biz: {name: '', addr: '', phone: '', email: '', vatNo: '', bank: '', terms: '50% advance to confirm the order. Balance on delivery.', vat: 18, cur: 'Rs', lang: 'en'}, docs: [], debts: [], n: {QT: 0, PF: 0, INV: 0}};
@@ -167,6 +168,7 @@ function render() {
   const app = $('#app'); scrollTo(0, 0);
   if (view === 'owes') return viewOwes(app);
   if (view === 'biz') return viewBiz(app);
+  if (view === 'sample') return viewSample(app, id);
   if (view === 'new') { const from = db.docs.find(x => x.id === id?.split(':')[1]); const d = newDoc(id?.split(':')[0] || 'QT', from); draft = d; return viewEdit(app, d, true); }
   if (view === 'edit') { const d = db.docs.find(x => x.id === id); if (d) { draft = structuredClone(d); return viewEdit(app, draft, false); } }
   if (view === 'view') { const d = db.docs.find(x => x.id === id); if (d) return viewDoc(app, d); }
@@ -176,22 +178,24 @@ function render() {
 /* ============ documents list ============ */
 let filter = 'all', q = '';
 function viewList(app) {
-  const setup = !db.biz.name ? `<div class="banner warn">👋 First, add your business name and WhatsApp number in <a href="#biz"><b>🏪 My business</b></a> — they print on every document.</div>` : '';
+  const setup = !db.biz.name ? `<div class="banner warn">👋 New here? <a href="#sample/QT"><b>See a sample quotation</b></a> first, no typing needed. When you're ready, add your business name and WhatsApp number in <a href="#biz"><b>🏪 My business</b></a>. They print on every document.</div>` : '';
+  const sinceBk = db.lastBackup ? -daysTo(db.lastBackup) : Infinity;
+  const bkNudge = db.docs.length >= 3 && sinceBk > 14 ? `<div class="banner warn">💾 You have <b>${db.docs.length} documents</b> saved only in this browser${db.lastBackup ? ` (last backup ${fmtD(db.lastBackup)})` : ''}. Clearing browser data or changing phone deletes them. <button class="btn" id="bkNow" style="min-height:36px;padding:4px 12px;margin-left:4px">💾 Download a backup</button></div>` : '';
   const docs = db.docs.filter(d => (filter === 'all' || d.type === filter || (filter === 'unpaid' && d.type === 'INV' && !d.cancelled && totals(d).bal > 0.005))
     && (!q || (d.no + ' ' + d.cust.name + ' ' + d.cust.phone + ' ' + d.items.map(i => i.d).join(' ')).toLowerCase().includes(q))).sort((a, b) => (b.date + b.no).localeCompare(a.date + a.no));
-  app.innerHTML = `${setup}
+  app.innerHTML = `${setup}${bkNudge}
     <h2>Make a document</h2>
     <p class="dim small" style="margin:0 0 10px">Start with a quotation. When the customer agrees, turn it into a proforma or an invoice with one tap — nothing typed twice.</p>
-    <div class="row">${Object.entries(TYPES).map(([k, t]) => `<a class="btn ${k === 'QT' ? 'pri' : ''}" href="#new/${k}">${t.ic} New ${t.name.toLowerCase()}</a>`).join('')}</div>
+    <div class="row">${Object.entries(TYPES).map(([k, t]) => `<a class="btn ${k === 'QT' ? 'pri' : ''}" href="#new/${k}">${t.ic} New ${t.name.toLowerCase()}</a>`).join('')}<a class="btn" href="#sample/QT">👀 See a sample</a></div>
     <div class="chips" id="chips">${[['all', 'All'], ['QT', 'Quotations'], ['PF', 'Proforma'], ['INV', 'Invoices'], ['unpaid', 'Unpaid']].map(([k, n]) => `<button data-f="${k}" class="${filter === k ? 'on' : ''}">${n}</button>`).join('')}</div>
     <input type="search" id="q" placeholder="Search customer, number or item…" value="${esc(q)}">
     <div class="list" style="margin-top:10px">${docs.length ? docs.map(d => { const t = totals(d), [st, cls] = invStatus(d);
       return `<a class="item" href="#view/${d.id}"><span class="ic t-${d.type}">${TYPES[d.type].ic}</span><span class="mid"><b>${esc(d.cust.name || 'No customer name')}</b><span class="small dim">${esc(d.no)} · ${fmtD(d.date)}</span><span class="tag ${cls}">${st}</span></span><span class="amt">${money(t.total)}${d.type === 'INV' && t.bal > 0.005 && !d.cancelled ? `<br><span class="small" style="color:var(--red)">due ${money(t.bal)}</span>` : ''}</span></a>`; }).join('')
       : `<div class="empty">${db.docs.length ? 'Nothing matches.' : '📄 No documents yet.<br>Tap <b>New quotation</b> to make your first one.'}</div>`}</div>
-    <div class="row noprint" style="margin-top:18px"><button class="btn" id="bk">💾 Backup</button><button class="btn" id="rs">📂 Restore</button><span class="hint">Your documents are saved only on this device. Download a backup now and then.</span></div>`;
+    <div class="row noprint" style="margin-top:18px"><button class="btn" id="bk">💾 Backup</button><button class="btn" id="rs">📂 Restore</button><span class="hint">Your documents are saved only in this browser. Clearing browser data or changing phone deletes them, so download a backup now and then.</span></div>`;
   $('#chips').onclick = e => { const b = e.target.closest('button'); if (b) { filter = b.dataset.f; render(); } };
   $('#q').oninput = e => { q = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const i = $('#q'); i.focus(); i.setSelectionRange(pos, pos); };
-  $('#bk').onclick = backup; $('#rs').onclick = () => $('#restoreFile').click();
+  $('#bk').onclick = backup; if ($('#bkNow')) $('#bkNow').onclick = backup; $('#rs').onclick = () => $('#restoreFile').click();
 }
 
 /* ============ editor ============ */
@@ -244,7 +248,7 @@ function viewEdit(app, d, isNew) {
     if (!d.items.length) { alert('Add at least one item with a description or price.'); d.items.push({d: '', q: 1, p: ''}); drawRows(); return; }
     if (db.docs.some(x => x.no === d.no && x.id !== d.id) && !confirm(`Another document already uses number ${d.no}. Save anyway?`)) return;
     const i = db.docs.findIndex(x => x.id === d.id); if (i >= 0) db.docs[i] = d; else db.docs.push(d);
-    save(); go('#view/' + d.id);
+    save(); track('doc_saved', {doc_type: d.type}); go('#view/' + d.id);
   };
 }
 
@@ -301,9 +305,10 @@ function viewDoc(app, d) {
     <div class="paperwrap"><div class="paper" id="paper">${paperHTML(d)}</div></div>`;
   drawQR(d);
   fitPaper();
-  $('#print').onclick = () => { const old = document.title; document.title = d.no + ' ' + (d.cust.name || ''); print(); document.title = old; };
+  $('#print').onclick = () => { track('doc_export', {method: 'print', doc_type: d.type}); const old = document.title; document.title = d.no + ' ' + (d.cust.name || ''); print(); document.title = old; };
   $('#sendWa').onclick = () => {
     const b = db.biz, msg = docMessage(d);
+    track('doc_export', {method: 'whatsapp', doc_type: d.type});
     const ph = waNum(d.cust.phone); open(`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`, '_blank');
     if (d.type !== 'INV' && d.status === 'Draft') { d.status = 'Sent'; save(); }
   };
@@ -352,12 +357,43 @@ async function docBlob(d) {
 async function shareImage(d) {
   try {
     const blob = await docBlob(d); if (!blob) throw new Error('no image');
+    track('doc_export', {method: 'image', doc_type: d.type});
     const file = new File([blob], `${d.no}${d.cust.name ? ' ' + d.cust.name : ''}.png`.replace(/[\\/:*?"<>|]/g, ''), {type: 'image/png'});
     if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: d.no, text: docMessage(d)}).catch(() => {}); }
     else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
       $('#imgHint').innerHTML = '✅ Picture downloaded. Attach it in WhatsApp (📎 → Gallery / Document), or use <b>Print / Save PDF</b>.'; }
     if (d.type !== 'INV' && d.status === 'Draft') { d.status = 'Sent'; save(); }
   } catch (e) { window.kitError ? kitError('img', 'shareImage: ' + (e.message || e)) : alert('Could not make the picture. Use Print / Save PDF instead.'); }
+}
+
+/* ============ sample quotation → invoice (nothing is saved) ============ */
+let sampleLang = 'en';
+function viewSample(app, kind) {
+  const type = kind === 'INV' ? 'INV' : 'QT', real = db.biz;
+  const biz = {name: 'Sunrise Print & Design', addr: '12 Main Street, Your Town', phone: '', email: 'hello@example.com', vatNo: '', bank: 'Bank: Your Bank\nAccount name: Sunrise Print & Design\nAccount no: 0000 0000 0000', cur: real.cur || 'Rs', vat: 18, lang: 'en', terms: ''};
+  const d = {id: 'sample', type, no: type + '-0001', date: today(), until: addDays(today(), type === 'INV' ? 14 : 30), ref: type === 'INV' ? 'QT-0001' : '',
+    cust: {name: 'Green Leaf Café', phone: '', addr: ''}, lang: sampleLang, discMode: '%', disc: 5, vatOn: false, vat: 18, status: 'Sent',
+    items: [{d: 'Logo design (3 ideas, 2 rounds of changes)', q: 1, p: 12000}, {d: 'Business cards, 500, printed both sides', q: 1, p: 6500}, {d: 'A5 flyers, 1,000, full colour', q: 1, p: 18000}],
+    notes: '50% advance to confirm the order. Balance on delivery.\nReady in 5 working days.', pays: type === 'INV' ? [{date: today(), amt: 17000}] : []};
+  let html, t, adv, bal;
+  db.biz = biz;   // the paper reads the business details from db.biz: swap in the sample business just while drawing
+  try { html = paperHTML(d); t = totals(d); adv = money(17000); bal = money(t.bal); } finally { db.biz = real; }
+  app.innerHTML = `<div class="row noprint" style="justify-content:space-between;margin-bottom:8px"><a href="#list" class="btn">← Documents</a><span class="tag t-${type}">Sample ${TYPES[type].name.toLowerCase()}</span></div>
+    <div class="banner noprint">👀 <b>This is a sample.</b> Nothing is saved. ${type === 'QT'
+      ? 'This is what your customer gets. When they say yes, one tap turns it into an invoice, with nothing typed twice.'
+      : `Same items, now an invoice. The customer paid an advance of ${adv}, so the balance due is <b>${bal}</b>. Unpaid invoices also show in 👥 Who owes me.`}</div>
+    <div class="row noprint acts" style="margin-bottom:10px">
+      ${type === 'QT' ? '<a class="btn" href="#sample/INV">🧾 Turn it into an invoice</a>' : '<a class="btn" href="#sample/QT">📝 Back to the quotation</a>'}
+      <select id="sl" class="btn" aria-label="Language on the document"><option value="en">🌐 English</option><option value="si">🌐 සිංහල</option><option value="ta">🌐 தமிழ்</option></select>
+      <button class="btn" id="print">🖨 Print / Save PDF</button>
+      <a class="btn pri wide2" href="${real.name ? '#new/QT' : '#biz'}">✍️ Make my own quotation</a>
+    </div>
+    ${real.name ? '' : '<p class="hint noprint">First add your business name and WhatsApp number once. After that, each quotation takes about a minute.</p>'}
+    <div class="paperwrap"><div class="paper" id="paper">${html}</div></div>`;
+  fitPaper();
+  $('#sl').value = sampleLang; $('#sl').onchange = e => { sampleLang = e.target.value; render(); };
+  $('#print').onclick = () => { track('doc_export', {method: 'print', doc_type: 'sample'}); const old = document.title; document.title = 'Sample ' + d.no; print(); document.title = old; };
+  track('sample_view', {doc_type: type});
 }
 
 /* ============ who owes me (credit book) ============ */
@@ -405,6 +441,7 @@ function viewOwes(app) {
     const c = list[b.dataset.rem], oldest = c.rows.map(r => r.due).filter(Boolean).sort()[0];
     const refs = c.rows.filter(r => r.kind === 'inv').map(r => r.label).join(', ');
     const msg = REM[remLang](c.name, db.biz.name || 'us', money(c.total), oldest ? fmtD(oldest) : '', refs);
+    track('reminder_sent', {lang: remLang});
     open(`https://wa.me/${waNum(c.phone)}?text=${encodeURIComponent(msg)}`, '_blank');
   });
   app.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => {
@@ -446,6 +483,8 @@ function viewBiz(app) {
 function backup() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 1)], {type: 'application/json'}));
   a.download = 'business-docs-backup-' + today() + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  db.lastBackup = today(); save(); track('backup_saved');
+  if (/^#?(list)?$/.test(location.hash)) render();   // hide the backup reminder
 }
 $('#restoreFile').onchange = async e => {
   try { const d = JSON.parse(await e.target.files[0].text()); if (!d || !Array.isArray(d.docs)) throw 0;

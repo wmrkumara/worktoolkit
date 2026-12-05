@@ -19,6 +19,9 @@
     (problem ? 'Problem: ' + problem + '\n' : 'What is wrong: \n') + (detail ? 'Details: ' + detail + '\n' : '') +
     'Page: ' + location.href + '\nBrowser: ' + navigator.userAgent) : '';
   window.kitReportLink = waLink;
+
+  // ---- private usage counts: only the event name and a tool/type word. Never file names, contents or anything typed. ----
+  window.kitTrack = (name, params) => { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {} };
   const DISC_TXT = 'Free tools, provided as is. Results are a guide only — for money, health, legal or visa decisions, confirm with your bank, doctor or the official office. Your data stays on this device.';
   const ASK = { en: 'Found a mistake? Please tell us.', si: 'වැරද්දක් තිබුණොත් අපට කියන්න.', ta: 'பிழை இருந்தால் எங்களுக்குச் சொல்லுங்கள்.' };
 

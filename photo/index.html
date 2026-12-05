@@ -367,7 +367,14 @@ async function sheet(kind){
 }
 $('pp4r').onclick = () => sheet('4r'); $('ppA4').onclick = () => sheet('a4');
 
-tab(store.get('tab', 'kb') === 'pp' ? 'pp' : 'kb');
+// Links can open the tool ready to use: ?kb=50 (size limit) or ?tab=passport
+const qs = new URLSearchParams(location.search), qKb = parseInt(qs.get('kb'), 10), qTab = qs.get('tab');
+if (qKb >= 5 && qKb <= 20000) {
+  const p = PRESETS.find(x => x.max === qKb);
+  if (p) applyPreset(p.id);
+  else { preset = 'custom'; $('maxKb').value = qKb; $('minKb').value = ''; [...$('presets').children].forEach(b => b.classList.toggle('on', b.dataset.id === 'custom')); }
+}
+tab(qTab === 'passport' ? 'pp' : (qKb || qTab === 'kb') ? 'kb' : store.get('tab', 'kb') === 'pp' ? 'pp' : 'kb');
 </script>
 </body>
 </html>

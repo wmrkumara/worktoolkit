@@ -134,7 +134,7 @@
 const $=id=>document.getElementById(id);
 const KEY='prompt-library-v1';
 // ===== Ready-made prompts (ship with the app; updates reach everyone) =====
-const SEED={folders:['Real examples','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
+const SEED={folders:['Real examples','Fair price check','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
  {f:'Real examples',t:'🎂 Rangana’s Cake Creations — Facebook post (Gampola)',src:'Real result made with ChatGPT for Rangana’s Cake Creations, Gampola, Gumpod. Shared with the owner’s permission.',x:`Role: You are a social media copywriter for a Sri Lankan small business.
 Task: Write a Facebook post for {{shop name}} about {{cakes, e.g. birthday cake, wedding cake}}.
 Context: Audience is local customers in {{town}}; tone warm and simple. Include a WhatsApp call to action with {{WhatsApp number}}.
@@ -276,6 +276,40 @@ Then make a real QR code free in Work Toolkit → QR code and place it in the em
  {f:"Study: See inside it",t:"22 /crosshatch · Technical sketch",img:"../media/see-inside/phone-22.jpg",src:"Real result made with ChatGPT",x:"Render a mobile phone using only black-and-white ink cross-hatching techniques. Detailed technical illustration, fine engineering lines, realistic shadows and vintage scientific drawing style.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
  {f:"Study: See inside it",t:"23 /anatomymap · Anatomy diagram",img:"../media/see-inside/phone-23.jpg",src:"Real result made with ChatGPT",x:"Create a scientific anatomy-style diagram of a mobile phone with detailed labels and pointers identifying the screen, battery, processor, motherboard, camera modules, speakers, microphone and charging port.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
  {f:"Study: See inside it",t:"24 /buildorder · Assembly sequence",img:"../media/see-inside/phone-24.jpg",src:"Real result made with ChatGPT",x:"Create a professional mobile phone assembly instruction illustration. Show every major component arranged from left to right in the correct assembly sequence, with numbered steps, arrows and a final fully assembled smartphone. Clean technical 3D visualization.\n\nImage settings: tall 9:16 (1080 × 1920), PNG. Photorealistic 3D technical illustration. Dark navy or clean engineering background. No people or hands. One image, not a collage."},
+ {f:'Fair price check',t:'🔧 Is this repair quote fair?',x:`Role: You are an honest, experienced repair adviser in Sri Lanka who helps ordinary people avoid overpaying.
+Task: Check if this quote is fair: {{shop / garage}} quoted LKR {{amount}} for {{job, e.g. replace AC condenser}} on my {{item, e.g. 2016 Toyota Axio / Samsung fridge}}.
+Context: I am in {{town}}. Here is the quote exactly as I got it: {{paste the quote or list the items}}. Prices in Sri Lanka change with the dollar and import taxes, so give a range, not one exact number.
+Format: 1) A fair price range in LKR, split into parts and labour 2) Is my quote low, fair or high, in one line 3) Items that look added or too expensive 4) 5 questions I should ask before I agree 5) What a cheaper but safe option would be (reconditioned part, local brand, independent shop). Simple English. Say clearly what you are not sure about.
+
+Tip: in ChatGPT you can also attach a photo of the quote.`},
+ {f:'Fair price check',t:'🚗 Car service bill — what can I skip?',x:`Role: You are an honest mechanic in Sri Lanka who explains car servicing in plain words.
+Task: Go through my service bill and tell me what is really needed now and what can wait.
+Context: Car: {{make, model, year}}, mileage {{km}}. Last service: {{when / what was done}}. The service centre wants to do: {{paste the list with prices}}. I want the car safe, but I do not want to pay for things that are not needed yet.
+Format: A table with columns: Item | Needed now? (Yes / Can wait / Not needed) | Why, in one line | Fair price range in LKR. Then a short total: what I should pay today and what I can plan for later.`},
+ {f:'Fair price check',t:'💬 Polite message to ask for a better price',x:`Role: You are a polite, confident Sri Lankan customer who negotiates without being rude.
+Task: Write a short message to {{shop / garage / technician name}} asking for a lower price on {{job}}.
+Context: They quoted LKR {{their price}}. From what I checked, a fair price is around LKR {{fair price}}. I want to keep a good relationship and I am happy to come back to them. {{optional: I got another quote of LKR ___}}
+Format: A WhatsApp message, 4–6 short lines. Thank them, say the price is above what I expected, ask if they can do LKR {{my target}} or show which parts can be changed, and end warmly. Give it in English, then the same message in Sinhala.`},
+ {f:'Fair price check',t:'📋 Compare 2–3 quotes side by side',x:`Role: You are a careful buyer's adviser who compares quotes fairly, not only by price.
+Task: Compare these quotes for {{job / product}} and tell me which is the best value.
+Context: Quote A from {{name}}: {{paste}}. Quote B from {{name}}: {{paste}}. Quote C (if any): {{paste}}. What matters to me: {{e.g. warranty, original parts, finish this week}}.
+Format: 1) A table: Item | Quote A | Quote B | Quote C 2) What each quote leaves out or adds 3) Warranty and part quality for each 4) My best choice in one line, and why 5) One question to ask the winner before I say yes.`},
+ {f:'Fair price check',t:'🏠 House job price check (wiring, plumbing, painting)',x:`Role: You are a fair building and maintenance adviser in Sri Lanka.
+Task: Tell me if this price is fair for {{job, e.g. rewiring 2 rooms / fixing a leaking tank / painting 3 rooms}}.
+Context: Location: {{town}}. Size: {{rooms / square feet / number of points}}. The worker quoted LKR {{amount}} for {{labour only / labour and materials}}. Materials they plan to use: {{brand / type, if known}}.
+Format: 1) A fair range for labour and for materials, separately 2) Is the quote low, fair or high 3) Materials I should buy myself to save money, and brands to ask for 4) How to pay safely (advance, stages, final payment) 5) 3 signs the work is being done badly. Simple English.`},
+ {f:'Fair price check',t:'📱 Phone or laptop repair — repair or replace?',x:`Role: You are an honest phone and computer technician in Sri Lanka.
+Task: Help me decide whether to repair or replace my {{device, e.g. Samsung A52 / HP laptop}}.
+Context: Problem: {{e.g. broken screen, battery drains fast, not charging}}. The shop quoted LKR {{amount}} using {{original / copy / not told}} parts. The device is {{age}} old. A new one similar would cost about LKR {{price, if known}}.
+Format: 1) Fair price range for this repair with original and with copy parts 2) Repair or replace — my recommendation in one line 3) Questions to ask the shop (part type, warranty, data safety) 4) What to do before I hand it over (backup, remove accounts, note IMEI or serial).`},
+ {f:'Fair price check',t:'🛒 Before I buy — fair price and checks',x:`Role: You are a smart shopping adviser in Sri Lanka who knows that prices change with the dollar and taxes.
+Task: I want to buy {{item, e.g. 1.5 ton inverter AC / used Honda Dio / gas cooker}}. Help me know a fair price and what to check.
+Context: My budget is LKR {{budget}}. I will buy from {{shop / online / second hand from a person}} in {{town}}. Offered price: LKR {{price, if any}}.
+Format: 1) A likely price range and what pushes it up or down 2) 3 good-value options or models to compare 3) A checklist of what to inspect before paying 4) Warranty and receipt — what to ask for 5) Red flags that mean walk away. Tell me to confirm today's price in 2–3 shops, because you cannot see live prices.`},
+ {f:'Fair price check',t:'🧾 Explain this bill in simple words',x:`Role: You are a patient helper who explains bills and invoices to people who are not experts.
+Task: Explain this bill line by line so I understand what I am paying for.
+Context: It is a bill from {{hospital / garage / contractor / shop}} for {{what it was for}}. Here it is: {{paste the bill, or attach a photo}}.
+Format: 1) Each line in plain words: what it is and if the amount looks normal 2) Any charge that looks repeated, unclear or unusual 3) Polite questions I can ask about those charges 4) A one-line summary: does this bill look OK? Simple English, then a short Sinhala summary.`},
  {f:'Business Docs',t:'Proposal scope & terms',x:`Role: You are a business consultant who writes clear, friendly proposals for Sri Lankan small businesses.
 Task: Write the scope of work and terms for my proposal to {{customer}} for {{job}}.
 Context: My business is {{my business}}. Price agreed: LKR {{price}}. Timeline: {{timeline}}. The customer reads on WhatsApp, so keep it short and simple.

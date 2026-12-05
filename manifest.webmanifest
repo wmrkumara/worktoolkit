@@ -108,6 +108,16 @@
       ]
     },
     {
+      "name": "Booking Link",
+      "url": "./booking/",
+      "icons": [
+        {
+          "src": "icons/booking-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Photo for Forms",
       "url": "./photo/",
       "icons": [

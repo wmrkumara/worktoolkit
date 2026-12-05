@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://worktoolkit.app/sitemap.xml

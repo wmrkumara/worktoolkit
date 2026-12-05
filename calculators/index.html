@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculators</title>
-<meta name="description" content="Free everyday calculators — loans, leasing, gold, fixed deposits, money home from Korea and the Gulf, BMI, school marks, age, land units. Offline, no signup, free for life.">
+<!--seo-->
+<title>40 Free Calculators – Salary, EPF, Loan, Leasing, Gold &amp; More</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Calculators">
+<meta name="description" content="Free everyday calculators: loans, leasing, gold, fixed deposits, salary and EPF (Sri Lanka), Korea pay, Gulf gratuity, BMI and school marks. Offline.">
+<link rel="canonical" href="https://worktoolkit.app/calculators/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="40 Free Calculators – Salary, EPF, Loan, Leasing, Gold &amp; More">
+<meta property="og:description" content="Free everyday calculators: loans, leasing, gold, fixed deposits, salary and EPF (Sri Lanka), Korea pay, Gulf gratuity, BMI and school marks. Offline.">
+<meta property="og:url" content="https://worktoolkit.app/calculators/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculators","url":"https://worktoolkit.app/calculators/","description":"Free everyday calculators: loans, leasing, gold, fixed deposits, salary and EPF (Sri Lanka), Korea pay, Gulf gratuity, BMI and school marks. Offline.","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
+<!--/seo-->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#faf6f1">
 <link rel="icon" type="image/png" href="../icons/calculators-192.png">
@@ -809,7 +822,7 @@ $('#cats').onclick = e => { const b = e.target.closest('button'); if (!b) return
 const card = c => `<button class="card" data-id="${c.id}"><span class="ic">${c.ic}</span><span><b>${esc(nm(c))}</b><span>${esc(ds(c))}</span>${L !== 'en' ? `<span class="en">${esc(c.name)}</span>` : ''}${c.checked ? `<span class="tag">Rules checked ${c.checked}</span>` : ''}</span></button>`;
 
 function home() {
-  drawCats(); document.title = ui('title');
+  drawCats(); document.title = window.KIT_TITLE || ui('title');
   const q = $('#q').value.trim().toLowerCase();
   let html = '';
   if (q) {

@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Booking Link</title>
-<meta name="description" content="Free booking link for salons, tutors, clinics and repair services. Customers pick a service, day and time, and the booking comes to your WhatsApp. No app, no sign-up, no monthly fee.">
+<!--seo-->
+<title>Free Booking Link – Customers Book on WhatsApp</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Booking Link">
+<meta name="description" content="Free booking page for salons, tutors, clinics and repair services. Customers pick a service, day and time, and the booking comes to your WhatsApp.">
+<link rel="canonical" href="https://worktoolkit.app/booking/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Free Booking Link – Customers Book on WhatsApp">
+<meta property="og:description" content="Free booking page for salons, tutors, clinics and repair services. Customers pick a service, day and time, and the booking comes to your WhatsApp.">
+<meta property="og:url" content="https://worktoolkit.app/booking/">
+<meta property="og:image" content="https://worktoolkit.app/icons/booking-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Booking Link","url":"https://worktoolkit.app/booking/","description":"Free booking page for salons, tutors, clinics and repair services. Customers pick a service, day and time, and the booking comes to your WhatsApp.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
+<!--/seo-->
 <link rel="manifest" href="manifest.webmanifest" id="mf">
 <meta name="theme-color" content="#15803d">
 <link rel="icon" type="image/png" href="../icons/booking-192.png">
@@ -395,7 +408,7 @@ function ownerStart() {
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText(current); } catch (e) { const t = document.createElement('textarea'); t.value = current; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); } toast('✅ Link copied — paste it in WhatsApp, Facebook or your bio.'); };
   $('wa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent('📅 Book your appointment with ' + clean(S).n + ' here — pick a day and time:\n' + current), '_blank', 'noopener');
   $('dlqr').onclick = () => $('qr').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (clean(S).n || 'booking').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '-booking-QR.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
-  $('prqr').onclick = () => { const w = window.open(''); if (!w) return; w.document.write('<title>Booking QR</title><body style="margin:0;display:flex;justify-content:center"><img src="' + $('qr').toDataURL() + '" style="width:12cm;margin-top:1cm" onload="print()">'); w.document.close(); };
+  $('prqr').onclick = () => { const w = window.open(''); if (!w) return; w.document.write('<body style="margin:0;display:flex;justify-content:center"><img src="' + $('qr').toDataURL() + '" style="width:12cm;margin-top:1cm" onload="print()">'); w.document.close(); };
   $('load').onclick = () => {
     const v = $('old').value.trim(), i = v.indexOf('#b=');
     try { if (i < 0) throw 0; S = clean(dec(v.slice(i + 3))); if (!S.s.length) S.s = DEF.s.map(x => x.slice()); hasBreak = !!S.b; lastBreak = S.b || [780, 840]; ownerForm(); update(); $('old').value = ''; toast('✅ Loaded — change what you need, then share the new link.'); scrollTo({top: 0, behavior: 'smooth'}); }

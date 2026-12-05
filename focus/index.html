@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Focus Timer</title>
+<!--seo-->
+<title>Free Focus Timer – Pomodoro Sessions with Breaks</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Focus Timer">
+<meta name="description" content="Free Pomodoro-style focus timer: 25-minute focus sessions with short breaks and a daily count. Works offline in your browser, no sign-up.">
+<link rel="canonical" href="https://worktoolkit.app/focus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Free Focus Timer – Pomodoro Sessions with Breaks">
+<meta property="og:description" content="Free Pomodoro-style focus timer: 25-minute focus sessions with short breaks and a daily count. Works offline in your browser, no sign-up.">
+<meta property="og:url" content="https://worktoolkit.app/focus/">
+<meta property="og:image" content="https://worktoolkit.app/icons/focus-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Focus Timer","url":"https://worktoolkit.app/focus/","description":"Free Pomodoro-style focus timer: 25-minute focus sessions with short breaks and a daily count. Works offline in your browser, no sign-up.","applicationCategory":"ProductivityApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
+<!--/seo-->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#161719">
 <link rel="icon" type="image/png" href="../icons/focus-192.png">
@@ -61,6 +75,7 @@
 </style>
 </head>
 <body>
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Focus Timer – free Pomodoro timer</h1>
   <p id="floatNote">⧉ The timer is in the small floating window, on top of your other apps.<br>Close it to bring the timer back here.</p>
   <div id="app">
   <div class="modes">
@@ -115,7 +130,7 @@ function draw(){
   $('bar').style.strokeDashoffset=C*(1-left/total);
   ui().style.setProperty('--c',COLORS[mode]);
   $('go').textContent=running?'❚❚':'▶';
-  document.title=(running?fmt(left)+' · ':'')+'Focus Timer';
+  document.title=running?fmt(left)+' · Focus Timer':(window.KIT_TITLE||'Focus Timer');
   const n=cfg.every,cur=stats.done%n;
   $('dots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<cur?'done':''}"></i>`).join('')+` <span>&nbsp;${stats.done} focus session${stats.done==1?'':'s'} today</span>`;
   $('app').querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));

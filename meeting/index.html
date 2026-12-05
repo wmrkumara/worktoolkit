@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meeting Timer</title>
-<meta name="description" content="Give every item on your meeting agenda its own time. A big countdown, a warning before time is up, and a summary of planned against actual time at the end. Free, works offline, nothing uploaded.">
+<!--seo-->
+<title>Free Meeting Timer – Agenda Countdown for Every Item</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Meeting Timer">
+<meta name="description" content="Give every meeting agenda item its own time. Big countdown, a warning before time is up, and planned against actual time at the end. Free.">
+<link rel="canonical" href="https://worktoolkit.app/meeting/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Free Meeting Timer – Agenda Countdown for Every Item">
+<meta property="og:description" content="Give every meeting agenda item its own time. Big countdown, a warning before time is up, and planned against actual time at the end. Free.">
+<meta property="og:url" content="https://worktoolkit.app/meeting/">
+<meta property="og:image" content="https://worktoolkit.app/icons/meeting-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Meeting Timer","url":"https://worktoolkit.app/meeting/","description":"Give every meeting agenda item its own time. Big countdown, a warning before time is up, and planned against actual time at the end. Free.","applicationCategory":"ProductivityApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
+<!--/seo-->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" type="image/png" href="../icons/meeting-192.png">
@@ -245,7 +258,7 @@ function draw() {
   const st = diff > 0 ? `<b class="bad">${diff} min behind</b>` : diff < 0 ? `<b class="good">${-diff} min ahead</b>` : '<b class="good">on time</b>';
   $('rInfo').innerHTML = `${over ? 'Over by ' + fmtMin(-left) + ' · ' : ''}Ends ${clock(fin)} · ${st}<span class="x"><br>${i + 1 < R.n.length ? 'Next: ' + esc(R.n[i + 1]) + ' (' + Math.round(R.plan[i + 1] / 60) + ' min)' : 'This is the last item'}</span>`;
   $('rList').innerHTML = R.n.map((n, k) => `<div class="${k === i ? 'cur' : k < i ? 'done' : ''}"><span>${k < i ? '✓' : k === i ? '▶' : '•'}</span><span>${esc(n)}</span><span class="t">${k <= i ? fmtMin(R.spent[k]) + ' / ' : ''}${fmtMin(R.plan[k])}</span></div>`).join('');
-  document.title = (R.running ? fmtMin(left) + (over ? ' over' : '') + ' · ' : '') + 'Meeting Timer';
+  document.title = R.running ? fmtMin(left) + (over ? ' over' : '') + ' · Meeting Timer' : (window.KIT_TITLE || 'Meeting Timer');
   $('rNext').title = i + 1 < R.n.length ? 'Next item (N or →)' : 'Finish meeting';
 }
 const go = d => {
@@ -271,7 +284,7 @@ document.addEventListener('keydown', onKey);
 /* ---------- summary ---------- */
 function finish() {
   clearInterval(tmr); if (pip) pip.close();
-  const r = R; R = null; document.title = 'Meeting Timer';
+  const r = R; R = null; document.title = window.KIT_TITLE || 'Meeting Timer';
   const rows = r.n.map((n, i) => ({n, plan: r.plan[i], act: r.spent[i]})).filter((x, i) => i <= r.cur || x.act > 0);
   const tp = rows.reduce((a, b) => a + b.plan, 0), ta = rows.reduce((a, b) => a + b.act, 0);
   const dl = (a, p) => { const d = Math.round(a - p); return Math.abs(d) < 5 ? '<span class="dim">on time</span>' : `<span class="${d > 0 ? 'bad' : 'good'}">${d > 0 ? '+' : '−'}${fmtMin(d)}</span>` };

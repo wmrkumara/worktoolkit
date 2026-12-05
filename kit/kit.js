@@ -4,7 +4,8 @@
   const root = new URL('../', document.currentScript.src);          // the kit's home folder
   const isHome = !!document.currentScript.dataset.home;
   const ownDisc = !!document.currentScript.dataset.ownDisclaimer;   // page shows its own disclaimer
-  const pageName = () => (document.title || '').replace(/^⏺ [\d:]+ · /, '');
+  const kitName = () => (document.querySelector('meta[name="kit-name"]') || {}).content;
+  const pageName = () => kitName() || (document.title || '').replace(/^⏺ [\d:]+ · /, '');
   const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   if (B.color) document.documentElement.style.setProperty('--accent', B.color);
@@ -204,7 +205,7 @@
     B.email && `<a href="mailto:${esc(B.email)}">✉ Email</a>`
   ].filter(Boolean).join('');
   dlg.innerHTML = `
-    <div class="h"><b>${esc(document.title)}</b>Part of ${esc(B.product)} by ${esc(B.brand)}</div>
+    <div class="h"><b>${esc(pageName())}</b>Part of ${esc(B.product)} by ${esc(B.brand)}</div>
     <div class="b">
       <p>${esc(B.tagline)}</p>
       <div class="lock">🔒 Private by design — everything you type stays on this device. Nothing is uploaded.</div>
@@ -216,6 +217,7 @@
         ${installed ? '' : '<button data-kit-install onclick="kitInstall()">⬇ Install app</button>'}
         <button onclick="kitShare()">📤 Share with a friend</button>
         ${contact}
+        <a href="${root.href}privacy/">🔒 Privacy</a>
       </div>
     </div>
     <div class="f">Created by ${esc(B.creator)}, ${esc(B.title)}${B.brand && B.brand !== B.creator ? ', ' + esc(B.brand) : ''} · © ${esc(B.year)}</div>`;

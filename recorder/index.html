@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Screen Recorder</title>
-<meta name="description" content="Free screen recorder: record your screen, cut it, make it portrait or widescreen and save as MP4. Works in your browser, nothing uploaded.">
+<!--seo-->
+<title>Free Online Screen Recorder – Save as MP4, 9:16 for Shorts</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Screen Recorder">
+<meta name="description" content="Record your screen in your browser, cut it, make it 9:16 for Shorts or widescreen, and save as MP4. Free, no watermark, nothing uploaded.">
+<link rel="canonical" href="https://worktoolkit.app/recorder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Free Online Screen Recorder – Save as MP4, 9:16 for Shorts">
+<meta property="og:description" content="Record your screen in your browser, cut it, make it 9:16 for Shorts or widescreen, and save as MP4. Free, no watermark, nothing uploaded.">
+<meta property="og:url" content="https://worktoolkit.app/recorder/">
+<meta property="og:image" content="https://worktoolkit.app/icons/recorder-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Screen Recorder","url":"https://worktoolkit.app/recorder/","description":"Record your screen in your browser, cut it, make it 9:16 for Shorts or widescreen, and save as MP4. Free, no watermark, nothing uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
+<!--/seo-->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#141518">
 <link rel="icon" type="image/png" href="../icons/recorder-192.png">
@@ -297,7 +310,7 @@ $('#pause').onclick = () => {
 $('#stop').onclick = () => rec && rec.state !== 'inactive' && rec.stop();
 
 function finishRec() {
-  clearInterval(tick); const secs = elapsed(); document.title = 'Screen Recorder';
+  clearInterval(tick); const secs = elapsed(); document.title = window.KIT_TITLE || 'Screen Recorder';
   if (liveDraw) { clock.removeEventListener('message', liveDraw); clock.postMessage(0); liveDraw = null; }
   tracks.forEach(t => t.stop()); tracks = []; if (mixCtx) { mixCtx.close(); mixCtx = null; }
   $('#livePrev').srcObject = null; rec = null;

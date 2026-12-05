@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guest Welcome Page</title>
-<meta name="description" content="Free welcome page for guesthouses, homestays and Airbnbs: Wi-Fi, check-out time, house rules, places nearby, tuk-tuk numbers and weather — one link and QR card for every room.">
+<!--seo-->
+<title>Free Guest Welcome Page for Homestays, Guesthouses &amp; Airbnb</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Guest Welcome Page">
+<meta name="description" content="Free welcome page for guesthouses, homestays and Airbnbs: Wi-Fi, check-out time, house rules, places nearby and weather, with a QR card for every room.">
+<link rel="canonical" href="https://worktoolkit.app/welcome/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Free Guest Welcome Page for Homestays, Guesthouses &amp; Airbnb">
+<meta property="og:description" content="Free welcome page for guesthouses, homestays and Airbnbs: Wi-Fi, check-out time, house rules, places nearby and weather, with a QR card for every room.">
+<meta property="og:url" content="https://worktoolkit.app/welcome/">
+<meta property="og:image" content="https://worktoolkit.app/icons/welcome-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Guest Welcome Page","url":"https://worktoolkit.app/welcome/","description":"Free welcome page for guesthouses, homestays and Airbnbs: Wi-Fi, check-out time, house rules, places nearby and weather, with a QR card for every room.","applicationCategory":"TravelApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
+<!--/seo-->
 <link rel="manifest" href="manifest.webmanifest" id="mf">
 <meta name="theme-color" content="#0e7490">
 <link rel="icon" type="image/png" href="../icons/welcome-192.png">
@@ -426,7 +439,7 @@ function hostStart() {
   $('gcopy').onclick = () => { copyText(guestLink()); toast('✅ Guest link copied'); };
   $('gwa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent('Hi ' + GG.n + ', welcome to ' + clean(S).n + '! 🏡 Everything you need for your stay — Wi-Fi, check-out time, places nearby — is here:\n' + guestLink()), '_blank', 'noopener');
   $('dlqr').onclick = () => $('qr').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (clean(S).n || 'welcome').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '-welcome-QR.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
-  $('prqr').onclick = () => { const w = window.open(''); if (!w) return; w.document.write('<title>Welcome QR card</title><body style="margin:0;display:flex;justify-content:center"><img src="' + $('qr').toDataURL() + '" style="width:10cm;margin-top:1cm" onload="print()">'); w.document.close(); };
+  $('prqr').onclick = () => { const w = window.open(''); if (!w) return; w.document.write('<body style="margin:0;display:flex;justify-content:center"><img src="' + $('qr').toDataURL() + '" style="width:10cm;margin-top:1cm" onload="print()">'); w.document.close(); };
   $('load').onclick = () => {
     const v = $('old').value.trim(), i = v.indexOf('#w=');
     try { if (i < 0) throw 0; S = clean(dec(v.slice(i + 3).split('&')[0])); hostForm(); update(); $('old').value = ''; toast('✅ Loaded — change what you need, then print the new QR card.'); scrollTo({top: 0, behavior: 'smooth'}); }

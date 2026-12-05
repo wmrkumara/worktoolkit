@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest Welcome Page</title>
+<meta name="description" content="Free welcome page for guesthouses, homestays and Airbnbs: Wi-Fi, check-out time, house rules, places nearby, tuk-tuk numbers and weather — one link and QR card for every room.">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<meta name="theme-color" content="#0e7490">
+<link rel="icon" type="image/png" href="../icons/welcome-192.png">
+<link rel="apple-touch-icon" href="../icons/welcome-192.png">
+<style>
+  :root{--bg:#f2f7f8;--line:#d6e4e7;--ink:#13212a;--dim:#5a6b72;--acc:#0e7490;--acc2:#155e75;--soft:#ecfeff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,"Nirmala UI",sans-serif}
+  button,input,select,textarea{font:inherit;color:inherit}
+  [hidden]{display:none!important}
+  header.top{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  header.top h1{margin:0;font-size:18px;flex:1;min-width:0}
+  .ffl{font-size:12px;font-weight:700;color:#065f46;background:#d1fae5;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  main{max-width:1120px;margin:0 auto;padding:16px 14px 30px}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:18px;align-items:start}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+  h2{margin:0 0 4px;font-size:18px} h3{margin:20px 0 6px;font-size:15px}
+  .dim{color:var(--dim)} .small{font-size:13px}
+  .f{display:grid;gap:12px;margin-top:12px}
+  .f label,.lbl{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#3b4b52}
+  .f em,.lbl em{font-style:normal;font-weight:400;color:var(--dim)}
+  input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
+  textarea{min-height:80px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rowl{display:grid;gap:6px;margin-bottom:8px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fafcfc}
+  .pl{grid-template-columns:150px minmax(0,1fr) 40px} .pl .nt,.pl .mp{grid-column:1/3}
+  .tk{grid-template-columns:minmax(0,1fr) 150px 40px}
+  .rowl .x{min-height:40px;border:0;background:none;cursor:pointer;color:#9ca3af;font-size:17px;grid-row:1;grid-column:3}
+  .row{display:flex;gap:8px;align-items:center} .row input{flex:1}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 12px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .btn:hover{border-color:#a5bcc2}
+  .pri{background:var(--acc);border-color:var(--acc);color:#fff} .pri:hover{background:var(--acc2)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .full{grid-column:1/-1}
+  .side{position:sticky;top:70px;display:grid;gap:14px}
+  .screen{border:10px solid #1f2937;border-radius:20px;overflow:hidden;background:#0b1220;height:520px}
+  .screen iframe{width:100%;height:100%;border:0;display:block}
+  .linkbox{font-size:12.5px;word-break:break-all;background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-height:64px;overflow:auto;color:#374151}
+  .qr{text-align:center} .qr canvas{width:100%;max-width:260px;height:auto;border:1px solid var(--line);border-radius:12px}
+  .tip{background:var(--soft);border:1px solid #a5f3fc;border-radius:12px;padding:10px 12px;font-size:13px}
+  .warn{background:#fffbeb;border-color:#fde68a}
+  .msg{font-size:13px;color:#b91c1c;font-weight:600;min-height:18px;margin:6px 0 0}
+  .found{font-size:13px;color:var(--acc2);margin-top:4px}
+  details.sec{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+  details.sec summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+  #toast.on{opacity:1}
+  @media (max-width:880px){ .wrap{grid-template-columns:minmax(0,1fr)} .side{position:static} }
+  @media (max-width:480px){ .ffl{display:none} .two{grid-template-columns:1fr} main{padding:12px 10px 24px} .pl{grid-template-columns:minmax(0,1fr) 40px} .pl .nm,.pl .nt,.pl .mp{grid-column:1/2} .tk{grid-template-columns:minmax(0,1fr) 40px} .tk .ph{grid-column:1/2} }
+
+  /* ---------- guest screen ---------- */
+  .guest body{background:#0b1220;color:#e5eef5}
+  .gw{min-height:100vh;padding:clamp(14px,3vw,36px);background:radial-gradient(1200px 500px at 10% -10%,#16324a 0,transparent 60%),#0b1220}
+  .gh{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:clamp(14px,2.4vw,26px)}
+  .gh h1{margin:0;font-size:clamp(24px,4vw,44px);line-height:1.1;color:#fff}
+  .gh .hi{margin:6px 0 0;font-size:clamp(15px,1.8vw,20px);color:#b8c7d4}
+  .gh .when{margin:4px 0 0;font-size:clamp(13px,1.5vw,17px);color:#8fa3b5}
+  .clock{text-align:right;flex:none} .clock b{display:block;font-size:clamp(22px,3.2vw,38px);color:#fff;font-weight:600;line-height:1.1} .clock span{color:#8fa3b5;font-size:clamp(12px,1.4vw,16px)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(140px,17vw,210px),1fr));gap:clamp(10px,1.4vw,16px)}
+  .tile{position:relative;min-height:clamp(118px,14vw,170px);text-align:left;padding:clamp(12px,1.4vw,18px);border-radius:16px;border:1px solid rgba(148,180,210,.22);background:linear-gradient(160deg,var(--t,#1c2a3d) 0,#121c2c 75%);color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;outline:none;transition:transform .12s,box-shadow .12s}
+  .tile:hover,.tile:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 3px #38bdf8;border-color:#38bdf8}
+  .tile .ic{font-size:clamp(24px,2.6vw,32px);line-height:1}
+  .tile b{display:block;font-size:clamp(15px,1.6vw,20px);font-weight:600}
+  .tile small{display:block;color:#b6c4d1;font-size:clamp(12px,1.2vw,14px);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tile.big{grid-column:span 2}
+  .gfoot{text-align:center;color:#6b7f92;font-size:12.5px;margin-top:28px} .gfoot a{color:#7dd3fc}
+  dialog.pn{width:min(560px,94vw);max-height:88vh;border:1px solid #2a3b52;border-radius:18px;padding:0;background:#111b2b;color:#e5eef5}
+  dialog.pn::backdrop{background:rgba(3,7,15,.7)}
+  .pn .ph{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #22324a;position:sticky;top:0;background:#111b2b}
+  .pn .ph h2{margin:0;flex:1;font-size:20px;color:#fff}
+  .pn .pb{padding:16px 18px 20px;font-size:16px}
+  .pn .pb p{margin:0 0 10px;white-space:pre-line}
+  .gb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid #33465f;background:#1a2738;color:#fff;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+  .gb:hover,.gb:focus-visible{border-color:#38bdf8;outline:none}
+  .gb.go{background:#16a34a;border-color:#16a34a}
+  .kv{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #26364d;border-radius:12px;margin-bottom:8px;background:#0f1828}
+  .kv span{color:#8fa3b5;font-size:13px;display:block} .kv b{font-size:19px;color:#fff;word-break:break-all} .kv div{flex:1;min-width:0}
+  .it{padding:10px 0;border-bottom:1px solid #22324a;display:flex;gap:10px;align-items:center} .it:last-child{border:0}
+  .it div{flex:1;min-width:0} .it b{color:#fff} .it span{display:block;color:#9fb1c2;font-size:14px}
+  .wq{text-align:center;margin-top:10px} .wq canvas{width:200px;height:200px;border-radius:10px;background:#fff;padding:8px}
+  .wx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px} .wx div{background:#0f1828;border:1px solid #26364d;border-radius:12px;padding:10px;text-align:center;font-size:14px} .wx b{display:block;font-size:22px;color:#fff}
+</style>
+</head>
+<body>
+<script>
+// A link with #w=… opens the guest screen; without it, the host setup page.
+if (location.hash.startsWith('#w=')) { document.documentElement.classList.add('guest'); document.getElementById('mf').remove(); }
+</script>
+
+<!-- ======================= HOST: make the page ======================= -->
+<div id="host">
+<header class="top">
+  <h1>🏡 Guest Welcome Page</h1>
+  <span class="ffl">Free for life</span>
+  <span id="kit-slot"></span>
+</header>
+<main>
+  <div class="wrap">
+    <section class="card">
+      <h2>Answer your guests' questions once</h2>
+      <p class="dim small" style="margin:0">Wi-Fi, check-out time, rules, places nearby, tuk-tuk numbers and weather — on one page. Print the QR card for each room, or send the link before guests arrive. Works on phones and smart-TV browsers. Nothing is uploaded.</p>
+      <div class="f">
+        <label>Name of your place<input id="n" maxlength="50" placeholder="e.g. Hillside Homestay Kandy"></label>
+        <div class="two">
+          <label>Your name <em>(host)</em><input id="h" maxlength="30" placeholder="e.g. Nimal"></label>
+          <label>Your WhatsApp number<input id="w" type="tel" inputmode="tel" maxlength="20" placeholder="e.g. 0771234567"></label>
+        </div>
+        <label>Welcome message <em>(optional)</em><textarea id="g" maxlength="240" placeholder="e.g. Ayubowan! We are happy to have you. Message us anytime."></textarea></label>
+      </div>
+
+      <h3>📶 Wi-Fi</h3>
+      <div class="two">
+        <label class="lbl">Wi-Fi name<input id="wn" maxlength="40" placeholder="e.g. Hillside_Guest"></label>
+        <label class="lbl">Wi-Fi password<input id="wp" maxlength="64" placeholder="leave empty = ask the host"></label>
+      </div>
+
+      <h3>🕑 Check-in &amp; check-out</h3>
+      <div class="two">
+        <label class="lbl">Check-in from<select id="ci"></select></label>
+        <label class="lbl">Check-out by<select id="co"></select></label>
+      </div>
+
+      <div class="f">
+        <label>💡 Good to know <em>(breakfast, hot water, laundry, power cuts…)</em><textarea id="x" maxlength="500" placeholder="Breakfast 7–10 am on the balcony.&#10;Hot water: switch on 15 minutes before a shower.&#10;Laundry Rs 500 a bag — ask us."></textarea></label>
+        <label>📋 House rules<textarea id="r" maxlength="500" placeholder="Please take shoes off inside.&#10;Quiet after 10 pm.&#10;No smoking in the rooms."></textarea></label>
+        <label>🗺️ Google Maps link to your place <em>(optional)</em><input id="l" type="url" maxlength="200" placeholder="https://maps.app.goo.gl/…"></label>
+        <div class="lbl">⛅ Town for the weather <em>(optional)</em>
+          <div class="row"><input id="t" maxlength="40" placeholder="e.g. Kandy"><button class="btn" id="findT">Find</button></div>
+          <div class="found" id="tf"></div>
+        </div>
+      </div>
+
+      <h3>📍 Around you <em class="dim small" style="font-weight:400">(food, ATM, pharmacy, sights — up to 12)</em></h3>
+      <div id="pls"></div>
+      <button class="btn" id="addP">＋ Add a place</button>
+
+      <h3>🛺 Tuk-tuk &amp; taxi <em class="dim small" style="font-weight:400">(drivers you trust)</em></h3>
+      <div id="tks"></div>
+      <button class="btn" id="addK">＋ Add a driver</button>
+
+      <details class="sec">
+        <summary>👤 Personal link for one guest <span class="dim small" style="font-weight:400">&nbsp;(name and dates)</span></summary>
+        <p class="dim small">Shows "Welcome, Anna" and the guest's dates. The rest of the page is the same.</p>
+        <div class="f">
+          <label>Guest name<input id="gn" maxlength="30" placeholder="e.g. Anna"></label>
+          <div class="two"><label>Arrives<input id="ga" type="date"></label><label>Leaves<input id="gd" type="date"></label></div>
+          <div class="btns" style="margin-top:0"><button class="btn" id="gcopy">📋 Copy guest link</button><button class="btn" id="gwa">💬 Send on WhatsApp</button></div>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>Edit a page you made before</summary>
+        <p class="dim small">Paste your old link. Its details will fill this form.</p>
+        <div class="row"><input id="old" placeholder="Paste your welcome page link"><button class="btn" id="load">Load</button></div>
+      </details>
+    </section>
+
+    <section class="side">
+      <div class="card">
+        <h2>Your welcome page</h2>
+        <p class="msg" id="msg"></p>
+        <div class="linkbox" id="link">—</div>
+        <div class="btns">
+          <button class="btn pri full" id="copy">📋 Copy link</button>
+          <button class="btn" id="wa">💬 Share on WhatsApp</button>
+          <a class="btn" id="open" target="_blank" rel="noopener">↗ Open page</a>
+        </div>
+        <div class="qr" style="margin-top:14px"><canvas id="qr" width="600" height="800" aria-label="QR card for your rooms"></canvas></div>
+        <div class="btns"><button class="btn" id="dlqr">⬇️ Download QR card</button><button class="btn" id="prqr">🖨️ Print QR card</button></div>
+        <p class="dim small" id="qlen" style="margin:8px 0 0"></p>
+        <div class="tip warn" style="margin-top:10px">🔐 Anyone with this link or QR can see your <b>Wi-Fi password</b>. Share it only with guests, and change the Wi-Fi password from time to time.</div>
+        <div class="tip" style="margin-top:8px">✏️ Changed something? Print the new QR card. Old cards show the old details.</div>
+      </div>
+      <div>
+        <p class="dim small" style="margin:0 0 6px;text-align:center">What your guests see — tap the tiles:</p>
+        <div class="screen"><iframe id="pv" title="Preview of your welcome page"></iframe></div>
+      </div>
+    </section>
+  </div>
+</main>
+</div>
+
+<!-- ======================= GUEST: welcome screen ======================= -->
+<div id="guest" class="gw" hidden>
+  <div class="gh">
+    <div><h1 id="gT"></h1><p class="hi" id="gHi"></p><p class="when" id="gWhen"></p><p class="when" id="gMsg" style="color:#cbd5e1;max-width:60ch"></p></div>
+    <div class="clock"><b id="gClock"></b><span id="gDate"></span></div>
+  </div>
+  <nav class="tiles" id="tiles" aria-label="Guest information"></nav>
+  <p class="gfoot">Free welcome page made with <a id="fmk" href="#">Work Toolkit</a> — <a href="./">make one for your place</a></p>
+</div>
+<dialog class="pn" id="pn"><div class="ph"><h2 id="pnT"></h2><button class="gb" id="pnX" aria-label="Close">✕ Close</button></div><div class="pb" id="pnB"></div></dialog>
+<div id="toast"></div>
+
+<script src="../kit/brand.js"></script>
+<script src="../kit/qr.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'wl-setup-v1', GKEY = 'wl-guest-v1';
+const pad = n => String(n).padStart(2, '0');
+const hm = m => { const h = Math.floor(m / 60) % 24, mm = m % 60; return (h % 12 || 12) + ':' + pad(mm) + (h < 12 ? ' am' : ' pm'); };
+const showNum = n => !n ? '' : n.startsWith('94') && n.length === 11 ? '0' + n.slice(2) : '+' + n;
+function waNum(p) { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.length === 10 && d[0] === '0') d = '94' + d.slice(1); else if (d.length === 9 && d[0] === '7') d = '94' + d; return d; }
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2400); }
+async function copyText(s) { try { await navigator.clipboard.writeText(s); } catch (e) { const t = document.createElement('textarea'); t.value = s; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); } }
+const CATS = {food: ['🍛', 'Food & cafés'], shop: ['🛒', 'Shops'], atm: ['🏧', 'ATM & bank'], pharm: ['💊', 'Pharmacy'], hosp: ['🏥', 'Hospital & doctor'], sight: ['🏞️', 'Things to see'], temple: ['🛕', 'Temples'], trans: ['🚌', 'Bus & train'], other: ['📌', 'Other']};
+
+// ---- the link carries all the details (base64 of JSON) — nothing is stored on a server ----
+function enc(o) { const b = new TextEncoder().encode(JSON.stringify(o)); let s = ''; b.forEach(c => s += String.fromCharCode(c)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function dec(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); const bin = atob(s + '==='.slice((s.length + 3) % 4)); return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)))); }
+const num = (v, lo, hi, def) => { v = +v; return Number.isFinite(v) && v >= lo && v <= hi ? v : def; };
+const https = v => /^https:\/\/\S+$/i.test(v || '') ? String(v).slice(0, 200) : '';
+function clean(o) {             // never trust a link: keep only sensible values
+  o = o && typeof o === 'object' ? o : {};
+  const str = (v, n) => String(v ?? '').slice(0, n), arr = v => Array.isArray(v) ? v : [];
+  return {
+    n: str(o.n, 50), h: str(o.h, 30), w: waNum(o.w).slice(0, 15), g: str(o.g, 240),
+    wn: str(o.wn, 40), wp: str(o.wp, 64),
+    ci: Math.round(num(o.ci, 0, 1410, 840)), co: Math.round(num(o.co, 0, 1410, 660)),
+    x: str(o.x, 500), r: str(o.r, 500), l: https(o.l),
+    t: str(o.t, 60), la: o.la == null ? null : num(o.la, -90, 90, null), lo: o.lo == null ? null : num(o.lo, -180, 180, null),
+    p: arr(o.p).slice(0, 12).map(x => [CATS[x && x[0]] ? x[0] : 'other', str(x && x[1], 40), str(x && x[2], 70), https(x && x[3])]).filter(x => x[1].trim()),
+    k: arr(o.k).slice(0, 4).map(x => [str(x && x[0], 30), waNum(x && x[1]).slice(0, 15)]).filter(x => x[0].trim() && x[1].length >= 9)
+  };
+}
+function cleanG(o) { o = o && typeof o === 'object' ? o : {}; const d = v => /^\d{4}-\d\d-\d\d$/.test(v || '') ? v : ''; return {n: String(o.n ?? '').slice(0, 30), a: d(o.a), d: d(o.d)}; }
+const base = () => location.origin + location.pathname;
+const dateTxt = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}); };
+
+// ===================== GUEST SCREEN =====================
+let C, G, WX = null;
+const WMO = c => c === 0 ? ['☀️', 'Clear'] : c <= 2 ? ['🌤️', 'Partly cloudy'] : c === 3 ? ['☁️', 'Overcast'] : c <= 48 ? ['🌫️', 'Fog'] : c <= 57 ? ['🌦️', 'Drizzle'] : c <= 67 ? ['🌧️', 'Rain'] : c <= 77 ? ['🌨️', 'Snow'] : c <= 82 ? ['🌧️', 'Showers'] : ['⛈️', 'Thunderstorm'];
+function guestStart() {
+  $('host').hidden = true; $('guest').hidden = false; $('fmk').href = new URL('../', location.href).href;
+  const parts = location.hash.slice(1).split('&'), get = k => (parts.find(p => p.startsWith(k + '=')) || '').slice(k.length + 1);
+  try { C = clean(dec(get('w'))); } catch (e) { C = null; }
+  try { G = get('g') ? cleanG(dec(get('g'))) : cleanG({}); } catch (e) { G = cleanG({}); }
+  if (!C || !C.n) { $('gT').textContent = 'This welcome link is broken'; $('gHi').textContent = 'Part of the link may be missing. Please ask your host to send it again.'; $('tiles').innerHTML = ''; return; }
+  document.title = 'Welcome · ' + C.n;
+  $('gT').textContent = C.n;
+  $('gHi').textContent = G.n ? 'Welcome, ' + G.n + ' 👋' : 'Welcome 👋'; $('gMsg').textContent = C.g;
+  $('gWhen').textContent = (G.a && G.d ? dateTxt(G.a) + ' – ' + dateTxt(G.d) + ' · ' : 'Check-in from ' + hm(C.ci) + ' · ') + 'Check-out by ' + hm(C.co);
+  tick(); clearInterval(tick.i); tick.i = setInterval(tick, 20000);
+  drawTiles();
+  if (C.la != null && C.lo != null) fetch(`https://api.open-meteo.com/v1/forecast?latitude=${C.la}&longitude=${C.lo}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3`)
+    .then(r => r.ok ? r.json() : null).then(d => { if (d && d.current) { WX = d; drawTiles(); } }).catch(() => {});
+}
+function tick() { const d = new Date(); $('gClock').textContent = d.toLocaleTimeString('en-GB', {hour: 'numeric', minute: '2-digit', hour12: true}).replace(' ', ' '); $('gDate').textContent = d.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'}); }
+const TILE = {};
+function drawTiles() {
+  const t = [];
+  t.push(['wifi', '📶', 'Wi-Fi', C.wn || 'Network & password', '#123a5a', true]);
+  t.push(['stay', '🕑', 'Check-in & out', 'Out by ' + hm(C.co), '#3a2a12']);
+  if (C.x) t.push(['know', '💡', 'Good to know', C.x.split('\n')[0], '#3a3412']);
+  if (C.r) t.push(['rules', '📋', 'House rules', C.r.split('\n')[0], '#2c1f3d']);
+  if (C.p.length) t.push(['near', '📍', 'Around you', C.p.length + (C.p.length === 1 ? ' place' : ' places'), '#123d33']);
+  if (C.k.length) t.push(['tuk', '🛺', 'Tuk-tuk & taxi', C.k.map(k => k[0]).join(', '), '#3d2412']);
+  if (WX) { const w = WMO(WX.current.weather_code); t.push(['wx', w[0], 'Weather', Math.round(WX.current.temperature_2m) + '° · ' + w[1], '#12304a']); }
+  if (C.l) t.push(['map', '🗺️', 'How to find us', 'Open in Google Maps', '#1f3412']);
+  if (C.w) t.push(['host', '💬', 'Contact ' + (C.h || 'the host'), 'WhatsApp or call', '#0f3d24']);
+  t.push(['sos', '🚨', 'Emergency', 'Police 119 · Ambulance 1990', '#3d1212']);
+  $('tiles').innerHTML = t.map(([id, ic, ti, sub, col, big]) => id === 'map'
+    ? `<a class="tile" style="--t:${col}" href="${esc(C.l)}" target="_blank" rel="noopener"><span class="ic">${ic}</span><span><b>${esc(ti)}</b><small>${esc(sub)}</small></span></a>`
+    : `<button class="tile ${big ? 'big' : ''}" style="--t:${col}" data-id="${id}"><span class="ic">${ic}</span><span><b>${esc(ti)}</b><small>${esc(sub)}</small></span></button>`).join('');
+}
+const tel = n => 'tel:+' + n, wa = (n, txt) => 'https://wa.me/' + n + (txt ? '?text=' + encodeURIComponent(txt) : '');
+const hello = () => 'Hi ' + (C.h || '') + ', this is ' + (G.n || 'your guest') + ' at ' + C.n + '. ';
+function panel(id) {
+  let title = '', body = '';
+  if (id === 'wifi') {
+    title = '📶 Wi-Fi';
+    body = (C.wn ? `<div class="kv"><div><span>Network</span><b>${esc(C.wn)}</b></div><button class="gb" data-copy="${esc(C.wn)}">Copy</button></div>` : '') +
+      (C.wp ? `<div class="kv"><div><span>Password</span><b>${esc(C.wp)}</b></div><button class="gb" data-copy="${esc(C.wp)}">Copy</button></div>` : '<p>Please ask ' + esc(C.h || 'the host') + ' for the Wi-Fi password.</p>') +
+      (C.wn ? '<div class="wq"><canvas id="wq"></canvas><p class="small" style="color:#9fb1c2;margin:6px 0 0">Scan with another phone or laptop to join</p></div>' : '') +
+      '<p style="margin-top:12px;color:#9fb1c2">Not connecting? Turn Wi-Fi off and on again, or message the host.</p>';
+  } else if (id === 'stay') {
+    title = '🕑 Check-in & check-out';
+    const nights = G.a && G.d ? Math.round((new Date(G.d) - new Date(G.a)) / 864e5) : 0;
+    body = (G.a && G.d ? `<div class="kv"><div><span>Your stay</span><b>${dateTxt(G.a)} – ${dateTxt(G.d)}</b>${nights > 0 ? `<span>${nights} night${nights > 1 ? 's' : ''}</span>` : ''}</div></div>` : '') +
+      `<div class="kv"><div><span>Check-in from</span><b>${hm(C.ci)}</b></div></div><div class="kv"><div><span>Check-out by</span><b>${hm(C.co)}</b></div></div>` +
+      (C.w ? `<a class="gb go" target="_blank" rel="noopener" href="${esc(wa(C.w, hello() + 'Is a late check-out possible?'))}">💬 Ask for a late check-out</a>` : '');
+  } else if (id === 'know') { title = '💡 Good to know'; body = '<p>' + esc(C.x) + '</p>'; }
+  else if (id === 'rules') { title = '📋 House rules'; body = '<p>' + esc(C.r) + '</p><p style="color:#9fb1c2">Thank you for respecting our home and neighbours. 🙏</p>'; }
+  else if (id === 'near') {
+    title = '📍 Around you';
+    const groups = {}; C.p.forEach(p => (groups[p[0]] = groups[p[0]] || []).push(p));
+    body = Object.keys(CATS).filter(k => groups[k]).map(k => `<h3 style="margin:10px 0 2px;color:#7dd3fc;font-size:15px">${CATS[k][0]} ${CATS[k][1]}</h3>` + groups[k].map(p => {
+      const m = p[3] || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p[1] + (C.t ? ', ' + C.t : ''));
+      return `<div class="it"><div><b>${esc(p[1])}</b>${p[2] ? '<span>' + esc(p[2]) + '</span>' : ''}</div><a class="gb" target="_blank" rel="noopener" href="${esc(m)}">Map</a></div>`;
+    }).join('')).join('');
+  } else if (id === 'tuk') {
+    title = '🛺 Tuk-tuk & taxi';
+    body = C.k.map(k => `<div class="it"><div><b>${esc(k[0])}</b><span>${esc(showNum(k[1]))}</span></div><a class="gb" href="${tel(k[1])}">📞 Call</a><a class="gb go" target="_blank" rel="noopener" href="${esc(wa(k[1], 'Hi ' + k[0] + ', I am staying at ' + C.n + '. I need a ride.'))}">💬</a></div>`).join('') +
+      '<p style="margin-top:10px;color:#9fb1c2">Agree on the price before the ride, or ask for the meter.</p>';
+  } else if (id === 'wx' && WX) {
+    title = '⛅ Weather' + (C.t ? ' · ' + esc(C.t) : '');
+    const w = WMO(WX.current.weather_code), dd = WX.daily;
+    body = `<div class="kv"><div><span>Now</span><b>${w[0]} ${Math.round(WX.current.temperature_2m)}° · ${w[1]}</b></div></div><div class="wx">` +
+      dd.time.map((t, i) => `<div>${i === 0 ? 'Today' : dateTxt(t).split(',')[0]}<b>${WMO(dd.weather_code[i])[0]}</b>${Math.round(dd.temperature_2m_max[i])}° / ${Math.round(dd.temperature_2m_min[i])}°<br><span style="color:#7dd3fc">☔ ${dd.precipitation_probability_max[i] ?? 0}%</span></div>`).join('') + '</div>';
+  } else if (id === 'host') {
+    title = '💬 Contact ' + esc(C.h || 'the host');
+    body = `<p>${esc(C.g || 'Message us anytime — we are happy to help.')}</p><div class="btns"><a class="gb go" target="_blank" rel="noopener" href="${esc(wa(C.w, hello()))}">💬 WhatsApp</a><a class="gb" href="${tel(C.w)}">📞 Call ${esc(showNum(C.w))}</a></div>`;
+  } else if (id === 'sos') {
+    title = '🚨 Emergency (Sri Lanka)';
+    body = [['🚓', 'Police', '119'], ['🚑', 'Ambulance (Suwa Seriya, free)', '1990'], ['🚒', 'Fire & rescue', '110'], ['ℹ️', 'Tourist hotline', '1912']]
+      .map(([i, n, x]) => `<div class="it"><div><b>${i} ${n}</b><span>${x}</span></div><a class="gb" href="tel:${x}">📞 Call</a></div>`).join('') +
+      (C.w ? `<div class="it"><div><b>🏡 ${esc(C.h || 'Your host')}</b><span>${esc(showNum(C.w))}</span></div><a class="gb" href="${tel(C.w)}">📞 Call</a></div>` : '');
+  } else return;
+  $('pnT').innerHTML = title; $('pnB').innerHTML = body; $('pn').showModal();
+  if (id === 'wifi' && C.wn && window.KitQR) { const esq = s => String(s).replace(/([\\;,:"])/g, '\\$1'); KitQR.draw($('wq'), 'WIFI:T:' + (C.wp ? 'WPA' : 'nopass') + ';S:' + esq(C.wn) + ';' + (C.wp ? 'P:' + esq(C.wp) + ';' : '') + ';', {size: 400, margin: 1}); }
+}
+$('tiles').onclick = e => { const b = e.target.closest('button.tile'); if (b) panel(b.dataset.id); };
+$('pnX').onclick = () => $('pn').close();
+$('pn').addEventListener('click', e => { if (e.target === $('pn')) $('pn').close(); const c = e.target.closest('[data-copy]'); if (c) { copyText(c.dataset.copy); toast('✅ Copied'); } });
+// TV remotes: arrow keys move between tiles
+addEventListener('keydown', e => {
+  if (!document.documentElement.classList.contains('guest') || $('pn').open) return;
+  const dir = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key]; if (!dir) return;
+  const ts = [...document.querySelectorAll('.tile')], cur = ts.includes(document.activeElement) ? document.activeElement : null;
+  if (!cur) { ts[0] && ts[0].focus(); e.preventDefault(); return; }
+  const a = cur.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2; let best = null, bd = 1e9;
+  ts.forEach(t => { if (t === cur) return; const b = t.getBoundingClientRect(), dx = b.left + b.width / 2 - ax, dy = b.top + b.height / 2 - ay;
+    if ((dir[0] && Math.sign(dx) !== dir[0]) || (dir[1] && Math.sign(dy) !== dir[1]) || (dir[0] && Math.abs(dx) < 4) || (dir[1] && Math.abs(dy) < 4)) return;
+    const d = dir[0] ? Math.abs(dx) + Math.abs(dy) * 3 : Math.abs(dy) + Math.abs(dx) * 3; if (d < bd) { bd = d; best = t; } });
+  if (best) { best.focus(); e.preventDefault(); }
+});
+
+// ===================== HOST SETUP =====================
+const DEF = {n: '', h: '', w: '', g: '', wn: '', wp: '', ci: 840, co: 660, x: '', r: '', l: '', t: '', la: null, lo: null,
+  p: [['food', 'Village Kitchen', 'Rice & curry, 5 min walk', ''], ['atm', 'Bank ATM', 'Main road, near the bus stop', '']], k: []};
+let S, GG;
+try { S = clean(Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || 'null') || {})); } catch (e) { S = clean(DEF); }
+try { GG = cleanG(JSON.parse(localStorage.getItem(GKEY) || 'null')); } catch (e) { GG = cleanG({}); }
+const saveS = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(GKEY, JSON.stringify(GG)); } catch (e) {} };
+const timeOpts = () => { let h = ''; for (let m = 0; m < 1440; m += 30) h += `<option value="${m}">${hm(m)}</option>`; return h; };
+
+function hostForm() {
+  ['n', 'h', 'g', 'wn', 'wp', 'x', 'r', 'l', 't'].forEach(k => $(k).value = S[k] || '');
+  $('w').value = showNum(S.w);
+  $('ci').innerHTML = $('co').innerHTML = timeOpts(); $('ci').value = Math.round(S.ci / 30) * 30; $('co').value = Math.round(S.co / 30) * 30;
+  $('tf').textContent = S.la != null ? '✅ Weather for ' + S.t : '';
+  $('gn').value = GG.n; $('ga').value = GG.a; $('gd').value = GG.d;
+  drawP(); drawK();
+}
+function drawP() {
+  $('pls').innerHTML = S.p.map(p => `<div class="rowl pl"><select class="ct" aria-label="Type of place">${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${k === p[0] ? 'selected' : ''}>${v[0]} ${v[1]}</option>`).join('')}</select><input class="nm" maxlength="40" value="${esc(p[1])}" placeholder="Name, e.g. Kandy City Centre"><button class="x" aria-label="Remove place">✕</button><input class="nt" maxlength="70" value="${esc(p[2])}" placeholder="Short note (optional), e.g. 10 min by tuk-tuk"><input class="mp" maxlength="200" value="${esc(p[3])}" placeholder="Google Maps link (optional)"></div>`).join('');
+  $('addP').hidden = S.p.length >= 12;
+}
+function drawK() {
+  $('tks').innerHTML = S.k.map(k => `<div class="rowl tk"><input class="nm" maxlength="30" value="${esc(k[0])}" placeholder="Name, e.g. Sunil (tuk-tuk)"><input class="ph" type="tel" maxlength="20" value="${esc(showNum(k[1]))}" placeholder="0771234567"><button class="x" aria-label="Remove driver">✕</button></div>`).join('');
+  $('addK').hidden = S.k.length >= 4;
+}
+function readForm() {
+  ['n', 'h', 'g', 'wn', 'wp', 'x', 'r', 'l'].forEach(k => S[k] = $(k).value.trim());
+  S.w = waNum($('w').value); S.ci = +$('ci').value; S.co = +$('co').value;
+  S.p = [...$('pls').children].map(r => [r.querySelector('.ct').value, r.querySelector('.nm').value.trim(), r.querySelector('.nt').value.trim(), r.querySelector('.mp').value.trim()]);
+  S.k = [...$('tks').children].map(r => [r.querySelector('.nm').value.trim(), waNum(r.querySelector('.ph').value)]);
+  GG = cleanG({n: $('gn').value.trim(), a: $('ga').value, d: $('gd').value});
+}
+let current = '', pvT;
+const guestLink = () => current && GG.n ? current + '&g=' + enc(GG) : '';
+function update() {
+  readForm(); saveS();
+  const c = clean(S), probs = [];
+  if (!c.n) probs.push('Type the name of your place.');
+  if (c.w.length < 9) probs.push('Type your WhatsApp number, so guests can reach you.');
+  if (S.l && !c.l) probs.push('The map link must start with https://');
+  if (S.p.some(p => p[3] && !https(p[3]))) probs.push('Map links for places must start with https://');
+  if (S.k.some(k => k[0] && k[1].length < 9)) probs.push('Check the phone number of each driver.');
+  if (GG.a && GG.d && GG.d < GG.a) probs.push('The guest must leave after they arrive.');
+  $('msg').textContent = probs[0] || '';
+  const ready = !!(c.n && c.w.length >= 9);
+  current = ready ? base() + '#w=' + enc(c) : '';
+  $('link').textContent = current || 'Fill in the name of your place and your WhatsApp number to get your link.';
+  ['copy', 'wa', 'dlqr', 'prqr'].forEach(id => $(id).disabled = !ready);
+  ['gcopy', 'gwa'].forEach(id => $(id).disabled = !(ready && GG.n));
+  $('open').style.pointerEvents = ready ? '' : 'none'; $('open').style.opacity = ready ? '' : .5; $('open').href = guestLink() || current || '#';
+  $('qlen').textContent = current.length > 1200 ? 'Your page has lots of details, so the QR code is dense. Print it at least 8 cm wide.' : '';
+  drawQR(c, ready);
+  clearTimeout(pvT); pvT = setTimeout(() => { if (ready) $('pv').src = guestLink() || current; else $('pv').removeAttribute('src'); }, 400);
+}
+function drawQR(c, ready) {
+  const cv = $('qr'), g = cv.getContext('2d'), W = 600, H = 800; cv.width = W; cv.height = H;
+  g.fillStyle = '#0b1220'; g.fillRect(0, 0, W, H); g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#7dd3fc'; g.font = '600 26px "Segoe UI",sans-serif'; g.fillText('Welcome to', W / 2, 52);
+  g.fillStyle = '#fff'; g.font = '700 40px "Segoe UI","Nirmala UI",sans-serif';
+  let name = c.n || 'Your place'; while (g.measureText(name).width > W - 60 && name.length > 4) name = name.slice(0, -2).trim() + '…';
+  g.fillText(name, W / 2, 98);
+  g.fillStyle = '#fff'; g.beginPath(); g.roundRect ? g.roundRect(80, 140, 440, 440, 22) : g.rect(80, 140, 440, 440); g.fill();
+  if (ready) { const q = document.createElement('canvas'); KitQR.draw(q, current, {size: 400, margin: 1, ecl: 'L'}); g.drawImage(q, 100, 160, 400, 400); }
+  else { g.fillStyle = '#9ca3af'; g.font = '24px "Segoe UI",sans-serif'; g.fillText('Your QR code appears here', W / 2, 360); }
+  g.fillStyle = '#e5eef5'; g.font = '600 25px "Segoe UI",sans-serif';
+  g.fillText('Scan for Wi-Fi, check-out time', W / 2, 628); g.fillText('& places nearby', W / 2, 664);
+  g.fillStyle = '#7dd3fc'; g.font = '600 22px "Segoe UI",sans-serif'; g.fillText(c.h ? 'Your host: ' + c.h + (c.w ? ' · ' + showNum(c.w) : '') : (c.w ? 'WhatsApp ' + showNum(c.w) : ''), W / 2, 716);
+  g.fillStyle = '#5b6f82'; g.font = '17px "Segoe UI",sans-serif'; g.fillText('Free welcome page · worktoolkit.app', W / 2, 768);
+}
+async function findTown() {
+  const q = $('t').value.trim(); if (!q) { S.t = ''; S.la = S.lo = null; $('tf').textContent = ''; update(); return; }
+  $('tf').textContent = 'Looking for ' + q + '…';
+  try {
+    const d = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name=' + encodeURIComponent(q))).json(), r = d.results && d.results[0];
+    if (!r) { $('tf').textContent = '❌ Town not found. Try a bigger town nearby.'; return; }
+    S.t = r.name; S.la = Math.round(r.latitude * 100) / 100; S.lo = Math.round(r.longitude * 100) / 100;
+    $('t').value = r.name; $('tf').textContent = '✅ Weather for ' + [r.name, r.admin1, r.country].filter(Boolean).join(', '); update();
+  } catch (e) { $('tf').textContent = '❌ Could not check — are you online?'; }
+}
+function hostStart() {
+  hostForm(); update();
+  $('host').addEventListener('input', e => { if (e.target.id === 't') { $('tf').textContent = S.la != null && e.target.value.trim() !== S.t ? 'Tap Find to update the weather town.' : $('tf').textContent; return; } if (e.target.id !== 'old') update(); });
+  $('host').addEventListener('change', e => { if (e.target.tagName === 'SELECT') update(); });
+  $('findT').onclick = findTown; $('t').onkeydown = e => { if (e.key === 'Enter') findTown(); };
+  $('pls').onclick = e => { const b = e.target.closest('.x'); if (!b) return; readForm(); S.p.splice([...$('pls').children].indexOf(b.parentElement), 1); drawP(); update(); };
+  $('tks').onclick = e => { const b = e.target.closest('.x'); if (!b) return; readForm(); S.k.splice([...$('tks').children].indexOf(b.parentElement), 1); drawK(); update(); };
+  $('addP').onclick = () => { readForm(); S.p.push(['food', '', '', '']); drawP(); update(); $('pls').lastElementChild.querySelector('.nm').focus(); };
+  $('addK').onclick = () => { readForm(); S.k.push(['', '']); drawK(); update(); $('tks').lastElementChild.querySelector('.nm').focus(); };
+  $('copy').onclick = () => { copyText(current); toast('✅ Link copied'); };
+  $('wa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent('Welcome to ' + clean(S).n + '! 🏡 Wi-Fi, check-out time, places nearby and our contact are here:\n' + current), '_blank', 'noopener');
+  $('gcopy').onclick = () => { copyText(guestLink()); toast('✅ Guest link copied'); };
+  $('gwa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent('Hi ' + GG.n + ', welcome to ' + clean(S).n + '! 🏡 Everything you need for your stay — Wi-Fi, check-out time, places nearby — is here:\n' + guestLink()), '_blank', 'noopener');
+  $('dlqr').onclick = () => $('qr').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (clean(S).n || 'welcome').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '-welcome-QR.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
+  $('prqr').onclick = () => { const w = window.open(''); if (!w) return; w.document.write('<title>Welcome QR card</title><body style="margin:0;display:flex;justify-content:center"><img src="' + $('qr').toDataURL() + '" style="width:10cm;margin-top:1cm" onload="print()">'); w.document.close(); };
+  $('load').onclick = () => {
+    const v = $('old').value.trim(), i = v.indexOf('#w=');
+    try { if (i < 0) throw 0; S = clean(dec(v.slice(i + 3).split('&')[0])); hostForm(); update(); $('old').value = ''; toast('✅ Loaded — change what you need, then print the new QR card.'); scrollTo({top: 0, behavior: 'smooth'}); }
+    catch (e) { toast('That does not look like a welcome page link.'); }
+  };
+  const k = document.createElement('script'); k.src = '../kit/kit.js'; document.body.append(k);   // toolkit menu + offline (host page only)
+}
+
+if (document.documentElement.classList.contains('guest')) { guestStart(); addEventListener('hashchange', () => location.hash.startsWith('#w=') && guestStart()); }
+else hostStart();
+</script>
+</body>
+</html>

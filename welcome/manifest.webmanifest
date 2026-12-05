@@ -1,0 +1,29 @@
+{
+  "id": "/welcome/",
+  "name": "Guest Welcome Page · Work Toolkit",
+  "short_name": "Welcome",
+  "description": "A welcome page for your guesthouse or homestay: Wi-Fi, check-out time, house rules, places nearby, tuk-tuk numbers and weather, with a QR card for each room.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f7f8",
+  "theme_color": "#f2f7f8",
+  "icons": [
+    {
+      "src": "../icons/welcome-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/welcome-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/welcome-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

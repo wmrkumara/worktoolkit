@@ -41,6 +41,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [TIN අංකය online ලබා ගන්නේ සහ check කරන්නේ කොහොමද? – සිංහලෙන්](https://worktoolkit.app/learn/tin-number/si/): TIN කාටද ඕන, TIN තිබුණා කියලා බදු ගෙවන්න ඕන නෑ, සහ හැඳුනුම්පත එක්ක නොමිලේ online ලියාපදිංචි වෙන හැටි සහ check කරන හැටි.
 - [Passport Size Photo in Sri Lanka: Size, Rules & KB Limits](https://worktoolkit.app/learn/passport-photo/): Passport size is 35 × 45 mm. The photo rules, why a Sri Lankan passport needs an approved studio, and how to make form photos under 50 KB free.
 - [Passport size photo ප්‍රමාණය, නීති සහ KB සීමා – ශ්‍රී ලංකාව](https://worktoolkit.app/learn/passport-photo/si/): Passport size කියන්නේ 35 × 45 mm. Photo නීති, ගමන් බලපත්‍රයට අනුමත studio එකක් ඕන ඇයි, සහ අයදුම්පත් photo 50 KB ට අඩු කරන හැටි.
+- [How to Use AI: A Simple Guide for Adults and Students](https://worktoolkit.app/learn/how-to-use-ai/): What AI, AI tools and large language models are, how they work, 10 everyday uses, how to ask good questions, and 6 safety rules. Plain words, free.
 
 ## Questions and answers
 

@@ -189,7 +189,8 @@
     best: ['su','up','off'], screenshots: ['su','up','off'], csv: ['su','up','off'],
     planner: ['su','dev','off'], shopping: ['su','dev','off'], shots: ['su','dev','off'], notes: ['su','dev','off'],
     calculators: ['su','off'], scientific: ['su','off'], meeting: ['su','off'], teleprompter: ['su','dev','off'],
-    booking: ['su'], welcome: ['su']
+    booking: ['su'], welcome: ['su'],
+    'resize-image-to-50kb': ['su','up','wm','off'], 'resize-image-to-20kb': ['su','up','wm','off'], 'compress-pdf-to-200kb': ['su','up','wm']
   };
   function addTrust() {
     if (isHome || getComputedStyle(document.body).display === 'flex') return;

@@ -29,6 +29,9 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Sticky Notes](https://worktoolkit.app/notes/): Colourful sticky notes in your browser that save as you type. Pin, search and back up your notes. Free, works offline, no sign-up.
 - [Focus Timer](https://worktoolkit.app/focus/): Free Pomodoro-style focus timer: 25-minute focus sessions with short breaks and a daily count. Works offline in your browser, no sign-up.
 - [Take a Break](https://worktoolkit.app/break/): Gentle break reminders while you work or study: stand up, stretch, drink water and rest your eyes. Free, works offline in your browser.
+- [Resize Image to 50 KB](https://worktoolkit.app/resize-image-to-50kb/): Make any photo smaller than 50 KB for online forms, in seconds. Free, no sign-up, no watermark, and your photo never leaves your device.
+- [Resize Image to 20 KB](https://worktoolkit.app/resize-image-to-20kb/): Make a signature or photo smaller than 20 KB for application forms. Free, works on your phone, and the image is never uploaded.
+- [Compress PDF to 200 KB](https://worktoolkit.app/compress-pdf-to-200kb/): Make a PDF smaller than 200 KB, 100 KB or 1 MB for online applications. Free, no sign-up, and your document never leaves your device.
 
 ## Guides
 

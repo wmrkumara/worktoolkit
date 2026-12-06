@@ -1,0 +1,33 @@
+/* Problem pages ("resize image to 50 KB" etc.): the small tool + tables. Used with learn/learn.css. */
+.tool{background:#fff;border:2px solid #d4520f;border-radius:18px;padding:16px 18px;margin:0 0 18px;box-shadow:0 4px 18px rgba(194,65,12,.08)}
+.fx-pick{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;border:2px dashed #e6c3a3;border-radius:14px;padding:22px 12px;cursor:pointer;background:#fffaf5}
+.fx-pick b{font-size:19px}.fx-pick span{font-size:13.5px;color:#66666b}
+.fx-pick.drag,.fx-pick:hover{border-color:#d4520f;background:#fff3e8}
+.fx-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;font-size:15px}
+.fx-l{font-weight:600}
+.fx-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fx-chips button{font:inherit;font-size:14px;border:1px solid #e6d3bd;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fx-chips button.on{background:#d4520f;border-color:#d4520f;color:#fff;font-weight:700}
+.fx-own input{width:80px;font:inherit;font-size:15px;padding:4px 8px;border:1px solid #d9cbbb;border-radius:8px}
+.fx-chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#55555a;margin:6px 0 0}
+.fx-chk input{margin-top:4px}
+.fx-go{display:block;width:100%;margin:12px 0 0;font:inherit;font-weight:700;font-size:17px;color:#fff;background:#d4520f;border:0;border-radius:12px;padding:12px;cursor:pointer}
+.fx-go:disabled{opacity:.45;cursor:default}
+.fx-msg{font-size:14.5px;margin:10px 0 0;min-height:1em}
+.fx-res{display:grid;gap:8px;margin-top:8px}
+.fx-it{display:flex;align-items:center;gap:10px;border:1px solid #ece4da;border-radius:12px;padding:8px;font-size:14px}
+.fx-it img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
+.fx-ico{font-size:30px;flex:none}
+.fx-it .t{flex:1;min-width:0;overflow-wrap:anywhere}.fx-it .t b{display:block}
+.fx-save{flex:none;font:inherit;font-weight:700;font-size:14px;border:0;border-radius:10px;padding:9px 12px;background:#16a34a;color:#fff;cursor:pointer}
+.ok{color:#15803d;font-weight:700}.bad{color:#b91c1c;font-weight:600}.dim{color:#77777c}
+.fix-t{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 4px}
+.fix-t th,.fix-t td{text-align:left;vertical-align:top;border-bottom:1px solid #ece4da;padding:8px 6px}
+.fix-t th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#77777c}
+.faq details{border-bottom:1px solid #ece4da;padding:8px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:6px 0 2px}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:0;list-style:none;margin:6px 0 0}
+.rel a{display:block;border:1px solid #ece4da;border-radius:12px;padding:10px 12px;text-decoration:none;font-weight:600;font-size:15px;background:#fff}
+.rel a:hover{border-color:#d4520f}
+.rel small{display:block;color:#66666b;font-weight:400;font-size:13px}

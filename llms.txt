@@ -13,7 +13,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Screen Recorder](https://worktoolkit.app/recorder/): Record your screen in your browser, cut it, make it 9:16 for Shorts or widescreen, and save as MP4. Free, no watermark, nothing uploaded.
 - [Calculators](https://worktoolkit.app/calculators/): Free everyday calculators: loans, leasing, gold, fixed deposits, salary, income tax (APIT) and EPF (Sri Lanka), Korea pay, Gulf gratuity, BMI and school marks. Offline.
 - [Study & Work Planner](https://worktoolkit.app/planner/): Free planner for students and workers: tasks and homework with due dates, reminders with Google Calendar, and saved links by subject. Works offline.
-- [QR Code Maker](https://worktoolkit.app/qr/): Free QR code maker for links, WhatsApp, phone, email, Wi-Fi and bank details. Add a heading and "Scan to order", download PNG. Never expires.
+- [QR Code Maker](https://worktoolkit.app/qr/): Make a free static QR code for a link, WhatsApp, phone, Wi-Fi or bank details. It never expires, needs no account and holds your details itself.
 - [Booking Link](https://worktoolkit.app/booking/): Free booking page for salons, tutors, clinics and repair services. Customers pick a service, day and time, and the booking comes to your WhatsApp.
 - [Guest Welcome Page](https://worktoolkit.app/welcome/): Free welcome page for guesthouses, homestays and Airbnbs: Wi-Fi, check-out time, house rules, places nearby and weather, with a QR card for every room.
 - [Meals & Shopping List](https://worktoolkit.app/shopping/): Plan the week's meals and get a shopping list sorted by shop. Tick items off as you buy, or send the list on WhatsApp. Free, works offline.
@@ -32,6 +32,9 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Resize Image to 50 KB](https://worktoolkit.app/resize-image-to-50kb/): Make any photo smaller than 50 KB for online forms, in seconds. Free, no sign-up, no watermark, and your photo never leaves your device.
 - [Resize Image to 20 KB](https://worktoolkit.app/resize-image-to-20kb/): Make a signature or photo smaller than 20 KB for application forms. Free, works on your phone, and the image is never uploaded.
 - [Compress PDF to 200 KB](https://worktoolkit.app/compress-pdf-to-200kb/): Make a PDF smaller than 200 KB, 100 KB or 1 MB for online applications. Free, no sign-up, and your document never leaves your device.
+- [Compress PDF to 300 KB](https://worktoolkit.app/compress-pdf-to-300kb/): Make a PDF smaller than 300 KB for online applications and forms. Free, no sign-up, and your document never leaves your device.
+- [Compress PDF to 100 KB](https://worktoolkit.app/compress-pdf-to-100kb/): Make a PDF smaller than 100 KB for tight online forms. Free, no sign-up, and your document never leaves your device.
+- [Resize Image to 100 KB](https://worktoolkit.app/resize-image-to-100kb/): Make any photo smaller than 100 KB for online forms, in seconds. Free, no sign-up, no watermark, and your photo never leaves your device.
 
 ## Guides
 

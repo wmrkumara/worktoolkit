@@ -44,4 +44,44 @@ h1{font-size:clamp(27px,5vw,38px);line-height:1.2;margin:6px 0 12px;letter-spaci
 .post span{color:#55555a;font-size:15.5px}
 .post .langs{display:block;margin-top:8px;font-size:13.5px;color:#c2410c;font-weight:600}
 @media (max-width:520px){body{font-size:16.5px}.lesson,.box{padding:15px 15px}.lesson h2{font-size:20px}.top .lang{margin-left:0}}
-@media print{.top,.share,.toc{display:none}.lesson,.box{break-inside:avoid}}
+/* Guide actions: Listen / Print / Download PDF */
+.gact{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 18px}
+.gact a,.gact button{font:inherit;font-weight:700;font-size:15px;border:1px solid #d9cbbb;background:#fff;color:#1d1d1f;border-radius:999px;padding:8px 15px;cursor:pointer;text-decoration:none}
+.gact a:hover,.gact button:hover{border-color:#d4520f}
+.print-only{display:none}
+
+/* Print / PDF: A4, clean, black on white, page numbers and address in the footer */
+@page{size:A4;margin:16mm 16mm 18mm;
+  @bottom-left{content:"Work Toolkit · worktoolkit.app · free tools & guides";font:8pt "Segoe UI",sans-serif;color:#8a8a8f}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt "Segoe UI",sans-serif;color:#8a8a8f}}
+@media print{
+  html,body{background:#fff!important}
+  body{font-size:10.5pt;line-height:1.5;color:#1d1d1f;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body::after{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .top,.share,.gact,.listen,.kit-help,.kit-btn,.kit-float,.kit-home,.kit-trust,dialog{display:none!important}
+  .print-only{display:block}
+  .pbrand{font-size:8.5pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c2410c;border-bottom:2px solid #d4520f;padding-bottom:4pt;margin:0 0 10pt}
+  h1{font-size:22pt;margin:2pt 0 6pt}
+  .lead{font-size:12pt}
+  .meta{font-size:9pt;margin-bottom:10pt}
+  .kicker{font-size:8.5pt}
+  a{color:#9a3412;text-decoration:none}
+  .note,.lk,.try{font-size:10pt;break-inside:avoid}
+  .toc{font-size:10pt;padding:8pt 14pt;border-radius:8px;break-inside:avoid}
+  .lesson,.box{border-radius:10px;padding:10pt 13pt;margin:0 0 9pt;box-shadow:none;break-inside:auto}
+  .box{border-width:1px}
+  .lesson h2,.box h2{font-size:14.5pt;break-after:avoid;margin-bottom:4pt}
+  .lesson h2 span{width:22pt;height:22pt;border-radius:6pt;font-size:11pt}
+  .steps li{margin:0 0 5pt;break-inside:avoid}
+  table{font-size:9.5pt}
+  tr,li,details{break-inside:avoid}
+  details>summary{list-style:none;font-weight:700}
+  details>summary::-webkit-details-marker{display:none}
+  .rel{display:block;columns:2;column-gap:14pt}
+  .rel li{break-inside:avoid;margin:0 0 5pt}
+  .rel a{border:0;padding:0;background:none;color:#1d1d1f}
+  .pcard{display:flex!important;align-items:center;gap:12pt;border:1.5px solid #d4520f;border-radius:10px;padding:9pt 12pt;margin:10pt 0 0;break-inside:avoid}
+  .pcard .qr{flex:none;width:27mm;height:27mm}.pcard .qr svg{width:100%;height:100%}
+  .pcard b{display:block;font-size:12.5pt;color:#c2410c}.pcard p{margin:2pt 0;font-size:9.5pt}
+}

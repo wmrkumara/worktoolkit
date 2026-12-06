@@ -163,9 +163,32 @@
   .faq details p{margin:8px 0 0;color:#3a3a3e;max-width:720px}
   footer{border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--dim);display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center}
   footer a{color:inherit}
+/* ---- intro overlay (CSS only, ~3s) ---- */
+#kitIntro{position:fixed;inset:0;z-index:9999;background:#14213d;display:grid;place-items:center;
+  animation:kiOut .7s ease-in 2.3s forwards;cursor:pointer}
+#kitIntro .grid{display:grid;grid-template-columns:repeat(2,clamp(56px,16vw,96px));gap:clamp(10px,3vw,16px)}
+#kitIntro i{aspect-ratio:1;border-radius:22%;background:#fff;opacity:0;transform:scale(.3);
+  box-shadow:0 0 30px 6px rgba(255,255,255,.55);animation:kiSq .5s cubic-bezier(.2,1.4,.4,1) forwards}
+#kitIntro i:nth-child(1){animation-delay:.15s}#kitIntro i:nth-child(2){animation-delay:.35s}
+#kitIntro i:nth-child(3){animation-delay:.55s}#kitIntro i:nth-child(4){animation-delay:.75s}
+#kitIntro .grid{animation:kiBlink .35s 1.3s 1}
+#kitIntro b{position:absolute;bottom:14%;left:0;right:0;text-align:center;color:#fff;font:600 clamp(16px,3.5vw,22px) "Segoe UI",sans-serif;
+  opacity:0;animation:kiTxt .5s ease 1.2s forwards;letter-spacing:.02em}
+#kitIntro b em{color:#f26b1d;font-style:normal}
+#kitIntro small{position:absolute;bottom:18px;right:18px;color:#ffffff88;font:12px sans-serif}
+@keyframes kiSq{to{opacity:1;transform:scale(1)}}
+@keyframes kiBlink{50%{transform:scaleY(.08)}}
+@keyframes kiTxt{to{opacity:1}}
+/* light floods out from the squares and reveals the page */
+@keyframes kiOut{0%{clip-path:circle(150% at 50% 50%);background:#14213d}
+  40%{background:#ffe9d6}
+  100%{clip-path:circle(0% at 50% 50%);background:#ffe9d6;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#kitIntro{display:none}}
 </style>
 </head>
 <body>
+<div id="kitIntro" aria-hidden="true"><div class="grid"><i></i><i></i><i></i><i></i></div><b>Don't stay in the dark. <em>Switch AI on.</em></b><small>tap to skip</small></div>
+<script>(function(){var e=document.getElementById("kitIntro");function x(){e&&e.remove();e=null}try{if(sessionStorage.getItem("kitSeen")){x();return}sessionStorage.setItem("kitSeen","1")}catch(_){}e.addEventListener("click",x);addEventListener("keydown",x,{once:true});setTimeout(x,3200)})();</script>
 <div class="wrap">
   <div class="brand"><img src="icons/kit-192.png" alt=""><span id="bBrand"></span></div>
   <h1 id="bTitle">Free Online Tools for <span>Business, Work, Study and Everyday Life</span></h1>

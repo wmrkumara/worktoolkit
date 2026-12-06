@@ -42,7 +42,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Passport Size Photo in Sri Lanka: Size, Rules & KB Limits](https://worktoolkit.app/learn/passport-photo/): Passport size is 35 × 45 mm. The photo rules, why a Sri Lankan passport needs an approved studio, and how to make form photos under 50 KB free.
 - [Passport size photo ප්‍රමාණය, නීති සහ KB සීමා – ශ්‍රී ලංකාව](https://worktoolkit.app/learn/passport-photo/si/): Passport size කියන්නේ 35 × 45 mm. Photo නීති, ගමන් බලපත්‍රයට අනුමත studio එකක් ඕන ඇයි, සහ අයදුම්පත් photo 50 KB ට අඩු කරන හැටි.
 - [How to Use AI Safely: A Simple Guide for Adults and Students](https://worktoolkit.app/learn/how-to-use-ai/): What AI and large language models are, how they work, what AI cannot do well, 10 everyday uses, how to ask for better answers, and 6 safety rules. Plain words.
-- [AI This Week: 5 Updates in Plain Words (6 Dec 2026)](https://worktoolkit.app/ai/this-week/2026-12-06/): Faster live voice translation, AI and internet security, a new open model, Claude Science and AI scams: what happened, why it matters, one thing to try.
+- [AI This Week: 5 Updates in Plain Words (6 Dec 2026)](https://worktoolkit.app/ai/this-week/2026-12-06/): Faster live voice translation, AI and internet security, a new open model, Claude Science and harder-to-spot scams: what happened, why it matters, one thing to try.
 
 ## Questions and answers
 

@@ -8,7 +8,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 
 - [Prompt Library](https://worktoolkit.app/prompts/): Ready-made AI prompts for students, teachers and business: study plans, quizzes, lesson plans, worksheets, posts and more. Fill in the blanks and copy. Free.
 - [Teleprompter](https://worktoolkit.app/teleprompter/): Free teleprompter in your browser: smooth auto-scroll, speed and text size, mirror mode and full screen for YouTube, TikTok, classes and talks.
-- [Business Docs](https://worktoolkit.app/docs/): Free quotation, proforma invoice and invoice maker. Send on WhatsApp or as PDF and track who owes you. English, Sinhala and Tamil. Nothing uploaded.
+- [Business Docs](https://worktoolkit.app/docs/): Free quotation, proforma invoice, invoice and receipt maker. Send on WhatsApp or as PDF and track who owes you. English, Sinhala and Tamil. Nothing uploaded.
 - [Scientific Calculator](https://worktoolkit.app/scientific/): Free scientific calculator like the Casio fx-82 / fx-991: history tape, statistics, equation solver and ready formulas for students and engineers.
 - [Screen Recorder](https://worktoolkit.app/recorder/): Record your screen in your browser, cut it, make it 9:16 for Shorts or widescreen, and save as MP4. Free, no watermark, nothing uploaded.
 - [Calculators](https://worktoolkit.app/calculators/): Free everyday calculators: loans, leasing, gold, fixed deposits, salary, income tax (APIT) and EPF (Sri Lanka), Korea pay, Gulf gratuity, BMI and school marks. Offline.
@@ -37,6 +37,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Resize Image to 100 KB](https://worktoolkit.app/resize-image-to-100kb/): Make any photo smaller than 100 KB for online forms, in seconds. Free, no sign-up, no watermark, and your photo never leaves your device.
 - [HEIC to JPG converter](https://worktoolkit.app/heic-to-jpg/): Convert iPhone HEIC photos to JPG in your browser. Free, no sign-up, no watermark, many photos at once, and your photos never leave your device.
 - [PDF to JPG converter](https://worktoolkit.app/pdf-to-jpg/): Save every page of a PDF as a JPG picture in your browser. Free, no sign-up, no watermark, and your PDF never leaves your device.
+- [Receipt Maker](https://worktoolkit.app/receipt-maker/): Make a payment receipt in seconds and send it on WhatsApp or save as PDF. Free, no sign-up, no watermark. English, Sinhala and Tamil. Nothing is uploaded.
 
 ## Guides
 

@@ -113,6 +113,8 @@
     <div class="f" id="optImg">
       <label>Page size
         <select id="page"><option value="a4">A4 (most forms)</option><option value="letter">Letter (USA)</option><option value="fit">Same as each photo</option></select></label>
+      <label>Photos per page
+        <select id="per"><option value="1" selected>1 photo on each page</option><option value="2">2 photos on one page (ID card front and back)</option></select></label>
       <label>Quality
         <select id="qual"><option value="small">Small file (good for forms)</option><option value="normal" selected>Normal</option><option value="high">High (for printing)</option></select></label>
       <label>Maximum size <em>(KB, optional)</em><input type="number" id="imgKb" min="20" inputmode="numeric" placeholder="no limit"></label>
@@ -225,8 +227,24 @@ function placeImage(doc, jpg, emb, pageKind){
   const m = 10 * MM, s = Math.min((W - 2 * m) / jpg.w, (H - 2 * m) / jpg.h), w = jpg.w * s, h = jpg.h * s, p = doc.addPage([W, H]);
   p.drawImage(emb, {x: (W - w) / 2, y: (H - h) / 2, width: w, height: h});
 }
-async function photosPdf(list, maxSide, q, pageKind){
+// Two photos on one page, one above the other (front and back of an ID card)
+function placePair(doc, a, b, pageKind){
+  let [W, H] = PAGES[pageKind === 'letter' ? 'letter' : 'a4'], m = 12 * MM, p = doc.addPage([W, H]);
+  const sw = W - 2 * m, sh = (H - 3 * m) / 2;
+  [a, b].forEach((x, k) => { if (!x) return; const s = Math.min(sw / x.j.w, sh / x.j.h), w = x.j.w * s, h = x.j.h * s;
+    p.drawImage(x.emb, {x: (W - w) / 2, y: H - m - k * (sh + m) - sh + (sh - h) / 2, width: w, height: h}); });
+}
+async function photosPdf(list, maxSide, q, pageKind, per){
   const {PDFDocument} = await pdfLib(), doc = await PDFDocument.create();
+  if (per === 2) {
+    for (let i = 0; i < list.length; i += 2) {
+      $('msg').textContent = `Adding page ${i / 2 + 1} of ${Math.ceil(list.length / 2)}…`;
+      const pair = [];
+      for (const x of list.slice(i, i + 2)) { const j = await photoJpeg(x, maxSide, q); pair.push({j, emb: await doc.embedJpg(j.bytes)}); }
+      placePair(doc, pair[0], pair[1], pageKind);
+    }
+    return new Blob([await doc.save()], {type: 'application/pdf'});
+  }
   for (let i = 0; i < list.length; i++) { $('msg').textContent = `Adding page ${i + 1} of ${list.length}…`; const j = await photoJpeg(list[i], maxSide, q); placeImage(doc, j, await doc.embedJpg(j.bytes), pageKind); }
   return new Blob([await doc.save()], {type: 'application/pdf'});
 }
@@ -261,11 +279,11 @@ $('go').onclick = async () => {
   try {
     if (T === 'img') {
       const Q = {small: [1400, 0.6], normal: [2000, 0.75], high: [3000, 0.88]}[$('qual').value], maxKB = +$('imgKb').value || 0;
-      let blob = await photosPdf(items, Q[0], Q[1], $('page').value);
+      const per = +$('per').value; let blob = await photosPdf(items, Q[0], Q[1], $('page').value, per);
       // shrink until it fits the KB limit
       const steps = [[1600, 0.6], [1400, 0.5], [1200, 0.45], [1000, 0.4], [850, 0.35], [700, 0.3]];
-      for (const [s, q] of steps) { if (!maxKB || blob.size <= maxKB * 1024) break; if (s >= Q[0] && q >= Q[1]) continue; $('msg').textContent = 'Making it smaller…'; blob = await photosPdf(items, s, q, $('page').value); }
-      done(blob, base() + '.pdf', maxKB && blob.size > maxKB * 1024 ? `<span class="bad">Still over ${maxKB} KB. Try fewer pages or "Small file".</span>` : `${items.length} page${items.length > 1 ? 's' : ''}.`);
+      for (const [s, q] of steps) { if (!maxKB || blob.size <= maxKB * 1024) break; if (s >= Q[0] && q >= Q[1]) continue; $('msg').textContent = 'Making it smaller…'; blob = await photosPdf(items, s, q, $('page').value, per); }
+      done(blob, base() + '.pdf', maxKB && blob.size > maxKB * 1024 ? `<span class="bad">Still over ${maxKB} KB. Try fewer pages or "Small file".</span>` : `${Math.ceil(items.length / per)} page${Math.ceil(items.length / per) > 1 ? 's' : ''}.`);
     }
     else if (T === 'merge') {
       const {PDFDocument} = await pdfLib(), doc = await PDFDocument.create();
@@ -394,6 +412,8 @@ let t0 = 'img'; try { t0 = localStorage.getItem('pk-tab') || 'img'; } catch (e) 
 const qs = new URLSearchParams(location.search), qSmall = parseInt(qs.get('small'), 10);
 if (qSmall >= 20) t0 = 'small'; else if (TABS[qs.get('tab')]) t0 = qs.get('tab');
 setTab(TABS[t0] ? t0 : 'img');
+if (qs.get('per') === '2') $('per').value = '2';
+if (parseInt(qs.get('kb'), 10) >= 20) $('imgKb').value = parseInt(qs.get('kb'), 10);
 if (qSmall >= 20) { $('smallKb').value = qSmall; chipOn(); }
 </script>
 </body>

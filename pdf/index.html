@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--seo-->
-<title>Free PDF Kit – JPG to PDF, Merge &amp; Compress PDF</title>
+<title>Free PDF Kit – Split, Merge, Rotate &amp; Compress PDF</title>
 <script>window.KIT_TITLE=document.title</script>
 <meta name="kit-name" content="PDF Kit">
-<meta name="description" content="Turn JPG photos or images of documents into one PDF, join PDFs, make a PDF smaller than 200 KB or any size, and save pages as JPG. Free, nothing is uploaded.">
+<meta name="description" content="Split a PDF, delete or rotate pages, reorder pages, join PDFs, turn JPG photos into one PDF and make a PDF smaller than 200 KB. Free, nothing is uploaded.">
 <link rel="canonical" href="https://worktoolkit.app/pdf/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Work Toolkit">
-<meta property="og:title" content="Free PDF Kit – JPG to PDF, Merge &amp; Compress PDF">
-<meta property="og:description" content="Turn JPG photos or images of documents into one PDF, join PDFs, make a PDF smaller than 200 KB or any size, and save pages as JPG. Free, nothing is uploaded.">
+<meta property="og:title" content="Free PDF Kit – Split, Merge, Rotate &amp; Compress PDF">
+<meta property="og:description" content="Split a PDF, delete or rotate pages, reorder pages, join PDFs, turn JPG photos into one PDF and make a PDF smaller than 200 KB. Free, nothing is uploaded.">
 <meta property="og:url" content="https://worktoolkit.app/pdf/">
 <meta property="og:image" content="https://worktoolkit.app/icons/pdf-512.png">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Kit","url":"https://worktoolkit.app/pdf/","description":"Turn JPG photos or images of documents into one PDF, join PDFs, make a PDF smaller than 200 KB or any size, and save pages as JPG. Free, nothing is uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Kit","url":"https://worktoolkit.app/pdf/","description":"Split a PDF, delete or rotate pages, reorder pages, join PDFs, turn JPG photos into one PDF and make a PDF smaller than 200 KB. Free, nothing is uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
 <meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
@@ -36,7 +36,7 @@
   main{max-width:900px;margin:0 auto;padding:14px 14px 30px}
   .intro{margin:0 0 12px;color:var(--dim)}
   .si{display:inline-block;background:#fff7d6;border:1px solid #f3e2a0;color:#5a4a00;border-radius:999px;padding:1px 10px;font-size:13px;margin-top:4px}
-  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
   .tabs button{min-height:62px;border:1px solid var(--line);background:#fff;border-radius:14px;cursor:pointer;font-weight:700;font-size:14px;padding:6px 4px}
   .tabs button span{display:block;font-size:20px;line-height:1.2}
   .tabs button.on{border-color:var(--acc);background:var(--soft);color:var(--acc2);box-shadow:inset 0 0 0 1px var(--acc)}
@@ -68,8 +68,16 @@
   .ok{color:#047857;font-weight:600} .warn{color:#b45309;font-weight:600} .bad{color:#b91c1c;font-weight:600}
   .tip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
   .tip ul{margin:4px 0 0;padding-left:18px}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:14px}
+  .pc{border:1px solid var(--line);border-radius:12px;padding:6px;background:#fdfafa;display:flex;flex-direction:column;gap:5px;align-items:center}
+  .pc.sel{border-color:var(--acc);background:var(--soft);box-shadow:inset 0 0 0 1px var(--acc)}
+  .pc .th{width:100%;height:132px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#eee;border-radius:8px;cursor:pointer}
+  .pc .th img{max-width:100%;max-height:100%;transition:transform .15s}
+  .pc label{font-size:12.5px;font-weight:600;display:flex;gap:5px;align-items:center;cursor:pointer}
+  .pc .bt{display:flex;gap:4px}
+  .pc .bt button{border:1px solid var(--line);background:#fff;border-radius:8px;min-width:32px;min-height:34px;cursor:pointer;font-size:14px;padding:0 4px}
   .hide{display:none!important}
-  @media (max-width:520px){ header h1{white-space:normal;font-size:16px;line-height:1.2} .ffl{display:none} main{padding:10px 10px 24px} .tabs{gap:5px} .tabs button{font-size:12px;min-height:58px} }
+  @media (max-width:520px){ .tabs{grid-template-columns:repeat(3,1fr)} header h1{white-space:normal;font-size:16px;line-height:1.2} .ffl{display:none} main{padding:10px 10px 24px} .tabs{gap:5px} .tabs button{font-size:12px;min-height:58px} }
 </style>
 </head>
 <body>
@@ -79,13 +87,14 @@
   <span id="kit-slot"></span>
 </header>
 <main>
-  <p class="intro">Turn photos of documents into a PDF, join PDFs, and make a PDF small enough for online forms. Everything happens on your phone or computer. Nothing is uploaded and there are no ads.<br><span class="si">ඡායාරූප PDF කරන්න, PDF එකතු කරන්න, PDF කුඩා කරන්න</span></p>
+  <p class="intro">Turn photos of documents into a PDF, join PDFs, split a PDF, turn or remove pages, and make a PDF small enough for online forms. Everything happens on your phone or computer. Nothing is uploaded and there are no ads.<br><span class="si">ඡායාරූප PDF කරන්න, PDF එකතු කරන්න, PDF කුඩා කරන්න</span></p>
 
   <div class="tabs" role="tablist">
     <button data-t="img" class="on"><span>🖼️➜📄</span>Photos to PDF</button>
     <button data-t="merge"><span>📄➕📄</span>Join PDFs</button>
     <button data-t="small"><span>🗜️</span>Make smaller</button>
     <button data-t="jpg"><span>📄➜🖼️</span>PDF to JPG</button>
+    <button data-t="pages"><span>📑✂️</span>Split &amp; pages</button>
   </div>
 
   <section class="card" id="work">
@@ -93,6 +102,13 @@
     <p class="dim small" id="tHelp" style="margin:0"></p>
     <label class="pick" id="pick"><b id="pickTxt"></b><span class="dim small" id="pickSub"></span><input type="file" id="file" multiple hidden></label>
     <div class="list" id="list"></div>
+    <div id="optPages" class="hide">
+      <div class="f"><label>Choose pages by number <em>(for example 1-3, 5)</em><input id="pgRange" placeholder="1-3, 5" autocomplete="off"></label></div>
+      <div class="row"><button class="btn" id="pgRangeGo" type="button">Select these pages</button><button class="btn" id="pgAll" type="button">Select all</button><button class="btn" id="pgNone" type="button">Select none</button></div>
+      <p class="dim small" style="margin:10px 0 0">Tap a page to select it. Use ↺ ↻ to turn a page, ◀ ▶ to move it, ✕ to remove it.</p>
+      <div class="pgrid" id="pgGrid"></div>
+      <div class="row"><button class="btn" id="pgExtract" type="button" disabled>Save selected pages as a new PDF</button><button class="btn" id="pgSplit" type="button" disabled>One PDF per page (ZIP)</button><button class="btn" id="pgReset" type="button" disabled>Start again</button></div>
+    </div>
 
     <div class="f" id="optImg">
       <label>Page size
@@ -139,15 +155,16 @@ const TABS = {
   img:   {title:'Photos to one PDF', help:'Pick photos of your pages (NIC, certificates, letters…). Put them in order, then make one PDF.', pick:'📷 Choose photos', sub:'Or take photos with the camera. JPG, PNG or WebP.', accept:'image/*', multi:true, go:'Make PDF'},
   merge: {title:'Join PDFs into one', help:'Pick two or more PDFs (photos are fine too). Put them in order, then join them.', pick:'📄 Choose PDFs', sub:'You can mix PDFs and photos.', accept:'application/pdf,image/*', multi:true, go:'Join into one PDF'},
   small: {title:'Make a PDF smaller', help:'For forms that say "PDF less than 200 KB" (or any size).', pick:'📄 Choose a PDF', sub:'One PDF at a time.', accept:'application/pdf', multi:false, go:'Make it smaller'},
+  pages: {title:'Split, turn, remove and reorder pages', help:'Pick one PDF. Then keep only the pages you need, turn a sideways page, remove blank pages, or change the order.', pick:'📄 Choose a PDF', sub:'One PDF at a time.', accept:'application/pdf', multi:false, go:'Save PDF with my changes'},
   jpg:   {title:'Save PDF pages as JPG pictures', help:'Each page becomes a JPG picture. Good for sharing on WhatsApp.', pick:'📄 Choose a PDF', sub:'One PDF at a time.', accept:'application/pdf', multi:false, go:'Make JPG pictures'},
 };
-let T = 'img', items = [], out = null;
+let T = 'img', items = [], out = null, P = null;
 function setTab(t){
   T = t; const d = TABS[t];
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
   $('tTitle').textContent = d.title; $('tHelp').textContent = d.help; $('pickTxt').textContent = d.pick; $('pickSub').textContent = d.sub;
   $('file').accept = d.accept; $('file').multiple = d.multi; $('go').textContent = d.go;
-  $('optImg').classList.toggle('hide', t !== 'img'); $('optSmall').classList.toggle('hide', t !== 'small');
+  $('optImg').classList.toggle('hide', t !== 'img'); $('optSmall').classList.toggle('hide', t !== 'small'); $('optPages').classList.toggle('hide', t !== 'pages'); $('list').classList.toggle('hide', t === 'pages'); P = null; $('pgGrid').innerHTML = '';
   items = []; out = null; render(); $('msg').textContent = ''; $('save2').classList.add('hide');
   try { localStorage.setItem('pk-tab', t); } catch (e) {}
 }
@@ -160,6 +177,7 @@ $('smallKb').oninput = chipOn; chipOn();
 const isPdf = f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
 function add(list){
   const ok = [...list].filter(f => TABS[T].accept.includes('image') && (f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic)$/i.test(f.name)) || TABS[T].accept.includes('pdf') && isPdf(f));
+  if (T === 'pages') { if (ok[0]) loadPages(ok[0]); else $('msg').innerHTML = '<span class="warn">Please choose a PDF.</span>'; return; }
   if (!TABS[T].multi) items = ok.slice(0, 1).map(f => ({f, rot: 0})); else items.push(...ok.map(f => ({f, rot: 0})));
   if (ok.length < list.length) $('msg').innerHTML = '<span class="warn">Some files were skipped (wrong type).</span>'; else $('msg').textContent = '';
   out = null; $('save2').classList.add('hide'); render();
@@ -180,7 +198,7 @@ function render(){
     L.append(r);
   });
   const need = T === 'merge' ? 2 : 1;
-  $('go').disabled = items.length < need;
+  $('go').disabled = T === 'pages' ? !(P && P.pages.length) : items.length < need;
   if (T === 'merge' && items.length === 1) $('msg').innerHTML = 'Add one more file to join.';
   $('pickTxt').textContent = items.length && TABS[T].multi ? '➕ Add more' : TABS[T].pick;
 }
@@ -278,6 +296,7 @@ $('go').onclick = async () => {
       done(best, base() + `-${maxKB}kb.pdf`, (okSize ? `It was ${I.kb(f.size)}.` : `<span class="bad">This is the smallest we could make it while keeping it readable. Try a bigger limit, or split the PDF.</span>`) +
         `<br><span class="dim">Keep your original PDF too: in this smaller copy the text can't be selected or searched.</span>`);
     }
+    else if (T === 'pages') { const list = P.pages; done(await buildPdf(list), base() + '-edited.pdf', `${list.length} page${list.length > 1 ? 's' : ''}.`); }
     else if (T === 'jpg') {
       const pages = await pagesAsJpeg(items[0].f, 150, 0.85, (n, t) => $('msg').textContent = `Page ${n} of ${t}…`);
       const files = [];
@@ -289,6 +308,85 @@ $('go').onclick = async () => {
     const m = String(e && e.message || e);
     $('msg').innerHTML = `<span class="bad">${/password/i.test(m) ? 'This PDF has a password, so it can\'t be changed here.' : esc(m)}</span>`;
   } finally { $('go').disabled = false; }
+};
+
+// ---- Split & pages ----
+async function loadPages(file){
+  $('msg').textContent = 'Reading the PDF…'; $('pgGrid').innerHTML = ''; P = null; items = [{f: file, rot: 0}]; $('save2').classList.add('hide');
+  try {
+    const pdf = await openPdf(file), pages = [];
+    for (let n = 1; n <= pdf.numPages; n++) {
+      $('msg').textContent = `Reading page ${n} of ${pdf.numPages}…`;
+      const pg = await pdf.getPage(n), vp = pg.getViewport({scale: 0.32});
+      const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      await pg.render({canvasContext: g, viewport: vp}).promise; pg.cleanup();
+      pages.push({n, rot: 0, sel: false, url: c.toDataURL('image/jpeg', 0.6)});
+    }
+    P = {file, pages, all: pages.slice()};
+    $('msg').innerHTML = `<span class="ok">${pages.length} page${pages.length > 1 ? 's' : ''} found.</span> Tap pages to select them, or press "Save PDF with my changes".`;
+    drawPages();
+  } catch (e) {
+    items = []; const m = String(e && e.message || e);
+    $('msg').innerHTML = `<span class="bad">${/password/i.test(m) ? "This PDF has a password, so it can't be changed here." : 'This file could not be read as a PDF.'}</span>`; render();
+  }
+}
+function drawPages(){
+  const G = $('pgGrid'); G.innerHTML = ''; const pages = P ? P.pages : [];
+  pages.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'pc' + (p.sel ? ' sel' : '');
+    d.innerHTML = `<div class="th"><img src="${p.url}" style="transform:rotate(${p.rot}deg)" alt="Page ${p.n}"></div><label><input type="checkbox" ${p.sel ? 'checked' : ''}> Page ${p.n}</label><div class="bt"></div>`;
+    d.querySelector('.th').onclick = () => { p.sel = !p.sel; drawPages(); };
+    d.querySelector('input').onchange = e => { p.sel = e.target.checked; drawPages(); };
+    const bt = d.querySelector('.bt');
+    const mk = (txt, title, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.title = title; b.setAttribute('aria-label', title); b.onclick = fn; bt.append(b); };
+    mk('↺', 'Turn left', () => { p.rot = (p.rot + 270) % 360; drawPages(); });
+    mk('↻', 'Turn right', () => { p.rot = (p.rot + 90) % 360; drawPages(); });
+    mk('◀', 'Move earlier', () => { if (i) { [pages[i - 1], pages[i]] = [pages[i], pages[i - 1]]; drawPages(); } });
+    mk('▶', 'Move later', () => { if (i < pages.length - 1) { [pages[i + 1], pages[i]] = [pages[i], pages[i + 1]]; drawPages(); } });
+    mk('✕', 'Remove this page', () => { pages.splice(i, 1); drawPages(); });
+    G.append(d);
+  });
+  const any = pages.length > 0, sel = pages.some(p => p.sel);
+  $('pgExtract').disabled = !sel; $('pgSplit').disabled = !any; $('pgReset').disabled = !P; $('go').disabled = !any;
+  if (P && !any) $('msg').innerHTML = '<span class="warn">All pages were removed. Press "Start again".</span>';
+}
+async function buildPdf(list){
+  const {PDFDocument, degrees} = await pdfLib();
+  let src; try { src = await PDFDocument.load(await P.file.arrayBuffer()); } catch (e) { throw new Error('This PDF has a password or is damaged, so it can\'t be changed here.'); }
+  const doc = await PDFDocument.create(), copied = await doc.copyPages(src, list.map(p => p.n - 1));
+  copied.forEach((pg, i) => { if (list[i].rot) pg.setRotation(degrees((pg.getRotation().angle + list[i].rot) % 360)); doc.addPage(pg); });
+  return new Blob([await doc.save()], {type: 'application/pdf'});
+}
+function parseRange(str, max){
+  const set = new Set();
+  String(str).split(/[,;\s]+/).filter(Boolean).forEach(part => {
+    const m = part.match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/); if (!m) return;
+    let a = +m[1], b = m[2] ? +m[2] : a; if (a > b) [a, b] = [b, a];
+    for (let k = Math.max(1, a); k <= Math.min(max, b); k++) set.add(k);
+  });
+  return set;
+}
+$('pgAll').onclick = () => { if (P) { P.pages.forEach(p => p.sel = true); drawPages(); } };
+$('pgNone').onclick = () => { if (P) { P.pages.forEach(p => p.sel = false); drawPages(); } };
+$('pgRangeGo').onclick = () => {
+  if (!P) return; const set = parseRange($('pgRange').value, P.all.length);
+  if (!set.size) { $('msg').innerHTML = '<span class="warn">Type page numbers like 1-3, 5.</span>'; return; }
+  P.pages.forEach(p => p.sel = set.has(p.n)); drawPages(); $('msg').innerHTML = `<span class="ok">${P.pages.filter(p => p.sel).length} page(s) selected.</span> Now press "Save selected pages as a new PDF".`;
+};
+$('pgReset').onclick = () => { if (!P) return; P.all.forEach(p => { p.rot = 0; p.sel = false; }); P.pages = P.all.slice(); drawPages(); $('msg').textContent = 'Back to the original pages.'; };
+$('pgExtract').onclick = async () => {
+  const list = P.pages.filter(p => p.sel); if (!list.length) return; $('pgExtract').disabled = true;
+  try { done(await buildPdf(list), base() + '-selected.pdf', `${list.length} page${list.length > 1 ? 's' : ''}.`); }
+  catch (e) { $('msg').innerHTML = `<span class="bad">${esc(e.message || e)}</span>`; } finally { drawPages(); }
+};
+$('pgSplit').onclick = async () => {
+  const list = P.pages.slice(); if (!list.length) return; $('pgSplit').disabled = true;
+  try {
+    const files = [];
+    for (let i = 0; i < list.length; i++) { $('msg').textContent = `Making page ${i + 1} of ${list.length}…`; files.push({name: `${base()}-page-${list[i].n}.pdf`, blob: await buildPdf([list[i]])}); }
+    if (files.length === 1) done(files[0].blob, files[0].name, ''); else done(await makeZip(files), base() + '-split.zip', `${files.length} separate PDFs in one ZIP file.`);
+  } catch (e) { $('msg').innerHTML = `<span class="bad">${esc(e.message || e)}</span>`; } finally { drawPages(); }
 };
 
 let t0 = 'img'; try { t0 = localStorage.getItem('pk-tab') || 'img'; } catch (e) {}

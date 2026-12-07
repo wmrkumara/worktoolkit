@@ -35,6 +35,8 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Compress PDF to 300 KB](https://worktoolkit.app/compress-pdf-to-300kb/): Make a PDF smaller than 300 KB for online applications and forms. Free, no sign-up, and your document never leaves your device.
 - [Compress PDF to 100 KB](https://worktoolkit.app/compress-pdf-to-100kb/): Make a PDF smaller than 100 KB for tight online forms. Free, no sign-up, and your document never leaves your device.
 - [Resize Image to 100 KB](https://worktoolkit.app/resize-image-to-100kb/): Make any photo smaller than 100 KB for online forms, in seconds. Free, no sign-up, no watermark, and your photo never leaves your device.
+- [HEIC to JPG converter](https://worktoolkit.app/heic-to-jpg/): Convert iPhone HEIC photos to JPG in your browser. Free, no sign-up, no watermark, many photos at once, and your photos never leave your device.
+- [PDF to JPG converter](https://worktoolkit.app/pdf-to-jpg/): Save every page of a PDF as a JPG picture in your browser. Free, no sign-up, no watermark, and your PDF never leaves your device.
 
 ## Guides
 

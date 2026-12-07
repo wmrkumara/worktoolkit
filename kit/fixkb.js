@@ -48,7 +48,7 @@
       const f = files[n]; $('fxMsg').textContent = `Working… ${n + 1} of ${files.length}`;
       let src;
       try { src = await I.load(f); } catch (e) {
-        row(`<div class="t"><b>${esc(f.name)}</b><span class="bad">Could not open this picture.</span> ${/heic|heif/i.test(f.name + f.type) ? 'iPhone HEIC photo: open this page in Safari, or set the camera to "Most Compatible".' : ''}</div>`); continue; }
+        row(`<div class="t"><b>${esc(f.name)}</b><span class="bad">Could not open this picture.</span> ${/heic|heif/i.test(f.name + f.type) ? 'iPhone HEIC photo: convert it first with <a href="../heic-to-jpg/">HEIC to JPG</a> (free), then come back.' : ''}</div>`); continue; }
       const sw = I.W(src), sh = I.H(src), s0 = Math.min(1, 4000 / Math.max(sw, sh)), bw = Math.round(sw * s0), bh = Math.round(sh * s0);
       const r = await I.fit(sc => I.draw(src, Math.max(16, Math.round(bw * sc)), Math.max(16, Math.round(bh * sc)), 'fit'), target, 0);
       if (src.close) src.close();

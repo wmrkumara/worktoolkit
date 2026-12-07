@@ -13,7 +13,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Screen Recorder](https://worktoolkit.app/recorder/): Record your screen in your browser, cut it, make it 9:16 for Shorts or widescreen, and save as MP4. Free, no watermark, nothing uploaded.
 - [Calculators](https://worktoolkit.app/calculators/): Free everyday calculators: loans, leasing, gold, fixed deposits, salary, income tax (APIT) and EPF (Sri Lanka), Korea pay, Gulf gratuity, BMI and school marks. Offline.
 - [Study & Work Planner](https://worktoolkit.app/planner/): Free planner for students and workers: tasks and homework with due dates, reminders with Google Calendar, and saved links by subject. Works offline.
-- [QR Code Maker](https://worktoolkit.app/qr/): Make a free static QR code for a link, WhatsApp, phone, Wi-Fi or bank details. It never expires, needs no account and holds your details itself.
+- [QR Code Maker](https://worktoolkit.app/qr/): Make a free static QR code for a link, WhatsApp, Wi-Fi, contact card, location, Google review or menu. It never expires, needs no account and holds your details itself.
 - [Booking Link](https://worktoolkit.app/booking/): Free booking page for salons, tutors, clinics and repair services. Customers pick a service, day and time, and the booking comes to your WhatsApp.
 - [Guest Welcome Page](https://worktoolkit.app/welcome/): Free welcome page for guesthouses, homestays and Airbnbs: Wi-Fi, check-out time, house rules, places nearby and weather, with a QR card for every room.
 - [Meals & Shopping List](https://worktoolkit.app/shopping/): Plan the week's meals and get a shopping list sorted by shop. Tick items off as you buy, or send the list on WhatsApp. Free, works offline.

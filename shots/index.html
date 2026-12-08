@@ -91,7 +91,7 @@
   body.floating #floatNote{display:block}
   #dlg{border:1px solid var(--line);border-radius:16px;padding:16px;width:min(520px,94vw)}
   #dlg::backdrop{background:rgba(0,0,0,.45)}
-  #dlg h3{margin:0 0 8px}
+  #dlg h2,#dlg h3{margin:0 0 8px}
   #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2a1218;color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
   #toast.show{opacity:1}
   @media print{header,.tabs,.presets,.tools,#add,.acts,.noprint,#toast{display:none!important}body{background:#fff}.card{break-inside:avoid;border-color:#bbb}}
@@ -145,7 +145,7 @@
 </main>
 
 <dialog id="dlg">
-  <h3>✨ Ask an AI to write your shot list</h3>
+  <h2 style="font-size:1.17em;margin:1em 0">✨ Ask an AI to write your shot list</h2>
   <p class="dim small" style="margin-top:0">Describe the video. Copy the prompt, paste it into Claude, ChatGPT or Gemini, then type the shots here.</p>
   <textarea id="aiIdea" placeholder="e.g. A 45-second Short about the best kottu in Kandy, filmed on my phone at a street stall"></textarea>
   <div class="acts" style="margin-top:10px;justify-content:flex-end"><button class="btn" id="aiClose">Close</button><button class="btn pri" id="aiCopy">📋 Copy prompt</button></div>

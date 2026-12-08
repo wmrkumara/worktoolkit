@@ -126,17 +126,17 @@
   .kit-dlg .links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
   .kit-dlg .links a,.kit-dlg .links button{font:inherit;font-size:13px;text-decoration:none;color:#1d1d1f;border:1px solid #e3ddd5;border-radius:8px;padding:6px 10px;background:#fff;cursor:pointer}
   .kit-dlg .links .pri{background:var(--accent,#f26b1d);border-color:var(--accent,#f26b1d);color:#fff}
-  .kit-dlg .links .wa{display:inline-flex;align-items:center;gap:6px;background:#25d366;border-color:#25d366;color:#fff;font-weight:600}
+  .kit-dlg .links .wa{display:inline-flex;align-items:center;gap:6px;background:#0f7a3d;border-color:#0f7a3d;color:#fff;font-weight:600}
   .kit-dlg .links .wa:hover{background:#1ebe5b}
   .kit-dlg .links .wa svg{width:16px;height:16px;fill:#fff}
-  .kit-dlg .f{font-size:12px;color:#77777c;padding:0 20px 16px}
+  .kit-dlg .f{font-size:12px;color:#6b6b70;padding:0 20px 16px}
   .kit-dlg .share{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .kit-dlg .share a,.kit-dlg .share button{display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px "Segoe UI",system-ui,sans-serif;text-decoration:none;border-radius:10px;padding:11px;border:1px solid #e3ddd5;background:#fff;color:#1d1d1f;cursor:pointer}
-  .kit-dlg .share .wa{background:#25d366;border-color:#25d366;color:#fff}
+  .kit-dlg .share .wa{background:#0f7a3d;border-color:#0f7a3d;color:#fff}
   .kit-dlg .share .wa svg{width:18px;height:18px;fill:#fff}
   .kit-dlg .share .walangs{grid-column:1/-1;display:flex;flex-direction:column;gap:8px}
   .kit-dlg .share .walangs .wa{justify-content:flex-start;padding:12px 14px;font-size:15px}
-  .kit-dlg .share .fb{background:#1877f2;border-color:#1877f2;color:#fff}
+  .kit-dlg .share .fb{background:#1565d8;border-color:#1565d8;color:#fff}
   .kit-dlg .lnk{width:100%;margin-top:10px;padding:8px 10px;border:1px solid #e3ddd5;border-radius:8px;font:13px Consolas,monospace;color:#555;background:#faf8f5}
   .kit-dlg .close{font:inherit;font-size:13px;border:1px solid #e3ddd5;background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;float:right}
   .kit-dlg .f::after{content:"";display:block;clear:both}
@@ -146,7 +146,7 @@
   .kit-help .ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
   .kit-help .ask span{font-weight:600}
   .kit-help .ask small{display:block;font-weight:400;opacity:.8}
-  .kit-help .wa,.kit-err .wa{display:inline-flex;max-width:100%;box-sizing:border-box;align-items:center;gap:7px;min-height:42px;padding:8px 14px;border-radius:10px;background:#25d366;color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+  .kit-help .wa,.kit-err .wa{display:inline-flex;max-width:100%;box-sizing:border-box;align-items:center;gap:7px;min-height:42px;padding:8px 14px;border-radius:10px;background:#0f7a3d;color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
   .kit-help .wa svg,.kit-err .wa svg,.kit-dlg .tell .wa svg{width:18px;height:18px;fill:#fff}
   .kit-err{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100;width:min(94vw,460px);box-sizing:border-box;background:#3a1d1d;color:#fff;border:1px solid #7a3434;border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.4);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
   .kit-err b{display:block;font-size:15px}
@@ -155,7 +155,7 @@
   .kit-err button{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid #7a3434;background:#4a2525;color:#fff;font:inherit;font-weight:600;cursor:pointer}
   .kit-err .x{margin-left:auto}
   .kit-dlg .tell{margin-top:8px;background:#f2fbf5;border:1px solid #cdeed8;border-radius:10px;padding:10px 12px;font-size:13px}
-  .kit-dlg .tell .wa{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:#25d366;color:#fff;font-weight:600;text-decoration:none;border-radius:8px;padding:6px 10px}
+  .kit-dlg .tell .wa{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:#0f7a3d;color:#fff;font-weight:600;text-decoration:none;border-radius:8px;padding:6px 10px}
   .kit-dlg .disc{font-size:12px;color:#66666b;margin-top:8px}`;
   document.head.append(css);
 

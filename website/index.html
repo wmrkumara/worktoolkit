@@ -141,8 +141,8 @@ if ((window.RL_HASH || location.hash).startsWith('#s=')) { document.documentElem
           <div class="qrbox"><canvas id="qr" width="240" height="240" aria-label="QR code of your page"></canvas></div>
           <div class="btns"><button class="btn" id="dQr">⬇️ QR PNG</button><button class="btn" id="pCard">🖨️ Print QR card</button><button class="btn" id="pSticker">🖨️ Print small sticker</button></div>
           <h3>Print &amp; download</h3>
-          <div class="btns"><button class="btn" id="pFly">🖨️ Print flyer / PDF</button><button class="btn pri" id="dHtml">⬇️ Download page file</button></div>
-          <p class="xs dim">The page file is one .html file with your photos inside. Upload it to any web host, or send it to someone. In the print window choose “Save as PDF” for a PDF flyer.</p>
+          <div class="btns"><button class="btn" id="pFly">🖨️ Print flyer / PDF</button></div>
+          <p class="xs dim">Share the link above with your customers and friends on WhatsApp. In the print window choose “Save as PDF” for a PDF flyer.</p>
         </div>
       </section>
       <section class="card"><h2>What visitors see</h2>
@@ -284,7 +284,6 @@ $('dQr').onclick = async () => Biz.download(await Biz.qrOnlyPng(QRURL, S.n), 'we
 $('pCard').onclick = () => Biz.print(Biz.cardDoc('a6', { title: S.n.trim(), sub: S.hl, cta: Biz.tl(Biz.pageLang(S))('Scan to visit our page'), accent: Biz.themes[S.th][0], logo: S.lg, qr: Biz.qrSvg(QRURL, Biz.qrBest(QRURL)), foot: S.w ? 'WhatsApp ' + S.w : '', pw: S.pw !== false }));
 $('pSticker').onclick = () => Biz.print(Biz.cardDoc('sticker', { title: S.n.trim(), cta: Biz.tl(Biz.pageLang(S))('Scan: prices & booking'), accent: Biz.themes[S.th][0], logo: S.lg, qr: Biz.qrSvg(QRURL, Biz.qrBest(QRURL)), foot: S.w ? 'WhatsApp ' + S.w : '', pw: S.pw !== false }));
 $('pFly').onclick = () => Biz.print(flyerHTML(clean(), Biz.qrSvg(QRURL, Biz.qrBest(QRURL))));
-$('dHtml').onclick = () => Biz.download(pageHTML(clean(), { images: true }), Biz.slug(S.n) + '-website.html', 'text/html');
 
 bind(); refresh();
 Biz.onLang(() => { bind(); refresh(); }); Biz.i18nInit();

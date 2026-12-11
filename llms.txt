@@ -1,6 +1,6 @@
 # Work Toolkit
 
-> Discover 23 free online tools for AI prompts, CVs, invoices, PDFs, calculators, photos, QR codes, study and more. No sign-up required. Works worldwide.
+> Discover 25 free online tools for AI prompts, CVs, invoices, PDFs, calculators, photos, QR codes, study and more. No sign-up required. Works worldwide.
 
 Work Toolkit is a free collection of online tools that run in the web browser on Android, iPhone, Windows and Mac. No account or sign-up. After the first visit the tools work offline. What people type, and their photos and files, stay on their own device: nothing is uploaded. Created in Sri Lanka by Rathna Kumara, for people all over the world. It can be installed like an app.
 
@@ -26,6 +26,8 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [CSV Cleaner](https://worktoolkit.app/csv/): Clean a messy CSV or spreadsheet: remove duplicates and empty rows, trim spaces, fix names, phone numbers, dates, emails and amounts. Nothing uploaded.
 - [Photo for Forms](https://worktoolkit.app/photo/): Make a photo or signature smaller than 20, 50 or 100 KB for online applications, and passport or visa photos (35×45 mm, 2×2 in) with a print sheet.
 - [PDF Kit](https://worktoolkit.app/pdf/): Split a PDF, delete or rotate pages, reorder pages, join PDFs, turn JPG photos into one PDF and make a PDF smaller than 200 KB. Free, nothing is uploaded.
+- [Menu & Price-List Page](https://worktoolkit.app/menu/): Make a mobile menu or price list for your restaurant, café, shop, salon or tours. Share a link and QR code. Customers send orders or bookings to your WhatsApp.
+- [Review Request QR](https://worktoolkit.app/review-qr/): Make a printable QR card that opens your Google review page, with a thank-you page and a polite WhatsApp review request in English and Sinhala. Free, no sign-up.
 - [Sticky Notes](https://worktoolkit.app/notes/): Colourful sticky notes in your browser that save as you type. Pin, search and back up your notes. Free, works offline, no sign-up.
 - [Focus Timer](https://worktoolkit.app/focus/): Free Pomodoro-style focus timer: 25-minute focus sessions with short breaks and a daily count. Works offline in your browser, no sign-up.
 - [Take a Break](https://worktoolkit.app/break/): Gentle break reminders while you work or study: stand up, stretch, drink water and rest your eyes. Free, works offline in your browser.
@@ -57,7 +59,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 
 ## Questions and answers
 
-- **What is Work Toolkit?** Work Toolkit is a collection of 23 free online tools for business, education, productivity, financial calculations, document processing and everyday tasks.
+- **What is Work Toolkit?** Work Toolkit is a collection of 25 free online tools for business, education, productivity, financial calculations, document processing and everyday tasks.
 - **Is Work Toolkit free?** Yes. All the tools are free to use, with no account and no sign-up.
 - **Do I need to create an account?** No. You can use every tool without signing up.
 - **Can I use Work Toolkit on my mobile phone?** Yes. Work Toolkit works on Android phones, iPhones, Windows computers and Mac computers.
@@ -70,5 +72,6 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - **Can I combine multiple PDF files?** Yes. The PDF Kit makes PDFs from photos, joins PDF files and makes PDF files smaller.
 - **Can I create a WhatsApp QR code for my business?** Yes. The QR Code Maker makes QR codes for WhatsApp, links, phone numbers, Wi-Fi and bank details. They never expire.
 - **Is Work Toolkit suitable for small businesses?** Yes. Small businesses can use invoices and quotations, booking links, QR codes, calculators and productivity tools.
+- **Can I make a menu or a Google review QR card for my small business?** Yes. The Menu & Price-List Page and the Review Request QR make a mobile page or card, a share link and a QR code. Customers can order or book on your WhatsApp. There is no online payment, and nothing is stored on our servers.
 - **Is Work Toolkit suitable for students and teachers?** Yes. Students can use the scientific calculator, study planner, PDF tools, focus timer and photo resizer for applications. Teachers can use the teleprompter and screen recorder for lessons.
 - **Where was Work Toolkit created?** Work Toolkit was created in Sri Lanka and is available to people all over the world.

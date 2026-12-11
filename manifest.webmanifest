@@ -228,6 +228,26 @@
       ]
     },
     {
+      "name": "Menu & Price-List Page",
+      "url": "./menu/",
+      "icons": [
+        {
+          "src": "icons/menu-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Review Request QR",
+      "url": "./review-qr/",
+      "icons": [
+        {
+          "src": "icons/review-qr-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Sticky Notes",
       "url": "./notes/",
       "icons": [

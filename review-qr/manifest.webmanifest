@@ -1,0 +1,29 @@
+{
+  "id": "/review-qr/",
+  "name": "Review Request QR · Work Toolkit",
+  "short_name": "Reviews",
+  "description": "A printable QR card that takes customers to your Google review page, plus a polite WhatsApp message in English and Sinhala.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6f1",
+  "theme_color": "#faf6f1",
+  "icons": [
+    {
+      "src": "../icons/review-qr-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/review-qr-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/review-qr-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

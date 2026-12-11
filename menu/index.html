@@ -52,6 +52,7 @@ if (location.hash.startsWith('#m=')) { document.documentElement.classList.add('v
       <section class="card">
         <h2>Make your menu or price list</h2>
         <p class="dim small" style="margin:0">For restaurants, cafés, shops, salons, drivers and activity businesses. You get a link and a QR code. Customers read it on their phone and send their order or booking to your WhatsApp. No online payment.</p>
+        <p class="dim small" style="margin:10px 0 0">🛺 Tuk-tuk driver? <a href="../tuk-tuk-driver-kit/">Start here: a free kit for tuk-tuk drivers</a></p>
         <div class="btns">
           <button class="btn pri" id="sampleBtn">✨ Load sample data</button>
           <button class="btn danger" id="resetBtn">↺ Start again</button>
@@ -64,9 +65,7 @@ if (location.hash.startsWith('#m=')) { document.documentElement.classList.add('v
         <div class="f">
           <label for="n">Business name * <span class="sin">ව්‍යාපාරයේ නම</span><input id="n" maxlength="60" placeholder="e.g. Lakeview Rice &amp; Curry" autocomplete="organization"></label>
           <div class="two">
-            <label for="c">What kind of business?<select id="c">
-              <option value="restaurant">Restaurant</option><option value="cafe">Café / bakery</option><option value="shop">Shop</option>
-              <option value="salon">Salon / spa</option><option value="driver">Driver / tours</option><option value="activity">Activities / classes</option><option value="other">Other</option></select></label>
+            <label for="c">What kind of business?<select id="c"></select></label>
             <label for="th">Colour<select id="th"></select></label>
           </div>
           <label for="tg">Short line under the name <em>(optional)</em><input id="tg" maxlength="80" placeholder="e.g. Home-style food in Kandy since 2015"></label>
@@ -88,6 +87,8 @@ if (location.hash.startsWith('#m=')) { document.documentElement.classList.add('v
           <label for="l">Google Maps link <em>(optional)</em><input id="l" type="url" maxlength="300" placeholder="https://maps.app.goo.gl/…"></label>
         </div>
       </section>
+
+      <section class="card"><div id="pwBox"></div></section>
 
       <section class="card" aria-labelledby="h-sec">
         <h2 id="h-sec">3. Sections <span class="sin">කොටස්</span></h2>
@@ -127,6 +128,7 @@ if (location.hash.startsWith('#m=')) { document.documentElement.classList.add('v
           <div class="btns">
             <button class="btn" id="pA6">🖨️ Print A6 card</button>
             <button class="btn" id="pTent">🖨️ Print table tent</button>
+            <button class="btn" id="pSticker">🖨️ Print small sticker</button>
             <button class="btn" id="dPng">⬇️ QR card PNG</button>
           </div>
           <h3>Print the whole menu</h3>
@@ -148,13 +150,12 @@ if (location.hash.startsWith('#m=')) { document.documentElement.classList.add('v
 <script src="../kit/brand.js"></script>
 <script src="../kit/qr.js"></script>
 <script src="../kit/biz.js"></script>
+<script src="../kit/biz-data.js"></script>
 <script>
 (function () {
 'use strict';
 const { $, esc } = Biz;
-const CATS = {
-  restaurant: { l: 'Restaurant', t: 'menu', act: 'order' }, cafe: { l: 'Café / bakery', t: 'menu', act: 'order' }, shop: { l: 'Shop', t: 'price list', act: 'order' },
-  salon: { l: 'Salon / spa', t: 'price list', act: 'book' }, driver: { l: 'Driver / tours', t: 'price list', act: 'book' }, activity: { l: 'Activities / classes', t: 'price list', act: 'book' }, other: { l: 'Business', t: 'price list', act: 'ask' } };
+const CATS = Biz.TYPES;
 
 // ------------------------------------------------------------------ the customer page
 function runtime() {   // runs inside the customer page (this function is copied into the page text)
@@ -212,17 +213,17 @@ function pageHTML(S, o) {
     '<p class="note">Prices are in Sri Lankan rupees (LKR) and can change. ' + (C.act === 'ask' ? 'Message us on WhatsApp to ask or order.' : C.act === 'book' ? 'Tap “Add” on what you want, then send your booking request on WhatsApp. We will confirm it.' : 'Tap “Add” on what you want, then send your order on WhatsApp. Pay us directly. There is no online payment here.') + '</p>' +
     (o.qr ? '<div class="prq">' + o.qr + '<p>Scan to see this ' + C.t + ' on your phone</p></div>' : '') + '</main>' +
     '<div class="bar noprint" id="bar" hidden><div><b id="cnt"></b><span id="tot"></span></div><a class="b g" id="send" target="_blank" rel="noopener">💬 Send on WhatsApp</a></div>' +
-    '<p class="mk">Made with <a href="' + esc(Biz.base().replace(/\/$/, '') + '/') + '">Work Toolkit</a> — make your own free ' + C.t + ' page</p>' +
+    Biz.pwHTML(S.pw) +
     '<script>(' + runtime.toString() + ')()<' + '/script></body></html>';
 }
 
 // ------------------------------------------------------------------ the owner's data
 const KEY = 'wk-menu-v1', store = Biz.store(KEY);
-const BLANK = () => ({ n: '', c: 'restaurant', th: 'orange', tg: '', lg: '', w: '', h: '', ad: '', l: '', s: ['Main'], i: [] });
+const BLANK = () => ({ n: '', c: 'restaurant', th: 'orange', tg: '', lg: '', w: '', h: '', ad: '', l: '', s: ['Main'], i: [], pw: true });
 let S = Object.assign(BLANK(), store.load() || {});
 S.s = Array.isArray(S.s) && S.s.length ? S.s : ['Main']; S.i = Array.isArray(S.i) ? S.i : [];
-const toLink = () => ({ v: 1, n: S.n, c: S.c, th: S.th, tg: S.tg, w: S.w, h: S.h, ad: S.ad, l: S.l, s: S.s, i: S.i.map(x => [x.n, x.d, x.p, Math.max(0, S.s.indexOf(x.s)), x.on ? 1 : 0]) });
-const fromLink = D => ({ n: D.n, c: D.c, th: D.th, tg: D.tg || '', w: D.w, h: D.h || '', ad: D.ad || '', l: D.l || '', lg: '', s: D.s, i: D.i.map(a => ({ n: a[0], d: a[1], p: a[2], s: D.s[a[3]] || D.s[0], on: !!a[4], img: '' })) });
+const toLink = () => ({ v: 1, n: S.n, c: S.c, th: S.th, tg: S.tg, w: S.w, h: S.h, ad: S.ad, l: S.l, s: S.s, i: S.i.map(x => [x.n, x.d, x.p, Math.max(0, S.s.indexOf(x.s)), x.on ? 1 : 0]), ...(S.pw === false ? { po: 1 } : {}) });
+const fromLink = D => ({ n: D.n, c: D.c, th: D.th, tg: D.tg || '', w: D.w, h: D.h || '', ad: D.ad || '', l: D.l || '', lg: '', s: D.s, i: D.i.map(a => ({ n: a[0], d: a[1], p: a[2], s: D.s[a[3]] || D.s[0], on: !!a[4], img: '' })), pw: !D.po });
 const clean = X => { X = Object.assign(BLANK(), X); X.l = Biz.fixUrl(X.l); return X; };
 
 // customer opens a link
@@ -255,14 +256,14 @@ async function refresh() {
   const my = ++tok, link = Biz.base() + '#m=' + await Biz.enc(toLink()); if (my !== tok) return; LINK = link;
   $('link').textContent = link; $('open').href = link;
   const fits = Biz.qrOk(link); $('linkNote').textContent = fits ? (link.length > 1800 ? 'This link is long, so the QR code is dense. Shorter descriptions make it easier to scan.' : '') : 'This link is too long for a QR code. Shorten descriptions or remove some items.';
-  ['pA6', 'pTent', 'dPng'].forEach(id => $(id).disabled = !fits);
+  ['pA6', 'pTent', 'pSticker', 'dPng'].forEach(id => $(id).disabled = !fits);
   if (fits) Biz.qrCanvas($('qr'), link, 480, Biz.qrBest(link)); else $('qr').getContext('2d').clearRect(0, 0, 999, 999);
 }
 let LINK = '';
 const refreshSoon = Biz.debounce(refresh, 350);
 
 function bindTop() {
-  $('th').innerHTML = Biz.themeOptions(S.th);
+  $('th').innerHTML = Biz.themeOptions(S.th); $('c').innerHTML = Biz.typeOptions(S.c); $('pwBox').innerHTML = Biz.pwField(); Biz.pwBind(S, refresh);
   ['n', 'c', 'th', 'tg', 'w', 'h', 'ad', 'l'].forEach(k => { $(k).value = S[k]; $(k).addEventListener('input', () => { S[k] = $(k).value; refreshSoon(); }); });
   $('lgPrev').hidden = $('lgDel').hidden = !S.lg; if (S.lg) $('lgPrev').src = S.lg;
 }
@@ -306,43 +307,29 @@ $('itList').addEventListener('click', async e => { const b = e.target.closest('b
 $('addIt').onclick = () => { $('fq').value = ''; $('fs').value = ''; S.i.push({ id: Biz.uid(), n: '', d: '', p: '', s: S.s[0], on: true, img: '' }); drawItems(); refresh();
   const r = $('itList').querySelectorAll('.rowc'); const l = r[r.length - 1]; l.scrollIntoView({ block: 'center' }); l.querySelector('input').focus(); };
 
-// sample data for each kind of business
-const SAMPLES = {
-  restaurant: { n: 'Lakeview Rice & Curry', tg: 'Home-style food, cooked fresh every day', h: 'Every day 11am – 9pm', ad: '12 Lake Road, Kandy', s: ['Rice & curry', 'Short eats', 'Drinks'],
-    i: [['Chicken rice & curry', 'Chicken curry, dhal, 3 vegetables, papadam', 1100, 0], ['Fish rice & curry', 'Fish ambul thiyal, dhal, 3 vegetables', 1200, 0], ['Vegetable rice & curry', 'Dhal, 4 vegetables, sambol', 850, 0], ['Egg roti (2)', 'Spicy, with sambol', 450, 1], ['Fish cutlet', 'Fresh, hot', 120, 1], ['King coconut', '', 250, 2], ['Ceylon tea', 'Plain or with milk', 150, 2]] },
-  cafe: { n: 'Corner Café & Bakery', tg: 'Coffee, cakes and fresh bread', h: 'Mon–Sat 7am – 7pm', ad: 'Temple Street, Galle', s: ['Coffee & tea', 'Cakes', 'Bread'],
-    i: [['Cappuccino', '', 650, 0], ['Iced coffee', '', 700, 0], ['Chocolate cake slice', '', 550, 1], ['Butter cake slice', '', 400, 1], ['Sandwich loaf', 'Baked this morning', 380, 2]] },
-  shop: { n: 'Village Fresh Mart', tg: 'Fresh vegetables and groceries', h: 'Every day 7am – 8pm', ad: 'Main Road, Matale', s: ['Vegetables', 'Groceries'],
-    i: [['Carrots (1 kg)', '', 480, 0], ['Tomatoes (1 kg)', '', 520, 0], ['Beans (1 kg)', 'Out of stock today', 600, 0], ['Samba rice (5 kg)', '', 1450, 1], ['Coconut oil (1 L)', '', 950, 1]] },
-  salon: { n: 'Lotus Salon & Spa', tg: 'Hair, skin and relaxation', h: 'Tue–Sun 9am – 7pm', ad: 'Peradeniya Road, Kandy', s: ['Hair', 'Beauty', 'Spa'],
-    i: [['Haircut & wash', '', 1500, 0], ['Hair colour', 'Price depends on length', 4500, 0], ['Facial', '45 minutes', 3500, 1], ['Manicure', '', 1800, 1], ['Head & shoulder massage', '30 minutes', 2500, 2]] },
-  driver: { n: 'Island Rides – Driver Nimal', tg: 'Air-conditioned car and van with English-speaking driver', h: 'Every day 6am – 10pm', ad: '', s: ['Day trips', 'Transfers'],
-    i: [['Kandy city tour', 'Up to 5 hours', 9000, 0], ['Sigiriya day trip', 'From Kandy, full day', 18000, 0], ['Airport transfer (Colombo)', 'Per car, up to 3 people', 22000, 1], ['Ella transfer', 'Per car', 25000, 1]] },
-  activity: { n: 'Blue Wave Surf School', tg: 'Lessons for all levels', h: 'Every day 6am – 5pm', ad: 'Weligama beach', s: ['Lessons', 'Rentals'],
-    i: [['Beginner surf lesson', '2 hours, board included', 6000, 0], ['Private lesson', '1 hour, one coach', 8500, 0], ['Board rental (half day)', '', 2500, 1], ['Wetsuit top', '', 800, 1]] },
-  other: { n: 'My Business', tg: '', h: '', ad: '', s: ['Services'], i: [['Service one', 'Short description', 2000, 0], ['Service two', '', 3500, 0]] },
-};
 $('sampleBtn').onclick = async () => {
-  if ((S.i.length || S.n) && !await Biz.confirm('Replace what you typed with sample data for “' + CATS[$('c').value].l + '”?', 'Load sample', false)) return;
-  const k = $('c').value, P = SAMPLES[k]; S = Object.assign(BLANK(), { c: k, th: S.th, w: '0771234567', n: P.n, tg: P.tg, h: P.h, ad: P.ad, s: P.s.slice(),
-    i: P.i.map(a => ({ id: Biz.uid(), n: a[0], d: a[1], p: a[2], s: P.s[a[3]], on: !/out of stock/i.test(a[1]), img: '' })) });
+  if ((S.i.length || S.n) && !await Biz.confirm('Replace what you typed with a sample for “' + CATS[$('c').value].l + '”?', 'Load sample', false)) return;
+  const k = $('c').value, P = Biz.demo(k); S = Object.assign(BLANK(), { c: k, th: S.th, pw: S.pw, w: '0771234567', n: P.n, tg: P.hl, h: P.h, ad: P.ad || '', s: P.s.slice(),
+    i: P.i.map(a => ({ id: Biz.uid(), n: a[0], d: a[1], p: a[2], s: P.s[a[3]], on: true, img: '' })) });
   bindTop(); drawSecs(); drawItems(); refresh(); Biz.toast('Sample loaded. Now put your own details in.'); };
 $('resetBtn').onclick = async () => { if (!await Biz.confirm('Delete everything you typed here and start again? This cannot be undone.', 'Delete all', true)) return;
   store.clear(); S = BLANK(); bindTop(); drawSecs(); drawItems(); refresh(); Biz.toast('Cleared.'); };
 
 // share / print
 const kindWord = () => CATS[S.c].t;
-const cardData = () => ({ title: S.n, sub: S.tg || CATS[S.c].l, cta: 'Scan to see our ' + kindWord(), foot: S.w ? 'WhatsApp ' + S.w : '', qr: Biz.qrSvg(LINK, Biz.qrBest(LINK)), accent: Biz.themes[S.th][0], logo: S.lg });
+const cardData = () => ({ title: S.n, sub: S.tg || CATS[S.c].l, cta: 'Scan to see our ' + kindWord(), foot: S.w ? 'WhatsApp ' + S.w : '', qr: Biz.qrSvg(LINK, Biz.qrBest(LINK)), accent: Biz.themes[S.th][0], logo: S.lg, pw: S.pw !== false });
 $('copy').onclick = () => Biz.copy(LINK);
 $('share').onclick = () => window.open(Biz.waShare((CATS[S.c].act === 'book' ? 'See our price list and book on WhatsApp' : 'See our ' + kindWord() + ' and order on WhatsApp') + ' — ' + S.n + ':\n' + LINK), '_blank', 'noopener');
 $('pA6').onclick = () => Biz.print(Biz.cardDoc('a6', cardData()));
 $('pTent').onclick = () => Biz.print(Biz.cardDoc('tent', cardData()));
+$('pSticker').onclick = () => Biz.print(Biz.cardDoc('sticker', Object.assign(cardData(), { sub: '' })));
 $('dPng').onclick = async () => Biz.download(await Biz.cardPng('a6', Object.assign(cardData(), { url: LINK, ecl: Biz.qrBest(LINK) })), 'menu-qr-card-' + Biz.slug(S.n) + '.png');
 $('pMenu').onclick = () => Biz.print(pageHTML(clean(S), { images: true, qr: Biz.qrSvg(LINK, Biz.qrBest(LINK)) }));
 $('dHtml').onclick = () => Biz.download(pageHTML(clean(S), { images: true }), Biz.slug(S.n) + '-' + CATS[S.c].t.replace(' ', '-') + '.html', 'text/html');
 
 bindTop(); drawSecs(); drawItems(); refresh();
-if (S.n || S.i.length) $('draft').innerHTML = '<b>✓ Draft recovered</b> from this device.';
+const dm = Biz.demoParam(); if (dm) { history.replaceState(null, '', location.pathname); $('c').value = dm; $('sampleBtn').click(); }
+if (!dm && (S.n || S.i.length)) $('draft').innerHTML = '<b>✓ Draft recovered</b> from this device.';
 })();
 </script>
 </body>

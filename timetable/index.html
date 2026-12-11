@@ -51,9 +51,12 @@ if (location.hash.startsWith('#t=')) { document.documentElement.classList.add('v
       <section class="card">
         <h2>Make a weekly timetable page</h2>
         <p class="dim small" style="margin:0">For surf, yoga, cooking classes, salon appointments and activities. Customers see today’s sessions and the whole week, and book each session on WhatsApp. No online payment.</p>
+        <div class="f" style="margin-top:10px"><label for="c">Type of business — used for the sample<select id="c"></select></label></div>
         <div class="btns"><button class="btn pri" id="sampleBtn">✨ Load sample data</button><button class="btn danger" id="resetBtn">↺ Start again</button></div>
         <p class="draft" id="draft" style="margin:8px 0 0">Your work is saved on this device as you type.</p>
       </section>
+
+      <section class="card"><div id="pwBox"></div></section>
 
       <section class="card" aria-labelledby="h1">
         <h2 id="h1">1. Your business <span class="sin">ව්‍යාපාරය</span></h2>
@@ -113,6 +116,7 @@ if (location.hash.startsWith('#t=')) { document.documentElement.classList.add('v
 <script src="../kit/brand.js"></script>
 <script src="../kit/qr.js"></script>
 <script src="../kit/biz.js"></script>
+<script src="../kit/biz-data.js"></script>
 <script>
 (function () {
 'use strict';
@@ -159,16 +163,16 @@ function pageHTML(S, o) {
     '<div id="today" class="pn"><h2>Today</h2><div id="todayList"></div><h2>Coming up</h2><div id="upList"></div></div>' +
     '<div id="wk" class="pn" hidden><h2 style="margin-top:6px">Whole week</h2><div id="week">' + (days || '<p class="none">No sessions yet.</p>') + '</div></div>' +
     (o.qr ? '<div class="prq">' + o.qr + '<p>Scan for the latest timetable</p></div>' : '') + '</main>' +
-    '<p class="mk">Made with <a href="' + esc(Biz.base().replace(/\/$/, '') + '/') + '">Work Toolkit</a> — make your own free timetable</p><script>(' + runtime.toString() + ')()<' + '/script></body></html>';
+    Biz.pwHTML(S.pw) + '<script>(' + runtime.toString() + ')()<' + '/script></body></html>';
 }
 
 // ------------------------------------------------------------------ data
 const store = Biz.store('wk-timetable-v1');
-const BLANK = () => ({ n: '', w: '', th: 'teal', loc: '', l: '', nt: '', lg: '', wk: monday(), ss: [] });
-let S = Object.assign(BLANK(), store.load() || {}); S.ss = Array.isArray(S.ss) ? S.ss : [];
+const BLANK = () => ({ n: '', w: '', th: 'teal', loc: '', l: '', nt: '', lg: '', wk: monday(), ss: [], c: 'surf', pw: true });
+let S = Object.assign(BLANK(), store.load() || {}); if (!Biz.TT[S.c]) S.c = 'surf'; S.ss = Array.isArray(S.ss) ? S.ss : [];
 const clean = () => Object.assign({}, S, { n: S.n.trim(), l: Biz.fixUrl(S.l), ss: S.ss.filter(x => x.t.trim() && x.st && x.en) });
-const toLink = X => ({ v: 1, n: X.n, w: X.w, th: X.th, loc: X.loc, l: X.l, nt: X.nt, wk: X.wk, s: X.ss.map(x => [x.d, x.st, x.en, x.t, x.ins, x.p, x.tot, x.left, x.loc, x.nt]) });
-const fromLink = D => Object.assign(BLANK(), { n: D.n, w: D.w, th: D.th, loc: D.loc || '', l: Biz.fixUrl(D.l), nt: D.nt || '', wk: D.wk, ss: (D.s || []).map(a => ({ d: a[0], st: a[1], en: a[2], t: a[3], ins: a[4] || '', p: a[5], tot: a[6], left: a[7], loc: a[8] || '', nt: a[9] || '' })) });
+const toLink = X => ({ v: 1, ...(X.pw === false ? { po: 1 } : {}), n: X.n, w: X.w, th: X.th, loc: X.loc, l: X.l, nt: X.nt, wk: X.wk, s: X.ss.map(x => [x.d, x.st, x.en, x.t, x.ins, x.p, x.tot, x.left, x.loc, x.nt]) });
+const fromLink = D => Object.assign(BLANK(), { pw: !D.po, n: D.n, w: D.w, th: D.th, loc: D.loc || '', l: Biz.fixUrl(D.l), nt: D.nt || '', wk: D.wk, ss: (D.s || []).map(a => ({ d: a[0], st: a[1], en: a[2], t: a[3], ins: a[4] || '', p: a[5], tot: a[6], left: a[7], loc: a[8] || '', nt: a[9] || '' })) });
 if (document.documentElement.classList.contains('view')) {
   (async () => { try { const D = await Biz.dec(location.hash.slice(3)); document.open(); document.write(pageHTML(fromLink(D))); document.close(); }
   catch (e) { document.documentElement.classList.remove('view'); alert('This link is damaged or your browser is too old to open it.'); } })();
@@ -203,7 +207,7 @@ const soon = Biz.debounce(refresh, 350);
 const dayOpts = sel => DAYS.map((d, i) => '<option value="' + i + '"' + (i === +sel ? ' selected' : '') + '>' + d + '</option>').join('');
 
 function bind() {
-  $('th').innerHTML = Biz.themeOptions(S.th); $('cpFrom').innerHTML = $('cpTo').innerHTML = dayOpts(0); $('cpTo').value = 1;
+  $('th').innerHTML = Biz.themeOptions(S.th); $('c').innerHTML = Biz.typeOptions(S.c, Biz.ttTypes); $('c').onchange = () => { S.c = $('c').value; soon(); }; $('pwBox').innerHTML = Biz.pwField(); Biz.pwBind(S, refresh); $('cpFrom').innerHTML = $('cpTo').innerHTML = dayOpts(0); $('cpTo').value = 1;
   ['n', 'w', 'th', 'loc', 'l', 'nt'].forEach(k => { $(k).value = S[k]; $(k).oninput = () => { S[k] = $(k).value; soon(); }; });
   $('wk').value = S.wk; $('wk').onchange = () => { S.wk = $('wk').value ? monday($('wk').value) : ''; $('wk').value = S.wk; refresh(); };
   $('lgPrev').hidden = $('lgDel').hidden = !S.lg; if (S.lg) $('lgPrev').src = S.lg; drawSs();
@@ -234,19 +238,14 @@ $('nextWk').onclick = async () => { if (!S.ss.length) { Biz.toast('Add some sess
   S.wk = nw; S.ss.forEach(x => { if (x.tot !== '') x.left = x.tot; }); $('wk').value = S.wk; drawSs(); refresh(); Biz.toast('Done. Share the new link.'); };
 $('resetLeft').onclick = () => { S.ss.forEach(x => { if (x.tot !== '') x.left = x.tot; }); drawSs(); refresh(); Biz.toast('Places left reset.'); };
 
-const SAMPLES = [
-  ['Blue Wave Surf School', 'Weligama beach', [[0, '07:00', '09:00', 'Beginner surf lesson', 'Nimal', 6000, 8, 3], [0, '16:00', '17:30', 'Sunset surf', 'Kasun', 6000, 8, 8], [2, '07:00', '09:00', 'Beginner surf lesson', 'Nimal', 6000, 8, 1], [2, '09:30', '11:00', 'Improvers lesson', 'Kasun', 7000, 6, 0], [4, '07:00', '09:00', 'Beginner surf lesson', 'Nimal', 6000, 8, 5], [5, '07:00', '09:00', 'Weekend group lesson', 'Nimal', 5500, 12, 9], [6, '16:00', '17:30', 'Sunset surf', 'Kasun', 6000, 8, 4]]],
-  ['Lotus Yoga Studio', 'Studio, 2nd floor, Kandy', [[0, '06:30', '07:30', 'Morning flow', 'Sanduni', 1800, 12, 5], [1, '18:00', '19:15', 'Gentle yoga', 'Sanduni', 1800, 12, 10], [3, '06:30', '07:30', 'Morning flow', 'Sanduni', 1800, 12, 2], [5, '08:00', '09:30', 'Weekend vinyasa', 'Ravi', 2200, 14, 14]]],
-  ['Spice Route Cooking Class', 'Our family kitchen, Galle', [[1, '09:00', '13:00', 'Half-day cooking class', 'Aunty Malini', 9500, 8, 6], [3, '16:00', '19:30', 'Evening class with dinner', 'Aunty Malini', 10500, 8, 8], [5, '09:00', '13:00', 'Half-day cooking class', 'Aunty Malini', 9500, 8, 0]]],
-  ['Lotus Salon & Spa', 'Peradeniya Road, Kandy', [[1, '10:00', '11:00', 'Haircut', 'Kamala', 1500, 1, 1], [1, '11:00', '12:00', 'Facial', 'Nilu', 3500, 1, 0], [3, '14:00', '15:00', 'Manicure', 'Nilu', 1800, 2, 2], [5, '10:00', '11:30', 'Hair colour', 'Kamala', 4500, 1, 1]]]];
 $('sampleBtn').onclick = async () => {
   if ((S.n || S.ss.length) && !await Biz.confirm('Replace what you typed with sample data?', 'Load sample', false)) return;
-  const P = SAMPLES[Math.floor(Math.random() * SAMPLES.length)]; S = Object.assign(BLANK(), { th: S.th, n: P[0], loc: P[1], w: '0771234567', nt: 'Please arrive 10 minutes early.',
+  const k = $('c').value, P = Biz.TT[k]; S = Object.assign(BLANK(), { c: k, pw: S.pw, th: S.th, n: P[0], loc: P[1], w: '0771234567', nt: 'Please arrive 10 minutes early.',
     ss: P[2].map(a => ({ id: Biz.uid(), d: a[0], st: a[1], en: a[2], t: a[3], ins: a[4], p: String(a[5]), tot: String(a[6]), left: String(a[7]), loc: '', nt: '' })) });
   bind(); refresh(); Biz.toast('Sample loaded. Now put your own details in.'); };
 $('resetBtn').onclick = async () => { if (!await Biz.confirm('Delete everything you typed here and start again? This cannot be undone.', 'Delete all', true)) return; store.clear(); S = BLANK(); bind(); refresh(); Biz.toast('Cleared.'); };
 
-const card = () => ({ title: S.n.trim(), sub: 'Weekly timetable', cta: 'Scan for today’s sessions', accent: Biz.themes[S.th][0], logo: S.lg, qr: Biz.qrSvg(LINK, Biz.qrBest(LINK)), foot: S.w ? 'Book on WhatsApp ' + S.w : '' });
+const card = () => ({ title: S.n.trim(), sub: 'Weekly timetable', cta: 'Scan for today’s sessions', accent: Biz.themes[S.th][0], logo: S.lg, qr: Biz.qrSvg(LINK, Biz.qrBest(LINK)), foot: S.w ? 'Book on WhatsApp ' + S.w : '', pw: S.pw !== false });
 $('copy').onclick = () => Biz.copy(LINK);
 $('share').onclick = () => window.open(Biz.waShare('This week’s timetable — ' + S.n + ':\n' + LINK), '_blank', 'noopener');
 $('pCard').onclick = () => Biz.print(Biz.cardDoc('a6', card()));

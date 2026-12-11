@@ -55,6 +55,7 @@ if (location.hash.startsWith('#s=')) { document.documentElement.classList.add('v
       <section class="card">
         <h2>Make a simple website for your business</h2>
         <p class="dim small" style="margin:0">One mobile page with your story, services and prices, photos, opening hours, map and a WhatsApp button. Share a link and QR code, print a flyer, or download the page as one file to put on the web.</p>
+        <p class="dim small" style="margin:10px 0 0">🛺 Tuk-tuk driver? <a href="../tuk-tuk-driver-kit/">Start here: a free kit for tuk-tuk drivers</a></p>
         <div class="btns"><button class="btn pri" id="sampleBtn">✨ Load sample data</button><button class="btn danger" id="resetBtn">↺ Start again</button></div>
         <p class="draft" id="draft" style="margin:8px 0 0">Your work is saved on this device as you type.</p>
       </section>
@@ -105,6 +106,8 @@ if (location.hash.startsWith('#s=')) { document.documentElement.classList.add('v
         </div>
       </section>
 
+      <section class="card"><div id="pwBox"></div></section>
+
       <section class="card" aria-labelledby="h5">
         <h2 id="h5">5. Look &amp; search results</h2>
         <div class="f">
@@ -131,7 +134,7 @@ if (location.hash.startsWith('#s=')) { document.documentElement.classList.add('v
           <div class="btns"><button class="btn pri" id="copy">📋 Copy link</button><button class="btn wa" id="share">💬 Share on WhatsApp</button><a class="btn" id="open" target="_blank" rel="noopener">↗ Open page</a></div>
           <h3>QR code for your page</h3>
           <div class="qrbox"><canvas id="qr" width="240" height="240" aria-label="QR code of your page"></canvas></div>
-          <div class="btns"><button class="btn" id="dQr">⬇️ QR PNG</button><button class="btn" id="pCard">🖨️ Print QR card</button></div>
+          <div class="btns"><button class="btn" id="dQr">⬇️ QR PNG</button><button class="btn" id="pCard">🖨️ Print QR card</button><button class="btn" id="pSticker">🖨️ Print small sticker</button></div>
           <h3>Print &amp; download</h3>
           <div class="btns"><button class="btn" id="pFly">🖨️ Print flyer / PDF</button><button class="btn pri" id="dHtml">⬇️ Download page file</button></div>
           <p class="xs dim">The page file is one .html file with your photos inside. Upload it to any web host, or send it to someone. In the print window choose “Save as PDF” for a PDF flyer.</p>
@@ -146,20 +149,12 @@ if (location.hash.startsWith('#s=')) { document.documentElement.classList.add('v
 <script src="../kit/brand.js"></script>
 <script src="../kit/qr.js"></script>
 <script src="../kit/biz.js"></script>
+<script src="../kit/biz-data.js"></script>
 <script>
 (function () {
 'use strict';
 const { $, esc } = Biz;
-const CATS = {
-  guesthouse: { l: 'Guesthouse / homestay', svc: 'Rooms & prices', cta: 'Book on WhatsApp', msg: 'I would like to book a room. Dates and number of guests: ' },
-  driver: { l: 'Driver / tours', svc: 'Tours & prices', cta: 'Book a trip on WhatsApp', msg: 'I would like to book a trip. Date and places: ' },
-  restaurant: { l: 'Restaurant', svc: 'Menu highlights', cta: 'Order on WhatsApp', msg: 'I would like to order: ' },
-  cafe: { l: 'Café / bakery', svc: 'Menu highlights', cta: 'Order on WhatsApp', msg: 'I would like to order: ' },
-  shop: { l: 'Shop', svc: 'Products & prices', cta: 'Ask or order on WhatsApp', msg: 'I would like to ask about: ' },
-  salon: { l: 'Salon / spa', svc: 'Services & prices', cta: 'Book on WhatsApp', msg: 'I would like to book. Service, date and time: ' },
-  wellness: { l: 'Surf / yoga / fitness', svc: 'Classes & prices', cta: 'Book a class on WhatsApp', msg: 'I would like to book a class. Date and number of people: ' },
-  cooking: { l: 'Cooking class', svc: 'Classes & prices', cta: 'Book a class on WhatsApp', msg: 'I would like to book a cooking class. Date and number of people: ' },
-  other: { l: 'Other business', svc: 'What we offer', cta: 'Message us on WhatsApp', msg: 'I have a question: ' } };
+const CATS = Biz.TYPES;
 const price = p => { p = String(p || '').trim(); if (!p) return ''; return /^[\d,.\s]+$/.test(p) ? Biz.money(p.replace(/[,\s]/g, '')) : p; };
 
 // ------------------------------------------------------------------ the page itself
@@ -189,7 +184,7 @@ function pageHTML(S, o) {
     '<section aria-labelledby="a5"><h2 id="a5">Contact us</h2><div class="ct">' + (wa ? '<a class="b g" href="' + esc(wa) + '" target="_blank" rel="noopener">💬 WhatsApp</a>' : '') + (tel ? '<a class="b" href="tel:+' + tel + '">📞 Call ' + esc(S.tel || S.w) + '</a>' : '') + (S.em ? '<a class="b" href="mailto:' + esc(S.em) + '">✉️ Email</a>' : '') +
     (S.fb ? '<a class="b" href="' + esc(S.fb) + '" target="_blank" rel="noopener">Facebook</a>' : '') + (S.ig ? '<a class="b" href="' + esc(S.ig) + '" target="_blank" rel="noopener">Instagram</a>' : '') + (S.tt ? '<a class="b" href="' + esc(S.tt) + '" target="_blank" rel="noopener">TikTok</a>' : '') + '</div></section></main>' +
     (wa ? '<a class="b wab" href="' + esc(wa) + '" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬 WhatsApp</a>' : '') +
-    '<p class="mk">Made with <a href="' + esc(Biz.base().replace(/\/$/, '') + '/') + '">Work Toolkit</a> — make your own free website</p></body></html>';
+    Biz.pwHTML(S.pw) + '</body></html>';
 }
 function flyerHTML(S, qr) {
   const a = Biz.themes[S.th][0], C = CATS[S.c] || CATS.other, svc = S.sv.filter(x => x.n.trim()).slice(0, 8), tel = S.tel || S.w;
@@ -199,16 +194,16 @@ function flyerHTML(S, qr) {
     '.ft{display:flex;gap:10mm;align-items:center;padding:6mm 14mm 0}.ft svg{width:42mm;height:42mm;border:1.2mm solid ' + a + ';border-radius:3mm;padding:1mm}.ft div{font-size:13pt;line-height:1.6}.ft b{font-size:15pt;color:' + a + '}</style></head><body><div class="pg"><div class="top">' + (S.lg ? '<img src="' + esc(S.lg) + '" alt="">' : '') + '<h1>' + esc(S.n) + '</h1>' + (S.hl ? '<p>' + esc(S.hl) + '</p>' : '') + '</div>' +
     (S.gal && S.gal[0] ? '<div class="ph" style="background-image:url(' + S.gal[0] + ')"></div>' : '') +
     '<div class="bd">' + (svc.length ? '<h2>' + esc(C.svc) + '</h2>' + svc.map(x => '<div class="sv"><div><b>' + esc(x.n) + '</b>' + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + '</div><div class="pr">' + esc(price(x.p)) + '</div></div>').join('') : (S.ab ? '<p style="font-size:13pt;white-space:pre-line">' + esc(S.ab.slice(0, 500)) + '</p>' : '')) + '</div>' +
-    '<div class="ft">' + qr + '<div><b>Scan for our page</b><br>' + (S.w ? 'WhatsApp: ' + esc(S.w) + '<br>' : '') + (tel && tel !== S.w ? 'Phone: ' + esc(tel) + '<br>' : '') + (S.em ? esc(S.em) + '<br>' : '') + (S.h ? esc(S.h.split('\n')[0]) + '<br>' : '') + (S.ad ? esc(S.ad) : '') + '</div></div></div></body></html>';
+    '<div class="ft">' + qr + '<div><b>Scan for our page</b><br>' + (S.w ? 'WhatsApp: ' + esc(S.w) + '<br>' : '') + (tel && tel !== S.w ? 'Phone: ' + esc(tel) + '<br>' : '') + (S.em ? esc(S.em) + '<br>' : '') + (S.h ? esc(S.h.split('\n')[0]) + '<br>' : '') + (S.ad ? esc(S.ad) : '') + '</div></div>' + (S.pw === false ? '' : '<p style="text-align:center;font-size:9pt;color:#666;margin:6mm 0 0">' + esc(Biz.PW) + ' · WhatsApp ' + Biz.PW_NUM + '</p>') + '</div></body></html>';
 }
 
 // ------------------------------------------------------------------ data
 const store = Biz.store('wk-website-v1');
-const BLANK = () => ({ n: '', c: 'guesthouse', hl: '', ab: '', sv: [], gal: [], lg: '', w: '', tel: '', em: '', h: '', ad: '', l: '', fb: '', ig: '', tt: '', th: 'teal', st: '', sd: '', wu: '' });
-let S = Object.assign(BLANK(), store.load() || {}); S.sv = Array.isArray(S.sv) ? S.sv : []; S.gal = Array.isArray(S.gal) ? S.gal : [];
+const BLANK = () => ({ n: '', c: 'guesthouse', hl: '', ab: '', sv: [], gal: [], lg: '', w: '', tel: '', em: '', h: '', ad: '', l: '', fb: '', ig: '', tt: '', th: 'teal', st: '', sd: '', wu: '', pw: true });
+let S = Object.assign(BLANK(), store.load() || {}); if (!CATS[S.c]) S.c = S.c === 'wellness' ? 'yoga' : 'other'; S.sv = Array.isArray(S.sv) ? S.sv : []; S.gal = Array.isArray(S.gal) ? S.gal : [];
 const clean = () => { const X = Object.assign({}, S, { n: S.n.trim() }); ['l', 'fb', 'ig', 'tt', 'wu'].forEach(k => X[k] = Biz.fixUrl(S[k])); return X; };
-const toLink = X => ({ v: 1, n: X.n, c: X.c, hl: X.hl, ab: X.ab, sv: X.sv.filter(s => s.n.trim()).map(s => [s.n, s.d, s.p]), h: X.h, ad: X.ad, l: X.l, w: X.w, tel: X.tel, em: X.em, fb: X.fb, ig: X.ig, tt: X.tt, th: X.th, st: X.st, sd: X.sd, wu: X.wu });
-const fromLink = D => Object.assign(BLANK(), { n: D.n, c: D.c, hl: D.hl, ab: D.ab, sv: (D.sv || []).map(a => ({ n: a[0], d: a[1], p: a[2] })), h: D.h, ad: D.ad, l: D.l, w: D.w, tel: D.tel, em: D.em, fb: D.fb, ig: D.ig, tt: D.tt, th: D.th, st: D.st, sd: D.sd, wu: D.wu });
+const toLink = X => ({ v: 1, n: X.n, c: X.c, hl: X.hl, ab: X.ab, sv: X.sv.filter(s => s.n.trim()).map(s => [s.n, s.d, s.p]), h: X.h, ad: X.ad, l: X.l, w: X.w, tel: X.tel, em: X.em, fb: X.fb, ig: X.ig, tt: X.tt, th: X.th, st: X.st, sd: X.sd, wu: X.wu, ...(X.pw === false ? { po: 1 } : {}) });
+const fromLink = D => Object.assign(BLANK(), { n: D.n, c: D.c, hl: D.hl, ab: D.ab, sv: (D.sv || []).map(a => ({ n: a[0], d: a[1], p: a[2] })), h: D.h, ad: D.ad, l: D.l, w: D.w, tel: D.tel, em: D.em, fb: D.fb, ig: D.ig, tt: D.tt, th: D.th, st: D.st, sd: D.sd, wu: D.wu, pw: !D.po });
 if (document.documentElement.classList.contains('view')) {
   (async () => { try { const D = await Biz.dec(location.hash.slice(3)); const V = fromLink(D); ['l', 'fb', 'ig', 'tt', 'wu'].forEach(k => V[k] = Biz.fixUrl(V[k]));
     document.open(); document.write(pageHTML(V)); document.close(); } catch (e) { document.documentElement.classList.remove('view'); alert('This link is damaged or your browser is too old to open it.'); } })();
@@ -236,13 +231,13 @@ async function refresh() {
   const my = ++tok, link = Biz.base() + '#s=' + await Biz.enc(toLink(X)); if (my !== tok) return;
   LINK = link; QRURL = X.wu || link; $('link').textContent = link; $('open').href = link;
   const fits = Biz.qrOk(QRURL); $('linkNote').textContent = !fits ? 'The link is too long for a QR code. Shorten the text, or put the page file online and type its address in step 5.' : (QRURL.length > 1800 ? 'This link is long, so the QR code is dense. Shorter text is easier to scan.' : '');
-  ['dQr', 'pCard', 'pFly'].forEach(id => $(id).disabled = !fits);
+  ['dQr', 'pCard', 'pSticker', 'pFly'].forEach(id => $(id).disabled = !fits);
   if (fits) Biz.qrCanvas($('qr'), QRURL, 480, Biz.qrBest(QRURL)); else $('qr').getContext('2d').clearRect(0, 0, 999, 999);
 }
 const soon = Biz.debounce(refresh, 350);
 
 function bind() {
-  $('c').innerHTML = Object.entries(CATS).map(([k, v]) => '<option value="' + k + '">' + v.l + '</option>').join(''); $('th').innerHTML = Biz.themeOptions(S.th);
+  $('c').innerHTML = Biz.typeOptions(S.c); $('pwBox').innerHTML = Biz.pwField(); Biz.pwBind(S, refresh); $('th').innerHTML = Biz.themeOptions(S.th);
   ['n', 'c', 'hl', 'ab', 'w', 'tel', 'em', 'h', 'ad', 'l', 'fb', 'ig', 'tt', 'th', 'st', 'sd', 'wu'].forEach(k => { $(k).value = S[k]; $(k).oninput = () => { S[k] = $(k).value; soon(); }; });
   $('lgPrev').hidden = $('lgDel').hidden = !S.lg; if (S.lg) $('lgPrev').src = S.lg; drawSv(); drawGal();
 }
@@ -265,31 +260,23 @@ $('phFile').onchange = async e => { const fs = [...e.target.files]; e.target.val
 $('lgFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { S.lg = await Biz.img(f, 360, .8); $('lgPrev').src = S.lg; $('lgPrev').hidden = $('lgDel').hidden = false; refresh(); } catch (x) { Biz.toast(x.message); } e.target.value = ''; };
 $('lgDel').onclick = () => { S.lg = ''; $('lgPrev').hidden = $('lgDel').hidden = true; refresh(); };
 
-const SAMPLES = {
-  guesthouse: ['Hillside Homestay', 'Quiet rooms with mountain views in Ella', 'We are a small family homestay. Our rooms are clean and simple, with hot water and fast Wi-Fi. Breakfast is cooked fresh each morning. We can help with trains, tours and tuk-tuks.', [['Double room', 'Mountain view, private bathroom', 'from 9,000 per night'], ['Family room', 'Sleeps 4', 'from 14,000 per night'], ['Breakfast', 'Rice and curry or western', 1200]], 'Check-in from 12 noon, check-out 11am'],
-  driver: ['Island Rides – Nimal', 'Safe, friendly driver with an air-conditioned car', 'English-speaking driver with 12 years of experience. Day trips and transfers all over Sri Lanka. Clean car, cold water and no hidden costs.', [['Kandy city tour', 'About 5 hours', 9000], ['Sigiriya day trip', 'Full day', 18000], ['Airport transfer', 'Per car', 22000]], 'Every day, 6am – 10pm'],
-  restaurant: ['Lakeview Rice & Curry', 'Home-style Sri Lankan food in Kandy', 'Fresh rice and curry cooked every day by our family. Vegetarian and fish options. Dine in or take away.', [['Chicken rice & curry', 'With dhal and 3 vegetables', 1100], ['Vegetable rice & curry', '', 850], ['Egg roti (2)', 'With sambol', 450]], 'Every day, 11am – 9pm'],
-  cafe: ['Corner Café & Bakery', 'Coffee, cakes and fresh bread', 'A small café with good coffee and baked-today cakes. Quiet tables and free Wi-Fi.', [['Cappuccino', '', 650], ['Chocolate cake slice', '', 550], ['Sandwich loaf', '', 380]], 'Mon–Sat, 7am – 7pm'],
-  shop: ['Village Fresh Mart', 'Fresh vegetables and everyday groceries', 'We buy from local farmers every morning. Message us your list and we will pack it for pick-up.', [['Vegetable box (small)', 'Seasonal vegetables', 2500], ['Samba rice (5 kg)', '', 1450]], 'Every day, 7am – 8pm'],
-  salon: ['Lotus Salon & Spa', 'Hair, skin and relaxation', 'Friendly, experienced team. We use clean tools and good products. Please book ahead for weekends.', [['Haircut & wash', '', 1500], ['Facial', '45 minutes', 3500], ['Head massage', '30 minutes', 2500]], 'Tue–Sun, 9am – 7pm'],
-  wellness: ['Blue Wave Surf School', 'Surf lessons for all levels in Weligama', 'Small groups, certified coaches and boards for every level. We take safety seriously and teach in the calm morning waves.', [['Beginner lesson', '2 hours, board included', 6000], ['Private lesson', '1 hour', 8500], ['Board rental', 'Half day', 2500]], 'Every day, 6am – 5pm'],
-  cooking: ['Spice Route Cooking Class', 'Cook 5 Sri Lankan curries with a local family', 'Visit the market, cook with fresh spices and eat what you make. Small groups. Vegetarian options.', [['Half-day class', 'Market visit and lunch', 9500], ['Private class', 'For families', 'from 14,000']], 'Classes at 9am and 4pm'],
-  other: ['My Business', 'What we do, in one line', 'Tell people who you are and why they can trust you.', [['Service one', '', 2000], ['Service two', '', 3500]], ''] };
 $('sampleBtn').onclick = async () => {
   if ((S.n || S.ab || S.sv.length) && !await Biz.confirm('Replace what you typed with sample data for “' + CATS[$('c').value].l + '”?', 'Load sample', false)) return;
-  const k = $('c').value, P = SAMPLES[k]; S = Object.assign(BLANK(), { c: k, th: S.th, n: P[0], hl: P[1], ab: P[2], sv: P[3].map(a => ({ n: a[0], d: a[1], p: String(a[2]) })), h: P[4], w: '0771234567', ad: 'Main Road, Kandy' });
+  const k = $('c').value, P = Biz.demo(k); S = Object.assign(BLANK(), { c: k, th: S.th, pw: S.pw, n: P.n, hl: P.hl, ab: P.ab, sv: P.i.map(a => ({ n: a[0], d: a[1], p: String(a[2]) })), h: P.h, w: '0771234567', ad: P.ad || '' });
   bind(); refresh(); Biz.toast('Sample loaded. Now put your own details in.'); };
 $('resetBtn').onclick = async () => { if (!await Biz.confirm('Delete everything you typed here and start again? This cannot be undone.', 'Delete all', true)) return; store.clear(); S = BLANK(); bind(); refresh(); Biz.toast('Cleared.'); };
 
 $('copy').onclick = () => Biz.copy(LINK);
 $('share').onclick = () => window.open(Biz.waShare('Visit our page — ' + S.n + ':\n' + (S.wu || LINK)), '_blank', 'noopener');
 $('dQr').onclick = async () => Biz.download(await Biz.qrOnlyPng(QRURL, S.n), 'website-qr-' + Biz.slug(S.n) + '.png');
-$('pCard').onclick = () => Biz.print(Biz.cardDoc('a6', { title: S.n.trim(), sub: S.hl, cta: 'Scan to visit our page', accent: Biz.themes[S.th][0], logo: S.lg, qr: Biz.qrSvg(QRURL, Biz.qrBest(QRURL)), foot: S.w ? 'WhatsApp ' + S.w : '' }));
+$('pCard').onclick = () => Biz.print(Biz.cardDoc('a6', { title: S.n.trim(), sub: S.hl, cta: 'Scan to visit our page', accent: Biz.themes[S.th][0], logo: S.lg, qr: Biz.qrSvg(QRURL, Biz.qrBest(QRURL)), foot: S.w ? 'WhatsApp ' + S.w : '', pw: S.pw !== false }));
+$('pSticker').onclick = () => Biz.print(Biz.cardDoc('sticker', { title: S.n.trim(), cta: 'Scan: prices & booking', accent: Biz.themes[S.th][0], logo: S.lg, qr: Biz.qrSvg(QRURL, Biz.qrBest(QRURL)), foot: S.w ? 'WhatsApp ' + S.w : '', pw: S.pw !== false }));
 $('pFly').onclick = () => Biz.print(flyerHTML(clean(), Biz.qrSvg(QRURL, Biz.qrBest(QRURL))));
 $('dHtml').onclick = () => Biz.download(pageHTML(clean(), { images: true }), Biz.slug(S.n) + '-website.html', 'text/html');
 
 bind(); refresh();
-if (S.n || S.ab || S.sv.length) $('draft').innerHTML = '<b>✓ Draft recovered</b> from this device.';
+const dm = Biz.demoParam(); if (dm) { history.replaceState(null, '', location.pathname); $('c').value = dm; $('sampleBtn').click(); }
+if (!dm && (S.n || S.ab || S.sv.length)) $('draft').innerHTML = '<b>✓ Draft recovered</b> from this device.';
 })();
 </script>
 </body>

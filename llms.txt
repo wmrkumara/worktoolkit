@@ -48,6 +48,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 
 ## Guides
 
+- [Free Kit for Tuk-tuk Drivers: Price List, Website, QR Sticker & Review Card](https://worktoolkit.app/tuk-tuk-driver-kit/): Make a trip price list, a one-page website, a QR sticker for your tuk-tuk and an honest review card on your phone. Free, no sign-up, with WhatsApp booking.
 - [10 Money Lessons from the Best Books, for Sri Lanka](https://worktoolkit.app/learn/money-lessons/): Pay yourself first, the real cost of leasing, compound interest, emergency funds and pyramid schemes: ideas from famous money books, with free calculators.
 - [ලෝකයේ හොඳම පොත්වලින් මුදල් පාඩම් 10ක් – සිංහලෙන්](https://worktoolkit.app/learn/money-lessons/si/): මුලින්ම ඔබට ගෙවන්න, leasing වල ඇත්ත පොලිය, පොලියට පොලිය, හදිසි අරමුදල සහ පිරමිඩ ක්‍රම: ප්‍රසිද්ධ මුදල් පොත්වල අදහස්, නොමිලේ calculators එක්ක.
 - [How to Get or Check Your TIN Number Online in Sri Lanka](https://worktoolkit.app/learn/tin-number/): Who needs a TIN in Sri Lanka, why having one does not mean paying tax, and how to register or check your TIN online with your NIC, free.

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Tracker (private)</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="kit-name" content="Client Tracker">
+<meta name="description" content="Private owner tool. Not for search engines.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/client-tracker-192.png">
+<link rel="apple-touch-icon" href="../icons/client-tracker-192.png">
+<link rel="stylesheet" href="../kit/biz.css">
+<style>
+  main{max-width:1000px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  .stat b{display:block;font-size:24px;line-height:1.2}
+  .stat span{font-size:13px;color:var(--dim)}
+  .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px}
+  .lists .card{margin:0}
+  .lists h2{font-size:16px;margin:0 0 8px}
+  .mini{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+  .mini:first-of-type{border-top:0}
+  .mini small{display:block;color:var(--dim)}
+  .bar{display:grid;grid-template-columns:1fr 160px 160px;gap:8px;margin-bottom:10px}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-size:12.5px;font-weight:700}
+  .s-lead{background:#55555b}.s-demo{background:#1565d8}.s-trial{background:#c2410c}.s-active{background:#0f7a3d}.s-overdue{background:#b91c1c}.s-cancelled{background:#6b6b70}
+  .cl{padding:12px 14px;margin-bottom:10px}
+  .cl .hd{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+  .cl h3{margin:0;font-size:16px}
+  .cl .meta{font-size:14px;color:var(--dim);margin:2px 0 0}
+  .cl .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 14px;margin:8px 0;font-size:14px}
+  .cl .grid span{color:var(--dim);font-size:12.5px;display:block}
+  .late{color:var(--err);font-weight:700}
+  .note{white-space:pre-line;font-size:14px;color:#3b3b40;margin:4px 0}
+  dialog.big{width:min(96vw,640px);max-height:92vh;overflow:auto}
+  dialog.big h2{margin:0;padding:16px 20px 0;font-size:19px}
+  dialog.big .f{padding:0 20px}
+  dialog.big .f2{position:sticky;bottom:0;background:#fff;padding:12px 20px 16px;border-top:1px solid var(--line)}
+  .backup{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+  @media (max-width:640px){.bar{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📒 Client Tracker</h1>
+  <span class="ffl">Private</span>
+  <span id="kit-slot"></span>
+</header>
+<main>
+  <section class="card" id="backupBox">
+    <div class="backup">
+      <div><b>🔒 Your client list is saved only on this phone or computer.</b>
+        <div class="small dim" id="backupInfo">Nothing is uploaded. If you clear your browser data or change phone, it is gone. <b>Download a backup regularly.</b></div></div>
+      <div class="btns" style="margin:0"><button class="btn pri sm" id="bkJson">⬇️ Backup (JSON)</button><button class="btn sm" id="bkCsv">⬇️ Export CSV</button></div>
+    </div>
+  </section>
+
+  <div class="stats" id="stats" aria-label="Totals"></div>
+  <div class="lists" id="lists"></div>
+
+  <section class="card">
+    <div class="bar">
+      <label class="lbl" for="q">Search<input id="q" type="search" placeholder="Name, business, town or number"></label>
+      <label class="lbl" for="fs">Status<select id="fs"></select></label>
+      <label class="lbl" for="so">Sort by<select id="so"><option value="ren">Renewal date</option><option value="name">Name</option><option value="new">Newest first</option></select></label>
+    </div>
+    <div class="btns" style="margin:0 0 12px">
+      <button class="btn pri" id="addBtn">＋ Add client</button>
+      <button class="btn" id="sampleBtn">✨ Load sample clients</button>
+      <button class="btn" id="impBtn">⬆️ Import CSV</button>
+      <button class="btn" id="resBtn">⬆️ Restore backup</button>
+      <input type="file" id="impFile" accept=".csv,text/csv" hidden><input type="file" id="resFile" accept=".json,application/json" hidden>
+    </div>
+    <div id="list"></div>
+    <div id="empty" class="empty" hidden><b>No clients yet</b>Tap “Add client”, or “Load sample clients” to see how the tracker works.</div>
+  </section>
+
+  <details class="card" id="setBox">
+    <summary style="font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center">⚙️ Settings: your name, plans and payment details</summary>
+    <div class="f">
+      <div class="two">
+        <label for="sMe">Your name (for messages)<input id="sMe" maxlength="40" placeholder="e.g. Rathna"></label>
+        <label for="sBiz">Your business name<input id="sBiz" maxlength="60"></label>
+      </div>
+      <label for="sPay">Payment details to put in reminders <em>(your Payhip link or bank details)</em><textarea id="sPay" maxlength="400" rows="3" placeholder="e.g. Pay by card: https://payhip.com/… or bank transfer: …"></textarea></label>
+      <h2 style="margin:6px 0 0;font-size:16px">Plans</h2>
+      <div id="planRows"></div>
+      <div class="btns" style="margin:0"><button class="btn sm" id="addPlan">＋ Add a plan</button><button class="btn sm" id="resetPlans">↺ Reset plans</button></div>
+      <p class="xs dim" style="margin:0">Change a price here when it changes. Old clients keep the amount you saved for them.</p>
+      <div class="btns" style="margin:0"><button class="btn danger" id="wipe">🗑 Delete all data on this device</button></div>
+    </div>
+  </details>
+  <p class="xs dim" style="text-align:center">This page is not listed on the Work Toolkit home page or in search engines. Only people who have the link can open it.</p>
+</main>
+
+<dialog class="bz big" id="dlg" aria-labelledby="dTitle">
+  <form method="dialog" id="frm" novalidate>
+    <h2 id="dTitle">Add client</h2>
+    <div class="f">
+      <div class="two"><label for="f_client">Client name *<input id="f_client" maxlength="60" autocomplete="off"></label><label for="f_biz">Business name *<input id="f_biz" maxlength="80"></label></div>
+      <div class="two"><label for="f_cat">Category<input id="f_cat" maxlength="40" placeholder="e.g. Guesthouse, Salon"></label><label for="f_town">Town<input id="f_town" maxlength="40"></label></div>
+      <div class="two"><label for="f_wa">WhatsApp number<input id="f_wa" type="tel" inputmode="tel" maxlength="20" placeholder="0771234567"></label><label for="f_email">Email <em>(optional)</em><input id="f_email" type="email" maxlength="80"></label></div>
+      <div class="three"><label for="f_demo">Demo date<input id="f_demo" type="date"></label><label for="f_ts">Trial start<input id="f_ts" type="date"></label><label for="f_te">Trial end<input id="f_te" type="date"></label></div>
+      <div class="two"><label for="f_plan">Plan<select id="f_plan"></select></label><label for="f_status">Status<select id="f_status"></select></label></div>
+      <div class="three"><label for="f_method">Payment method<select id="f_method"><option value="">—</option><option>Payhip card</option><option>Bank transfer</option></select></label>
+        <label for="f_pd">Payment date<input id="f_pd" type="date"></label><label for="f_amt">Amount (LKR)<input id="f_amt" inputmode="decimal" maxlength="9"></label></div>
+      <label for="f_ren">Renewal date <em>(fills in by itself from the payment date and plan; you can change it)</em><input id="f_ren" type="date"></label>
+      <label for="f_notes">Notes<textarea id="f_notes" maxlength="600" rows="3"></textarea></label>
+      <ul class="problems" id="fProbs" role="alert"></ul>
+    </div>
+    <div class="f2"><button type="button" class="btn" id="fCancel">Cancel</button><button type="button" class="btn pri" id="fSave">Save client</button></div>
+  </form>
+</dialog>
+
+<dialog class="bz big" id="msgDlg" aria-labelledby="mTitle">
+  <h2 id="mTitle">WhatsApp message</h2>
+  <div class="f">
+    <div class="two"><label for="m_type">Message<select id="m_type"></select></label><label for="m_lang">Language<select id="m_lang"><option value="en">English</option><option value="si">සිංහල (check before sending)</option></select></label></div>
+    <label for="m_text">You can change the text before you send it<textarea id="m_text" rows="9"></textarea></label>
+    <p class="xs dim" id="m_note" style="margin:0"></p>
+  </div>
+  <div class="f2"><button type="button" class="btn" id="m_close">Close</button><button type="button" class="btn" id="m_copy">📋 Copy</button><a class="btn wa" id="m_wa" target="_blank" rel="noopener">💬 Open WhatsApp</a></div>
+</dialog>
+
+<script src="../kit/brand.js"></script>
+<script src="../kit/biz.js"></script>
+<script>
+(function () {
+'use strict';
+const { $, esc } = Biz;
+const KEY = 'wk-tracker-v1', store = Biz.store(KEY), formStore = Biz.store('wk-tracker-form-v1');
+const STATUS = { lead: 'Lead', demo: 'Demo sent', trial: 'Trial', active: 'Active', overdue: 'Overdue', cancelled: 'Cancelled' };
+const PLANS = () => [{ k: 'm25', name: 'Monthly', amt: 2500, mo: 1 }, { k: 'p3g2', name: 'Pay 3 Get 2 Free', amt: 7500, mo: 5 }, { k: 'g45', name: 'Growth', amt: 4500, mo: 1 }];
+const DEF = () => ({ v: 1, me: '', biz: 'RealLanka Business Services', pay: '', plans: PLANS(), clients: [], lastBackup: 0 });
+let D = Object.assign(DEF(), store.load() || {});
+if (!Array.isArray(D.plans) || !D.plans.length) D.plans = PLANS(); if (!Array.isArray(D.clients)) D.clients = [];
+const save = () => { if (!store.save(D)) Biz.toast('Could not save: this device is full.'); };
+const today = () => Biz.iso();
+const planOf = c => D.plans.find(p => p.k === c.plan);
+const planTxt = p => p ? p.name + ' · LKR ' + Number(p.amt).toLocaleString('en-US') + (p.mo === 1 ? '/month' : ' for ' + p.mo + ' months') : '—';
+const fmtD = iso => iso ? new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+const lkr = n => 'LKR ' + (Math.round(Number(n) * 100) / 100 || 0).toLocaleString('en-US');
+const addMonths = (iso, n) => { const d = new Date(iso + 'T00:00:00'), day = d.getDate(); d.setMonth(d.getMonth() + n); if (d.getDate() !== day) d.setDate(0); return Biz.iso(d); };
+const rel = iso => { if (!iso) return ''; const n = Biz.diffDays(today(), iso); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n === -1 ? 'yesterday' : n > 0 ? 'in ' + n + ' days' : -n + ' days ago'; };
+const eff = c => (c.status === 'active' && c.ren && c.ren < today()) ? 'overdue' : c.status;
+
+// ------------------------------------------------------------------ dashboard
+function dashboard() {
+  const t = today(), cs = D.clients, by = k => cs.filter(c => eff(c) === k);
+  const active = by('active'), over = by('overdue'), mo = t.slice(0, 7);
+  const monthly = active.concat(over).reduce((s, c) => { const p = planOf(c), a = c.amt !== '' && c.amt != null ? +c.amt : p ? p.amt : 0, m = p ? p.mo : 1; return s + a / m; }, 0);
+  const paidMonth = cs.filter(c => c.pd && c.pd.startsWith(mo)).reduce((s, c) => s + (+c.amt || 0), 0);
+  const owed = over.reduce((s, c) => s + (+c.amt || (planOf(c) || {}).amt || 0), 0);
+  $('stats').innerHTML = [[cs.length, 'All clients'], [by('lead').length + by('demo').length, 'Leads & demos'], [by('trial').length, 'On trial'], [active.length, 'Active'], [over.length, 'Overdue'], [lkr(monthly), 'Monthly income (estimate)'], [lkr(paidMonth), 'Paid this month'], [lkr(owed), 'Overdue amount']]
+    .map(([v, l]) => '<div class="stat"><b>' + esc(v) + '</b><span>' + l + '</span></div>').join('');
+  const trials = cs.filter(c => c.status === 'trial' && c.te && Biz.diffDays(t, c.te) <= 3).sort((a, b) => a.te < b.te ? -1 : 1);
+  const rens = cs.filter(c => c.status === 'active' && c.ren && c.ren >= t && Biz.diffDays(t, c.ren) <= 7).sort((a, b) => a.ren < b.ren ? -1 : 1);
+  const mini = (arr, field, type, empty) => arr.length ? arr.map(c => '<div class="mini"><div><b>' + esc(c.biz || c.client) + '</b><small>' + esc(c.client) + ' · ' + fmtD(c[field]) + ' (' + rel(c[field]) + ')</small></div><button class="btn sm" data-msg="' + c.id + '" data-t="' + type + '" aria-label="Write a message to ' + esc(c.client) + '">💬</button></div>').join('') : '<p class="small dim" style="margin:0">' + empty + '</p>';
+  $('lists').innerHTML = '<section class="card"><h2>⏳ Trials ending in 3 days</h2>' + mini(trials, 'te', 'trial', 'None right now.') + '</section>' +
+    '<section class="card"><h2>🔁 Renewals due in 7 days</h2>' + mini(rens, 'ren', 'renewal', 'None right now.') + '</section>' +
+    '<section class="card"><h2>⚠️ Overdue</h2>' + mini(over.sort((a, b) => (a.ren || '') < (b.ren || '') ? -1 : 1), 'ren', 'overdue', 'Nobody is overdue.') + '</section>';
+}
+
+// ------------------------------------------------------------------ client list
+function list() {
+  const q = $('q').value.trim().toLowerCase(), fs = $('fs').value, so = $('so').value;
+  let arr = D.clients.filter(c => (!fs || eff(c) === fs) && (!q || [c.client, c.biz, c.town, c.cat, c.wa, c.email].join(' ').toLowerCase().includes(q)));
+  arr.sort(so === 'name' ? (a, b) => (a.biz || a.client).localeCompare(b.biz || b.client) : so === 'new' ? (a, b) => b.created - a.created : (a, b) => (a.ren || '9999') < (b.ren || '9999') ? -1 : 1);
+  $('empty').hidden = !!D.clients.length;
+  $('list').innerHTML = D.clients.length && !arr.length ? '<p class="dim">No client matches. Clear the search or the status filter.</p>' : arr.map(c => {
+    const e = eff(c), p = planOf(c), late = e === 'overdue';
+    return '<article class="card cl"><div class="hd"><div><h3>' + esc(c.biz || c.client) + (c.sample ? ' <span class="xs dim">(sample)</span>' : '') + '</h3><p class="meta">' + esc([c.client, c.cat, c.town].filter(Boolean).join(' · ')) + '</p></div><span class="badge s-' + e + '">' + STATUS[e] + (e !== c.status ? ' (past renewal date)' : '') + '</span></div>' +
+      '<div class="grid"><div><span>Plan</span>' + esc(planTxt(p)) + '</div><div><span>Renewal</span><b class="' + (late ? 'late' : '') + '">' + fmtD(c.ren) + '</b> ' + (c.ren ? '<span style="display:inline">(' + rel(c.ren) + ')</span>' : '') + '</div>' +
+      (c.status === 'trial' || c.te ? '<div><span>Trial ends</span>' + fmtD(c.te) + '</div>' : '') + '<div><span>Last payment</span>' + (c.pd ? lkr(c.amt) + ' · ' + fmtD(c.pd) + (c.method ? ' · ' + esc(c.method) : '') : '—') + '</div>' +
+      '<div><span>WhatsApp</span>' + esc(c.wa || '—') + '</div>' + (c.email ? '<div><span>Email</span>' + esc(c.email) + '</div>' : '') + '</div>' +
+      (c.notes ? '<p class="note">' + esc(c.notes) + '</p>' : '') +
+      '<div class="btns" style="margin-top:6px"><button class="btn sm wa" data-msg="' + c.id + '"' + (Biz.phoneOk(c.wa) ? '' : ' disabled title="Add a WhatsApp number first"') + '>💬 Reminder</button><button class="btn sm" data-paid="' + c.id + '">✓ Payment received</button><button class="btn sm" data-edit="' + c.id + '">✏️ Edit</button><button class="btn sm danger" data-del="' + c.id + '">🗑 Delete</button></div></article>'; }).join('');
+}
+function all() { dashboard(); list(); }
+function backupInfo() {
+  const n = D.lastBackup ? Math.floor((Date.now() - D.lastBackup) / 864e5) : null, has = D.clients.length;
+  $('backupInfo').innerHTML = 'Nothing is uploaded. If you clear your browser data or change phone, it is gone. <b>Download a backup regularly.</b> ' + (n === null ? (has ? '<b class="late">You have not made a backup yet.</b>' : '') : 'Last backup: ' + (n === 0 ? 'today' : n + ' day' + (n > 1 ? 's' : '') + ' ago') + '.' + (n >= 7 && has ? ' <b class="late">Time for a new one.</b>' : ''));
+}
+
+// ------------------------------------------------------------------ add / edit
+const F = ['client', 'biz', 'cat', 'town', 'wa', 'email', 'demo', 'ts', 'te', 'plan', 'status', 'method', 'pd', 'amt', 'ren', 'notes'];
+let editing = null, renAuto = true;
+function fillPlanSel() { $('f_plan').innerHTML = D.plans.map(p => '<option value="' + p.k + '">' + esc(planTxt(p)) + '</option>').join(''); }
+function openForm(c, draft) {
+  editing = c ? c.id : null; fillPlanSel(); $('f_status').innerHTML = Object.entries(STATUS).filter(([k]) => k !== 'overdue').map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('') ;
+  const v = draft || c || { status: 'lead', plan: D.plans[0].k }; F.forEach(k => $('f_' + k).value = v[k] == null ? '' : v[k]);
+  if (!$('f_plan').value) $('f_plan').value = D.plans[0].k; if (!$('f_status').value) $('f_status').value = 'lead';
+  renAuto = !($('f_ren').value); $('dTitle').textContent = c ? 'Edit client' : 'Add client'; Biz.problems($('fProbs'), []); $('dlg').showModal(); $('f_client').focus();
+}
+const readForm = () => { const o = {}; F.forEach(k => o[k] = $('f_' + k).value.trim()); return o; };
+['f_pd', 'f_plan'].forEach(id => $(id).addEventListener('change', () => { const p = D.plans.find(x => x.k === $('f_plan').value);
+  if (id === 'f_plan' && p && !$('f_amt').value) $('f_amt').value = p.amt;
+  if ($('f_pd').value && p && renAuto) $('f_ren').value = addMonths($('f_pd').value, p.mo); }));
+$('f_ren').addEventListener('input', () => renAuto = false);
+$('frm').addEventListener('input', () => formStore.save({ id: editing, v: readForm() }));
+function validate(o) {
+  const p = [];
+  if (!o.client && !o.biz) p.push('Type the client name or the business name.');
+  if (o.wa && !Biz.phoneOk(o.wa)) p.push('The WhatsApp number does not look right. Use digits only, like 0771234567.');
+  if (o.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) p.push('The email address does not look right.');
+  if (o.amt && (isNaN(+o.amt) || +o.amt < 0)) p.push('The amount must be a number, like 2500.');
+  if (o.ts && o.te && o.te < o.ts) p.push('The trial end date is before the trial start date.');
+  if (o.status === 'active' && !o.ren) p.push('An active client needs a renewal date (or a payment date, so it can be worked out).');
+  return p;
+}
+$('fSave').onclick = () => {
+  const o = readForm(), p = validate(o); if (!Biz.problems($('fProbs'), p)) { $('fProbs').scrollIntoView({ block: 'nearest' }); return; }
+  o.wa = o.wa ? Biz.phone(o.wa) : '';
+  if (editing) Object.assign(D.clients.find(c => c.id === editing), o, { updated: Date.now() }); else D.clients.push(Object.assign(o, { id: Biz.uid(), created: Date.now(), updated: Date.now() }));
+  save(); formStore.clear(); $('dlg').close(); all(); Biz.toast('Saved ✓');
+};
+$('fCancel').onclick = () => { formStore.clear(); $('dlg').close(); };
+$('addBtn').onclick = () => openForm();
+
+// ------------------------------------------------------------------ list actions
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const id = b.dataset.edit || b.dataset.del || b.dataset.paid || b.dataset.msg; const c = id && D.clients.find(x => x.id === id);
+  if (b.dataset.edit && c) openForm(c);
+  else if (b.dataset.del && c) { if (await Biz.confirm('Delete ' + (c.biz || c.client) + '? This cannot be undone. (Tip: make a backup first.)', 'Delete', true)) { D.clients = D.clients.filter(x => x !== c); save(); all(); } }
+  else if (b.dataset.paid && c) {
+    const p = planOf(c) || D.plans[0], amt = c.amt !== '' && c.amt != null ? c.amt : p.amt;
+    if (!await Biz.confirm('Record a payment of ' + lkr(amt) + ' from ' + (c.biz || c.client) + ' today? The renewal date moves ' + p.mo + ' month' + (p.mo > 1 ? 's' : '') + ' on and the status becomes Active.', 'Yes, payment received', false)) return;
+    const base = c.ren && c.ren >= today() ? c.ren : today(); c.pd = today(); c.amt = String(amt); c.ren = addMonths(base, p.mo); c.status = 'active'; c.updated = Date.now(); save(); all(); Biz.toast('Payment recorded ✓'); }
+  else if (b.dataset.msg && c) openMsg(c, b.dataset.t);
+});
+['q', 'fs', 'so'].forEach(k => $(k).addEventListener('input', list));
+
+// ------------------------------------------------------------------ WhatsApp reminders
+const TYPES = { demo: 'After a demo', trial: 'Trial ending', renewal: 'Renewal due', overdue: 'Payment overdue', thanks: 'Thank you for paying' };
+const T = {
+  en: {
+    demo: '{hi}\nThis is {me} from {mybiz}. Thank you for looking at the demo for {biz}. Do you have any questions? I am happy to help.',
+    trial: '{hi}\nYour free trial for {biz} ends on {te} ({terel}). If you would like to continue, the {plan} plan is {amt}.\n{pay}\nReply here and I will set it up.',
+    renewal: '{hi}\nA friendly reminder: your {plan} plan for {biz} renews on {ren} ({renrel}). Amount: {amt}.\n{pay}',
+    overdue: '{hi}\nYour payment of {amt} for {biz} was due on {ren}. Could you please pay when you can?\n{pay}\nIf you have already paid, please send me the receipt. Thank you!',
+    thanks: '{hi}\nThank you! We received {amt} for {biz}. Your next renewal date is {ren}.' },
+  si: {
+    demo: 'ආයුබෝවන් {name},\nමම {mybiz} වෙතින් {me}. {biz} සඳහා demo එක බැලීමට ස්තූතියි. ඔබට ප්‍රශ්න තිබේ නම් අහන්න, මම සතුටින් උදව් කරන්නම්.',
+    trial: 'ආයුබෝවන් {name},\n{biz} සඳහා ඔබේ නොමිලේ trial එක {te} දින අවසන් වේ. දිගටම කරගෙන යාමට අවශ්‍ය නම්, {plan} සඳහා ගාස්තුව {amt}.\n{pay}\nමෙහි පිළිතුරු දෙන්න, මම සකසන්නම්.',
+    renewal: 'ආයුබෝවන් {name},\nමතක් කිරීමක්: {biz} සඳහා ඔබේ {plan} {ren} දින අලුත් කළ යුතුයි. මුදල {amt}.\n{pay}',
+    overdue: 'ආයුබෝවන් {name},\n{biz} සඳහා {amt} ගෙවීම {ren} දින ගෙවිය යුතුව තිබුණා. හැකි වූ විට ගෙවන්න.\n{pay}\nදැනටමත් ගෙවා ඇත්නම්, රිසිට්පත මට එවන්න. ස්තූතියි!',
+    thanks: 'ආයුබෝවන් {name},\nස්තූතියි! {biz} සඳහා {amt} ලැබුණා. ඊළඟ අලුත් කිරීම {ren} දින.' } };
+let mc = null;
+function openMsg(c, type) {
+  mc = c; $('m_type').innerHTML = Object.entries(TYPES).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('');
+  const e = eff(c); $('m_type').value = TYPES[type] ? type : e === 'overdue' ? 'overdue' : e === 'trial' ? 'trial' : e === 'active' ? 'renewal' : 'demo'; buildMsg(); $('msgDlg').showModal();
+}
+function buildMsg() {
+  const c = mc, p = planOf(c) || {}, lang = $('m_lang').value, t = $('m_type').value, first = (c.client || c.biz || '').split(' ')[0];
+  const amt = lkr(c.amt !== '' && c.amt != null ? c.amt : p.amt || 0), pay = D.pay.trim();
+  const map = { hi: lang === 'si' ? 'ආයුබෝවන් ' + first + ',' : 'Hi ' + first + ',', name: first, me: D.me || '', mybiz: D.biz, biz: c.biz || c.client, plan: p.name || 'plan', amt, pay, te: fmtD(c.te), terel: rel(c.te), ren: fmtD(c.ren), renrel: rel(c.ren) };
+  $('m_text').value = T[lang][t].replace(/\{(\w+)\}/g, (_, k) => map[k] == null ? '' : map[k]).replace(/\n{3,}/g, '\n\n').replace(/\n\s*\n$/, '').trim();
+  $('m_note').textContent = ((!pay && ['trial', 'renewal', 'overdue'].includes(t) ? 'Tip: add your Payhip link or bank details in Settings so they appear in this message.' : '')) + (lang === 'si' ? ' The Sinhala text needs a native-speaker check before you rely on it.' : '');
+  upMsg();
+}
+const upMsg = () => { $('m_wa').href = Biz.wa(mc.wa, $('m_text').value); };
+['m_type', 'm_lang'].forEach(id => $(id).onchange = buildMsg); $('m_text').oninput = upMsg;
+$('m_copy').onclick = () => Biz.copy($('m_text').value); $('m_close').onclick = () => $('msgDlg').close();
+
+// ------------------------------------------------------------------ settings
+function planRows() {
+  $('planRows').innerHTML = D.plans.map((p, i) => '<div class="rowc"><div class="three"><label class="lbl">Plan name<input data-i="' + i + '" data-f="name" value="' + esc(p.name) + '" maxlength="40"></label><label class="lbl">Price (LKR)<input data-i="' + i + '" data-f="amt" inputmode="decimal" value="' + esc(p.amt) + '"></label><label class="lbl">Covers (months)<input data-i="' + i + '" data-f="mo" inputmode="numeric" value="' + esc(p.mo) + '"></label></div>' +
+    '<div><button class="btn sm danger" data-rmplan="' + i + '"' + (D.plans.length < 2 ? ' disabled' : '') + '>Remove plan</button></div></div>').join('');
+}
+$('planRows').addEventListener('input', e => { const i = e.target.dataset.i; if (i == null) return; const f = e.target.dataset.f, v = e.target.value; D.plans[i][f] = f === 'name' ? v : (+v || (f === 'mo' ? 1 : 0)); if (f === 'mo' && D.plans[i].mo < 1) D.plans[i].mo = 1; save(); all(); });
+$('planRows').addEventListener('click', async e => { const b = e.target.closest('[data-rmplan]'); if (!b) return; const i = +b.dataset.rmplan, p = D.plans[i], n = D.clients.filter(c => c.plan === p.k).length;
+  if (!await Biz.confirm('Remove the plan “' + p.name + '”?' + (n ? ' ' + n + ' client(s) use it and will show no plan.' : ''), 'Remove', true)) return; D.plans.splice(i, 1); save(); planRows(); all(); });
+$('addPlan').onclick = () => { D.plans.push({ k: 'p' + Biz.uid(), name: 'New plan', amt: 0, mo: 1 }); save(); planRows(); };
+$('resetPlans').onclick = async () => { if (!await Biz.confirm('Set the plans back to the three starting plans?', 'Reset plans', false)) return; D.plans = PLANS(); save(); planRows(); all(); };
+[['sMe', 'me'], ['sBiz', 'biz'], ['sPay', 'pay']].forEach(([id, k]) => { $(id).value = D[k]; $(id).oninput = () => { D[k] = $(id).value; save(); }; });
+$('wipe').onclick = async () => { if (!await Biz.confirm('Delete ALL clients and settings from this device? This cannot be undone. Make a backup first if you may need them.', 'Delete everything', true)) return; store.clear(); formStore.clear(); D = DEF(); planRows(); ['sMe', 'sBiz', 'sPay'].forEach((id, i) => $(id).value = D[['me', 'biz', 'pay'][i]]); all(); backupInfo(); Biz.toast('Everything deleted.'); };
+
+// ------------------------------------------------------------------ backup, CSV
+$('bkJson').onclick = () => { Biz.download(JSON.stringify({ app: 'client-tracker', v: 1, exported: new Date().toISOString(), data: D }, null, 1), 'client-tracker-backup-' + today() + '.json', 'application/json'); D.lastBackup = Date.now(); save(); backupInfo(); Biz.toast('Backup downloaded. Keep it somewhere safe.'); };
+$('resBtn').onclick = () => $('resFile').click();
+$('resFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const j = JSON.parse(await f.text()); if (j.app !== 'client-tracker' || !j.data || !Array.isArray(j.data.clients)) throw 0;
+    if (!await Biz.confirm('Restore ' + j.data.clients.length + ' client(s) from this backup? It replaces everything on this device now.', 'Restore', true)) return;
+    D = Object.assign(DEF(), j.data); if (!Array.isArray(D.plans) || !D.plans.length) D.plans = PLANS(); save(); planRows(); [['sMe', 'me'], ['sBiz', 'biz'], ['sPay', 'pay']].forEach(([id, k]) => $(id).value = D[k]); all(); backupInfo(); Biz.toast('Restored ✓'); }
+  catch (x) { Biz.toast('That file is not a Client Tracker backup.'); } };
+const COLS = [['client', 'Client name'], ['biz', 'Business name'], ['cat', 'Category'], ['town', 'Town'], ['wa', 'WhatsApp'], ['email', 'Email'], ['demo', 'Demo date'], ['ts', 'Trial start'], ['te', 'Trial end'], ['plan', 'Plan'], ['method', 'Payment method'], ['pd', 'Payment date'], ['amt', 'Amount LKR'], ['ren', 'Renewal date'], ['status', 'Status'], ['notes', 'Notes']];
+const csvCell = s => { s = String(s == null ? '' : s); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+$('bkCsv').onclick = () => { const rows = [COLS.map(c => c[1]).join(',')].concat(D.clients.map(c => COLS.map(([k]) => csvCell(k === 'plan' ? (planOf(c) || {}).name || '' : c[k])).join(',')));
+  Biz.download('﻿' + rows.join('\r\n'), 'clients-' + today() + '.csv', 'text/csv'); D.lastBackup = Date.now(); save(); backupInfo(); Biz.toast('CSV downloaded.'); };
+function parseCsv(t) { t = t.replace(/^﻿/, ''); const rows = []; let r = [], c = '', q = false;
+  for (let i = 0; i < t.length; i++) { const ch = t[i]; if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true; else if (ch === ',') { r.push(c); c = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; r.push(c); c = ''; if (r.some(x => x.trim())) rows.push(r); r = []; } else c += ch; }
+  r.push(c); if (r.some(x => x.trim())) rows.push(r); return rows; }
+$('impBtn').onclick = () => $('impFile').click();
+$('impFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const rows = parseCsv(await f.text()); if (rows.length < 2) { Biz.toast('That file has no rows.'); return; }
+  const head = rows[0].map(h => h.trim().toLowerCase()), idx = {}; COLS.forEach(([k, l]) => { const i = head.indexOf(l.toLowerCase()); if (i >= 0) idx[k] = i; });
+  if (idx.client == null && idx.biz == null) { Biz.toast('No “Client name” or “Business name” column found. Use a file exported from this tool.'); return; }
+  const add = [], bad = []; let dup = 0; const ISO = /^\d{4}-\d{2}-\d{2}$/;
+  rows.slice(1).forEach((r, n) => { const o = {}; COLS.forEach(([k]) => { o[k] = idx[k] == null ? '' : String(r[idx[k]] || '').trim().replace(/^'(?=[=+\-@])/, ''); });
+    const st = Object.keys(STATUS).find(k => STATUS[k].toLowerCase() === o.status.toLowerCase() || k === o.status.toLowerCase()); o.status = st && st !== 'overdue' ? st : (o.status.toLowerCase() === 'overdue' ? 'active' : 'lead');
+    const pl = D.plans.find(p => p.name.toLowerCase() === o.plan.toLowerCase() || p.k === o.plan); o.plan = pl ? pl.k : D.plans[0].k;
+    ['demo', 'ts', 'te', 'pd', 'ren'].forEach(k => { if (o[k] && !ISO.test(o[k])) o[k] = ''; });
+    if (!o.client && !o.biz) { bad.push(n + 2); return; } if (o.wa) o.wa = Biz.phone(o.wa);
+    if (D.clients.some(c => (o.wa && c.wa === o.wa && (c.biz || '') === o.biz) || ((c.biz || '').toLowerCase() === o.biz.toLowerCase() && (c.client || '').toLowerCase() === o.client.toLowerCase()))) { dup++; return; }
+    add.push(Object.assign(o, { id: Biz.uid(), created: Date.now(), updated: Date.now() })); });
+  if (!add.length) { Biz.toast('Nothing new to import (' + dup + ' already here' + (bad.length ? ', ' + bad.length + ' empty rows' : '') + ').'); return; }
+  if (!await Biz.confirm('Add ' + add.length + ' new client(s) from this CSV?' + (dup ? ' ' + dup + ' already here will be skipped.' : '') + (bad.length ? ' ' + bad.length + ' row(s) with no name will be skipped.' : ''), 'Import', false)) return;
+  D.clients.push(...add); save(); all(); Biz.toast('Imported ' + add.length + ' ✓'); };
+
+// ------------------------------------------------------------------ sample data
+$('sampleBtn').onclick = async () => {
+  if (D.clients.some(c => c.sample)) { if (!await Biz.confirm('Remove the sample clients?', 'Remove samples', true)) return; D.clients = D.clients.filter(c => !c.sample); save(); all(); sampleLabel(); return; }
+  const t = today(), P = D.plans, mk = (client, biz, cat, town, wa, status, extra) => Object.assign({ id: Biz.uid(), created: Date.now(), updated: Date.now(), sample: true, client, biz, cat, town, wa, email: '', demo: '', ts: '', te: '', plan: P[0].k, method: '', pd: '', amt: '', ren: '', status, notes: 'Sample client — delete me.' }, extra);
+  D.clients.push(
+    mk('Nimal Perera', 'Hillside Homestay', 'Guesthouse', 'Ella', '0771110001', 'lead', { demo: Biz.addDays(t, 2), notes: 'Sample: demo planned.' }),
+    mk('Kamala Silva', 'Lotus Salon', 'Salon', 'Kandy', '0771110002', 'trial', { ts: Biz.addDays(t, -5), te: Biz.addDays(t, 2) }),
+    mk('Suresh Fernando', 'Blue Wave Surf', 'Surf school', 'Weligama', '0771110003', 'active', { method: 'Payhip card', pd: Biz.addDays(t, -25), amt: '2500', ren: Biz.addDays(t, 5) }),
+    mk('Dilani Jayasinghe', 'Spice Garden Café', 'Café', 'Galle', '0771110004', 'active', { plan: P[1] ? P[1].k : P[0].k, method: 'Bank transfer', pd: Biz.addDays(t, -40), amt: '7500', ren: Biz.addDays(t, -3) }),
+    mk('Ruwan Bandara', 'Island Rides', 'Driver', 'Negombo', '0771110005', 'cancelled', { notes: 'Sample: stopped after trial.' }));
+  save(); all(); sampleLabel(); Biz.toast('Sample clients added.'); };
+const sampleLabel = () => $('sampleBtn').textContent = D.clients.some(c => c.sample) ? '🧹 Remove sample clients' : '✨ Load sample clients';
+
+// ------------------------------------------------------------------ start
+$('fs').innerHTML = '<option value="">All statuses</option>' + Object.entries(STATUS).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('');
+planRows(); all(); backupInfo(); sampleLabel();
+const dr = formStore.load(); if (dr && dr.v) { Biz.confirm('You have a client form that was not saved. Continue with it?', 'Continue', false).then(ok => { if (ok) openForm(dr.id ? D.clients.find(c => c.id === dr.id) : null, dr.v); else formStore.clear(); }); }
+{ const k = document.createElement('script'); k.src = '../kit/kit.js'; k.dataset.ownDisclaimer = '1'; document.body.append(k); }
+})();
+</script>
+</body>
+</html>

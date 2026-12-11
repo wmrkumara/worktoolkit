@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Free Timetable &amp; Class Schedule Page – Book on WhatsApp</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Timetable &amp; Class Schedule">
+<meta name="description" content="Make a weekly timetable for surf, yoga, cooking classes or appointments. Customers see today and upcoming sessions and book on WhatsApp. Free, with a printable QR card.">
+<link rel="canonical" href="https://worktoolkit.app/timetable/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Free Timetable &amp; Class Schedule Page – Book on WhatsApp">
+<meta property="og:description" content="Make a weekly timetable for surf, yoga, cooking classes or appointments. Customers see today and upcoming sessions and book on WhatsApp. Free, with a printable QR card.">
+<meta property="og:url" content="https://worktoolkit.app/timetable/">
+<meta property="og:image" content="https://worktoolkit.app/icons/timetable-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Timetable & Class Schedule","url":"https://worktoolkit.app/timetable/","description":"Make a weekly timetable for surf, yoga, cooking classes or appointments. Customers see today and upcoming sessions and book on WhatsApp. Free, with a printable QR card.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the timetable maker free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no sign-up."}},{"@type":"Question","name":"Does it show live places left?","acceptedAnswer":{"@type":"Answer","text":"No. It shows the places you typed when you made the link. Confirm the booking on WhatsApp, and share a new link when places change."}},{"@type":"Question","name":"Can I print the timetable?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is a print view and a QR card for your door or reception."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/timetable-192.png">
+<link rel="apple-touch-icon" href="../icons/timetable-192.png">
+<link rel="stylesheet" href="../kit/biz.css">
+<style>
+  html.view body>*{display:none}
+  .pimg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .daysec{margin-top:14px}
+  .daysec>h3{margin:0 0 6px;font-size:16px}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}
+  .tools label{flex:1;min-width:130px}
+</style>
+</head>
+<body>
+<script>
+// A link with #t=… opens the customer timetable; without it, the owner setup page.
+if (location.hash.startsWith('#t=')) { document.documentElement.classList.add('view'); document.getElementById('mf').remove(); }
+</script>
+<header>
+  <h1>🗓️ Timetable &amp; Class Schedule</h1>
+  <span class="ffl">Free</span>
+  <span id="kit-slot"></span>
+</header>
+<main>
+  <div class="wrap">
+    <div>
+      <section class="card">
+        <h2>Make a weekly timetable page</h2>
+        <p class="dim small" style="margin:0">For surf, yoga, cooking classes, salon appointments and activities. Customers see today’s sessions and the whole week, and book each session on WhatsApp. No online payment.</p>
+        <div class="btns"><button class="btn pri" id="sampleBtn">✨ Load sample data</button><button class="btn danger" id="resetBtn">↺ Start again</button></div>
+        <p class="draft" id="draft" style="margin:8px 0 0">Your work is saved on this device as you type.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h1">
+        <h2 id="h1">1. Your business <span class="sin">ව්‍යාපාරය</span></h2>
+        <div class="f">
+          <label for="n">Business name * <span class="sin">ව්‍යාපාරයේ නම</span><input id="n" maxlength="60" placeholder="e.g. Blue Wave Surf School" autocomplete="organization"></label>
+          <div class="two"><label for="w">WhatsApp number * <span class="sin">WhatsApp අංකය</span><input id="w" type="tel" inputmode="tel" maxlength="20" placeholder="e.g. 0771234567"></label>
+            <label for="th">Colour<select id="th"></select></label></div>
+          <label for="loc">Usual place <em>(optional, shown on each session)</em><input id="loc" maxlength="80" placeholder="e.g. Weligama beach, near the lighthouse"></label>
+          <label for="l">Google Maps link <em>(optional)</em><input id="l" type="url" maxlength="300" placeholder="https://maps.app.goo.gl/…"></label>
+          <label for="nt">Message to customers <em>(optional)</em><textarea id="nt" maxlength="240" rows="2" placeholder="e.g. Please arrive 10 minutes early. Bring water and a towel."></textarea></label>
+          <div class="lbl">Logo <em>(optional)</em>
+            <div class="pimg"><img id="lgPrev" class="thumb" alt="Your logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" hidden>
+              <label class="btn sm" for="lgFile" style="cursor:pointer">📷 Choose logo</label><input id="lgFile" type="file" accept="image/*" hidden>
+              <button class="btn sm" id="lgDel" hidden>Remove</button></div></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h2">
+        <h2 id="h2">2. This week <span class="sin">මෙම සතිය</span></h2>
+        <div class="f"><label for="wk">Week starts on (Monday)<input id="wk" type="date"></label></div>
+        <div class="btns"><button class="btn pri" id="nextWk">⧉ Duplicate week → next week</button><button class="btn" id="resetLeft">↺ Reset places left</button></div>
+        <p class="xs dim" style="margin:6px 0 0">“Duplicate week” moves the timetable to the following week and sets places left back to the total. Share the new link afterwards.</p>
+        <div class="tools"><label class="lbl" for="cpFrom">Copy all sessions from<select id="cpFrom"></select></label><label class="lbl" for="cpTo">to<select id="cpTo"></select></label><button class="btn sm" id="cpDay">Copy day</button></div>
+      </section>
+
+      <section class="card" aria-labelledby="h3">
+        <h2 id="h3">3. Sessions <span class="sin">සැසි</span></h2>
+        <div id="ssList"></div>
+        <div id="ssEmpty" class="empty" hidden><b>No sessions yet</b>Add your first session, or tap “Load sample data” at the top to see how it works.</div>
+        <div class="btns"><button class="btn pri" id="addSs">＋ Add a session</button></div>
+      </section>
+    </div>
+
+    <aside class="side" aria-label="Your timetable, link and print options">
+      <section class="card">
+        <h2>Your timetable</h2>
+        <ul class="problems" id="probs" role="status"></ul>
+        <div id="out">
+          <p class="small dim" style="margin:6px 0 4px">Share this link. It works on any phone, with no app.</p>
+          <div class="linkbox" id="link">—</div>
+          <p class="xs dim" id="linkNote" style="margin:4px 0 0"></p>
+          <div class="btns"><button class="btn pri" id="copy">📋 Copy link</button><button class="btn wa" id="share">💬 Share on WhatsApp</button><a class="btn" id="open" target="_blank" rel="noopener">↗ Open page</a></div>
+          <h3>QR card for your door or reception</h3>
+          <div class="qrbox"><canvas id="qr" width="240" height="240" aria-label="QR code of your timetable link"></canvas></div>
+          <div class="btns"><button class="btn" id="pCard">🖨️ Print A6 QR card</button><button class="btn" id="dPng">⬇️ QR card PNG</button></div>
+          <h3>Print the timetable</h3>
+          <div class="btns"><button class="btn" id="pTt">🖨️ Print / save as PDF</button></div>
+          <p class="xs dim">In the print window, choose “Save as PDF” to get a PDF.</p>
+        </div>
+      </section>
+      <section class="card"><h2>What customers see</h2>
+        <div class="phone"><iframe id="pv" title="Preview of your timetable" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+        <div class="tip warn" style="margin-top:12px">✅ <b>Places left</b> are the numbers you type. This page cannot update them by itself, so share a new link when places change, and confirm every booking on WhatsApp.</div></section>
+    </aside>
+  </div>
+</main>
+<script src="../kit/brand.js"></script>
+<script src="../kit/qr.js"></script>
+<script src="../kit/biz.js"></script>
+<script>
+(function () {
+'use strict';
+const { $, esc } = Biz;
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], D3 = DAYS.map(d => d.slice(0, 3));
+const monday = (d) => { d = d ? new Date(d + 'T00:00:00') : new Date(); const k = (d.getDay() + 6) % 7; d.setDate(d.getDate() - k); return Biz.iso(d); };
+const dateOf = (wk, i) => Biz.addDays(wk, i);
+const fmtDay = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const t12 = t => { const [h, m] = t.split(':').map(Number); return ((h + 11) % 12 + 1) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? ' am' : ' pm'); };
+
+// ------------------------------------------------------------------ the customer page
+function runtime() {   // runs inside the customer page (this function is copied into the page text)
+  const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)], B = document.body.dataset;
+  const now = new Date(), p = n => String(n).padStart(2, '0'), iso = now.getFullYear() + '-' + p(now.getMonth() + 1) + '-' + p(now.getDate()), hm = p(now.getHours()) + ':' + p(now.getMinutes());
+  const cards = all('#week .ss'), today = [], up = [];
+  cards.forEach(c => { const d = c.dataset.d, past = d < iso || (d === iso && c.dataset.e <= hm);
+    if (past) { c.classList.add('past'); const b = c.querySelector('.bk'); if (b) b.hidden = true; c.querySelector('.st').insertAdjacentHTML('beforeend', ' <span class="fin">Finished</span>'); }
+    else if (d === iso && c.dataset.s <= hm) c.querySelector('.st').insertAdjacentHTML('beforeend', ' <span class="fin now">On now</span>');
+    if (d === iso) today.push(c); else if (d > iso && up.length < 5) up.push(c); });
+  const fill = (id, arr, empty) => { const el = $(id); el.innerHTML = ''; arr.forEach(c => el.append(c.cloneNode(true))); if (!arr.length) el.innerHTML = '<p class="none">' + empty + '</p>'; };
+  fill('#todayList', today, 'No sessions today.'); fill('#upList', up, 'No more sessions in this timetable.');
+  const wn = $('#wkNote'); if (iso > B.we) { wn.hidden = false; wn.textContent = 'This timetable was for the week of ' + B.wkl + '. It may be out of date. Message us for this week’s times.'; }
+  else if (iso < B.wk) { wn.hidden = false; wn.textContent = 'This timetable starts on ' + B.wkl + '.'; }
+  const tabs = all('.tab'); tabs.forEach(t => t.onclick = () => { tabs.forEach(x => x.setAttribute('aria-selected', String(x === t))); all('.pn').forEach(x => x.hidden = x.id !== t.dataset.p); });
+}
+function pageHTML(S, o) {
+  o = o || {}; const w = Biz.phone(S.w), wkEnd = Biz.addDays(S.wk, 6);
+  const css = Biz.pageCss(S.th) + '.hd{background:var(--a);color:#fff;padding:20px 16px 16px;text-align:center}.hd img.lg{max-height:70px;max-width:60%;object-fit:contain;background:#fff;border-radius:12px;padding:5px;margin-bottom:6px}.hd h1{margin:0;font-size:24px;line-height:1.2}.hd p{margin:6px 0 0}.hd .b{margin-top:10px;background:#fff;color:var(--ink)}' +
+    'main{max-width:640px;margin:0 auto;padding:10px 14px}#wkNote{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}.tabs{display:flex;gap:8px;margin:10px 0}.tab{flex:1;min-height:46px;border-radius:999px;border:1.5px solid var(--a);background:#fff;color:var(--a);font-weight:700;cursor:pointer}.tab[aria-selected=true]{background:var(--a);color:#fff}' +
+    'h2{font-size:19px;margin:18px 0 8px;color:var(--a)}h3{font-size:15px;margin:16px 0 6px;color:var(--dim)}.ss{background:#fff;border:1px solid var(--l);border-radius:14px;padding:12px 14px;margin-bottom:8px}.ss.past{opacity:.6}.st{font-weight:700;font-size:15px}.ss .tt{font-size:17px;font-weight:700;margin:2px 0}.ss .mt{font-size:14px;color:var(--dim)}.ss .nt{font-size:14px;margin-top:4px}' +
+    '.pl{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:#e6f4ea;color:#0b5f2f}.pl.few{background:#fff2d6;color:#7a4a00}.pl.full{background:#fde2e2;color:#7f1d1d}.fin{font-size:12px;font-weight:700;background:#eee;color:#3b3b40;border-radius:999px;padding:1px 8px}.fin.now{background:#0f7a3d;color:#fff}' +
+    '.ss .b{margin-top:8px;min-height:44px;width:100%}.none{color:var(--dim)}@media print{.tabs,.bk,.hd .b,.mk,#today,#wkNote{display:none!important}#wk{display:block!important}.hd{background:#fff!important;color:#000;border-bottom:3px solid var(--a);-webkit-print-color-adjust:exact;print-color-adjust:exact}.ss{break-inside:avoid}body{background:#fff}.prq{display:block!important}}.prq{display:none;text-align:center;margin-top:16px}.prq svg{width:120px;height:120px}';
+  const days = DAYS.map((dn, i) => { const ss = S.ss.filter(x => x.d === i).sort((a, b) => a.st < b.st ? -1 : a.st > b.st ? 1 : 0); if (!ss.length) return ''; const date = dateOf(S.wk, i);
+    return '<h3>' + esc(DAYS[i]) + ' · ' + esc(fmtDay(date)) + '</h3>' + ss.map(x => card(x, date)).join(''); }).join('');
+  function card(x, date) { const tot = x.tot === '' ? null : +x.tot, left = tot == null ? null : (x.left === '' ? tot : +x.left), full = left != null && left <= 0, few = left != null && left > 0 && left <= 2;
+    const loc = x.loc || S.loc, when = fmtDay(date) + ', ' + t12(x.st) + ' – ' + t12(x.en), msg = 'Hello ' + S.n + ', I would like to ' + (full ? 'ask about a place in' : 'book') + ': ' + x.t + ' on ' + when + '.\nNumber of people: \nName: ';
+    return '<article class="ss" data-d="' + date + '" data-s="' + x.st + '" data-e="' + x.en + '"><div class="st">' + esc(t12(x.st) + ' – ' + t12(x.en)) + '</div><div class="tt">' + esc(x.t) + '</div><div class="mt">' + esc([x.ins && 'with ' + x.ins, x.p !== '' && x.p != null ? Biz.money(x.p) : '', loc].filter(Boolean).join(' · ')) + '</div>' +
+      (left != null ? '<div style="margin-top:4px"><span class="pl ' + (full ? 'full' : few ? 'few' : '') + '">' + (full ? 'Full' : left + ' of ' + tot + ' places left') + '</span></div>' : '') + (x.nt ? '<div class="nt">' + esc(x.nt) + '</div>' : '') +
+      (w ? '<a class="b g bk" href="' + esc(Biz.wa(w, msg)) + '" target="_blank" rel="noopener">💬 ' + (full ? 'Ask about a place' : 'Book on WhatsApp') + '</a>' : '') + '</article>'; }
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + css + '</style></head>' +
+    '<body data-wk="' + S.wk + '" data-we="' + wkEnd + '" data-wkl="' + esc(fmtDay(S.wk)) + '"><header class="hd">' + (o.images && S.lg ? '<img class="lg" src="' + esc(S.lg) + '" alt="' + esc(S.n) + ' logo">' : '') + '<h1>' + esc(S.n) + '</h1><p>Class timetable · week of ' + esc(fmtDay(S.wk)) + '</p>' +
+    (S.l ? '<a class="b" href="' + esc(S.l) + '" target="_blank" rel="noopener">📍 Map</a>' : '') + '</header><main>' + (S.nt ? '<p>' + esc(S.nt) + '</p>' : '') + '<div id="wkNote" hidden></div>' +
+    '<div class="tabs" role="group" aria-label="View"><button class="tab" type="button" data-p="today" aria-selected="true">Today &amp; next</button><button class="tab" type="button" data-p="wk" aria-selected="false">Whole week</button></div>' +
+    '<div id="today" class="pn"><h2>Today</h2><div id="todayList"></div><h2>Coming up</h2><div id="upList"></div></div>' +
+    '<div id="wk" class="pn" hidden><h2 style="margin-top:6px">Whole week</h2><div id="week">' + (days || '<p class="none">No sessions yet.</p>') + '</div></div>' +
+    (o.qr ? '<div class="prq">' + o.qr + '<p>Scan for the latest timetable</p></div>' : '') + '</main>' +
+    '<p class="mk">Made with <a href="' + esc(Biz.base().replace(/\/$/, '') + '/') + '">Work Toolkit</a> — make your own free timetable</p><script>(' + runtime.toString() + ')()<' + '/script></body></html>';
+}
+
+// ------------------------------------------------------------------ data
+const store = Biz.store('wk-timetable-v1');
+const BLANK = () => ({ n: '', w: '', th: 'teal', loc: '', l: '', nt: '', lg: '', wk: monday(), ss: [] });
+let S = Object.assign(BLANK(), store.load() || {}); S.ss = Array.isArray(S.ss) ? S.ss : [];
+const clean = () => Object.assign({}, S, { n: S.n.trim(), l: Biz.fixUrl(S.l), ss: S.ss.filter(x => x.t.trim() && x.st && x.en) });
+const toLink = X => ({ v: 1, n: X.n, w: X.w, th: X.th, loc: X.loc, l: X.l, nt: X.nt, wk: X.wk, s: X.ss.map(x => [x.d, x.st, x.en, x.t, x.ins, x.p, x.tot, x.left, x.loc, x.nt]) });
+const fromLink = D => Object.assign(BLANK(), { n: D.n, w: D.w, th: D.th, loc: D.loc || '', l: Biz.fixUrl(D.l), nt: D.nt || '', wk: D.wk, ss: (D.s || []).map(a => ({ d: a[0], st: a[1], en: a[2], t: a[3], ins: a[4] || '', p: a[5], tot: a[6], left: a[7], loc: a[8] || '', nt: a[9] || '' })) });
+if (document.documentElement.classList.contains('view')) {
+  (async () => { try { const D = await Biz.dec(location.hash.slice(3)); document.open(); document.write(pageHTML(fromLink(D))); document.close(); }
+  catch (e) { document.documentElement.classList.remove('view'); alert('This link is damaged or your browser is too old to open it.'); } })();
+  return;
+}
+{ const k = document.createElement('script'); k.src = '../kit/kit.js'; document.body.append(k); }
+
+let LINK = '', tok = 0;
+async function refresh() {
+  if (store.save(S)) Biz.draftNote($('draft')); else Biz.toast('Your phone is full — remove the logo.');
+  const X = clean(), probs = [];
+  if (!X.n) probs.push('Type your business name.');
+  if (!S.w.trim()) probs.push('Add your WhatsApp number so customers can book.'); else if (!Biz.phoneOk(S.w)) probs.push('The WhatsApp number does not look right. Use digits only, like 0771234567.');
+  if (S.l.trim() && !X.l) probs.push('The map link must start with https://');
+  if (!S.wk) probs.push('Choose the Monday this week starts on.');
+  if (!S.ss.length) probs.push('Add at least one session.');
+  S.ss.forEach((x, i) => { const nm = '“' + (x.t || 'Session ' + (i + 1)) + '”';
+    if (!x.t.trim()) probs.push('Session ' + (i + 1) + ' needs a title.'); if (!x.st || !x.en) probs.push(nm + ' needs a start and end time.'); else if (x.en <= x.st) probs.push(nm + ': the end time must be after the start time.');
+    if (x.p !== '' && (isNaN(+x.p) || +x.p < 0)) probs.push(nm + ': the price must be a number.');
+    if (x.tot !== '' && (!Number.isInteger(+x.tot) || +x.tot < 1)) probs.push(nm + ': places total must be a whole number, 1 or more.');
+    else if (x.left !== '' && (!Number.isInteger(+x.left) || +x.left < 0 || (x.tot !== '' && +x.left > +x.tot))) probs.push(nm + ': places left must be a whole number, not more than the total.'); });
+  const ok = Biz.problems($('probs'), probs); $('out').hidden = !ok; $('ssEmpty').hidden = !!S.ss.length;
+  $('pv').srcdoc = ok ? pageHTML(X, { images: true }) : '<p style="font:16px sans-serif;padding:20px;color:#555">Fill in the points above to see your timetable here.</p>';
+  if (!ok) { $('link').textContent = '—'; return; }
+  const my = ++tok, link = Biz.base() + '#t=' + await Biz.enc(toLink(X)); if (my !== tok) return;
+  LINK = link; $('link').textContent = link; $('open').href = link;
+  const fits = Biz.qrOk(link); $('linkNote').textContent = fits ? (link.length > 1800 ? 'This link is long, so the QR code is dense. Fewer notes make it easier to scan.' : '') : 'This link is too long for a QR code. Shorten notes or remove sessions.';
+  ['pCard', 'dPng'].forEach(id => $(id).disabled = !fits); $('pTt').disabled = !fits;
+  if (fits) Biz.qrCanvas($('qr'), link, 480, Biz.qrBest(link)); else $('qr').getContext('2d').clearRect(0, 0, 999, 999);
+}
+const soon = Biz.debounce(refresh, 350);
+const dayOpts = sel => DAYS.map((d, i) => '<option value="' + i + '"' + (i === +sel ? ' selected' : '') + '>' + d + '</option>').join('');
+
+function bind() {
+  $('th').innerHTML = Biz.themeOptions(S.th); $('cpFrom').innerHTML = $('cpTo').innerHTML = dayOpts(0); $('cpTo').value = 1;
+  ['n', 'w', 'th', 'loc', 'l', 'nt'].forEach(k => { $(k).value = S[k]; $(k).oninput = () => { S[k] = $(k).value; soon(); }; });
+  $('wk').value = S.wk; $('wk').onchange = () => { S.wk = $('wk').value ? monday($('wk').value) : ''; $('wk').value = S.wk; refresh(); };
+  $('lgPrev').hidden = $('lgDel').hidden = !S.lg; if (S.lg) $('lgPrev').src = S.lg; drawSs();
+}
+$('lgFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { S.lg = await Biz.img(f, 320, .8); $('lgPrev').src = S.lg; $('lgPrev').hidden = $('lgDel').hidden = false; refresh(); } catch (x) { Biz.toast(x.message); } e.target.value = ''; };
+$('lgDel').onclick = () => { S.lg = ''; $('lgPrev').hidden = $('lgDel').hidden = true; refresh(); };
+const sorted = () => S.ss.slice().sort((a, b) => a.d - b.d || (a.st < b.st ? -1 : a.st > b.st ? 1 : 0));
+function drawSs() {
+  const by = {}; sorted().forEach(x => (by[x.d] = by[x.d] || []).push(x));
+  $('ssList').innerHTML = Object.keys(by).map(d => '<div class="daysec"><h3>' + DAYS[d] + '</h3>' + by[d].map(x =>
+    '<div class="rowc" data-id="' + x.id + '"><div class="two"><label class="lbl">Title * <input data-f="t" maxlength="60" value="' + esc(x.t) + '" placeholder="e.g. Beginner surf lesson"></label><label class="lbl">Day<select data-f="d">' + dayOpts(x.d) + '</select></label></div>' +
+    '<div class="three"><label class="lbl">Start *<input type="time" data-f="st" value="' + esc(x.st) + '"></label><label class="lbl">End *<input type="time" data-f="en" value="' + esc(x.en) + '"></label><label class="lbl">Price (LKR)<input data-f="p" inputmode="decimal" maxlength="9" value="' + esc(x.p) + '"></label></div>' +
+    '<div class="three"><label class="lbl">Places total<input data-f="tot" inputmode="numeric" maxlength="3" value="' + esc(x.tot) + '"></label><label class="lbl">Places left<input data-f="left" inputmode="numeric" maxlength="3" value="' + esc(x.left) + '"></label><label class="lbl">Instructor<input data-f="ins" maxlength="40" value="' + esc(x.ins) + '"></label></div>' +
+    '<div class="two"><label class="lbl">Place <em>(if different)</em><input data-f="loc" maxlength="80" value="' + esc(x.loc) + '"></label><label class="lbl">Notes<input data-f="nt" maxlength="100" value="' + esc(x.nt) + '"></label></div>' +
+    '<div class="top"><span></span><span><button class="btn sm" data-a="dup">⧉ Duplicate</button> <button class="btn sm danger" data-a="del" aria-label="Delete ' + esc(x.t || 'session') + '">🗑 Delete</button></span></div></div>').join('') + '</div>').join('');
+}
+$('ssList').addEventListener('input', e => { const f = e.target.dataset.f; if (!f) return; S.ss.find(y => y.id === e.target.closest('.rowc').dataset.id)[f] = f === 'd' ? +e.target.value : e.target.value; soon(); });
+$('ssList').addEventListener('change', e => { if (e.target.dataset.f === 'd' || e.target.dataset.f === 'st') { drawSs(); refresh(); } });
+$('ssList').addEventListener('click', async e => { const b = e.target.closest('button[data-a]'); if (!b) return; const id = b.closest('.rowc').dataset.id, k = S.ss.findIndex(y => y.id === id), x = S.ss[k];
+  if (b.dataset.a === 'del') { if (!await Biz.confirm('Delete “' + (x.t || 'this session') + '”?', 'Delete', true)) return; S.ss.splice(k, 1); } else S.ss.splice(k + 1, 0, Object.assign({}, x, { id: Biz.uid() }));
+  drawSs(); refresh(); });
+$('addSs').onclick = () => { const last = sorted().pop(); const id = Biz.uid(); S.ss.push({ id, d: last ? last.d : 0, st: '', en: '', t: '', ins: '', p: '', tot: '', left: '', loc: '', nt: '' }); drawSs(); refresh(); const r = $('ssList').querySelector('[data-id="' + id + '"]'); r.scrollIntoView({ block: 'center' }); r.querySelector('input').focus(); };
+$('cpDay').onclick = () => { const a = +$('cpFrom').value, b = +$('cpTo').value; if (a === b) { Biz.toast('Choose two different days.'); return; }
+  const src = S.ss.filter(x => x.d === a); if (!src.length) { Biz.toast('There are no sessions on ' + DAYS[a] + '.'); return; }
+  src.forEach(x => S.ss.push(Object.assign({}, x, { id: Biz.uid(), d: b }))); drawSs(); refresh(); Biz.toast(src.length + ' session(s) copied to ' + DAYS[b] + '.'); };
+$('nextWk').onclick = async () => { if (!S.ss.length) { Biz.toast('Add some sessions first.'); return; } const nw = Biz.addDays(S.wk, 7);
+  if (!await Biz.confirm('Move this timetable to the week of ' + fmtDay(nw) + ' and set places left back to the total?', 'Duplicate week', false)) return;
+  S.wk = nw; S.ss.forEach(x => { if (x.tot !== '') x.left = x.tot; }); $('wk').value = S.wk; drawSs(); refresh(); Biz.toast('Done. Share the new link.'); };
+$('resetLeft').onclick = () => { S.ss.forEach(x => { if (x.tot !== '') x.left = x.tot; }); drawSs(); refresh(); Biz.toast('Places left reset.'); };
+
+const SAMPLES = [
+  ['Blue Wave Surf School', 'Weligama beach', [[0, '07:00', '09:00', 'Beginner surf lesson', 'Nimal', 6000, 8, 3], [0, '16:00', '17:30', 'Sunset surf', 'Kasun', 6000, 8, 8], [2, '07:00', '09:00', 'Beginner surf lesson', 'Nimal', 6000, 8, 1], [2, '09:30', '11:00', 'Improvers lesson', 'Kasun', 7000, 6, 0], [4, '07:00', '09:00', 'Beginner surf lesson', 'Nimal', 6000, 8, 5], [5, '07:00', '09:00', 'Weekend group lesson', 'Nimal', 5500, 12, 9], [6, '16:00', '17:30', 'Sunset surf', 'Kasun', 6000, 8, 4]]],
+  ['Lotus Yoga Studio', 'Studio, 2nd floor, Kandy', [[0, '06:30', '07:30', 'Morning flow', 'Sanduni', 1800, 12, 5], [1, '18:00', '19:15', 'Gentle yoga', 'Sanduni', 1800, 12, 10], [3, '06:30', '07:30', 'Morning flow', 'Sanduni', 1800, 12, 2], [5, '08:00', '09:30', 'Weekend vinyasa', 'Ravi', 2200, 14, 14]]],
+  ['Spice Route Cooking Class', 'Our family kitchen, Galle', [[1, '09:00', '13:00', 'Half-day cooking class', 'Aunty Malini', 9500, 8, 6], [3, '16:00', '19:30', 'Evening class with dinner', 'Aunty Malini', 10500, 8, 8], [5, '09:00', '13:00', 'Half-day cooking class', 'Aunty Malini', 9500, 8, 0]]],
+  ['Lotus Salon & Spa', 'Peradeniya Road, Kandy', [[1, '10:00', '11:00', 'Haircut', 'Kamala', 1500, 1, 1], [1, '11:00', '12:00', 'Facial', 'Nilu', 3500, 1, 0], [3, '14:00', '15:00', 'Manicure', 'Nilu', 1800, 2, 2], [5, '10:00', '11:30', 'Hair colour', 'Kamala', 4500, 1, 1]]]];
+$('sampleBtn').onclick = async () => {
+  if ((S.n || S.ss.length) && !await Biz.confirm('Replace what you typed with sample data?', 'Load sample', false)) return;
+  const P = SAMPLES[Math.floor(Math.random() * SAMPLES.length)]; S = Object.assign(BLANK(), { th: S.th, n: P[0], loc: P[1], w: '0771234567', nt: 'Please arrive 10 minutes early.',
+    ss: P[2].map(a => ({ id: Biz.uid(), d: a[0], st: a[1], en: a[2], t: a[3], ins: a[4], p: String(a[5]), tot: String(a[6]), left: String(a[7]), loc: '', nt: '' })) });
+  bind(); refresh(); Biz.toast('Sample loaded. Now put your own details in.'); };
+$('resetBtn').onclick = async () => { if (!await Biz.confirm('Delete everything you typed here and start again? This cannot be undone.', 'Delete all', true)) return; store.clear(); S = BLANK(); bind(); refresh(); Biz.toast('Cleared.'); };
+
+const card = () => ({ title: S.n.trim(), sub: 'Weekly timetable', cta: 'Scan for today’s sessions', accent: Biz.themes[S.th][0], logo: S.lg, qr: Biz.qrSvg(LINK, Biz.qrBest(LINK)), foot: S.w ? 'Book on WhatsApp ' + S.w : '' });
+$('copy').onclick = () => Biz.copy(LINK);
+$('share').onclick = () => window.open(Biz.waShare('This week’s timetable — ' + S.n + ':\n' + LINK), '_blank', 'noopener');
+$('pCard').onclick = () => Biz.print(Biz.cardDoc('a6', card()));
+$('dPng').onclick = async () => Biz.download(await Biz.cardPng('a6', Object.assign(card(), { url: LINK, ecl: Biz.qrBest(LINK) })), 'timetable-qr-' + Biz.slug(S.n) + '.png');
+$('pTt').onclick = () => Biz.print(pageHTML(clean(), { images: true, qr: Biz.qrSvg(LINK, Biz.qrBest(LINK)) }));
+
+bind(); refresh();
+if (S.n || S.ss.length) $('draft').innerHTML = '<b>✓ Draft recovered</b> from this device.';
+})();
+</script>
+</body>
+</html>

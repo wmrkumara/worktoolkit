@@ -1,0 +1,29 @@
+{
+  "id": "/timetable/",
+  "name": "Timetable & Class Schedule · Work Toolkit",
+  "short_name": "Timetable",
+  "description": "A weekly timetable page for surf, yoga, cooking classes and appointments. Customers book a session on WhatsApp.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6f1",
+  "theme_color": "#faf6f1",
+  "icons": [
+    {
+      "src": "../icons/timetable-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/timetable-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/timetable-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

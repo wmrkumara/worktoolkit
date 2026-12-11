@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Free One-Page Website Builder for Small Businesses</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="One-Page Website Builder">
+<meta name="description" content="Make a simple one-page website for your guesthouse, driver, restaurant, shop, salon or class. Share a link and QR code, or download the page file. Free, no sign-up.">
+<link rel="canonical" href="https://worktoolkit.app/website/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Free One-Page Website Builder for Small Businesses">
+<meta property="og:description" content="Make a simple one-page website for your guesthouse, driver, restaurant, shop, salon or class. Share a link and QR code, or download the page file. Free, no sign-up.">
+<meta property="og:url" content="https://worktoolkit.app/website/">
+<meta property="og:image" content="https://worktoolkit.app/icons/website-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"One-Page Website Builder","url":"https://worktoolkit.app/website/","description":"Make a simple one-page website for your guesthouse, driver, restaurant, shop, salon or class. Share a link and QR code, or download the page file. Free, no sign-up.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the website builder free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no sign-up and no watermark on the page you make."}},{"@type":"Question","name":"Where is my website kept?","acceptedAnswer":{"@type":"Answer","text":"The share link holds your page text, so nothing is stored on our servers. Your photos stay on your device and go into the downloadable page file."}},{"@type":"Question","name":"Can I use my own web address?","acceptedAnswer":{"@type":"Answer","text":"You can download the page as one file and put it on any web host, then point your own domain to it."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/website-192.png">
+<link rel="apple-touch-icon" href="../icons/website-192.png">
+<link rel="stylesheet" href="../kit/biz.css">
+<style>
+  html.view body>*{display:none}
+  .pimg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
+  .gal figure{margin:0;position:relative}
+  .gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .gal button{position:absolute;top:4px;right:4px;min-height:36px;min-width:36px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}
+  .cnt{font-size:12.5px;color:var(--dim);text-align:right}
+  .serp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;margin-top:8px}
+  .serp b{display:block;color:#1a0dab;font-weight:400;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+  .serp span{font-size:14px;color:#3b3b40}
+</style>
+</head>
+<body>
+<script>
+// A link with #s=… opens the website; without it, the owner setup page.
+if (location.hash.startsWith('#s=')) { document.documentElement.classList.add('view'); document.getElementById('mf').remove(); }
+</script>
+<header>
+  <h1>🌐 One-Page Website Builder</h1>
+  <span class="ffl">Free</span>
+  <span id="kit-slot"></span>
+</header>
+<main>
+  <div class="wrap">
+    <div>
+      <section class="card">
+        <h2>Make a simple website for your business</h2>
+        <p class="dim small" style="margin:0">One mobile page with your story, services and prices, photos, opening hours, map and a WhatsApp button. Share a link and QR code, print a flyer, or download the page as one file to put on the web.</p>
+        <div class="btns"><button class="btn pri" id="sampleBtn">✨ Load sample data</button><button class="btn danger" id="resetBtn">↺ Start again</button></div>
+        <p class="draft" id="draft" style="margin:8px 0 0">Your work is saved on this device as you type.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h1">
+        <h2 id="h1">1. About your business <span class="sin">ව්‍යාපාරය</span></h2>
+        <div class="f">
+          <label for="n">Business name * <span class="sin">ව්‍යාපාරයේ නම</span><input id="n" maxlength="60" placeholder="e.g. Hillside Homestay" autocomplete="organization"></label>
+          <label for="c">What kind of business?<select id="c"></select></label>
+          <label for="hl">Headline <em>(one line that says what you do)</em><input id="hl" maxlength="90" placeholder="e.g. Quiet rooms with mountain views in Ella"></label>
+          <label for="ab">About you <em>(a few short sentences)</em><textarea id="ab" maxlength="900" rows="5" placeholder="Who you are, what you offer, and why guests or customers like you."></textarea></label>
+          <div class="cnt" id="abCnt"></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h2">
+        <h2 id="h2">2. Services &amp; prices <span class="sin">සේවා සහ මිල</span></h2>
+        <div id="svList"></div>
+        <div id="svEmpty" class="empty" hidden><b>No services yet</b>Add what you offer, with a price. Prices can be a number (5000) or words (from 5,000 per night).</div>
+        <div class="btns"><button class="btn pri" id="addSv">＋ Add a service</button></div>
+      </section>
+
+      <section class="card" aria-labelledby="h3">
+        <h2 id="h3">3. Photos <span class="sin">ඡායාරූප</span></h2>
+        <div class="lbl">Logo <em>(optional)</em>
+          <div class="pimg"><img id="lgPrev" class="thumb" alt="Your logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" hidden>
+            <label class="btn sm" for="lgFile" style="cursor:pointer">📷 Choose logo</label><input id="lgFile" type="file" accept="image/*" hidden>
+            <button class="btn sm" id="lgDel" hidden>Remove</button></div></div>
+        <div class="lbl" style="margin-top:12px">Photos <em>(up to 6; the first one is the top picture)</em>
+          <div class="pimg"><label class="btn sm" for="phFile" style="cursor:pointer">📷 Add photos</label><input id="phFile" type="file" accept="image/*" multiple hidden></div></div>
+        <div class="gal" id="gal"></div>
+        <p class="xs dim" style="margin:8px 0 0">Photos stay on your device. They show in the preview, the flyer and the downloaded page file. The share link carries text only, so it stays short enough for a QR code.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h4">
+        <h2 id="h4">4. Contact &amp; location <span class="sin">සම්බන්ධ වන්න</span></h2>
+        <div class="f">
+          <div class="two">
+            <label for="w">WhatsApp number <span class="sin">WhatsApp අංකය</span><input id="w" type="tel" inputmode="tel" maxlength="20" placeholder="e.g. 0771234567"></label>
+            <label for="tel">Phone <em>(if different)</em><input id="tel" type="tel" inputmode="tel" maxlength="20"></label>
+          </div>
+          <label for="em">Email <em>(optional)</em><input id="em" type="email" maxlength="80"></label>
+          <label for="h">Opening hours <em>(optional)</em><textarea id="h" maxlength="200" rows="2" placeholder="e.g. Every day 8am – 8pm"></textarea></label>
+          <label for="ad">Address <em>(optional)</em><input id="ad" maxlength="140"></label>
+          <label for="l">Google Maps link <em>(optional)</em><input id="l" type="url" maxlength="300" placeholder="https://maps.app.goo.gl/…"></label>
+          <label for="fb">Facebook page link <em>(optional)</em><input id="fb" type="url" maxlength="200"></label>
+          <div class="two"><label for="ig">Instagram link <em>(optional)</em><input id="ig" type="url" maxlength="200"></label><label for="tt">TikTok link <em>(optional)</em><input id="tt" type="url" maxlength="200"></label></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h5">
+        <h2 id="h5">5. Look &amp; search results</h2>
+        <div class="f">
+          <label for="th">Colour<select id="th"></select></label>
+          <label for="st">Page title for Google <em>(about 50–60 letters)</em><input id="st" maxlength="80"></label>
+          <div class="cnt" id="stCnt"></div>
+          <label for="sd">Short description for Google <em>(about 120–160 letters)</em><textarea id="sd" maxlength="200" rows="3"></textarea></label>
+          <div class="cnt" id="sdCnt"></div>
+          <div class="serp" aria-label="How it may look in search results"><b id="serpT"></b><span id="serpD"></span></div>
+          <label for="wu">Your page’s web address <em>(optional — only if you put the downloaded file online)</em><input id="wu" type="url" maxlength="200" placeholder="https://www.yourname.com"></label>
+          <p class="xs dim" style="margin:0">If you type it, the QR code and flyer use this address. Search engines only find pages that are on the web, so the share link cannot be found on Google.</p>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side" aria-label="Your website, link and print options">
+      <section class="card">
+        <h2>Your website</h2>
+        <ul class="problems" id="probs" role="status"></ul>
+        <div id="out">
+          <p class="small dim" style="margin:6px 0 4px">Share this link. It opens on any phone, with no app.</p>
+          <div class="linkbox" id="link">—</div>
+          <p class="xs dim" id="linkNote" style="margin:4px 0 0"></p>
+          <div class="btns"><button class="btn pri" id="copy">📋 Copy link</button><button class="btn wa" id="share">💬 Share on WhatsApp</button><a class="btn" id="open" target="_blank" rel="noopener">↗ Open page</a></div>
+          <h3>QR code for your page</h3>
+          <div class="qrbox"><canvas id="qr" width="240" height="240" aria-label="QR code of your page"></canvas></div>
+          <div class="btns"><button class="btn" id="dQr">⬇️ QR PNG</button><button class="btn" id="pCard">🖨️ Print QR card</button></div>
+          <h3>Print &amp; download</h3>
+          <div class="btns"><button class="btn" id="pFly">🖨️ Print flyer / PDF</button><button class="btn pri" id="dHtml">⬇️ Download page file</button></div>
+          <p class="xs dim">The page file is one .html file with your photos inside. Upload it to any web host, or send it to someone. In the print window choose “Save as PDF” for a PDF flyer.</p>
+        </div>
+      </section>
+      <section class="card"><h2>What visitors see</h2>
+        <div class="phone"><iframe id="pv" title="Preview of your website" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+        <div class="tip warn" style="margin-top:12px">✏️ <b>Changed something?</b> Share the new link again. Old links keep the old page.</div></section>
+    </aside>
+  </div>
+</main>
+<script src="../kit/brand.js"></script>
+<script src="../kit/qr.js"></script>
+<script src="../kit/biz.js"></script>
+<script>
+(function () {
+'use strict';
+const { $, esc } = Biz;
+const CATS = {
+  guesthouse: { l: 'Guesthouse / homestay', svc: 'Rooms & prices', cta: 'Book on WhatsApp', msg: 'I would like to book a room. Dates and number of guests: ' },
+  driver: { l: 'Driver / tours', svc: 'Tours & prices', cta: 'Book a trip on WhatsApp', msg: 'I would like to book a trip. Date and places: ' },
+  restaurant: { l: 'Restaurant', svc: 'Menu highlights', cta: 'Order on WhatsApp', msg: 'I would like to order: ' },
+  cafe: { l: 'Café / bakery', svc: 'Menu highlights', cta: 'Order on WhatsApp', msg: 'I would like to order: ' },
+  shop: { l: 'Shop', svc: 'Products & prices', cta: 'Ask or order on WhatsApp', msg: 'I would like to ask about: ' },
+  salon: { l: 'Salon / spa', svc: 'Services & prices', cta: 'Book on WhatsApp', msg: 'I would like to book. Service, date and time: ' },
+  wellness: { l: 'Surf / yoga / fitness', svc: 'Classes & prices', cta: 'Book a class on WhatsApp', msg: 'I would like to book a class. Date and number of people: ' },
+  cooking: { l: 'Cooking class', svc: 'Classes & prices', cta: 'Book a class on WhatsApp', msg: 'I would like to book a cooking class. Date and number of people: ' },
+  other: { l: 'Other business', svc: 'What we offer', cta: 'Message us on WhatsApp', msg: 'I have a question: ' } };
+const price = p => { p = String(p || '').trim(); if (!p) return ''; return /^[\d,.\s]+$/.test(p) ? Biz.money(p.replace(/[,\s]/g, '')) : p; };
+
+// ------------------------------------------------------------------ the page itself
+function pageHTML(S, o) {
+  o = o || {}; const C = CATS[S.c] || CATS.other, w = Biz.phone(S.w), tel = Biz.phone(S.tel || S.w), img = !!o.images;
+  const title = S.st || (S.n + ' – ' + C.l), desc = S.sd || S.hl || S.ab.slice(0, 150);
+  const hero = img && S.gal && S.gal[0] ? 'background:linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.58)),url(' + S.gal[0] + ') center/cover' : 'background:var(--a)';
+  const css = Biz.pageCss(S.th) + 'html{scroll-behavior:smooth}.hero{' + hero + ';color:#fff;text-align:center;padding:34px 18px 38px}.hero img.lg{max-height:84px;max-width:70%;object-fit:contain;background:#fff;border-radius:14px;padding:6px;margin-bottom:10px}' +
+    '.hero h1{margin:0;font-size:30px;line-height:1.2}.hero p{margin:8px auto 0;max-width:520px;font-size:18px}.hero .b{margin-top:18px;background:#0f7a3d;border-color:#0f7a3d;color:#fff;min-height:52px;font-size:17px}' +
+    'main{max-width:680px;margin:0 auto;padding:6px 16px}section{padding:20px 0;border-bottom:1px solid var(--l)}h2{margin:0 0 10px;font-size:22px;color:var(--a)}p{margin:0 0 10px}.ab{white-space:pre-line}' +
+    '.svc{display:flex;gap:12px;justify-content:space-between;padding:10px 0;border-top:1px solid var(--l)}.svc:first-of-type{border-top:0}.svc b{display:block}.svc small{display:block;color:var(--dim);font-size:14px}.svc .pr{font-weight:700;white-space:nowrap;text-align:right}' +
+    '.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.gl img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}' +
+    '.ct{display:flex;flex-wrap:wrap;gap:8px}.wab{position:fixed;right:14px;bottom:14px;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.25);background:#0f7a3d;border-color:#0f7a3d;color:#fff}' +
+    '@media print{.wab{display:none}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
+  const ld = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: S.n, description: desc }; if (tel) ld.telephone = '+' + tel; if (S.em) ld.email = S.em; if (S.ad) ld.address = S.ad; if (S.wu) ld.url = S.wu;
+  const same = [S.fb, S.ig, S.tt].filter(Boolean); if (same.length) ld.sameAs = same;
+  const wa = w ? Biz.wa(w, 'Hello ' + S.n + ', ' + C.msg) : '';
+  const svc = S.sv.filter(x => x.n.trim());
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '<' + '/script><style>' + css + '</style></head><body>' +
+    '<header class="hero">' + (img && S.lg ? '<img class="lg" src="' + esc(S.lg) + '" alt="' + esc(S.n) + ' logo">' : '') + '<h1>' + esc(S.n) + '</h1>' + (S.hl ? '<p>' + esc(S.hl) + '</p>' : '') +
+    (wa ? '<a class="b" href="' + esc(wa) + '" target="_blank" rel="noopener">💬 ' + esc(C.cta) + '</a>' : '') + '</header><main>' +
+    (S.ab ? '<section aria-labelledby="a1"><h2 id="a1">About us</h2><p class="ab">' + esc(S.ab) + '</p></section>' : '') +
+    (svc.length ? '<section aria-labelledby="a2"><h2 id="a2">' + esc(C.svc) + '</h2>' + svc.map(x => '<div class="svc"><div><b>' + esc(x.n) + '</b>' + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + '</div>' + (x.p ? '<div class="pr">' + esc(price(x.p)) + '</div>' : '') + '</div>').join('') + '<p style="font-size:13px;color:var(--dim);margin-top:8px">Prices are in Sri Lankan rupees (LKR) unless written otherwise, and can change.</p></section>' : '') +
+    (img && S.gal && S.gal.length ? '<section aria-labelledby="a3"><h2 id="a3">Photos</h2><div class="gl">' + S.gal.map((g, i) => '<img src="' + esc(g) + '" alt="Photo ' + (i + 1) + ' of ' + esc(S.n) + '" loading="lazy">').join('') + '</div></section>' : '') +
+    (S.h || S.ad || S.l ? '<section aria-labelledby="a4"><h2 id="a4">Find us</h2>' + (S.h ? '<p><b>Opening hours</b><br>' + esc(S.h).replace(/\n/g, '<br>') + '</p>' : '') + (S.ad ? '<p><b>Address</b><br>' + esc(S.ad) + '</p>' : '') + (S.l ? '<a class="b p" href="' + esc(S.l) + '" target="_blank" rel="noopener">📍 Open in Google Maps</a>' : '') + '</section>' : '') +
+    '<section aria-labelledby="a5"><h2 id="a5">Contact us</h2><div class="ct">' + (wa ? '<a class="b g" href="' + esc(wa) + '" target="_blank" rel="noopener">💬 WhatsApp</a>' : '') + (tel ? '<a class="b" href="tel:+' + tel + '">📞 Call ' + esc(S.tel || S.w) + '</a>' : '') + (S.em ? '<a class="b" href="mailto:' + esc(S.em) + '">✉️ Email</a>' : '') +
+    (S.fb ? '<a class="b" href="' + esc(S.fb) + '" target="_blank" rel="noopener">Facebook</a>' : '') + (S.ig ? '<a class="b" href="' + esc(S.ig) + '" target="_blank" rel="noopener">Instagram</a>' : '') + (S.tt ? '<a class="b" href="' + esc(S.tt) + '" target="_blank" rel="noopener">TikTok</a>' : '') + '</div></section></main>' +
+    (wa ? '<a class="b wab" href="' + esc(wa) + '" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬 WhatsApp</a>' : '') +
+    '<p class="mk">Made with <a href="' + esc(Biz.base().replace(/\/$/, '') + '/') + '">Work Toolkit</a> — make your own free website</p></body></html>';
+}
+function flyerHTML(S, qr) {
+  const a = Biz.themes[S.th][0], C = CATS[S.c] || CATS.other, svc = S.sv.filter(x => x.n.trim()).slice(0, 8), tel = S.tel || S.w;
+  return '<!doctype html><html><head><meta charset="utf-8"><style>@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:#1d1d1f;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    '.pg{width:210mm;height:297mm;padding:0 0 12mm;display:flex;flex-direction:column}.top{background:' + a + ';color:#fff;text-align:center;padding:14mm 12mm 10mm}.top img{max-height:24mm;max-width:60%;background:#fff;border-radius:3mm;padding:2mm;margin-bottom:3mm}.top h1{margin:0;font-size:34pt;line-height:1.1}.top p{margin:3mm 0 0;font-size:15pt}' +
+    '.ph{height:62mm;background:#ddd center/cover}.bd{padding:8mm 14mm 0;flex:1}h2{margin:0 0 3mm;font-size:17pt;color:' + a + '}.sv{display:flex;justify-content:space-between;gap:6mm;padding:2mm 0;border-bottom:.3mm solid #e5e0d8;font-size:12.5pt}.sv small{display:block;color:#55555b;font-size:10pt}.sv b+small{margin-top:.5mm}.pr{font-weight:700;white-space:nowrap}' +
+    '.ft{display:flex;gap:10mm;align-items:center;padding:6mm 14mm 0}.ft svg{width:42mm;height:42mm;border:1.2mm solid ' + a + ';border-radius:3mm;padding:1mm}.ft div{font-size:13pt;line-height:1.6}.ft b{font-size:15pt;color:' + a + '}</style></head><body><div class="pg"><div class="top">' + (S.lg ? '<img src="' + esc(S.lg) + '" alt="">' : '') + '<h1>' + esc(S.n) + '</h1>' + (S.hl ? '<p>' + esc(S.hl) + '</p>' : '') + '</div>' +
+    (S.gal && S.gal[0] ? '<div class="ph" style="background-image:url(' + S.gal[0] + ')"></div>' : '') +
+    '<div class="bd">' + (svc.length ? '<h2>' + esc(C.svc) + '</h2>' + svc.map(x => '<div class="sv"><div><b>' + esc(x.n) + '</b>' + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + '</div><div class="pr">' + esc(price(x.p)) + '</div></div>').join('') : (S.ab ? '<p style="font-size:13pt;white-space:pre-line">' + esc(S.ab.slice(0, 500)) + '</p>' : '')) + '</div>' +
+    '<div class="ft">' + qr + '<div><b>Scan for our page</b><br>' + (S.w ? 'WhatsApp: ' + esc(S.w) + '<br>' : '') + (tel && tel !== S.w ? 'Phone: ' + esc(tel) + '<br>' : '') + (S.em ? esc(S.em) + '<br>' : '') + (S.h ? esc(S.h.split('\n')[0]) + '<br>' : '') + (S.ad ? esc(S.ad) : '') + '</div></div></div></body></html>';
+}
+
+// ------------------------------------------------------------------ data
+const store = Biz.store('wk-website-v1');
+const BLANK = () => ({ n: '', c: 'guesthouse', hl: '', ab: '', sv: [], gal: [], lg: '', w: '', tel: '', em: '', h: '', ad: '', l: '', fb: '', ig: '', tt: '', th: 'teal', st: '', sd: '', wu: '' });
+let S = Object.assign(BLANK(), store.load() || {}); S.sv = Array.isArray(S.sv) ? S.sv : []; S.gal = Array.isArray(S.gal) ? S.gal : [];
+const clean = () => { const X = Object.assign({}, S, { n: S.n.trim() }); ['l', 'fb', 'ig', 'tt', 'wu'].forEach(k => X[k] = Biz.fixUrl(S[k])); return X; };
+const toLink = X => ({ v: 1, n: X.n, c: X.c, hl: X.hl, ab: X.ab, sv: X.sv.filter(s => s.n.trim()).map(s => [s.n, s.d, s.p]), h: X.h, ad: X.ad, l: X.l, w: X.w, tel: X.tel, em: X.em, fb: X.fb, ig: X.ig, tt: X.tt, th: X.th, st: X.st, sd: X.sd, wu: X.wu });
+const fromLink = D => Object.assign(BLANK(), { n: D.n, c: D.c, hl: D.hl, ab: D.ab, sv: (D.sv || []).map(a => ({ n: a[0], d: a[1], p: a[2] })), h: D.h, ad: D.ad, l: D.l, w: D.w, tel: D.tel, em: D.em, fb: D.fb, ig: D.ig, tt: D.tt, th: D.th, st: D.st, sd: D.sd, wu: D.wu });
+if (document.documentElement.classList.contains('view')) {
+  (async () => { try { const D = await Biz.dec(location.hash.slice(3)); const V = fromLink(D); ['l', 'fb', 'ig', 'tt', 'wu'].forEach(k => V[k] = Biz.fixUrl(V[k]));
+    document.open(); document.write(pageHTML(V)); document.close(); } catch (e) { document.documentElement.classList.remove('view'); alert('This link is damaged or your browser is too old to open it.'); } })();
+  return;
+}
+{ const k = document.createElement('script'); k.src = '../kit/kit.js'; document.body.append(k); }
+
+let LINK = '', QRURL = '', tok = 0;
+async function refresh() {
+  if (store.save(S)) Biz.draftNote($('draft')); else Biz.toast('Your phone is full — remove some photos.');
+  const X = clean(), probs = [];
+  if (!X.n) probs.push('Type your business name.');
+  if (!S.w.trim() && !S.tel.trim()) probs.push('Add a WhatsApp number or a phone number.');
+  if (S.w.trim() && !Biz.phoneOk(S.w)) probs.push('The WhatsApp number does not look right. Use digits only, like 0771234567.');
+  if (S.tel.trim() && !Biz.phoneOk(S.tel)) probs.push('The phone number does not look right.');
+  if (S.em.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.em.trim())) probs.push('The email address does not look right.');
+  ['l', 'fb', 'ig', 'tt', 'wu'].forEach(k => { if (S[k].trim() && !X[k]) probs.push('A link you typed is not valid. It should start with https://'); });
+  if (!S.ab.trim() && !S.sv.some(x => x.n.trim())) probs.push('Write a short “About you” or add at least one service.');
+  const ok = Biz.problems($('probs'), probs); $('out').hidden = !ok;
+  $('abCnt').textContent = S.ab.length + ' / 900'; $('stCnt').textContent = (S.st.length || (X.n + ' – ' + CATS[S.c].l).length) + ' letters'; $('sdCnt').textContent = S.sd.length + ' letters';
+  $('serpT').textContent = S.st || (X.n || 'Your business') + ' – ' + CATS[S.c].l; $('serpD').textContent = S.sd || S.hl || S.ab.slice(0, 150) || 'Your description will show here.';
+  $('svEmpty').hidden = !!S.sv.length;
+  $('pv').srcdoc = ok ? pageHTML(X, { images: true }) : '<p style="font:16px sans-serif;padding:20px;color:#555">Fill in the points above to see your website here.</p>';
+  if (!ok) { $('link').textContent = '—'; return; }
+  const my = ++tok, link = Biz.base() + '#s=' + await Biz.enc(toLink(X)); if (my !== tok) return;
+  LINK = link; QRURL = X.wu || link; $('link').textContent = link; $('open').href = link;
+  const fits = Biz.qrOk(QRURL); $('linkNote').textContent = !fits ? 'The link is too long for a QR code. Shorten the text, or put the page file online and type its address in step 5.' : (QRURL.length > 1800 ? 'This link is long, so the QR code is dense. Shorter text is easier to scan.' : '');
+  ['dQr', 'pCard', 'pFly'].forEach(id => $(id).disabled = !fits);
+  if (fits) Biz.qrCanvas($('qr'), QRURL, 480, Biz.qrBest(QRURL)); else $('qr').getContext('2d').clearRect(0, 0, 999, 999);
+}
+const soon = Biz.debounce(refresh, 350);
+
+function bind() {
+  $('c').innerHTML = Object.entries(CATS).map(([k, v]) => '<option value="' + k + '">' + v.l + '</option>').join(''); $('th').innerHTML = Biz.themeOptions(S.th);
+  ['n', 'c', 'hl', 'ab', 'w', 'tel', 'em', 'h', 'ad', 'l', 'fb', 'ig', 'tt', 'th', 'st', 'sd', 'wu'].forEach(k => { $(k).value = S[k]; $(k).oninput = () => { S[k] = $(k).value; soon(); }; });
+  $('lgPrev').hidden = $('lgDel').hidden = !S.lg; if (S.lg) $('lgPrev').src = S.lg; drawSv(); drawGal();
+}
+function drawSv() {
+  $('svList').innerHTML = S.sv.map((x, i) => '<div class="rowc" data-i="' + i + '"><div class="two"><label class="lbl">Name * <input data-f="n" maxlength="60" value="' + esc(x.n) + '" placeholder="e.g. Double room"></label><label class="lbl">Price <input data-f="p" maxlength="40" value="' + esc(x.p) + '" placeholder="e.g. 8500 or from 8,500 per night"></label></div>' +
+    '<label class="lbl">Short description <em>(optional)</em><input data-f="d" maxlength="120" value="' + esc(x.d) + '"></label><div class="top"><span></span><span><button class="btn sm" data-a="dup">⧉ Duplicate</button> <button class="btn sm" data-a="up" aria-label="Move up"' + (i ? '' : ' disabled') + '>↑</button> <button class="btn sm" data-a="dn" aria-label="Move down"' + (i < S.sv.length - 1 ? '' : ' disabled') + '>↓</button> <button class="btn sm danger" data-a="del" aria-label="Delete ' + esc(x.n || 'service') + '">🗑</button></span></div></div>').join('');
+}
+$('svList').addEventListener('input', e => { const f = e.target.dataset.f; if (!f) return; S.sv[+e.target.closest('.rowc').dataset.i][f] = e.target.value; soon(); });
+$('svList').addEventListener('click', async e => { const b = e.target.closest('button[data-a]'); if (!b) return; const i = +b.closest('.rowc').dataset.i, a = b.dataset.a;
+  if (a === 'del') { if (!await Biz.confirm('Delete “' + (S.sv[i].n || 'this service') + '”?', 'Delete', true)) return; S.sv.splice(i, 1); }
+  else if (a === 'dup') S.sv.splice(i + 1, 0, Object.assign({}, S.sv[i], { n: S.sv[i].n + ' (copy)' }));
+  else { const j = a === 'up' ? i - 1 : i + 1; [S.sv[i], S.sv[j]] = [S.sv[j], S.sv[i]]; }
+  drawSv(); refresh(); });
+$('addSv').onclick = () => { S.sv.push({ n: '', d: '', p: '' }); drawSv(); refresh(); const r = $('svList').querySelectorAll('.rowc'); const l = r[r.length - 1]; l.scrollIntoView({ block: 'center' }); l.querySelector('input').focus(); };
+function drawGal() { $('gal').innerHTML = S.gal.map((g, i) => '<figure><img src="' + g + '" alt="Photo ' + (i + 1) + '"><button data-rm="' + i + '" aria-label="Remove photo ' + (i + 1) + '">✕</button></figure>').join(''); }
+$('gal').onclick = e => { const b = e.target.closest('[data-rm]'); if (!b) return; S.gal.splice(+b.dataset.rm, 1); drawGal(); refresh(); };
+$('phFile').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; let skipped = 0;
+  for (const f of fs) { if (S.gal.length >= 6) { skipped++; continue; } try { S.gal.push(await Biz.img(f, 900, .72)); } catch (x) { Biz.toast(x.message); } }
+  if (skipped) Biz.toast('Only 6 photos fit. ' + skipped + ' not added.'); drawGal(); refresh(); };
+$('lgFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { S.lg = await Biz.img(f, 360, .8); $('lgPrev').src = S.lg; $('lgPrev').hidden = $('lgDel').hidden = false; refresh(); } catch (x) { Biz.toast(x.message); } e.target.value = ''; };
+$('lgDel').onclick = () => { S.lg = ''; $('lgPrev').hidden = $('lgDel').hidden = true; refresh(); };
+
+const SAMPLES = {
+  guesthouse: ['Hillside Homestay', 'Quiet rooms with mountain views in Ella', 'We are a small family homestay. Our rooms are clean and simple, with hot water and fast Wi-Fi. Breakfast is cooked fresh each morning. We can help with trains, tours and tuk-tuks.', [['Double room', 'Mountain view, private bathroom', 'from 9,000 per night'], ['Family room', 'Sleeps 4', 'from 14,000 per night'], ['Breakfast', 'Rice and curry or western', 1200]], 'Check-in from 12 noon, check-out 11am'],
+  driver: ['Island Rides – Nimal', 'Safe, friendly driver with an air-conditioned car', 'English-speaking driver with 12 years of experience. Day trips and transfers all over Sri Lanka. Clean car, cold water and no hidden costs.', [['Kandy city tour', 'About 5 hours', 9000], ['Sigiriya day trip', 'Full day', 18000], ['Airport transfer', 'Per car', 22000]], 'Every day, 6am – 10pm'],
+  restaurant: ['Lakeview Rice & Curry', 'Home-style Sri Lankan food in Kandy', 'Fresh rice and curry cooked every day by our family. Vegetarian and fish options. Dine in or take away.', [['Chicken rice & curry', 'With dhal and 3 vegetables', 1100], ['Vegetable rice & curry', '', 850], ['Egg roti (2)', 'With sambol', 450]], 'Every day, 11am – 9pm'],
+  cafe: ['Corner Café & Bakery', 'Coffee, cakes and fresh bread', 'A small café with good coffee and baked-today cakes. Quiet tables and free Wi-Fi.', [['Cappuccino', '', 650], ['Chocolate cake slice', '', 550], ['Sandwich loaf', '', 380]], 'Mon–Sat, 7am – 7pm'],
+  shop: ['Village Fresh Mart', 'Fresh vegetables and everyday groceries', 'We buy from local farmers every morning. Message us your list and we will pack it for pick-up.', [['Vegetable box (small)', 'Seasonal vegetables', 2500], ['Samba rice (5 kg)', '', 1450]], 'Every day, 7am – 8pm'],
+  salon: ['Lotus Salon & Spa', 'Hair, skin and relaxation', 'Friendly, experienced team. We use clean tools and good products. Please book ahead for weekends.', [['Haircut & wash', '', 1500], ['Facial', '45 minutes', 3500], ['Head massage', '30 minutes', 2500]], 'Tue–Sun, 9am – 7pm'],
+  wellness: ['Blue Wave Surf School', 'Surf lessons for all levels in Weligama', 'Small groups, certified coaches and boards for every level. We take safety seriously and teach in the calm morning waves.', [['Beginner lesson', '2 hours, board included', 6000], ['Private lesson', '1 hour', 8500], ['Board rental', 'Half day', 2500]], 'Every day, 6am – 5pm'],
+  cooking: ['Spice Route Cooking Class', 'Cook 5 Sri Lankan curries with a local family', 'Visit the market, cook with fresh spices and eat what you make. Small groups. Vegetarian options.', [['Half-day class', 'Market visit and lunch', 9500], ['Private class', 'For families', 'from 14,000']], 'Classes at 9am and 4pm'],
+  other: ['My Business', 'What we do, in one line', 'Tell people who you are and why they can trust you.', [['Service one', '', 2000], ['Service two', '', 3500]], ''] };
+$('sampleBtn').onclick = async () => {
+  if ((S.n || S.ab || S.sv.length) && !await Biz.confirm('Replace what you typed with sample data for “' + CATS[$('c').value].l + '”?', 'Load sample', false)) return;
+  const k = $('c').value, P = SAMPLES[k]; S = Object.assign(BLANK(), { c: k, th: S.th, n: P[0], hl: P[1], ab: P[2], sv: P[3].map(a => ({ n: a[0], d: a[1], p: String(a[2]) })), h: P[4], w: '0771234567', ad: 'Main Road, Kandy' });
+  bind(); refresh(); Biz.toast('Sample loaded. Now put your own details in.'); };
+$('resetBtn').onclick = async () => { if (!await Biz.confirm('Delete everything you typed here and start again? This cannot be undone.', 'Delete all', true)) return; store.clear(); S = BLANK(); bind(); refresh(); Biz.toast('Cleared.'); };
+
+$('copy').onclick = () => Biz.copy(LINK);
+$('share').onclick = () => window.open(Biz.waShare('Visit our page — ' + S.n + ':\n' + (S.wu || LINK)), '_blank', 'noopener');
+$('dQr').onclick = async () => Biz.download(await Biz.qrOnlyPng(QRURL, S.n), 'website-qr-' + Biz.slug(S.n) + '.png');
+$('pCard').onclick = () => Biz.print(Biz.cardDoc('a6', { title: S.n.trim(), sub: S.hl, cta: 'Scan to visit our page', accent: Biz.themes[S.th][0], logo: S.lg, qr: Biz.qrSvg(QRURL, Biz.qrBest(QRURL)), foot: S.w ? 'WhatsApp ' + S.w : '' }));
+$('pFly').onclick = () => Biz.print(flyerHTML(clean(), Biz.qrSvg(QRURL, Biz.qrBest(QRURL))));
+$('dHtml').onclick = () => Biz.download(pageHTML(clean(), { images: true }), Biz.slug(S.n) + '-website.html', 'text/html');
+
+bind(); refresh();
+if (S.n || S.ab || S.sv.length) $('draft').innerHTML = '<b>✓ Draft recovered</b> from this device.';
+})();
+</script>
+</body>
+</html>

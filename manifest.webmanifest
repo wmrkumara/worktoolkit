@@ -248,6 +248,26 @@
       ]
     },
     {
+      "name": "One-Page Website Builder",
+      "url": "./website/",
+      "icons": [
+        {
+          "src": "icons/website-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Timetable & Class Schedule",
+      "url": "./timetable/",
+      "icons": [
+        {
+          "src": "icons/timetable-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Sticky Notes",
       "url": "./notes/",
       "icons": [

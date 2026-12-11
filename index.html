@@ -116,6 +116,18 @@
   .hero.wb{background:linear-gradient(135deg,#0a3d27 0%,#0b4d2e 55%,#0b5a30 100%);box-shadow:0 10px 30px rgba(15,81,50,.25)}
   .hero.wb:hover{box-shadow:0 14px 36px rgba(15,81,50,.33)}
   .hero.wb .go{color:#0a3d27}
+  @keyframes wbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes wbPop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes wbSheen{0%{transform:translateX(-120%)}60%,100%{transform:translateX(220%)}}
+  @keyframes wbPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%,100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+  .hero.wb{overflow:hidden}
+  @media (prefers-reduced-motion:no-preference){
+    .hero.wb img{animation:wbFloat 3.6s ease-in-out infinite}
+    .hero.wb .chips span{animation:wbPop .5s ease-out both}
+    .hero.wb .chips span:nth-child(1){animation-delay:.15s}.hero.wb .chips span:nth-child(2){animation-delay:.3s}.hero.wb .chips span:nth-child(3){animation-delay:.45s}.hero.wb .chips span:nth-child(4){animation-delay:.6s}.hero.wb .chips span:nth-child(5){animation-delay:.75s}
+    .hero.wb .go{animation:wbPulse 2.4s ease-out infinite}
+    .hero.wb::before{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);animation:wbSheen 6s ease-in-out infinite;pointer-events:none}
+  }
   .hero.sc{background:linear-gradient(135deg,#1b1e24 0%,#2f343d 55%,#c2410c 130%);box-shadow:0 10px 30px rgba(27,30,36,.25)}
   .hero.sc:hover{box-shadow:0 14px 36px rgba(27,30,36,.33)}
   .hero.sc .go{color:#c2410c}

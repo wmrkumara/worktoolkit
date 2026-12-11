@@ -88,7 +88,8 @@
       'a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1565d8;outline-offset:2px}' +
       '.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--l);background:#fff;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);cursor:pointer}' +
       '.b.p{background:var(--a);border-color:var(--a);color:#fff}.b.g{background:#0f7a3d;border-color:#0f7a3d;color:#fff}' +
-      '.mk,.pw{text-align:center;font-size:13px;color:var(--dim);margin:28px 14px 90px;line-height:1.6}.mk a,.pw a{font-weight:600}@media print{.pw{margin:12px 0 0}}'; };
+      '.mk,.pw{text-align:center;font-size:13px;color:var(--dim);margin:28px 14px 90px;line-height:1.6}.mk a,.pw a{font-weight:600}@media print{.pw{margin:12px 0 0}}' +
+      '@keyframes rlIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:no-preference){body>*:not(script):not(style){animation:rlIn .55s ease-out both}body>*:nth-child(2){animation-delay:.08s}body>*:nth-child(3){animation-delay:.16s}body>*:nth-child(4){animation-delay:.24s}body>*:nth-child(n+5){animation-delay:.32s}}@media print{body>*{animation:none!important}}'; };
 
   // ---- RealLanka footer (customer-facing; never "Work Toolkit"): on by default, owners can turn it off (paid clients). Saved with the draft and carried in share links as po:1 when OFF. ----
   Biz.PW = 'worktoolkit.app Business Services'; Biz.PW_NUM = '+94701500743'; Biz.PW_WA = 'https://wa.me/94701500743';

@@ -39,7 +39,7 @@
 <body>
 <script>
 // A link with #m=… opens the customer menu; without it, the owner setup page.
-if (location.hash.startsWith('#m=')) { document.documentElement.classList.add('view'); document.getElementById('mf').remove(); }
+if ((window.RL_HASH || location.hash).startsWith('#m=')) { document.documentElement.classList.add('view'); document.getElementById('mf').remove(); }
 </script>
 <header>
   <h1>🍽️ Menu &amp; Price-List Page</h1>
@@ -206,7 +206,7 @@ function pageHTML(S, o) {
       return '<li class="it' + (x.on ? '' : ' off') + '" data-n="' + esc(x.n) + '" data-p="' + (price === '' ? '' : price) + '" data-s="' + esc(sn) + '" data-k="' + esc((x.n + ' ' + (x.d || '')).toLowerCase()) + '">' +
         (showImg && x.img ? '<img src="' + esc(x.img) + '" alt="">' : '') + '<div class="tx"><b>' + esc(x.n) + '</b>' + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + (x.on ? '' : '<span class="na">' + esc(T('Not available today')) + '</span>') + '</div>' +
         '<div class="ctl"><div class="pr">' + (price === '' ? esc(T('Ask')) : Biz.money(price)) + '</div>' + (x.on ? '<button class="add noprint" type="button" aria-label="' + esc(T('Add {0}', x.n)) + '">' + esc(T('Add')) + '</button><span class="step noprint" hidden><button class="minus" type="button" aria-label="' + esc(T('Fewer {0}', x.n)) + '">−</button><output>0</output><button class="plus" type="button" aria-label="' + esc(T('More {0}', x.n)) + '">+</button></span>' : '') + '</div></li>'; }).join('') + '</ul></section>'; }).join('');
-  return '<!doctype html><html lang="' + L + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + css + '</style></head>' +
+  return '<!doctype html><html lang="' + L + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + (window.RL_HEAD || '') + '<' + 'title>' + esc(S.n + ' – ' + T(C.l)) + '</' + 'title><style>' + css + '</style></head>' +
     '<body data-wa="' + w + '" data-biz="' + esc(S.n) + '" data-act="' + C.act + '"><header class="hd">' + (showImg && S.lg ? '<img class="lg" src="' + esc(S.lg) + '" alt="' + esc(S.n) + ' logo">' : '') +
     '<h1>' + esc(S.n) + '</h1><p>' + esc(S.tg || T(C.l)) + '</p>' + (S.h || S.ad ? '<div class="meta">' + esc([S.h, S.ad].filter(Boolean).join('\n')) + '</div>' : '') +
     '<div class="acts"><a class="b g" href="' + esc(Biz.wa(w, hello)) + '" target="_blank" rel="noopener">' + esc(T('💬 Message us on WhatsApp')) + '</a>' + (S.l ? '<a class="b" href="' + esc(S.l) + '" target="_blank" rel="noopener">' + esc(T('📍 Map')) + '</a>' : '') + '</div></header>' +
@@ -232,7 +232,7 @@ const clean = X => { X = Object.assign(BLANK(), X); X.l = Biz.fixUrl(X.l); retur
 
 // customer opens a link
 if (document.documentElement.classList.contains('view')) {
-  (async () => { try { const D = await Biz.dec(location.hash.slice(3)); const V = clean(fromLink(D));
+  (async () => { try { const D = await Biz.dec((window.RL_HASH || location.hash).slice(3)); const V = clean(fromLink(D));
     document.open(); document.write(pageHTML(V)); document.close(); }
   catch (e) { document.documentElement.classList.remove('view'); alert(Biz.tl(Biz.LANGS[(location.search.match(/lang=(\w+)/) || [])[1]] ? RegExp.$1 : 'en')('This link is damaged or your browser is too old to open it. Please ask the business to send it again.')); } })();
   return;

@@ -38,7 +38,7 @@
 <body>
 <script>
 // A link with #t=… opens the customer timetable; without it, the owner setup page.
-if (location.hash.startsWith('#t=')) { document.documentElement.classList.add('view'); document.getElementById('mf').remove(); }
+if ((window.RL_HASH || location.hash).startsWith('#t=')) { document.documentElement.classList.add('view'); document.getElementById('mf').remove(); }
 </script>
 <header>
   <h1>🗓️ Timetable &amp; Class Schedule</h1>
@@ -159,7 +159,7 @@ function pageHTML(S, o) {
     return '<article class="ss" data-d="' + date + '" data-s="' + x.st + '" data-e="' + x.en + '"><div class="st">' + esc(t12(x.st, T) + ' – ' + t12(x.en, T)) + '</div><div class="tt">' + esc(x.t) + '</div><div class="mt">' + esc([x.ins && T('with {0}', x.ins), x.p !== '' && x.p != null ? Biz.money(x.p) : '', loc].filter(Boolean).join(' · ')) + '</div>' +
       (left != null ? '<div style="margin-top:4px"><span class="pl ' + (full ? 'full' : few ? 'few' : '') + '">' + esc(full ? T('Full') : T('{0} of {1} places left', left, tot)) + '</span></div>' : '') + (x.nt ? '<div class="nt">' + esc(x.nt) + '</div>' : '') +
       (w ? '<a class="b g bk" href="' + esc(Biz.wa(w, msg)) + '" target="_blank" rel="noopener">💬 ' + esc(T(full ? 'Ask about a place' : 'Book on WhatsApp')) + '</a>' : '') + '</article>'; }
-  return '<!doctype html><html lang="' + L + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + css + '</style></head>' +
+  return '<!doctype html><html lang="' + L + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + (window.RL_HEAD || '') + '<' + 'title>' + esc(S.n + ' – ' + T('Weekly timetable')) + '</' + 'title><style>' + css + '</style></head>' +
     '<body data-wk="' + S.wk + '" data-we="' + wkEnd + '" data-wkl="' + esc(fmtDay(S.wk, L)) + '"><header class="hd">' + (o.images && S.lg ? '<img class="lg" src="' + esc(S.lg) + '" alt="' + esc(S.n) + ' logo">' : '') + '<h1>' + esc(S.n) + '</h1><p>' + esc(T('Class timetable · week of {0}', fmtDay(S.wk, L))) + '</p>' +
     (S.l ? '<a class="b" href="' + esc(S.l) + '" target="_blank" rel="noopener">' + esc(T('📍 Map')) + '</a>' : '') + '</header><main>' + (S.nt ? '<p>' + esc(S.nt) + '</p>' : '') + '<div id="wkNote" hidden></div>' +
     '<div class="tabs" role="group" aria-label="' + esc(T('View')) + '"><button class="tab" type="button" data-p="today" aria-selected="true">' + esc(T('Today & next')) + '</button><button class="tab" type="button" data-p="wk" aria-selected="false">' + esc(T('Whole week')) + '</button></div>' +
@@ -177,7 +177,7 @@ const clean = () => Object.assign({}, S, { n: S.n.trim(), l: Biz.fixUrl(S.l), ss
 const toLink = X => ({ v: 1, ...(X.pw === false ? { po: 1 } : {}), ...(Biz.pageLang(X) !== 'en' ? { lg: Biz.pageLang(X) } : {}), n: X.n, w: X.w, th: X.th, loc: X.loc, l: X.l, nt: X.nt, wk: X.wk, s: X.ss.map(x => [x.d, x.st, x.en, x.t, x.ins, x.p, x.tot, x.left, x.loc, x.nt]) });
 const fromLink = D => Object.assign(BLANK(), { pw: !D.po, pl: D.lg || 'en', n: D.n, w: D.w, th: D.th, loc: D.loc || '', l: Biz.fixUrl(D.l), nt: D.nt || '', wk: D.wk, ss: (D.s || []).map(a => ({ d: a[0], st: a[1], en: a[2], t: a[3], ins: a[4] || '', p: a[5], tot: a[6], left: a[7], loc: a[8] || '', nt: a[9] || '' })) });
 if (document.documentElement.classList.contains('view')) {
-  (async () => { try { const D = await Biz.dec(location.hash.slice(3)); document.open(); document.write(pageHTML(fromLink(D))); document.close(); }
+  (async () => { try { const D = await Biz.dec((window.RL_HASH || location.hash).slice(3)); document.open(); document.write(pageHTML(fromLink(D))); document.close(); }
   catch (e) { document.documentElement.classList.remove('view'); alert(Biz.tl(Biz.LANGS[(location.search.match(/lang=(\w+)/) || [])[1]] ? RegExp.$1 : 'en')('This link is damaged or your browser is too old to open it.')); } })();
   return;
 }

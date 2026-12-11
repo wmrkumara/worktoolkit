@@ -42,7 +42,7 @@
 <body>
 <script>
 // A link with #s=… opens the website; without it, the owner setup page.
-if (location.hash.startsWith('#s=')) { document.documentElement.classList.add('view'); document.getElementById('mf').remove(); }
+if ((window.RL_HASH || location.hash).startsWith('#s=')) { document.documentElement.classList.add('view'); document.getElementById('mf').remove(); }
 </script>
 <header>
   <h1>🌐 One-Page Website Builder</h1>
@@ -175,8 +175,8 @@ function pageHTML(S, o) {
   const same = [S.fb, S.ig, S.tt].filter(Boolean); if (same.length) ld.sameAs = same;
   const wa = w ? Biz.wa(w, T('Hello {0},', S.n) + ' ' + T(C.msg)) : '';
   const svc = S.sv.filter(x => x.n.trim());
-  return '<!doctype html><html lang="' + L + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '"><script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '<' + '/script><style>' + css + '</style></head><body>' +
+  return '<!doctype html><html lang="' + L + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + (window.RL_HEAD || '') + '' +
+    '<' + 'title>' + esc(title) + '</' + 'title>' + (window.RL_HEAD ? '' : '<meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '">') + '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '<' + '/script><style>' + css + '</style></head><body>' +
     '<header class="hero">' + (img && S.lg ? '<img class="lg" src="' + esc(S.lg) + '" alt="' + esc(S.n) + ' logo">' : '') + '<h1>' + esc(S.n) + '</h1>' + (S.hl ? '<p>' + esc(S.hl) + '</p>' : '') +
     (wa ? '<a class="b" href="' + esc(wa) + '" target="_blank" rel="noopener">💬 ' + esc(T(C.cta)) + '</a>' : '') + '</header><main>' +
     (S.ab ? '<section aria-labelledby="a1"><h2 id="a1">' + esc(T('About us')) + '</h2><p class="ab">' + esc(S.ab) + '</p></section>' : '') +
@@ -207,7 +207,7 @@ const clean = () => { const X = Object.assign({}, S, { n: S.n.trim() }); ['l', '
 const toLink = X => ({ v: 1, n: X.n, c: X.c, hl: X.hl, ab: X.ab, sv: X.sv.filter(s => s.n.trim()).map(s => [s.n, s.d, s.p]), h: X.h, ad: X.ad, l: X.l, w: X.w, tel: X.tel, em: X.em, fb: X.fb, ig: X.ig, tt: X.tt, th: X.th, st: X.st, sd: X.sd, wu: X.wu, ...(X.pw === false ? { po: 1 } : {}), ...(Biz.pageLang(X) !== 'en' ? { lg: Biz.pageLang(X) } : {}) });
 const fromLink = D => Object.assign(BLANK(), { n: D.n, c: D.c, hl: D.hl, ab: D.ab, sv: (D.sv || []).map(a => ({ n: a[0], d: a[1], p: a[2] })), h: D.h, ad: D.ad, l: D.l, w: D.w, tel: D.tel, em: D.em, fb: D.fb, ig: D.ig, tt: D.tt, th: D.th, st: D.st, sd: D.sd, wu: D.wu, pw: !D.po, pl: D.lg || 'en' });
 if (document.documentElement.classList.contains('view')) {
-  (async () => { try { const D = await Biz.dec(location.hash.slice(3)); const V = fromLink(D); ['l', 'fb', 'ig', 'tt', 'wu'].forEach(k => V[k] = Biz.fixUrl(V[k]));
+  (async () => { try { const D = await Biz.dec((window.RL_HASH || location.hash).slice(3)); const V = fromLink(D); ['l', 'fb', 'ig', 'tt', 'wu'].forEach(k => V[k] = Biz.fixUrl(V[k]));
     document.open(); document.write(pageHTML(V)); document.close(); } catch (e) { document.documentElement.classList.remove('view'); alert(Biz.tl(Biz.LANGS[(location.search.match(/lang=(\w+)/) || [])[1]] ? RegExp.$1 : 'en')('This link is damaged or your browser is too old to open it.')); } })();
   return;
 }

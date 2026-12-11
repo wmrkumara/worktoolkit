@@ -39,7 +39,7 @@
 <body>
 <script>
 // A link with #r=… opens the customer thank-you page; without it, the owner setup page.
-if (location.hash.startsWith('#r=')) { document.documentElement.classList.add('view'); document.getElementById('mf').remove(); }
+if ((window.RL_HASH || location.hash).startsWith('#r=')) { document.documentElement.classList.add('view'); document.getElementById('mf').remove(); }
 </script>
 <header>
   <h1>⭐ Review Request QR</h1>
@@ -157,7 +157,7 @@ function landHTML(S) {
   const L = Biz.pageLang(S), T = Biz.tl(L);
   const css = Biz.pageCss(S.th, L) + 'body{background:var(--s)}.cw{max-width:480px;margin:0 auto;padding:28px 16px;text-align:center}.cd{background:#fff;border:1px solid var(--l);border-radius:20px;padding:24px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}' +
     '.cd img{max-height:90px;max-width:70%;object-fit:contain;margin-bottom:10px}h1{margin:0 0 8px;font-size:24px;line-height:1.25;color:var(--a)}p{margin:8px 0}.st{font-size:34px;letter-spacing:4px;color:#b45309}.b{width:100%;margin-top:10px;min-height:52px;font-size:17px}.sm{font-size:14px;color:var(--dim)}';
-  return '<!doctype html><html lang="' + L + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + css + '</style></head><body><main class="cw"><div class="cd">' +
+  return '<!doctype html><html lang="' + L + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + (window.RL_HEAD || '') + '<' + 'title>' + esc(h1For(S, T)) + '</' + 'title><style>' + css + '</style></head><body><main class="cw"><div class="cd">' +
     (S.lg ? '<img src="' + esc(S.lg) + '" alt="' + esc(S.n) + ' logo">' : '') + '<h1>' + esc(h1For(S, T)) + '</h1><p>' + esc(S.tm || tmFor(S.c, L)) + '</p>' +
     '<a class="b p" href="' + esc(S.rv) + '" target="_blank" rel="noopener">' + esc(T('⭐ Write a Google review')) + '</a>' +
     (S.w ? '<a class="b g" href="' + esc(Biz.wa(S.w, T('Hello {0}', S.n))) + '" target="_blank" rel="noopener">' + esc(T('💬 Message us on WhatsApp')) + '</a>' : '') +
@@ -171,7 +171,7 @@ const BLANK = () => ({ n: '', rv: '', w: '', th: 'orange', lg: '', tm: '', qm: '
 let S = Object.assign(BLANK(), store.load() || {}); if (!Biz.TYPES[S.c]) S.c = 'other'; if (S.tm === tmFor(S.c, 'en') || S.tm === tmFor('other', 'en')) S.tm = '';
 const view = document.documentElement.classList.contains('view');
 if (view) {
-  (async () => { try { const D = await Biz.dec(location.hash.slice(3)); if (!Biz.urlOk(D.rv)) throw 0; document.open(); document.write(landHTML(Object.assign(BLANK(), D, { rv: Biz.fixUrl(D.rv), lg: '', c: Biz.TYPES[D.c] ? D.c : 'other', pw: !D.po, pl: D.lg || 'en' }))); document.close(); }
+  (async () => { try { const D = await Biz.dec((window.RL_HASH || location.hash).slice(3)); if (!Biz.urlOk(D.rv)) throw 0; document.open(); document.write(landHTML(Object.assign(BLANK(), D, { rv: Biz.fixUrl(D.rv), lg: '', c: Biz.TYPES[D.c] ? D.c : 'other', pw: !D.po, pl: D.lg || 'en' }))); document.close(); }
   catch (e) { document.documentElement.classList.remove('view'); alert(Biz.tl(Biz.LANGS[(location.search.match(/lang=(\w+)/) || [])[1]] ? RegExp.$1 : 'en')('This link is damaged or your browser is too old to open it.')); } })();
   return;
 }

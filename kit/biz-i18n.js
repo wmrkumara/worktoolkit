@@ -100,7 +100,7 @@
     'QR code of your page link': ['ඔබේ පිටුවේ ලින්ක් එකේ QR කේතය', 'உங்கள் பக்க இணைப்பின் QR குறியீடு'],
     'Your page, link and print options': ['ඔබේ පිටුව, ලින්ක් එක සහ print විකල්ප', 'உங்கள் பக்கம், இணைப்பு மற்றும் அச்சு விருப்பங்கள்'],
     'Sinhala/Tamil text — native-speaker check pending': ['Sinhala/Tamil text — native-speaker check pending', 'Sinhala/Tamil text — native-speaker check pending'],
-    'RealLanka Business Services': ['RealLanka Business Services', 'RealLanka Business Services']
+    'worktoolkit.app Business Services': ['worktoolkit.app Business Services', 'worktoolkit.app Business Services']
   });
 
   /* ===================================================================== BUSINESS TYPES (labels + customer wording) */

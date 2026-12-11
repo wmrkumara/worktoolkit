@@ -134,7 +134,7 @@ const { $, esc } = Biz;
 const KEY = 'wk-tracker-v1', store = Biz.store(KEY), formStore = Biz.store('wk-tracker-form-v1');
 const STATUS = { lead: 'Lead', demo: 'Demo sent', trial: 'Trial', active: 'Active', overdue: 'Overdue', cancelled: 'Cancelled' };
 const PLANS = () => [{ k: 'm25', name: 'Monthly', amt: 2500, mo: 1 }, { k: 'p3g2', name: 'Pay 3 Get 2 Free', amt: 7500, mo: 5 }, { k: 'g45', name: 'Growth', amt: 4500, mo: 1 }];
-const DEF = () => ({ v: 1, me: '', biz: 'RealLanka Business Services', pay: '', plans: PLANS(), clients: [], lastBackup: 0 });
+const DEF = () => ({ v: 1, me: '', biz: 'worktoolkit.app Business Services', pay: '', plans: PLANS(), clients: [], lastBackup: 0 });
 let D = Object.assign(DEF(), store.load() || {});
 if (!Array.isArray(D.plans) || !D.plans.length) D.plans = PLANS(); if (!Array.isArray(D.clients)) D.clients = [];
 const save = () => { if (!store.save(D)) Biz.toast('Could not save: this device is full.'); };

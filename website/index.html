@@ -136,7 +136,7 @@ if ((window.RL_HASH || location.hash).startsWith('#s=')) { document.documentElem
           <p class="small dim" style="margin:6px 0 4px">Share this link. It opens on any phone, with no app.</p>
           <div class="linkbox" id="link">—</div>
           <p class="xs dim" id="linkNote" style="margin:4px 0 0"></p>
-          <div class="btns"><button class="btn pri" id="copy">📋 Copy link</button><button class="btn wa" id="share">💬 Share on WhatsApp</button><a class="btn" id="open" target="_blank" rel="noopener">↗ Open page</a></div>
+          <div class="btns"><button class="btn pri" id="copy">📋 Copy link</button><button class="btn wa" id="share">💬 Share on WhatsApp</button><button class="btn" id="short">🔗 Get my short link</button><a class="btn" id="open" target="_blank" rel="noopener">↗ Open page</a></div>
           <h3>QR code for your page</h3>
           <div class="qrbox"><canvas id="qr" width="240" height="240" aria-label="QR code of your page"></canvas></div>
           <div class="btns"><button class="btn" id="dQr">⬇️ QR PNG</button><button class="btn" id="pCard">🖨️ Print QR card</button><button class="btn" id="pSticker">🖨️ Print small sticker</button></div>
@@ -279,6 +279,7 @@ $('sampleBtn').onclick = async () => {
 $('resetBtn').onclick = async () => { if (!await Biz.confirm('Delete everything you typed here and start again? This cannot be undone.', 'Delete all', true)) return; store.clear(); S = BLANK(); bind(); refresh(); Biz.toast('Cleared.'); };
 
 $('copy').onclick = () => Biz.copy(LINK);
+$('short').onclick = () => Biz.shortReq(S.n, LINK);
 $('share').onclick = () => window.open(Biz.waShare(Biz.tl(Biz.pageLang(S))('Visit our page — {0}:', S.n) + '\n' + (S.wu || LINK)), '_blank', 'noopener');
 $('dQr').onclick = async () => Biz.download(await Biz.qrOnlyPng(QRURL, S.n), 'website-qr-' + Biz.slug(S.n) + '.png');
 $('pCard').onclick = () => Biz.print(Biz.cardDoc('a6', { title: S.n.trim(), sub: S.hl, cta: Biz.tl(Biz.pageLang(S))('Scan to visit our page'), accent: Biz.themes[S.th][0], logo: S.lg, qr: Biz.qrSvg(QRURL, Biz.qrBest(QRURL)), foot: S.w ? 'WhatsApp ' + S.w : '', pw: S.pw !== false }));

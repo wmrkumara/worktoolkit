@@ -13,6 +13,8 @@
     if (d.length === 10 && d[0] === '0') d = '94' + d.slice(1); else if (d.length === 9 && d[0] !== '0') d = '94' + d; return d; };
   Biz.phoneOk = n => /^\d{9,15}$/.test(Biz.phone(n));
   Biz.wa = (num, text) => 'https://wa.me/' + Biz.phone(num) + (text ? '?text=' + encodeURIComponent(text) : '');
+  // owner asks RealLanka (WhatsApp) for a short /c/<name>/ link; the owner sends it themselves
+  Biz.shortReq = (name, link) => window.open('https://wa.me/94701500743?text=' + encodeURIComponent('Hello, please make a short link for my page: ' + (name || '') + '\n' + link), '_blank', 'noopener');
   Biz.waShare = text => 'https://wa.me/?text=' + encodeURIComponent(text);
   Biz.money = n => 'Rs ' + (Math.round(Number(n) * 100) / 100 || 0).toLocaleString('en-US');
   Biz.urlOk = u => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:'; } catch (e) { return false; } };

@@ -127,7 +127,7 @@ if ((window.RL_HASH || location.hash).startsWith('#r=')) { document.documentElem
           <p class="xs dim">In the print window, choose “Save as PDF” to get a PDF. The table tent prints on one A4 page: cut or fold it in the middle so it stands up.</p>
           <h3>Thank-you page link</h3>
           <div class="linkbox" id="link">—</div>
-          <div class="btns"><button class="btn" id="copy">📋 Copy link</button><button class="btn wa" id="share">💬 Share on WhatsApp</button><a class="btn" id="open" target="_blank" rel="noopener">↗ Open page</a></div>
+          <div class="btns"><button class="btn" id="copy">📋 Copy link</button><button class="btn wa" id="share">💬 Share on WhatsApp</button><button class="btn" id="short">🔗 Get my short link</button><a class="btn" id="open" target="_blank" rel="noopener">↗ Open page</a></div>
         </div>
       </section>
       <section class="card"><h2>Thank-you page preview</h2>
@@ -240,6 +240,7 @@ $('dSticker').onclick = async () => Biz.download(await Biz.cardPng('sticker', Ob
 $('dA6').onclick = png('a6'); $('dTent').onclick = png('tent');
 $('dQr').onclick = async () => Biz.download(await Biz.qrOnlyPng(TARGET, S.n.trim()), 'review-qr-' + Biz.slug(S.n) + '.png');
 $('copy').onclick = () => Biz.copy(LINK);
+$('short').onclick = () => Biz.shortReq(S.n, LINK);
 $('share').onclick = () => window.open(Biz.waShare(PT()('Thank you for visiting {0}! Our review page:', S.n) + '\n' + LINK), '_blank', 'noopener');
 
 bind(); refresh();

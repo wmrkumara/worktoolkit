@@ -52,7 +52,7 @@ if (location.hash.startsWith('#r=')) { document.documentElement.classList.add('v
       <section class="card">
         <h2>Ask your customers for a Google review</h2>
         <p class="dim small" style="margin:0">Make a QR card for your counter or tables. Customers scan it and land on your Google review page. You also get a thank-you page and a polite WhatsApp message in English and Sinhala.</p>
-        <div class="tip warn" style="margin-top:12px">⚖️ <b>Play by Google’s rules.</b> Ask <b>all</b> your customers, not only the happy ones. Never give a gift, discount or any reward for a review. Never ask people to write only good things. Google can remove reviews and penalise businesses that do this.</div>
+        <div class="tip warn" style="margin-top:12px">⚖️ <b>Play by Google’s rules.</b> Ask all your customers, not only the happy ones. Never give a gift, discount or any reward for a review. Never ask people to write only good things. Google can remove reviews and penalise businesses that do this.</div>
         <div class="f" style="margin-top:10px"><label for="c">Type of business — used for the sample and the wording<select id="c"></select></label></div>
         <p class="dim small" style="margin:10px 0 0">🛺 Tuk-tuk driver? <a href="../tuk-tuk-driver-kit/">Start here: a free kit for tuk-tuk drivers</a></p>
         <div class="btns"><button class="btn pri" id="sampleBtn">✨ Load sample data</button><button class="btn danger" id="resetBtn">↺ Start again</button></div>
@@ -82,6 +82,7 @@ if (location.hash.startsWith('#r=')) { document.documentElement.classList.add('v
 
       <section class="card" aria-labelledby="h2">
         <h2 id="h2">2. Thank-you message</h2>
+        <div class="f"><label for="pl">Language of this page — what customers read<select id="pl"></select></label></div>
         <div class="f"><label for="tm">Shown on your thank-you page<textarea id="tm" maxlength="240" rows="3"></textarea></label></div>
         <p class="xs dim" style="margin:6px 0 0">Keep it honest and warm. Do not promise anything in return for a review.</p>
       </section>
@@ -94,11 +95,13 @@ if (location.hash.startsWith('#r=')) { document.documentElement.classList.add('v
 
       <section class="card" aria-labelledby="h4">
         <h2 id="h4">4. WhatsApp message to copy</h2>
-        <p class="dim small" style="margin:0">Send it to <b>every</b> customer after their visit, not only to those who seemed happy.</p>
+        <p class="dim small" style="margin:0">Send it to every customer after their visit, not only to those who seemed happy.</p>
         <div class="msgbox"><label class="lbl" for="mEn">English<textarea id="mEn"></textarea></label>
           <div class="btns"><button class="btn sm" id="cEn">📋 Copy</button><a class="btn sm wa" id="wEn" target="_blank" rel="noopener">💬 Open in WhatsApp</a><button class="btn sm" id="rEn">↺ Reset text</button></div></div>
         <div class="msgbox"><label class="lbl" for="mSi">සිංහල <span class="sin">(needs a native-speaker check before you rely on it)</span><textarea id="mSi" lang="si"></textarea></label>
           <div class="btns"><button class="btn sm" id="cSi">📋 Copy</button><a class="btn sm wa" id="wSi" target="_blank" rel="noopener">💬 Open in WhatsApp</a><button class="btn sm" id="rSi">↺ Reset text</button></div></div>
+        <div class="msgbox"><label class="lbl" for="mTa">தமிழ் <span class="sin">(needs a native-speaker check before you rely on it)</span><textarea id="mTa" lang="ta"></textarea></label>
+          <div class="btns"><button class="btn sm" id="cTa">📋 Copy</button><a class="btn sm wa" id="wTa" target="_blank" rel="noopener">💬 Open in WhatsApp</a><button class="btn sm" id="rTa">↺ Reset text</button></div></div>
       </section>
     </div>
 
@@ -136,36 +139,40 @@ if (location.hash.startsWith('#r=')) { document.documentElement.classList.add('v
 <script src="../kit/qr.js"></script>
 <script src="../kit/biz.js"></script>
 <script src="../kit/biz-data.js"></script>
+<script src="../kit/biz-i18n.js"></script>
 <script>
 (function () {
 'use strict';
 const { $, esc } = Biz;
-const tmFor = k => 'Thank you for ' + Biz.visitWord(k) + '! We value every customer’s honest opinion, good or bad. It takes about a minute and helps others choose.';
-const DEF_TM = tmFor('other');
-const h1For = S => { const w = Biz.visitWord(S.c); return w === 'visiting us' ? 'Thank you for visiting ' + S.n : 'Thank you for ' + w + ' – ' + S.n; };
+const TMK = { 'visiting us': 'Thank you for visiting us! We value every customer’s honest opinion, good or bad. It takes about a minute and helps others choose.', 'staying with us': 'Thank you for staying with us! We value every customer’s honest opinion, good or bad. It takes about a minute and helps others choose.', 'travelling with us': 'Thank you for travelling with us! We value every customer’s honest opinion, good or bad. It takes about a minute and helps others choose.', 'joining our class': 'Thank you for joining our class! We value every customer’s honest opinion, good or bad. It takes about a minute and helps others choose.' };
+const H1K = { 'staying with us': 'Thank you for staying with us – {0}', 'travelling with us': 'Thank you for travelling with us – {0}', 'joining our class': 'Thank you for joining our class – {0}' };
+const tmFor = (k, L) => Biz.tl(L || 'en')(TMK[Biz.visitWord(k)]);
+const h1For = (S, T) => { const w = Biz.visitWord(S.c); return w === 'visiting us' ? T('Thank you for visiting {0}', S.n) : T(H1K[w], S.n); };
 const enMsg = S => 'Hi! Thank you for visiting ' + (S.n || 'us') + '. If you have a minute, we would be grateful for your honest review on Google. Good or bad, your opinion helps us improve and helps other customers.\n' + (S.rv || '[your review link]');
+const taMsg = S => 'வணக்கம்! ' + (S.n || 'எங்களிடம்') + ' க்கு வந்ததற்கு நன்றி. உங்களுக்கு ஒரு நிமிடம் இருந்தால், Google-இல் உங்கள் நேர்மையான மதிப்புரையை எழுதுங்கள். நல்லதோ கெட்டதோ, உங்கள் கருத்து எங்களை மேம்படுத்தவும் மற்ற வாடிக்கையாளர்களுக்கு உதவவும் செய்யும்.\n' + (S.rv || '[your review link]');
 const siMsg = S => 'ආයුබෝවන්! ' + (S.n || 'අප') + ' වෙත පැමිණීමට ස්තූතියි. ඔබට විනාඩියක් ඇත්නම්, Google හි ඔබේ අවංක review එකක් ලියන්න. හොඳ හෝ නරක ඕනෑම අදහසක් අපට වැඩිදියුණු වීමටත් අනෙක් පාරිභෝගිකයන්ටත් උපකාරී වේ.\n' + (S.rv || '[your review link]');
 
 // ------------------------------------------------------------------ customer thank-you page
 function landHTML(S) {
-  const css = Biz.pageCss(S.th) + 'body{background:var(--s)}.cw{max-width:480px;margin:0 auto;padding:28px 16px;text-align:center}.cd{background:#fff;border:1px solid var(--l);border-radius:20px;padding:24px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}' +
+  const L = Biz.pageLang(S), T = Biz.tl(L);
+  const css = Biz.pageCss(S.th, L) + 'body{background:var(--s)}.cw{max-width:480px;margin:0 auto;padding:28px 16px;text-align:center}.cd{background:#fff;border:1px solid var(--l);border-radius:20px;padding:24px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}' +
     '.cd img{max-height:90px;max-width:70%;object-fit:contain;margin-bottom:10px}h1{margin:0 0 8px;font-size:24px;line-height:1.25;color:var(--a)}p{margin:8px 0}.st{font-size:34px;letter-spacing:4px;color:#b45309}.b{width:100%;margin-top:10px;min-height:52px;font-size:17px}.sm{font-size:14px;color:var(--dim)}';
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + css + '</style></head><body><main class="cw"><div class="cd">' +
-    (S.lg ? '<img src="' + esc(S.lg) + '" alt="' + esc(S.n) + ' logo">' : '') + '<h1>' + esc(h1For(S)) + '</h1><p>' + esc(S.tm || DEF_TM) + '</p>' +
-    '<a class="b p" href="' + esc(S.rv) + '" target="_blank" rel="noopener">⭐ Write a Google review</a>' +
-    (S.w ? '<a class="b g" href="' + esc(Biz.wa(S.w, 'Hello ' + S.n)) + '" target="_blank" rel="noopener">💬 Message us on WhatsApp</a>' : '') +
-    '<p class="sm">Whatever your experience was, your honest review is welcome.</p></div>' +
+  return '<!doctype html><html lang="' + L + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + css + '</style></head><body><main class="cw"><div class="cd">' +
+    (S.lg ? '<img src="' + esc(S.lg) + '" alt="' + esc(S.n) + ' logo">' : '') + '<h1>' + esc(h1For(S, T)) + '</h1><p>' + esc(S.tm || tmFor(S.c, L)) + '</p>' +
+    '<a class="b p" href="' + esc(S.rv) + '" target="_blank" rel="noopener">' + esc(T('⭐ Write a Google review')) + '</a>' +
+    (S.w ? '<a class="b g" href="' + esc(Biz.wa(S.w, T('Hello {0}', S.n))) + '" target="_blank" rel="noopener">' + esc(T('💬 Message us on WhatsApp')) + '</a>' : '') +
+    '<p class="sm">' + esc(T('Whatever your experience was, your honest review is welcome.')) + '</p></div>' +
     Biz.pwHTML(S.pw) + '</main></body></html>';
 }
 
 // ------------------------------------------------------------------ data
 const store = Biz.store('wk-review-v1');
-const BLANK = () => ({ n: '', rv: '', w: '', th: 'orange', lg: '', tm: DEF_TM, qm: 'direct', mEn: '', mSi: '', c: 'other', pw: true });
-let S = Object.assign(BLANK(), store.load() || {}); if (!Biz.TYPES[S.c]) S.c = 'other';
+const BLANK = () => ({ n: '', rv: '', w: '', th: 'orange', lg: '', tm: '', qm: 'direct', mEn: '', mSi: '', mTa: '', c: 'other', pw: true, pl: '' });
+let S = Object.assign(BLANK(), store.load() || {}); if (!Biz.TYPES[S.c]) S.c = 'other'; if (S.tm === tmFor(S.c, 'en') || S.tm === tmFor('other', 'en')) S.tm = '';
 const view = document.documentElement.classList.contains('view');
 if (view) {
-  (async () => { try { const D = await Biz.dec(location.hash.slice(3)); if (!Biz.urlOk(D.rv)) throw 0; document.open(); document.write(landHTML(Object.assign(BLANK(), D, { rv: Biz.fixUrl(D.rv), lg: '', c: Biz.TYPES[D.c] ? D.c : 'other', pw: !D.po }))); document.close(); }
-  catch (e) { document.documentElement.classList.remove('view'); alert('This link is damaged or your browser is too old to open it.'); } })();
+  (async () => { try { const D = await Biz.dec(location.hash.slice(3)); if (!Biz.urlOk(D.rv)) throw 0; document.open(); document.write(landHTML(Object.assign(BLANK(), D, { rv: Biz.fixUrl(D.rv), lg: '', c: Biz.TYPES[D.c] ? D.c : 'other', pw: !D.po, pl: D.lg || 'en' }))); document.close(); }
+  catch (e) { document.documentElement.classList.remove('view'); alert(Biz.tl(Biz.LANGS[(location.search.match(/lang=(\w+)/) || [])[1]] ? RegExp.$1 : 'en')('This link is damaged or your browser is too old to open it.')); } })();
   return;
 }
 { const k = document.createElement('script'); k.src = '../kit/kit.js'; document.body.append(k); }
@@ -180,17 +187,16 @@ async function refresh() {
   if (!S.rv.trim()) probs.push('Paste your Google review link.'); else if (!X.rv) probs.push('The review link must start with https://');
   if (S.w.trim() && !Biz.phoneOk(S.w)) probs.push('The WhatsApp number does not look right. Use digits only, like 0771234567.');
   const ok = Biz.problems($('probs'), probs); $('out').hidden = !ok;
-  const msgDefault = !S.mEn, msgDefaultSi = !S.mSi;
-  $('mEn').value = S.mEn || enMsg(X); $('mSi').value = S.mSi || siMsg(X);
+  $('mEn').value = S.mEn || enMsg(X); $('mSi').value = S.mSi || siMsg(X); $('mTa').value = S.mTa || taMsg(X);
   const wb = (id, v) => $(id).href = Biz.waShare(v);
-  wb('wEn', $('mEn').value); wb('wSi', $('mSi').value);
+  wb('wEn', $('mEn').value); wb('wSi', $('mSi').value); wb('wTa', $('mTa').value);
   const w = [];
   if (X.rv && !/(google\.|goo\.gl|g\.page)/i.test(X.rv)) w.push('This does not look like a Google link. Check that it opens your Google review box.');
   if (/YOUR-CODE/.test(X.rv)) w.push('This is a sample link. Put your own Google review link in before printing.');
-  $('warn').innerHTML = w.map(esc).join('<br>'); $('warn').hidden = !w.length;
-  if (!ok) { $('pv').srcdoc = '<p style="font:16px sans-serif;padding:20px;color:#555">Fill in the points above to see your page here.</p>'; return; }
+  $('warn').innerHTML = w.map(x => esc(Biz.tr(x))).join('<br>'); $('warn').hidden = !w.length;
+  if (!ok) { $('pv').srcdoc = '<p style="font:16px sans-serif;padding:20px;color:#555">' + esc(Biz.tr('Fill in the points above to see your page here.')) + '</p>'; return; }
   $('pv').srcdoc = landHTML(X);
-  const my = ++tok, link = Biz.base() + '#r=' + await Biz.enc({ n: X.n, rv: X.rv, w: X.w, th: X.th, tm: X.tm, c: X.c, ...(X.pw === false ? { po: 1 } : {}) }); if (my !== tok) return;
+  const my = ++tok, link = Biz.base() + '#r=' + await Biz.enc({ n: X.n, rv: X.rv, w: X.w, th: X.th, ...(X.tm ? { tm: X.tm } : {}), c: X.c, ...(X.pw === false ? { po: 1 } : {}), ...(Biz.pageLang(X) !== 'en' ? { lg: Biz.pageLang(X) } : {}) }); if (my !== tok) return;
   LINK = link; $('link').textContent = link; $('open').href = link;
   TARGET = S.qm === 'page' ? link : X.rv;
   const fits = Biz.qrOk(TARGET);
@@ -202,38 +208,44 @@ const soon = Biz.debounce(refresh, 350);
 
 function bind() {
   $('th').innerHTML = Biz.themeOptions(S.th); $('c').innerHTML = Biz.typeOptions(S.c); $('pwBox').innerHTML = Biz.pwField(); Biz.pwBind(S, refresh);
-  $('c').onchange = () => { const old = tmFor(S.c); S.c = $('c').value; if (!S.tm || S.tm === old) { S.tm = tmFor(S.c); $('tm').value = S.tm; } soon(); };
-  ['n', 'rv', 'w', 'th', 'tm'].forEach(k => { $(k).value = S[k]; $(k).oninput = () => { S[k] = $(k).value; soon(); }; });
+  const PL = () => Biz.pageLang(S), tmShow = () => { $('tm').value = S.tm || tmFor(S.c, PL()); };
+  $('pl').innerHTML = Object.entries(Biz.LANGS).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join(''); $('pl').value = PL(); $('pl').onchange = () => { S.pl = $('pl').value; tmShow(); refresh(); };
+  $('c').onchange = () => { if (S.tm === tmFor(S.c, PL())) S.tm = ''; S.c = $('c').value; tmShow(); soon(); };
+  tmShow(); $('tm').oninput = () => { S.tm = $('tm').value; soon(); };
+  ['n', 'rv', 'w', 'th'].forEach(k => { $(k).value = S[k]; $(k).oninput = () => { S[k] = $(k).value; soon(); }; });
   document.querySelectorAll('input[name=qm]').forEach(r => { r.checked = r.value === S.qm; r.onchange = () => { S.qm = r.value; refresh(); }; });
   $('mEn').oninput = () => { S.mEn = $('mEn').value; $('wEn').href = Biz.waShare(S.mEn); store.save(S); };
   $('mSi').oninput = () => { S.mSi = $('mSi').value; $('wSi').href = Biz.waShare(S.mSi); store.save(S); };
+  $('mTa').oninput = () => { S.mTa = $('mTa').value; $('wTa').href = Biz.waShare(S.mTa); store.save(S); };
   $('lgPrev').hidden = $('lgDel').hidden = !S.lg; if (S.lg) $('lgPrev').src = S.lg;
 }
 $('lgFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { S.lg = await Biz.img(f, 320, .8); $('lgPrev').src = S.lg; $('lgPrev').hidden = $('lgDel').hidden = false; refresh(); } catch (x) { Biz.toast(x.message); } e.target.value = ''; };
 $('lgDel').onclick = () => { S.lg = ''; $('lgPrev').hidden = $('lgDel').hidden = true; refresh(); };
-$('rEn').onclick = () => { S.mEn = ''; refresh(); }; $('rSi').onclick = () => { S.mSi = ''; refresh(); };
-$('cEn').onclick = () => Biz.copy($('mEn').value); $('cSi').onclick = () => Biz.copy($('mSi').value);
+$('rEn').onclick = () => { S.mEn = ''; refresh(); }; $('rSi').onclick = () => { S.mSi = ''; refresh(); }; $('rTa').onclick = () => { S.mTa = ''; refresh(); };
+$('cEn').onclick = () => Biz.copy($('mEn').value); $('cSi').onclick = () => Biz.copy($('mSi').value); $('cTa').onclick = () => Biz.copy($('mTa').value);
 
 $('sampleBtn').onclick = async () => {
   if ((S.n || S.rv) && !await Biz.confirm('Replace what you typed with sample data?', 'Load sample', false)) return;
-  const k = $('c').value; S = Object.assign(BLANK(), { c: k, pw: S.pw, tm: tmFor(k), n: Biz.demo(k).n, rv: 'https://g.page/r/YOUR-CODE/review', w: '0771234567', th: 'teal' }); bind(); refresh(); Biz.toast('Sample loaded. Use your own review link.'); };
+  const k = $('c').value; S = Object.assign(BLANK(), { c: k, pw: S.pw, tm: '', n: Biz.demo(k).n, rv: 'https://g.page/r/YOUR-CODE/review', w: '0771234567', th: 'teal' }); bind(); refresh(); Biz.toast('Sample loaded. Use your own review link.'); };
 $('resetBtn').onclick = async () => { if (!await Biz.confirm('Delete everything you typed here and start again? This cannot be undone.', 'Delete all', true)) return; store.clear(); S = BLANK(); bind(); refresh(); Biz.toast('Cleared.'); };
 
-const card = () => ({ title: S.n.trim(), sub: 'We would love to hear about your visit', cta: 'Scan to leave an honest Google review', si: 'ඔබේ අවංක Google review එක ලියන්න', accent: Biz.themes[S.th][0], logo: S.lg, qr: Biz.qrSvg(TARGET, 'M'), pw: S.pw !== false });
+const PT = () => Biz.tl(Biz.pageLang(S));
+const card = () => ({ title: S.n.trim(), sub: PT()('We would love to hear about your visit'), cta: PT()('Scan to leave an honest Google review'), si: Biz.pageLang(S) === 'en' ? 'ඔබේ අවංක Google review එක ලියන්න' : '', accent: Biz.themes[S.th][0], logo: S.lg, qr: Biz.qrSvg(TARGET, 'M'), pw: S.pw !== false });
 const png = kind => async () => Biz.download(await Biz.cardPng(kind, Object.assign(card(), { url: TARGET })), 'review-qr-' + kind + '-' + Biz.slug(S.n) + '.png');
 $('pA6').onclick = () => Biz.print(Biz.cardDoc('a6', card()));
 $('pTent').onclick = () => Biz.print(Biz.cardDoc('tent', card()));
-const stk = () => Object.assign(card(), { sub: '', si: '', cta: 'Scan to leave a review' });
+const stk = () => Object.assign(card(), { sub: '', si: '', cta: PT()('Scan to leave a review') });
 $('pSticker').onclick = () => Biz.print(Biz.cardDoc('sticker', stk()));
 $('dSticker').onclick = async () => Biz.download(await Biz.cardPng('sticker', Object.assign(stk(), { url: TARGET })), 'review-qr-sticker-' + Biz.slug(S.n) + '.png');
 $('dA6').onclick = png('a6'); $('dTent').onclick = png('tent');
 $('dQr').onclick = async () => Biz.download(await Biz.qrOnlyPng(TARGET, S.n.trim()), 'review-qr-' + Biz.slug(S.n) + '.png');
 $('copy').onclick = () => Biz.copy(LINK);
-$('share').onclick = () => window.open(Biz.waShare('Thank you for visiting ' + S.n + '! Our review page:\n' + LINK), '_blank', 'noopener');
+$('share').onclick = () => window.open(Biz.waShare(PT()('Thank you for visiting {0}! Our review page:', S.n) + '\n' + LINK), '_blank', 'noopener');
 
 bind(); refresh();
+Biz.onLang(() => { bind(); refresh(); }); Biz.i18nInit();
 const dm = Biz.demoParam(); if (dm) { history.replaceState(null, '', location.pathname); $('c').value = dm; $('sampleBtn').click(); }
-if (!dm && (S.n || S.rv)) $('draft').innerHTML = '<b>✓ Draft recovered</b> from this device.';
+if (!dm && (S.n || S.rv)) $('draft').innerHTML = '<b>' + esc(Biz.t('✓ Draft recovered')) + '</b> ' + esc(Biz.t('from this device.'));
 })();
 </script>
 </body>

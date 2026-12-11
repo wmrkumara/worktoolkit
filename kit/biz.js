@@ -43,19 +43,19 @@
   // ---- small UI helpers ----
   let tt;
   Biz.toast = msg => { let t = $('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
-    t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); };
-  Biz.confirm = (msg, ok, danger) => new Promise(res => {
+    t.textContent = Biz.tr ? Biz.tr(msg) : msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); };
+  Biz.confirm = (msg, ok, danger) => new Promise(res => { const T = s => Biz.tr ? Biz.tr(s) : s; msg = T(msg); ok = T(ok || 'OK');
     const d = document.createElement('dialog'); d.className = 'bz';
-    d.innerHTML = '<div class="b">' + esc(msg) + '</div><div class="f2"><button class="btn" data-v="0">Cancel</button><button class="btn ' + (danger ? 'danger' : 'pri') + '" data-v="1">' + esc(ok || 'OK') + '</button></div>';
+    d.innerHTML = '<div class="b">' + esc(msg) + '</div><div class="f2"><button class="btn" data-v="0">' + esc(T('Cancel')) + '</button><button class="btn ' + (danger ? 'danger' : 'pri') + '" data-v="1">' + esc(ok || 'OK') + '</button></div>';
     document.body.append(d); let v = false;
     d.onclick = e => { const b = e.target.closest('button'); if (b) { v = b.dataset.v === '1'; d.close(); } else if (e.target === d) d.close(); };
     d.onclose = () => { d.remove(); res(v); }; d.showModal(); d.querySelector('[data-v="0"]').focus();
   });
-  Biz.problems = (el, list) => { el.innerHTML = list.map(p => '<li>' + esc(p) + '</li>').join(''); el.hidden = !list.length; return !list.length; };
+  Biz.problems = (el, list) => { el.innerHTML = list.map(p => '<li>' + esc(Biz.tr ? Biz.tr(p) : p) + '</li>').join(''); el.hidden = !list.length; return !list.length; };
   Biz.copy = async text => { try { await navigator.clipboard.writeText(text); } catch (e) { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (x) {} t.remove(); } Biz.toast('Copied ✓'); };
   Biz.download = (data, name, type) => { const b = data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
   Biz.slug = s => String(s || 'page').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'page';
-  Biz.draftNote = el => { const t = new Date(); el.innerHTML = '<b>✓ Draft saved</b> on this device · ' + t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
+  Biz.draftNote = el => { const t = new Date(); const T = s => Biz.tr ? Biz.tr(s) : s; el.innerHTML = '<b>' + T('✓ Draft saved') + '</b> ' + T('on this device') + ' · ' + t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
 
   // ---- pictures: shrink so they fit in the phone's storage ----
   Biz.img = (file, max, q) => new Promise((res, rej) => {
@@ -79,10 +79,10 @@
   Biz.mix = (hex, p) => { const n = parseInt(hex.slice(1), 16), m = c => Math.round(c + (255 - c) * p); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(c => m(c).toString(16).padStart(2, '0')).join(''); };
   Biz.themeOptions = sel => Object.entries(Biz.themes).map(([k, v]) => '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + v[1] + '</option>').join('');
   // base style for the customer-facing pages the tools produce
-  Biz.pageCss = theme => { const a = (Biz.themes[theme] || Biz.themes.orange)[0];
+  Biz.pageCss = (theme, lang) => { const a = (Biz.themes[theme] || Biz.themes.orange)[0];
     return ':root{--a:' + a + ';--s:' + Biz.mix(a, 0.92) + ';--l:#e8e2da;--ink:#1d1d1f;--dim:#55555b}*{box-sizing:border-box}' +
       'body{margin:0;background:#faf8f5;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,"Nirmala UI",sans-serif}[hidden]{display:none!important}' +
-      'a{color:var(--a)}button,input,select{font:inherit;color:inherit}' +
+      (lang === 'si' || lang === 'ta' ? 'body{line-height:1.75;font-family:"Segoe UI",system-ui,-apple-system,"Nirmala UI","Noto Sans Sinhala","Noto Sans Tamil","Iskoola Pota",Latha,sans-serif}h1,h2,h3{line-height:1.4}.b,button{line-height:1.4}' : '') + 'a{color:var(--a)}button,input,select{font:inherit;color:inherit}' +
       'a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1565d8;outline-offset:2px}' +
       '.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--l);background:#fff;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);cursor:pointer}' +
       '.b.p{background:var(--a);border-color:var(--a);color:#fff}.b.g{background:#0f7a3d;border-color:#0f7a3d;color:#fff}' +
@@ -91,7 +91,7 @@
   // ---- "Powered by" footer: on by default, owners can turn it off (paid clients). Saved with the draft and carried in share links as po:1 when OFF. ----
   Biz.PW = 'Powered by Work Toolkit | RealLanka Business Services'; Biz.PW_NUM = '+94701500743'; Biz.PW_WA = 'https://wa.me/94701500743';
   Biz.pwHTML = on => on === false ? '' : '<p class="pw">' + esc(Biz.PW) + '<br><a href="' + Biz.PW_WA + '" target="_blank" rel="noopener">WhatsApp ' + Biz.PW_NUM + '</a></p>';
-  Biz.pwField = () => '<label class="chk" for="pw"><input type="checkbox" id="pw"> <span>Show “' + esc(Biz.PW) + '” at the bottom of the page, in print and on the QR card. <em style="font-style:normal;color:var(--dim);font-weight:400">Turn it off for paid clients.</em></span></label>';
+  Biz.pwField = () => '<label class="chk" for="pw"><input type="checkbox" id="pw"> <span>' + esc(Biz.t ? Biz.t('Show “{0}” at the bottom of the page, in print and on the QR card.', Biz.PW) : 'Show “' + Biz.PW + '” at the bottom of the page, in print and on the QR card.') + ' <em style="font-style:normal;color:var(--dim);font-weight:400">' + esc(Biz.tr ? Biz.tr('Turn it off for paid clients.') : 'Turn it off for paid clients.') + '</em></span></label>';
   Biz.pwBind = (S, after) => { const c = $('pw'); if (!c) return; c.checked = S.pw !== false; c.onchange = () => { S.pw = c.checked; after && after(); }; };
   // ---- confirm / print ----
   Biz.print = html => { const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';

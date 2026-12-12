@@ -64,6 +64,11 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Receipt Maker](https://worktoolkit.app/receipt-maker/): Make a payment receipt in seconds and send it on WhatsApp or save as PDF. Free, no sign-up, no watermark. English, Sinhala and Tamil. Nothing is uploaded.
 - [Crop Photo](https://worktoolkit.app/crop-photo/): Crop a photo online to square, 4:5, 16:9, passport size or any shape. Free, no sign-up, no watermark, and your photo never leaves your device.
 - [Free One-Page Website for Cake Makers | Order on WhatsApp](https://worktoolkit.app/website/cake-maker/): Free one-page website for cake makers: birthday, wedding and custom cakes with example prices, photos of your own cakes and a WhatsApp button.
+- [කේක් සාදන්නන්ට නොමිලේ එක් පිටුවක වෙබ් අඩවියක් | WhatsApp ඇණවුම්](https://worktoolkit.app/website/cake-maker/si/): කේක් සාදන්නන්ට නොමිලේ එක් පිටුවක වෙබ් අඩවියක්: උපන්දින, මංගල්‍ය සහ අභිරුචි කේක්, උදාහරණ මිල සමඟ, ඔබේම කේක් වල ඡායාරූප සහ දිනයක් වෙන් කරගන්න WhatsApp බොත්තමක්.
+- [கேக் தயாரிப்பாளர்களுக்கு இலவச ஒரு பக்க இணையதளம் | WhatsApp ஆர்டர்](https://worktoolkit.app/website/cake-maker/ta/): கேக் தயாரிப்பாளர்களுக்கு இலவச ஒரு பக்க இணையதளம்: பிறந்தநாள், திருமண, தனிப்பயன் கேக்குகள் எடுத்துக்காட்டு விலையுடன், உங்கள் கேக் படங்கள், தேதி கேட்க WhatsApp பொத்தான்.
+- [Free One-Page Website for Salons & Beauticians | WhatsApp](https://worktoolkit.app/website/salon-beauty/): Free one-page website for salons, beauticians and barbers: hair, skin and nail services with example prices, opening hours, photos and a WhatsApp button.
+- [සැලූන් සහ රූපලාවණ්‍ය ශිල්පීන්ට නොමිලේ එක් පිටුවක වෙබ් අඩවියක් | WhatsApp වෙන්කිරීම්](https://worktoolkit.app/website/salon-beauty/si/): සැලූන්, රූපලාවණ්‍ය ශිල්පීන් සහ බාබර්වරුන්ට නොමිලේ එක් පිටුවක වෙබ් අඩවියක්: හිසකෙස්, සම සහ නියපොතු සේවා, උදාහරණ මිල, විවෘත වේලාවන්, ඡායාරූප සහ WhatsApp හරහා වෙලාවක් වෙන්කරගන්න බොත්තමක්.
+- [சலூன்கள், அழகுக் கலைஞர்களுக்கு இலவச ஒரு பக்க இணையதளம் | WhatsApp முன்பதிவு](https://worktoolkit.app/website/salon-beauty/ta/): சலூன், அழகுக் கலைஞர், முடிதிருத்துநர்களுக்கு இலவச ஒரு பக்க இணையதளம்: முடி, தோல், நகச் சேவைகள் எடுத்துக்காட்டு விலையுடன், நேரம், படங்கள், WhatsApp முன்பதிவுப் பொத்தான்.
 
 ## Guides
 

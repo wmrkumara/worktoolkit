@@ -63,6 +63,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [PDF to JPG converter](https://worktoolkit.app/pdf-to-jpg/): Save every page of a PDF as a JPG picture in your browser. Free, no sign-up, no watermark, and your PDF never leaves your device.
 - [Receipt Maker](https://worktoolkit.app/receipt-maker/): Make a payment receipt in seconds and send it on WhatsApp or save as PDF. Free, no sign-up, no watermark. English, Sinhala and Tamil. Nothing is uploaded.
 - [Crop Photo](https://worktoolkit.app/crop-photo/): Crop a photo online to square, 4:5, 16:9, passport size or any shape. Free, no sign-up, no watermark, and your photo never leaves your device.
+- [Free One-Page Website for Cake Makers | Order on WhatsApp](https://worktoolkit.app/website/cake-maker/): Free one-page website for cake makers: birthday, wedding and custom cakes with example prices, photos of your own cakes and a WhatsApp button.
 
 ## Guides
 

@@ -1,6 +1,6 @@
 # Work Toolkit
 
-> Discover 27 free online tools for AI prompts, CVs, invoices, PDFs, calculators, photos, QR codes, study and more. No sign-up required. Works worldwide.
+> Discover 28 free online tools for AI prompts, CVs, invoices, PDFs, calculators, photos, QR codes, study and more. No sign-up required. Works worldwide.
 
 Work Toolkit is a free collection of online tools that run in the web browser on Android, iPhone, Windows and Mac. No account or sign-up. After the first visit the tools work offline. What people type, and their photos and files, stay on their own device: nothing is uploaded. Created in Sri Lanka by Rathna Kumara, for people all over the world. It can be installed like an app.
 
@@ -49,6 +49,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [One-Page Website Builder](https://worktoolkit.app/website/): Make a free one-page website for carpenters, plumbers, electricians, cleaners, tutors, drivers, shops, salons and more. Share a link and QR code. No sign-up.
 - [Timetable & Class Schedule](https://worktoolkit.app/timetable/): Make a weekly timetable for surf, yoga, cooking classes or appointments. Customers see today and upcoming sessions and book on WhatsApp. Free, with a printable QR card.
 - [Sticky Notes](https://worktoolkit.app/notes/): Colourful sticky notes in your browser that save as you type. Pin, search and back up your notes. Free, works offline, no sign-up.
+- [Money Compass](https://worktoolkit.app/money/): Free budget and money planner: track spending, due dates for card and utility bills, savings goals and loans, and see how your money looks in the future. Nothing uploaded.
 - [Focus Timer](https://worktoolkit.app/focus/): Free Pomodoro-style focus timer: 25-minute focus sessions with short breaks and a daily count. Works offline in your browser, no sign-up.
 - [Take a Break](https://worktoolkit.app/break/): Gentle break reminders while you work or study: stand up, stretch, drink water and rest your eyes. Free, works offline in your browser.
 - [Resize Image to 50 KB](https://worktoolkit.app/resize-image-to-50kb/): Make any photo smaller than 50 KB for online forms, in seconds. Free, no sign-up, no watermark, and your photo never leaves your device.
@@ -63,12 +64,15 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [PDF to JPG converter](https://worktoolkit.app/pdf-to-jpg/): Save every page of a PDF as a JPG picture in your browser. Free, no sign-up, no watermark, and your PDF never leaves your device.
 - [Receipt Maker](https://worktoolkit.app/receipt-maker/): Make a payment receipt in seconds and send it on WhatsApp or save as PDF. Free, no sign-up, no watermark. English, Sinhala and Tamil. Nothing is uploaded.
 - [Crop Photo](https://worktoolkit.app/crop-photo/): Crop a photo online to square, 4:5, 16:9, passport size or any shape. Free, no sign-up, no watermark, and your photo never leaves your device.
-- [Free One-Page Website for Cake Makers | Order on WhatsApp](https://worktoolkit.app/website/cake-maker/): Free one-page website for cake makers: birthday, wedding and custom cakes with example prices, photos of your own cakes and a WhatsApp button.
-- [කේක් සාදන්නන්ට නොමිලේ එක් පිටුවක වෙබ් අඩවියක් | WhatsApp ඇණවුම්](https://worktoolkit.app/website/cake-maker/si/): කේක් සාදන්නන්ට නොමිලේ එක් පිටුවක වෙබ් අඩවියක්: උපන්දින, මංගල්‍ය සහ අභිරුචි කේක්, උදාහරණ මිල සමඟ, ඔබේම කේක් වල ඡායාරූප සහ දිනයක් වෙන් කරගන්න WhatsApp බොත්තමක්.
-- [கேக் தயாரிப்பாளர்களுக்கு இலவச ஒரு பக்க இணையதளம் | WhatsApp ஆர்டர்](https://worktoolkit.app/website/cake-maker/ta/): கேக் தயாரிப்பாளர்களுக்கு இலவச ஒரு பக்க இணையதளம்: பிறந்தநாள், திருமண, தனிப்பயன் கேக்குகள் எடுத்துக்காட்டு விலையுடன், உங்கள் கேக் படங்கள், தேதி கேட்க WhatsApp பொத்தான்.
+
+## Website examples by trade
+
 - [Free One-Page Website for Salons & Beauticians | WhatsApp](https://worktoolkit.app/website/salon-beauty/): Free one-page website for salons, beauticians and barbers: hair, skin and nail services with example prices, opening hours, photos and a WhatsApp button.
 - [සැලූන් සහ රූපලාවණ්‍ය ශිල්පීන්ට නොමිලේ එක් පිටුවක වෙබ් අඩවියක් | WhatsApp වෙන්කිරීම්](https://worktoolkit.app/website/salon-beauty/si/): සැලූන්, රූපලාවණ්‍ය ශිල්පීන් සහ බාබර්වරුන්ට නොමිලේ එක් පිටුවක වෙබ් අඩවියක්: හිසකෙස්, සම සහ නියපොතු සේවා, උදාහරණ මිල, විවෘත වේලාවන්, ඡායාරූප සහ WhatsApp හරහා වෙලාවක් වෙන්කරගන්න බොත්තමක්.
 - [சலூன்கள், அழகுக் கலைஞர்களுக்கு இலவச ஒரு பக்க இணையதளம் | WhatsApp முன்பதிவு](https://worktoolkit.app/website/salon-beauty/ta/): சலூன், அழகுக் கலைஞர், முடிதிருத்துநர்களுக்கு இலவச ஒரு பக்க இணையதளம்: முடி, தோல், நகச் சேவைகள் எடுத்துக்காட்டு விலையுடன், நேரம், படங்கள், WhatsApp முன்பதிவுப் பொத்தான்.
+- [Free One-Page Website for Cake Makers | Order on WhatsApp](https://worktoolkit.app/website/cake-maker/): Free one-page website for cake makers: birthday, wedding and custom cakes with example prices, photos of your own cakes and a WhatsApp button.
+- [කේක් සාදන්නන්ට නොමිලේ එක් පිටුවක වෙබ් අඩවියක් | WhatsApp ඇණවුම්](https://worktoolkit.app/website/cake-maker/si/): කේක් සාදන්නන්ට නොමිලේ එක් පිටුවක වෙබ් අඩවියක්: උපන්දින, මංගල්‍ය සහ අභිරුචි කේක්, උදාහරණ මිල සමඟ, ඔබේම කේක් වල ඡායාරූප සහ දිනයක් වෙන් කරගන්න WhatsApp බොත්තමක්.
+- [கேக் தயாரிப்பாளர்களுக்கு இலவச ஒரு பக்க இணையதளம் | WhatsApp ஆர்டர்](https://worktoolkit.app/website/cake-maker/ta/): கேக் தயாரிப்பாளர்களுக்கு இலவச ஒரு பக்க இணையதளம்: பிறந்தநாள், திருமண, தனிப்பயன் கேக்குகள் எடுத்துக்காட்டு விலையுடன், உங்கள் கேக் படங்கள், தேதி கேட்க WhatsApp பொத்தான்.
 
 ## Guides
 
@@ -86,7 +90,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 
 ## Questions and answers
 
-- **What is Work Toolkit?** Work Toolkit is a collection of 27 free online tools for business, education, productivity, financial calculations, document processing and everyday tasks.
+- **What is Work Toolkit?** Work Toolkit is a collection of 28 free online tools for business, education, productivity, financial calculations, document processing and everyday tasks.
 - **Is Work Toolkit free?** Yes. All the tools are free to use, with no account and no sign-up.
 - **Do I need to create an account?** No. You can use every tool without signing up.
 - **Can I use Work Toolkit on my mobile phone?** Yes. Work Toolkit works on Android phones, iPhones, Windows computers and Mac computers.

@@ -158,6 +158,16 @@
       ]
     },
     {
+      "name": "Money Compass",
+      "url": "./money/",
+      "icons": [
+        {
+          "src": "icons/money-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Shot List",
       "url": "./shots/",
       "icons": [

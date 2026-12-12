@@ -43,6 +43,7 @@
       if (e.target && e.target.matches && e.target.matches('input:not([type=file]):not([type=search]),textarea,select')) used1('typed');
     }, true);
     document.addEventListener('click', e => {
+      if (!e.isTrusted) return;                       // ignore clicks made by the page's own code (e.g. hidden download links) so one action = one count
       const el = e.target && e.target.closest && e.target.closest('a,button,[role=button]'); if (!el) return;
       if (el.closest('dialog')) return window.kitTrack('share_click');                            // share / about panels
       const href = el.getAttribute('href') || '';

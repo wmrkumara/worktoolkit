@@ -171,7 +171,7 @@ const BLANK = () => ({ n: '', rv: '', w: '', th: 'orange', lg: '', tm: '', qm: '
 let S = Object.assign(BLANK(), store.load() || {}); if (!Biz.TYPES[S.c]) S.c = 'other'; if (S.tm === tmFor(S.c, 'en') || S.tm === tmFor('other', 'en')) S.tm = '';
 const view = document.documentElement.classList.contains('view');
 if (view) {
-  (async () => { try { const D = await Biz.dec((window.RL_HASH || location.hash).slice(3)); if (!Biz.urlOk(D.rv)) throw 0; document.open(); document.write(landHTML(Object.assign(BLANK(), D, { rv: Biz.fixUrl(D.rv), lg: '', c: Biz.TYPES[D.c] ? D.c : 'other', pw: !D.po, pl: D.lg || 'en' }))); document.close(); }
+  (async () => { try { const D = await Biz.dec((window.RL_HASH || location.hash).slice(3)); if (!Biz.urlOk(D.rv) || /YOUR-CODE/.test(D.rv)) throw 0; document.open(); document.write(landHTML(Object.assign(BLANK(), D, { rv: Biz.fixUrl(D.rv), lg: '', c: Biz.TYPES[D.c] ? D.c : 'other', pw: !D.po, pl: D.lg || 'en' }))); document.close(); }
   catch (e) { document.documentElement.classList.remove('view'); alert(Biz.tl(Biz.LANGS[(location.search.match(/lang=(\w+)/) || [])[1]] ? RegExp.$1 : 'en')('This link is damaged or your browser is too old to open it.')); } })();
   return;
 }
@@ -192,16 +192,19 @@ async function refresh() {
   wb('wEn', $('mEn').value); wb('wSi', $('mSi').value); wb('wTa', $('mTa').value);
   const w = [];
   if (X.rv && !/(google\.|goo\.gl|g\.page)/i.test(X.rv)) w.push('This does not look like a Google link. Check that it opens your Google review box.');
-  if (/YOUR-CODE/.test(X.rv)) w.push('This is a sample link. Put your own Google review link in before printing.');
+  if (/YOUR-CODE/.test(X.rv)) w.push('This is a sample link. Printing, copying and sharing are switched off until you put your own Google review link in.');
   $('warn').innerHTML = w.map(x => esc(Biz.tr(x))).join('<br>'); $('warn').hidden = !w.length;
   if (!ok) { $('pv').srcdoc = '<p style="font:16px sans-serif;padding:20px;color:#555">' + esc(Biz.tr('Fill in the points above to see your page here.')) + '</p>'; return; }
   $('pv').srcdoc = landHTML(X);
   const my = ++tok, link = Biz.base() + '#r=' + await Biz.enc({ n: X.n, rv: X.rv, w: X.w, th: X.th, ...(X.tm ? { tm: X.tm } : {}), c: X.c, ...(X.pw === false ? { po: 1 } : {}), ...(Biz.pageLang(X) !== 'en' ? { lg: Biz.pageLang(X) } : {}) }); if (my !== tok) return;
   LINK = link; $('link').textContent = link; $('open').href = link;
   TARGET = S.qm === 'page' ? link : X.rv;
-  const fits = Biz.qrOk(TARGET);
+  // a sample link must never be printed, copied or sent to customers
+  const sample = /YOUR-CODE/.test(X.rv), fits = Biz.qrOk(TARGET) && !sample;
   ['pA6', 'pTent', 'pSticker', 'dA6', 'dTent', 'dSticker', 'dQr'].forEach(id => $(id).disabled = !fits);
-  if (fits) Biz.qrCanvas($('qr'), TARGET, 480, 'M'); else Biz.toast('That link is too long for a QR code.');
+  ['copy', 'short', 'share'].forEach(id => $(id).disabled = sample);
+  ['open', 'wEn', 'wSi', 'wTa'].forEach(id => { const a = $(id); a.style.pointerEvents = sample ? 'none' : ''; a.style.opacity = sample ? .45 : ''; a.setAttribute('aria-disabled', sample); });
+  if (fits) Biz.qrCanvas($('qr'), TARGET, 480, 'M'); else if (sample) { const g = $('qr').getContext('2d'); g.clearRect(0, 0, $('qr').width, $('qr').height); } else Biz.toast('That link is too long for a QR code.');
   $('qrWhat').textContent = S.qm === 'page' ? 'This code opens your thank-you page.' : 'This code opens your Google review page.';
 }
 const soon = Biz.debounce(refresh, 350);

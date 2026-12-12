@@ -148,6 +148,7 @@ if (location.hash.startsWith('#w=')) { document.documentElement.classList.add('g
         <label>💡 Good to know <em>(breakfast, hot water, laundry, power cuts…)</em><textarea id="x" maxlength="500" placeholder="Breakfast 7–10 am on the balcony.&#10;Hot water: switch on 15 minutes before a shower.&#10;Laundry Rs 500 a bag — ask us."></textarea></label>
         <label>📋 House rules<textarea id="r" maxlength="500" placeholder="Please take shoes off inside.&#10;Quiet after 10 pm.&#10;No smoking in the rooms."></textarea></label>
         <label>🗺️ Google Maps link to your place <em>(optional)</em><input id="l" type="url" maxlength="200" placeholder="https://maps.app.goo.gl/…"></label>
+        <label class="chk" id="rlBox" hidden><input type="checkbox" id="rl"> RealLanka client page (shows “RealLanka” at the bottom, nothing else)</label>
         <div class="lbl">⛅ Town for the weather <em>(optional)</em>
           <div class="row"><input id="t" maxlength="40" placeholder="e.g. Kandy"><button class="btn" id="findT">Find</button></div>
           <div class="found" id="tf"></div>
@@ -210,7 +211,7 @@ if (location.hash.startsWith('#w=')) { document.documentElement.classList.add('g
     <div class="clock"><b id="gClock"></b><span id="gDate"></span></div>
   </div>
   <nav class="tiles" id="tiles" aria-label="Guest information"></nav>
-  <p class="gfoot">Free welcome page made with <a id="fmk" href="#">Work Toolkit</a> — <a href="./">make one for your place</a></p>
+  <p class="gfoot" id="gfoot">Free welcome page made with <a id="fmk" href="#">Work Toolkit</a> — <a href="./">make one for your place</a></p>
 </div>
 <dialog class="pn" id="pn"><div class="ph"><h2 id="pnT"></h2><button class="gb" id="pnX" aria-label="Close">✕ Close</button></div><div class="pb" id="pnB"></div></dialog>
 <div id="toast"></div>
@@ -241,7 +242,7 @@ function clean(o) {             // never trust a link: keep only sensible values
     n: str(o.n, 50), h: str(o.h, 30), w: waNum(o.w).slice(0, 15), g: str(o.g, 240),
     wn: str(o.wn, 40), wp: str(o.wp, 64),
     ci: Math.round(num(o.ci, 0, 1410, 840)), co: Math.round(num(o.co, 0, 1410, 660)),
-    x: str(o.x, 500), r: str(o.r, 500), l: https(o.l),
+    x: str(o.x, 500), r: str(o.r, 500), l: https(o.l), rb: o.rb ? 1 : 0,
     t: str(o.t, 60), la: o.la == null ? null : num(o.la, -90, 90, null), lo: o.lo == null ? null : num(o.lo, -180, 180, null),
     p: arr(o.p).slice(0, 12).map(x => [CATS[x && x[0]] ? x[0] : 'other', str(x && x[1], 40), str(x && x[2], 70), https(x && x[3])]).filter(x => x[1].trim()),
     k: arr(o.k).slice(0, 4).map(x => [str(x && x[0], 30), waNum(x && x[1]).slice(0, 15)]).filter(x => x[0].trim() && x[1].length >= 9)
@@ -261,6 +262,7 @@ function guestStart() {
   try { G = get('g') ? cleanG(dec(get('g'))) : cleanG({}); } catch (e) { G = cleanG({}); }
   if (!C || !C.n) { $('gT').textContent = 'This welcome link is broken'; $('gHi').textContent = 'Part of the link may be missing. Please ask your host to send it again.'; $('tiles').innerHTML = ''; return; }
   document.title = 'Welcome · ' + C.n;
+  if (C.rb) $('gfoot').innerHTML = 'RealLanka Business Services · <a href="https://wa.me/94701500743" target="_blank" rel="noopener">WhatsApp +94701500743</a>';
   $('gT').textContent = C.n;
   $('gHi').textContent = G.n ? 'Welcome, ' + G.n + ' 👋' : 'Welcome 👋'; $('gMsg').textContent = C.g;
   $('gWhen').textContent = (G.a && G.d ? dateTxt(G.a) + ' – ' + dateTxt(G.d) + ' · ' : 'Check-in from ' + hm(C.ci) + ' · ') + 'Check-out by ' + hm(C.co);
@@ -350,7 +352,7 @@ addEventListener('keydown', e => {
 });
 
 // ===================== HOST SETUP =====================
-const DEF = {n: '', h: '', w: '', g: '', wn: '', wp: '', ci: 840, co: 660, x: '', r: '', l: '', t: '', la: null, lo: null,
+const DEF = {n: '', h: '', w: '', g: '', wn: '', wp: '', ci: 840, co: 660, x: '', r: '', l: '', t: '', la: null, lo: null, rb: 0,
   p: [['food', 'Village Kitchen', 'Rice & curry, 5 min walk', ''], ['atm', 'Bank ATM', 'Main road, near the bus stop', '']], k: []};
 let S, GG;
 try { S = clean(Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || 'null') || {})); } catch (e) { S = clean(DEF); }
@@ -360,7 +362,7 @@ const timeOpts = () => { let h = ''; for (let m = 0; m < 1440; m += 30) h += `<o
 
 function hostForm() {
   ['n', 'h', 'g', 'wn', 'wp', 'x', 'r', 'l', 't'].forEach(k => $(k).value = S[k] || '');
-  $('w').value = showNum(S.w);
+  $('w').value = showNum(S.w); if (/[?&]rl=1/.test(location.search)) S.rb = 1; $('rl').checked = !!S.rb; $('rlBox').hidden = !(S.rb || /[?&]rl=1/.test(location.search));
   $('ci').innerHTML = $('co').innerHTML = timeOpts(); $('ci').value = Math.round(S.ci / 30) * 30; $('co').value = Math.round(S.co / 30) * 30;
   $('tf').textContent = S.la != null ? '✅ Weather for ' + S.t : '';
   $('gn').value = GG.n; $('ga').value = GG.a; $('gd').value = GG.d;
@@ -376,7 +378,7 @@ function drawK() {
 }
 function readForm() {
   ['n', 'h', 'g', 'wn', 'wp', 'x', 'r', 'l'].forEach(k => S[k] = $(k).value.trim());
-  S.w = waNum($('w').value); S.ci = +$('ci').value; S.co = +$('co').value;
+  S.rb = $('rl').checked ? 1 : 0; S.w = waNum($('w').value); S.ci = +$('ci').value; S.co = +$('co').value;
   S.p = [...$('pls').children].map(r => [r.querySelector('.ct').value, r.querySelector('.nm').value.trim(), r.querySelector('.nt').value.trim(), r.querySelector('.mp').value.trim()]);
   S.k = [...$('tks').children].map(r => [r.querySelector('.nm').value.trim(), waNum(r.querySelector('.ph').value)]);
   GG = cleanG({n: $('gn').value.trim(), a: $('ga').value, d: $('gd').value});
@@ -416,7 +418,7 @@ function drawQR(c, ready) {
   g.fillStyle = '#e5eef5'; g.font = '600 25px "Segoe UI",sans-serif';
   g.fillText('Scan for Wi-Fi, check-out time', W / 2, 628); g.fillText('& places nearby', W / 2, 664);
   g.fillStyle = '#7dd3fc'; g.font = '600 22px "Segoe UI",sans-serif'; g.fillText(c.h ? 'Your host: ' + c.h + (c.w ? ' · ' + showNum(c.w) : '') : (c.w ? 'WhatsApp ' + showNum(c.w) : ''), W / 2, 716);
-  g.fillStyle = '#5b6f82'; g.font = '17px "Segoe UI",sans-serif'; g.fillText('Free welcome page · worktoolkit.app', W / 2, 768);
+  g.fillStyle = '#5b6f82'; g.font = '17px "Segoe UI",sans-serif'; g.fillText(c.rb ? 'RealLanka Business Services' : 'Free welcome page · worktoolkit.app', W / 2, 768);
 }
 async function findTown() {
   const q = $('t').value.trim(); if (!q) { S.t = ''; S.la = S.lo = null; $('tf').textContent = ''; update(); return; }

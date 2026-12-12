@@ -100,7 +100,7 @@
     'QR code of your page link': ['ඔබේ පිටුවේ ලින්ක් එකේ QR කේතය', 'உங்கள் பக்க இணைப்பின் QR குறியீடு'],
     'Your page, link and print options': ['ඔබේ පිටුව, ලින්ක් එක සහ print විකල්ප', 'உங்கள் பக்கம், இணைப்பு மற்றும் அச்சு விருப்பங்கள்'],
     'Sinhala/Tamil text — native-speaker check pending': ['Sinhala/Tamil text — native-speaker check pending', 'Sinhala/Tamil text — native-speaker check pending'],
-    'worktoolkit.app Business Services': ['worktoolkit.app Business Services', 'worktoolkit.app Business Services']
+    'RealLanka Business Services': ['RealLanka Business Services', 'RealLanka Business Services']
   });
 
   /* ===================================================================== BUSINESS TYPES (labels + customer wording) */
@@ -274,7 +274,7 @@
     'Paste your Google review link.': ['ඔබේ Google review ලින්ක් එක අලවන්න.', 'உங்கள் Google மதிப்புரை இணைப்பை ஒட்டுங்கள்.'],
     'The review link must start with https://': ['Review ලින්ක් එක https:// වලින් පටන් ගන්න ඕන.', 'மதிப்புரை இணைப்பு https:// என்று தொடங்க வேண்டும்.'],
     'This does not look like a Google link. Check that it opens your Google review box.': ['මේක Google ලින්ක් එකක් වගේ නෙවෙයි. ඒක ඔබේ Google review කොටුව විවෘත කරනවාද බලන්න.', 'இது Google இணைப்பு போலத் தெரியவில்லை. இது உங்கள் Google மதிப்புரைப் பெட்டியைத் திறக்கிறதா எனப் பாருங்கள்.'],
-    'This is a sample link. Put your own Google review link in before printing.': ['මේක උදාහරණ ලින්ක් එකක්. Print කරන්න කලින් ඔබේම Google review ලින්ක් එක දාන්න.', 'இது எடுத்துக்காட்டு இணைப்பு. அச்சிடுவதற்கு முன் உங்கள் சொந்த Google மதிப்புரை இணைப்பை இடுங்கள்.'],
+    'This is a sample link. Printing, copying and sharing are switched off until you put your own Google review link in.': ['මේක උදාහරණ ලින්ක් එකක්. ඔබේම Google review ලින්ක් එක දාන තුරු print, copy සහ share කිරීම වසා ඇත.', 'இது எடுத்துக்காட்டு இணைப்பு. உங்கள் சொந்த Google மதிப்புரை இணைப்பை இடும் வரை அச்சிடுதல், நகலெடுத்தல், பகிர்தல் முடக்கப்பட்டுள்ளது.'],
     'That link is too long for a QR code.': ['ඒ ලින්ක් එක QR කේතයකට දිග වැඩියි.', 'அந்த இணைப்பு QR குறியீட்டுக்கு மிக நீளமாக உள்ளது.'],
     'This code opens your thank-you page.': ['මේ කේතය ඔබේ ස්තූති පිටුව විවෘත කරනවා.', 'இந்தக் குறியீடு உங்கள் நன்றிப் பக்கத்தைத் திறக்கும்.'],
     'This code opens your Google review page.': ['මේ කේතය ඔබේ Google review පිටුව විවෘත කරනවා.', 'இந்தக் குறியீடு உங்கள் Google மதிப்புரைப் பக்கத்தைத் திறக்கும்.'],
@@ -383,6 +383,12 @@
     'Find us': ['අපව හොයාගන්න', 'எங்களைக் கண்டுபிடிக்க'],
     '📍 Open in Google Maps': ['📍 Google Maps එකේ විවෘත කරන්න', '📍 Google Maps-இல் திற'],
     'Contact us': ['අපට කතා කරන්න', 'எங்களைத் தொடர்பு கொள்ள'],
+    'More from us': ['තවත් අප ගැන', 'எங்களிடமிருந்து மேலும்'],
+    '🍽️ Menu & prices': ['🍽️ මෙනුව සහ මිල', '🍽️ மெனு & விலைகள்'],
+    '🛎️ Guest welcome': ['🛎️ ආගන්තුක සත්කාරය', '🛎️ விருந்தினர் வரவேற்பு'],
+    '📅 Book now': ['📅 දැන් වෙන්කරගන්න', '📅 இப்போது முன்பதிவு செய்'],
+    '🗓️ Timetable': ['🗓️ කාලසටහන', '🗓️ நேர அட்டவணை'],
+    '⭐ Leave a review': ['⭐ review එකක් ලියන්න', '⭐ மதிப்புரை எழுதுங்கள்'],
     '💬 WhatsApp': ['💬 WhatsApp', '💬 WhatsApp'],
     '📞 Call {0}': ['📞 {0} ට call කරන්න', '📞 {0} ஐ அழை'],
     '✉️ Email': ['✉️ ඊමේල්', '✉️ மின்னஞ்சல்'],

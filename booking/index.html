@@ -75,6 +75,9 @@
   @media (max-width:860px){ .wrap{grid-template-columns:minmax(0,1fr)} .side{position:static} .phone{height:520px} }
   @media (max-width:480px){ .ffl{display:none} .two{grid-template-columns:1fr} main{padding:12px 10px 24px} .svc{grid-template-columns:minmax(0,1fr) 92px 40px} .svc .pr{grid-column:1/3} .svc .pr+button{grid-row:1;grid-column:3} }
 
+  .night .ap{display:none!important} .nt-only{display:none} .night #ntBox{display:grid;gap:12px;margin-top:2px}
+  .nrow{display:grid;grid-template-columns:1fr 1fr;gap:10px} .nrow label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#3d4d42}
+  .nn{margin:8px 0 0;font-weight:700;color:var(--acc2)} .nerr{color:#b91c1c;font-weight:600;font-size:13.5px;margin:6px 0 0;min-height:18px}
   /* ---------- customer booking page ---------- */
   .cust body{background:#f4f7f5}
   .cw{max-width:560px;margin:0 auto;padding:0 0 40px}
@@ -130,32 +133,40 @@ if (location.hash.startsWith('#b=')) { document.documentElement.classList.add('c
         <label>Business name<input id="n" maxlength="50" placeholder="e.g. Nimali Beauty Salon"></label>
         <label>Your WhatsApp number <em>(bookings come here)</em><input id="w" type="tel" inputmode="tel" maxlength="20" placeholder="e.g. 0771234567"></label>
       </div>
-      <h3>Services</h3>
+      <label class="lbl" style="margin-top:14px">What do your customers book?
+        <select id="kind"><option value="s">A time slot — salon, clinic, tutor, repair</option><option value="n">Nights — guesthouse, homestay, hotel, B&amp;B</option></select></label>
+      <h3 id="svH">Services</h3>
       <div id="svcs"></div>
       <button class="btn" id="addSvc">＋ Add a service</button>
-      <h3>Working days</h3>
-      <div class="days" id="days"></div>
+      <h3 class="ap">Working days</h3>
+      <div class="days ap" id="days"></div>
       <div class="f">
-        <div class="two">
+        <div class="two ap">
           <label>Opens<select id="o"></select></label>
           <label>Closes<select id="c"></select></label>
         </div>
-        <label class="chk"><input type="checkbox" id="hasB"> Lunch break / closed time in the day</label>
-        <div class="two" id="brk">
+        <label class="chk ap"><input type="checkbox" id="hasB"> Lunch break / closed time in the day</label>
+        <div class="two ap" id="brk">
           <label>Break from<select id="b0"></select></label>
           <label>Break until<select id="b1"></select></label>
         </div>
         <div class="two">
-          <label>Show a time every<select id="g"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></label>
-          <label>Customers can book up to<select id="a"><option value="7">1 week ahead</option><option value="14">2 weeks ahead</option><option value="30">1 month ahead</option><option value="60">2 months ahead</option></select></label>
+          <label class="ap">Show a time every<select id="g"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></label>
+          <label>Customers can book up to<select id="a"><option value="7">1 week ahead</option><option value="14">2 weeks ahead</option><option value="30">1 month ahead</option><option value="60">2 months ahead</option><option value="90">3 months ahead</option><option value="180">6 months ahead</option><option value="365">1 year ahead</option></select></label>
         </div>
-        <label>Earliest booking<select id="e"><option value="30">30 minutes from now</option><option value="60">1 hour from now</option><option value="120">2 hours from now</option><option value="240">4 hours from now</option><option value="9999">From tomorrow (no same-day bookings)</option></select></label>
-        <div class="lbl">Closed on these dates <em style="font-style:normal;font-weight:400;color:var(--dim)">(holidays, poya days, leave)</em>
+        <label class="ap">Earliest booking<select id="e"><option value="30">30 minutes from now</option><option value="60">1 hour from now</option><option value="120">2 hours from now</option><option value="240">4 hours from now</option><option value="9999">From tomorrow (no same-day bookings)</option></select></label>
+        <div id="ntBox" class="nt-only">
+          <div class="two"><label>Shortest stay<select id="mn"><option value="1">1 night</option><option value="2">2 nights</option><option value="3">3 nights</option><option value="5">5 nights</option><option value="7">7 nights</option></select></label>
+          <label>Most guests in one booking<select id="mg"></select></label></div>
+          <label class="chk"><input type="checkbox" id="bf"> Breakfast is available (customers can choose yes / no)</label>
+        </div>
+        <div class="lbl"><span id="xl">Closed on these dates</span> <em id="xe" style="font-style:normal;font-weight:400;color:var(--dim)">(holidays, poya days, leave)</em>
           <div class="row"><input type="date" id="xd"><button class="btn" id="addX">Add</button></div>
           <div class="chips" id="xs"></div>
         </div>
         <label>Message to customers <em>(optional — shown on your booking page)</em><textarea id="t" maxlength="220" placeholder="e.g. Please come 5 minutes early. Pay at the shop. Cash or card."></textarea></label>
         <label>Google Maps link <em>(optional)</em><input id="l" type="url" maxlength="200" placeholder="https://maps.app.goo.gl/…"></label>
+        <label class="chk" id="rlBox" hidden><input type="checkbox" id="rl"> RealLanka client page (shows “RealLanka” at the bottom, nothing else)</label>
       </div>
       <details style="margin-top:16px">
         <summary style="cursor:pointer;font-weight:700;min-height:36px">Edit a link you made before</summary>
@@ -190,8 +201,9 @@ if (location.hash.startsWith('#b=')) { document.documentElement.classList.add('c
 
 <!-- ======================= CUSTOMER: book a time ======================= -->
 <div id="cust" class="cw" hidden>
-  <div class="ch"><h1 id="cn"></h1><p>Book an appointment</p></div>
+  <div class="ch"><h1 id="cn"></h1><p id="csub">Book an appointment</p></div>
   <div class="info" id="ci" hidden></div>
+  <div id="apptC">
   <div class="step" id="st1"><h2><span class="n">1</span> Choose a service</h2><div class="svcs" id="cs"></div></div>
   <div class="step"><h2><span class="n">2</span> Pick a day</h2><div class="dys" id="cd"></div></div>
   <div class="step"><h2><span class="n">3</span> Pick a time</h2><div class="tms" id="ct"></div></div>
@@ -199,16 +211,30 @@ if (location.hash.startsWith('#b=')) { document.documentElement.classList.add('c
     <input id="cname" maxlength="40" placeholder="Your name" autocomplete="name">
     <textarea id="cnote" maxlength="200" placeholder="Anything we should know? (optional)" style="margin-top:8px;min-height:60px"></textarea>
   </div>
+  </div>
+  <div id="nightC" hidden>
+    <div class="step"><h2><span class="n">1</span> Choose a room</h2><div class="svcs" id="ns"></div></div>
+    <div class="step"><h2><span class="n">2</span> Your dates</h2>
+      <div class="nrow"><label>Check-in<input type="date" id="ni"></label><label>Check-out<input type="date" id="no"></label></div>
+      <p class="nn" id="nnights"></p><p class="nerr" id="nerr" role="alert"></p></div>
+    <div class="step"><h2><span class="n">3</span> Guests</h2>
+      <div class="nrow"><label>Guests<select id="ng"></select></label><label id="nbL">Breakfast<select id="nb"><option value="Yes">Yes please</option><option value="No">No, thanks</option></select></label></div>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#3d4d42;margin-top:10px">Arrival time (about)<select id="na"></select></label></div>
+    <div class="step"><h2><span class="n">4</span> Your details</h2>
+      <input id="nname" maxlength="40" placeholder="Your name" autocomplete="name">
+      <input id="nphone" type="tel" inputmode="tel" maxlength="20" placeholder="Your phone / WhatsApp number" autocomplete="tel" style="margin-top:8px">
+      <textarea id="nnote" maxlength="200" placeholder="Anything we should know? (optional)" style="margin-top:8px;min-height:60px"></textarea></div>
+  </div>
   <div class="sum"><ul id="csum"></ul>
     <button class="btn pri book" id="cbook" disabled>💬 Book on WhatsApp</button>
-    <p class="dim small" style="margin:8px 0 0;text-align:center">WhatsApp opens with your booking typed. Tap send. <span id="cwho"></span> will reply to confirm.</p>
+    <p class="dim small" style="margin:8px 0 0;text-align:center">WhatsApp opens with your booking typed. Tap send. <span id="cwho"></span> will reply to confirm. <span id="cnopay" hidden>No payment is taken here.</span></p>
   </div>
   <div class="done" id="cdone" hidden>
     <h2>📨 Almost done!</h2>
     <p style="margin:0 0 10px">Send the message in WhatsApp. Your time is booked when <b id="cwho2"></b> replies to confirm.</p>
     <div class="btns"><a class="btn" id="ccal" target="_blank" rel="noopener">📅 Add reminder</a><button class="btn" id="cagain">Book another</button></div>
   </div>
-  <p class="foot">Free booking page made with <a id="fmk" href="#">Work Toolkit</a> — <a href="./" id="fmk2">make your own</a></p>
+  <p class="foot" id="cfoot">Free booking page made with <a id="fmk" href="#">Work Toolkit</a> — <a href="./" id="fmk2">make your own</a></p>
 </div>
 <div id="toast"></div>
 
@@ -241,9 +267,10 @@ function clean(o) {           // never trust a link: keep only sensible values
     d: /^[01]{7}$/.test(o.d) ? o.d : '0111111',
     o: num(o.o, 0, 1440, 540), c: num(o.c, 0, 1440, 1080),
     b: Array.isArray(o.b) ? [num(o.b[0], 0, 1440, 780), num(o.b[1], 0, 1440, 840)] : null,
-    g: [15, 30, 60].includes(+o.g) ? +o.g : 30, a: num(o.a, 1, 90, 14), e: num(o.e, 0, 9999, 60),
+    g: [15, 30, 60].includes(+o.g) ? +o.g : 30, a: num(o.a, 1, 365, 14), e: num(o.e, 0, 9999, 60),
     x: (Array.isArray(o.x) ? o.x : []).filter(v => /^\d{4}-\d\d-\d\d$/.test(v)).slice(0, 60),
-    t: str(o.t, 220), l: /^https:\/\/\S+$/i.test(o.l || '') ? str(o.l, 200) : ''
+    t: str(o.t, 220), l: /^https:\/\/\S+$/i.test(o.l || '') ? str(o.l, 200) : '',
+    k: o.k === 'n' ? 'n' : 's', bf: o.bf ? 1 : 0, mn: num(o.mn, 1, 14, 1), mg: num(o.mg, 1, 20, 4), r: o.r ? 1 : 0
   };
   if (c.b && c.b[1] <= c.b[0]) c.b = null;
   return c;
@@ -277,7 +304,8 @@ function custStart() {
     return;
   }
   document.title = 'Book · ' + C.n;
-  $('cn').textContent = C.n; $('cwho').textContent = C.n; $('cwho2').textContent = C.n;
+  $('cn').textContent = C.n; $('cwho').textContent = C.n; $('cwho2').textContent = C.n; bkFooter();
+  if (C.k === 'n') { nightStart(); return; }
   const open = DAYN.map((d, i) => C.d[i] === '1' ? d : '').filter(Boolean);
   let info = '<p>🕘 ' + esc(open.join(', ')) + ' · ' + hm(C.o) + ' – ' + hm(C.c) + (C.b ? ' (closed ' + hm(C.b[0]) + ' – ' + hm(C.b[1]) + ')' : '') + '</p>';
   if (C.t) info += '<p>' + esc(C.t) + '</p>';
@@ -330,31 +358,111 @@ $('ct').onclick = e => { const b = e.target.closest('.tm'); if (!b) return; pick
 $('cname').oninput = custSum;
 $('cbook').onclick = () => {
   if ($('cbook').disabled) return;
+  if (C.k === 'n') return nightBook();
   try { localStorage.setItem('bk-name', $('cname').value.trim()); } catch (e) {}
   window.open('https://wa.me/' + C.w + '?text=' + encodeURIComponent(custMsg()), '_blank', 'noopener');
   $('ccal').href = calLink(); $('cdone').hidden = false; $('cdone').scrollIntoView({behavior: 'smooth', block: 'center'});
 };
-$('cagain').onclick = () => { pick = {s: C.s.length === 1 ? 0 : null, d: null, t: null}; $('cnote').value = ''; $('cdone').hidden = true; custDraw(); scrollTo({top: 0, behavior: 'smooth'}); };
+$('cagain').onclick = () => { if (C && C.k === 'n') { nightStart(); $('cdone').hidden = true; scrollTo({top: 0, behavior: 'smooth'}); return; } pick = {s: C.s.length === 1 ? 0 : null, d: null, t: null}; $('cnote').value = ''; $('cdone').hidden = true; custDraw(); scrollTo({top: 0, behavior: 'smooth'}); };
+
+// ===================== NIGHT BOOKING (guesthouse / homestay / hotel) =====================
+const dnum = k => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+const dstr = n => new Date(n * 864e5).toISOString().slice(0, 10);
+const priceNum = p => { const m = String(p || '').replace(/,/g, '').match(/\d+(\.\d+)?/); return m ? +m[0] : 0; };
+const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-US');
+let N = {r: null, nights: 0};
+function nightStart() {
+  $('apptC').hidden = true; $('nightC').hidden = false; $('csub').textContent = 'Book your stay'; $('cnopay').hidden = false;
+  document.title = 'Book a stay · ' + C.n;
+  let info = '<p>🛏️ ' + (C.mn > 1 ? 'Shortest stay: ' + C.mn + ' nights' : 'Book by the night') + ' · up to ' + C.mg + ' guests in one booking</p>';
+  if (C.t) info += '<p>' + esc(C.t) + '</p>';
+  if (C.l) info += '<p>📍 <a href="' + esc(C.l) + '" target="_blank" rel="noopener">See our location on the map</a></p>';
+  $('ci').innerHTML = info; $('ci').hidden = false;
+  N = {r: C.s.length === 1 ? 0 : null, nights: 0};
+  const today = new Date(), t0 = dkey(today); $('ni').min = t0; $('ni').max = dstr(dnum(t0) + C.a); $('no').min = dstr(dnum(t0) + C.mn); $('no').max = dstr(dnum(t0) + C.a + 60);
+  $('ni').value = ''; $('no').value = ''; $('nnote').value = '';
+  $('ng').innerHTML = Array.from({length: C.mg}, (_, i) => `<option value="${i + 1}">${i + 1} ${i ? 'guests' : 'guest'}</option>`).join('');
+  $('nbL').hidden = !C.bf;
+  let ao = '<option value="Not sure yet">Not sure yet</option>'; for (let h = 6; h <= 23; h++) ao += `<option value="${hm(h * 60)}">${hm(h * 60)}</option>`; $('na').innerHTML = ao;
+  $('nname').value = localStorage.getItem('bk-name') || ''; $('nphone').value = localStorage.getItem('bk-phone') || '';
+  nightDraw();
+}
+function nightDraw() {
+  $('ns').innerHTML = C.s.map((s, i) => `<button class="sv ${N.r === i ? 'on' : ''}" data-i="${i}"><span><b>${esc(s[0])}</b></span>${s[2] ? '<i>' + esc(s[2]) + (/night/i.test(s[2]) ? '' : ' / night') + '</i>' : ''}</button>`).join('');
+  nightSum();
+}
+function nightSum() {
+  const r = N.r != null ? C.s[N.r] : null, ci = $('ni').value, co = $('no').value, name = $('nname').value.trim(), ph = $('nphone').value.replace(/\D/g, '');
+  let nights = 0, err = '';
+  if (ci) $('no').min = dstr(dnum(ci) + C.mn);
+  const co2 = $('no').value;
+  if (ci && ci < dkey(new Date())) err = 'Check-in cannot be in the past.';
+  else if (ci && ci > $('ni').max) err = 'We take bookings up to ' + dateTxt($('ni').max) + '. For later dates, please message us on WhatsApp.';
+  if (!err && ci && co2) {
+    nights = dnum(co2) - dnum(ci);
+    if (nights < 1) err = 'Check-out must be after check-in.';
+    else if (nights < C.mn) err = 'The shortest stay is ' + C.mn + ' nights.';
+    else if (nights > 60) err = 'For stays over 60 nights, please message us on WhatsApp.';
+    else for (let i = 0; i < nights; i++) { const k = dstr(dnum(ci) + i); if (C.x.includes(k)) { err = 'Sorry, we are not available on ' + dateTxt(k) + '. Please choose other dates.'; break; } }
+  }
+  N.nights = err ? 0 : nights;
+  $('nnights').textContent = N.nights ? N.nights + (N.nights === 1 ? ' night' : ' nights') : '';
+  $('nerr').textContent = err;
+  const price = r ? priceNum(r[2]) : 0;
+  N.est = price && N.nights ? N.nights * price : 0;
+  $('csum').innerHTML = `<li>Room: <b>${r ? esc(r[0]) : '—'}</b></li><li>Check-in: <b>${ci && !err ? dateTxt(ci) : '—'}</b></li><li>Check-out: <b>${co2 && !err ? dateTxt(co2) : '—'}</b></li><li>Nights: <b>${N.nights || '—'}</b></li><li>Guests: <b>${$('ng').value}</b>${C.bf ? ' · Breakfast: <b>' + $('nb').value + '</b>' : ''}</li><li>Name: <b>${esc(name) || '—'}</b></li>` +
+    (N.est ? `<li>Estimated price: <b>${rs(N.est)}</b> <span class="dim small">(${N.nights} × ${rs(price)}). ${esc(C.n)} confirms the final price.</span></li>` : '');
+  const ok = r && N.nights && name && ph.length >= 9;
+  $('cbook').disabled = !ok;
+  $('cbook').textContent = ok ? '💬 Send booking request on WhatsApp' : !r ? 'Choose a room' : !ci ? 'Pick check-in date' : !co2 ? 'Pick check-out date' : err ? 'Fix your dates' : !name ? 'Type your name' : 'Type your phone number';
+}
+function nightMsg() {
+  const r = C.s[N.r], ci = $('ni').value, co = $('no').value, note = $('nnote').value.trim();
+  return 'Hi ' + C.n + ', I would like to request a stay:\n' +
+    '• Room: ' + r[0] + (r[2] ? ' (' + r[2] + (/night/i.test(r[2]) ? '' : ' / night') + ')' : '') + '\n' +
+    '• Check-in: ' + dateTxt(ci) + '\n• Check-out: ' + dateTxt(co) + '\n• Nights: ' + N.nights + '\n• Guests: ' + $('ng').value + '\n' +
+    (C.bf ? '• Breakfast: ' + $('nb').value + '\n' : '') + '• Arrival time: ' + $('na').value + '\n' +
+    '• Name: ' + $('nname').value.trim() + '\n• Phone: ' + $('nphone').value.trim() + '\n' +
+    (N.est ? '• Estimated price: ' + rs(N.est) + ' (' + N.nights + ' nights × ' + rs(priceNum(r[2])) + ')\n' : '') + (note ? '• Note: ' + note + '\n' : '') +
+    '\nPlease confirm if these dates are free and the final price. Thank you!\n\n📅 Add to Google Calendar (1 tap):\n' + nightCal(true);
+}
+function nightCal(owner) {
+  const r = C.s[N.r], f = k => k.replace(/-/g, ''), ci = $('ni').value, co = $('no').value;
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(owner ? 'Stay: ' + $('nname').value.trim() + ' — ' + r[0] : 'Stay at ' + C.n) +
+    '&dates=' + f(ci) + '/' + f(co) + '&details=' + encodeURIComponent(owner ? 'Guest: ' + $('nname').value.trim() + '\nPhone: ' + $('nphone').value.trim() + '\nGuests: ' + $('ng').value + (C.bf ? '\nBreakfast: ' + $('nb').value : '') + '\nArrival: ' + $('na').value + (N.est ? '\nEstimate: ' + rs(N.est) : '') + '\nBooking request via WhatsApp — confirm before holding the room.' : 'Request sent on WhatsApp. Wait for ' + C.n + ' to confirm.' + (C.l ? '\nMap: ' + C.l : ''));
+}
+function nightBook() {
+  try { localStorage.setItem('bk-name', $('nname').value.trim()); localStorage.setItem('bk-phone', $('nphone').value.trim()); } catch (e) {}
+  window.open('https://wa.me/' + C.w + '?text=' + encodeURIComponent(nightMsg()), '_blank', 'noopener');
+  $('ccal').href = nightCal(); $('cdone').hidden = false; $('cdone').scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+$('ns').onclick = e => { const b = e.target.closest('.sv'); if (!b) return; N.r = +b.dataset.i; nightDraw(); };
+['ni', 'no', 'ng', 'nb', 'na', 'nname', 'nphone', 'nnote'].forEach(id => { $(id).addEventListener('input', nightSum); $(id).addEventListener('change', nightSum); });
+function bkFooter() { if (C && C.r) $('cfoot').innerHTML = 'RealLanka Business Services · <a href="https://wa.me/94701500743" target="_blank" rel="noopener">WhatsApp +94701500743</a>'; }
 
 // ===================== OWNER PAGE =====================
-const DEF = {n: '', w: '', s: [['Haircut', 30, 'Rs 800'], ['Hair colour', 90, 'Rs 4,500']], d: '0111111', o: 540, c: 1080, b: [780, 840], g: 30, a: 14, e: 60, x: [], t: '', l: ''};
+const DEF = {n: '', w: '', s: [['Haircut', 30, 'Rs 800'], ['Hair colour', 90, 'Rs 4,500']], d: '0111111', o: 540, c: 1080, b: [780, 840], g: 30, a: 14, e: 60, x: [], t: '', l: '', k: 's', bf: 0, mn: 1, mg: 4, r: 0};
+const NDEF = [['Standard room', 30, 'Rs 8,500'], ['Deluxe room', 30, 'Rs 12,000']];
 let S;
 try { S = clean(Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || 'null') || {})); } catch (e) { S = clean(DEF); }
 if (!S.s.length) S.s = DEF.s.map(x => x.slice());
+if (/[?&]k=n/.test(location.search) && !localStorage.getItem(KEY)) { S.k = 'n'; S.s = NDEF.map(x => x.slice()); }
+if (/[?&]rl=1/.test(location.search)) S.r = 1;
 let hasBreak = !!S.b, lastBreak = S.b || [780, 840];
 const saveS = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const timeOpts = (from, to) => { let h = ''; for (let m = from; m <= to; m += 30) h += `<option value="${m}">${m === 1440 ? '12:00 midnight' : hm(m)}</option>`; return h; };
 
 function ownerForm() {
+  $('kind').value = S.k; $('mg').innerHTML = Array.from({length: 20}, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join(''); $('mg').value = S.mg; $('mn').value = [1, 2, 3, 5, 7].includes(S.mn) ? S.mn : 1; $('bf').checked = !!S.bf; $('rl').checked = !!S.r; $('rlBox').hidden = !(S.r || /[?&]rl=1/.test(location.search));
   $('n').value = S.n; $('w').value = showNum(S.w); $('t').value = S.t; $('l').value = S.l;
   $('o').innerHTML = timeOpts(0, 1410); $('c').innerHTML = timeOpts(30, 1440); $('b0').innerHTML = timeOpts(0, 1410); $('b1').innerHTML = timeOpts(30, 1440);
-  $('o').value = S.o; $('c').value = S.c; $('g').value = S.g; $('a').value = [7, 14, 30, 60].includes(S.a) ? S.a : 14; $('e').value = [30, 60, 120, 240, 9999].includes(S.e) ? S.e : 60;
+  $('o').value = S.o; $('c').value = S.c; $('g').value = S.g; $('a').value = [7, 14, 30, 60, 90, 180, 365].includes(S.a) ? S.a : 14; $('e').value = [30, 60, 120, 240, 9999].includes(S.e) ? S.e : 60;
   $('hasB').checked = hasBreak; $('b0').value = lastBreak[0]; $('b1').value = lastBreak[1];
   drawSvcs(); drawDays(); drawX();
 }
 function drawSvcs() {
-  $('svcs').innerHTML = S.s.map((s, i) => `<div class="svc" data-i="${i}"><input class="nm" maxlength="40" value="${esc(s[0])}" placeholder="Service, e.g. Haircut" aria-label="Service name"><select class="du" aria-label="How long">${DUR.map(d => `<option value="${d}" ${d === s[1] ? 'selected' : ''}>${durTxt(d)}</option>`).join('')}${DUR.includes(s[1]) ? '' : `<option value="${s[1]}" selected>${durTxt(s[1])}</option>`}</select><input class="pr" maxlength="20" value="${esc(s[2])}" placeholder="Price (optional)" aria-label="Price"><button title="Remove" aria-label="Remove service">✕</button></div>`).join('');
-  $('addSvc').hidden = S.s.length >= 12;
+  $('svcs').innerHTML = S.s.map((s, i) => `<div class="svc" data-i="${i}"><input class="nm" maxlength="40" value="${esc(s[0])}" placeholder="${S.k === 'n' ? 'Room, e.g. Deluxe double' : 'Service, e.g. Haircut'}" aria-label="Service name"><select class="du ap" aria-label="How long">${DUR.map(d => `<option value="${d}" ${d === s[1] ? 'selected' : ''}>${durTxt(d)}</option>`).join('')}${DUR.includes(s[1]) ? '' : `<option value="${s[1]}" selected>${durTxt(s[1])}</option>`}</select><input class="pr" maxlength="20" value="${esc(s[2])}" placeholder="${S.k === 'n' ? 'Price per night, e.g. Rs 8,500' : 'Price (optional)'}" aria-label="Price"><button title="Remove" aria-label="Remove service">✕</button></div>`).join('');
+  $('addSvc').hidden = S.s.length >= 12; $('addSvc').textContent = S.k === 'n' ? '＋ Add a room type' : '＋ Add a service'; $('svH').textContent = S.k === 'n' ? 'Room types and price per night' : 'Services';
 }
 function drawDays() { $('days').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => `<button class="${S.d[i] === '1' ? 'on' : ''}" data-i="${i}" aria-pressed="${S.d[i] === '1'}">${DAYN[i]}</button>`).join(''); }
 function drawX() { S.x = S.x.filter(k => k >= dkey(new Date())).sort(); $('xs').innerHTML = S.x.map(k => `<span class="chip">${dateTxt(k)}<button data-k="${k}" aria-label="Remove date">✕</button></span>`).join(''); }
@@ -363,19 +471,22 @@ function readForm() {
   S.n = $('n').value.trim(); S.w = waNum($('w').value); S.t = $('t').value.trim(); S.l = $('l').value.trim();
   S.s = [...$('svcs').children].map(r => [r.querySelector('.nm').value.trim(), +r.querySelector('.du').value, r.querySelector('.pr').value.trim()]);
   S.o = +$('o').value; S.c = +$('c').value; S.g = +$('g').value; S.a = +$('a').value; S.e = +$('e').value;
+  S.k = $('kind').value; S.mn = +$('mn').value; S.mg = +$('mg').value; S.bf = $('bf').checked ? 1 : 0; S.r = $('rl').checked ? 1 : 0;
   hasBreak = $('hasB').checked; lastBreak = [+$('b0').value, +$('b1').value]; S.b = hasBreak ? lastBreak : null;
   $('brk').hidden = !hasBreak;
 }
 let current = '', pvT;
 function update() {
   readForm(); saveS();
-  const c = clean(S), problems = [];
+  const c = clean(S), problems = [], nt = c.k === 'n';
+  $('owner').classList.toggle('night', nt); $('xl').textContent = nt ? 'Dates you are full or closed' : 'Closed on these dates'; $('xe').textContent = nt ? '(nights on these dates cannot be booked)' : '(holidays, poya days, leave)';
   if (!c.n) problems.push('Type your business name.');
   if (c.w.length < 9) problems.push('Type your WhatsApp number.');
   if (!c.s.length) problems.push('Add at least one service.');
-  if (!c.d.includes('1')) problems.push('Choose at least one working day.');
-  if (c.c <= c.o) problems.push('Closing time must be after opening time.');
-  if (S.b && S.b[1] <= S.b[0]) problems.push('The break must end after it starts.');
+  if (!nt && !c.d.includes('1')) problems.push('Choose at least one working day.');
+  if (!nt && c.c <= c.o) problems.push('Closing time must be after opening time.');
+  if (!nt && S.b && S.b[1] <= S.b[0]) problems.push('The break must end after it starts.');
+  if (nt && c.s.some(x => !/\d/.test(x[2]))) problems.push('Type a price per night for every room, like Rs 8,500.');
   if (c.l === '' && S.l) problems.push('The map link must start with https://');
   $('msg').textContent = problems[0] || '';
   const ready = problems.length === 0;
@@ -392,11 +503,11 @@ function drawQR(c, ready) {
   g.fillStyle = '#15803d'; g.font = '700 40px "Segoe UI","Nirmala UI",sans-serif';
   let name = c.n || 'Your business'; while (g.measureText(name).width > W - 60 && name.length > 4) name = name.slice(0, -2).trim() + '…';
   g.fillText(name, W / 2, 58);
-  g.fillStyle = '#1f2937'; g.font = '600 28px "Segoe UI",sans-serif'; g.fillText('📅 Scan to book an appointment', W / 2, 106);
+  g.fillStyle = '#1f2937'; g.font = '600 28px "Segoe UI",sans-serif'; g.fillText(c.k === 'n' ? '🛏️ Scan to book your stay' : '📅 Scan to book an appointment', W / 2, 106);
   if (ready) { const q = document.createElement('canvas'); KitQR.draw(q, current, {size: 470, margin: 2, ecl: 'M'}); g.drawImage(q, (W - q.width) / 2, 140, q.width, q.height); }
   else { g.fillStyle = '#f3f4f6'; g.fillRect(65, 140, 470, 470); g.fillStyle = '#9ca3af'; g.font = '24px "Segoe UI",sans-serif'; g.fillText('Your QR code appears here', W / 2, 375); }
   g.fillStyle = '#374151'; g.font = '600 26px "Segoe UI",sans-serif'; g.fillText('or WhatsApp ' + (showNum(c.w) || '…'), W / 2, 650);
-  g.fillStyle = '#9ca3af'; g.font = '18px "Segoe UI",sans-serif'; g.fillText('Free booking link · worktoolkit.app', W / 2, 720);
+  g.fillStyle = '#9ca3af'; g.font = '18px "Segoe UI",sans-serif'; g.fillText(c.r ? 'RealLanka Business Services' : 'Free booking link · worktoolkit.app', W / 2, 720);
 }
 
 function ownerStart() {
@@ -405,11 +516,12 @@ function ownerStart() {
   $('owner').addEventListener('change', e => { if (e.target.tagName === 'SELECT' || e.target.type === 'checkbox') update(); });
   $('svcs').onclick = e => { const b = e.target.closest('button'); if (!b) return; readForm(); S.s.splice(+b.closest('.svc').dataset.i, 1); drawSvcs(); update(); };
   $('addSvc').onclick = () => { readForm(); S.s.push(['', 30, '']); drawSvcs(); update(); $('svcs').lastElementChild.querySelector('.nm').focus(); };
+  $('kind').onchange = () => { readForm(); const nm = a => a.map(x => x[0]).join('|'), toN = S.k === 'n'; if (toN && nm(S.s) === nm(DEF.s)) S.s = NDEF.map(x => x.slice()); if (!toN && nm(S.s) === nm(NDEF)) S.s = DEF.s.map(x => x.slice()); drawSvcs(); update(); };
   $('days').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, a = S.d.split(''); a[i] = a[i] === '1' ? '0' : '1'; S.d = a.join(''); drawDays(); update(); };
   $('addX').onclick = () => { const v = $('xd').value; if (!v) { toast('Pick a date first.'); return; } if (!S.x.includes(v)) S.x.push(v); $('xd').value = ''; drawX(); update(); };
   $('xs').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.x = S.x.filter(k => k !== b.dataset.k); drawX(); update(); };
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText(current); } catch (e) { const t = document.createElement('textarea'); t.value = current; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); } toast('✅ Link copied — paste it in WhatsApp, Facebook or your bio.'); };
-  $('wa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent('📅 Book your appointment with ' + clean(S).n + ' here — pick a day and time:\n' + current), '_blank', 'noopener');
+  $('wa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent((clean(S).k === 'n' ? '🛏️ Book your stay at ' + clean(S).n + ' here — pick your dates:\n' : '📅 Book your appointment with ' + clean(S).n + ' here — pick a day and time:\n') + current), '_blank', 'noopener');
   $('dlqr').onclick = () => $('qr').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (clean(S).n || 'booking').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '-booking-QR.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
   $('prqr').onclick = () => { const w = window.open(''); if (!w) return; w.document.write('<body style="margin:0;display:flex;justify-content:center"><img src="' + $('qr').toDataURL() + '" style="width:12cm;margin-top:1cm" onload="print()">'); w.document.close(); };
   $('load').onclick = () => {

@@ -105,6 +105,7 @@ if ((window.RL_HASH || location.hash).startsWith('#s=')) { document.documentElem
           <label for="h">Opening hours <em>(optional)</em><textarea id="h" maxlength="200" rows="2" placeholder="e.g. Every day 8am – 8pm"></textarea></label>
           <label for="ad">Address <em>(optional)</em><input id="ad" maxlength="140"></label>
           <label for="l">Google Maps link <em>(optional)</em><input id="l" type="url" maxlength="300" placeholder="https://maps.app.goo.gl/…"></label>
+          <details class="sec"><summary>Links to your other pages <em>(optional)</em></summary><p class="small dim">Paste the links of your Menu, Guest Welcome, Booking, Timetable and Review pages. They show as buttons on your page.</p><div class="two"><label for="bm">Menu page link<input id="bm" type="url" maxlength="3000"></label><label for="bg">Guest welcome link<input id="bg" type="url" maxlength="3000"></label></div><div class="two"><label for="bb">Booking link<input id="bb" type="url" maxlength="3000"></label><label for="bt">Timetable link<input id="bt" type="url" maxlength="3000"></label></div><label for="br">Review page link<input id="br" type="url" maxlength="3000"></label></details>
           <label for="fb">Facebook page link <em>(optional)</em><input id="fb" type="url" maxlength="200"></label>
           <div class="two"><label for="ig">Instagram link <em>(optional)</em><input id="ig" type="url" maxlength="200"></label><label for="tt">TikTok link <em>(optional)</em><input id="tt" type="url" maxlength="200"></label></div>
         </div>
@@ -191,6 +192,7 @@ function pageHTML(S, o) {
     (tr.length ? '<section aria-labelledby="a6"><h2 id="a6">' + esc(T('Good to know')) + '</h2><ul class="tr">' + tr.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></section>' : '') +
     (img && S.gal && S.gal.length ? '<section aria-labelledby="a3"><h2 id="a3">' + esc(T('Photos')) + '</h2><div class="gl">' + S.gal.map((g, i) => '<img src="' + esc(g) + '" alt="' + esc(T('Photo {0} of {1}', i + 1, S.n)) + '" loading="lazy">').join('') + '</div></section>' : '') +
     (S.h || S.ad || S.l ? '<section aria-labelledby="a4"><h2 id="a4">' + esc(T('Find us')) + '</h2>' + (S.h ? '<p><b>' + esc(T('Opening hours')) + '</b><br>' + esc(S.h).replace(/\n/g, '<br>') + '</p>' : '') + (S.ad ? '<p><b>' + esc(T('Address')) + '</b><br>' + esc(S.ad) + '</p>' : '') + (S.l ? '<a class="b p" href="' + esc(S.l) + '" target="_blank" rel="noopener">' + esc(T('📍 Open in Google Maps')) + '</a>' : '') + '</section>' : '') +
+    (BLK.some(b => S[b[0]]) ? '<section aria-labelledby="a7"><h2 id="a7">' + esc(T('More from us')) + '</h2><div class="ct">' + BLK.filter(b => S[b[0]]).map(b => '<a class="b p" href="' + esc(S[b[0]]) + '" target="_blank" rel="noopener">' + esc(T(b[1])) + '</a>').join('') + '</div></section>' : '') +
     '<section aria-labelledby="a5"><h2 id="a5">' + esc(T('Contact us')) + '</h2><div class="ct">' + (wa ? '<a class="b g" href="' + esc(wa) + '" target="_blank" rel="noopener">' + esc(T('💬 WhatsApp')) + '</a>' : '') + (tel ? '<a class="b" href="tel:+' + tel + '">' + esc(T('📞 Call {0}', S.tel || S.w)) + '</a>' : '') + (S.em ? '<a class="b" href="mailto:' + esc(S.em) + '">' + esc(T('✉️ Email')) + '</a>' : '') +
     (S.fb ? '<a class="b" href="' + esc(S.fb) + '" target="_blank" rel="noopener">Facebook</a>' : '') + (S.ig ? '<a class="b" href="' + esc(S.ig) + '" target="_blank" rel="noopener">Instagram</a>' : '') + (S.tt ? '<a class="b" href="' + esc(S.tt) + '" target="_blank" rel="noopener">TikTok</a>' : '') + '</div></section></main>' +
     (wa ? '<a class="b wab" href="' + esc(wa) + '" target="_blank" rel="noopener" aria-label="' + esc(T('Chat on WhatsApp')) + '">' + esc(T('💬 WhatsApp')) + '</a>' : '') +
@@ -209,13 +211,14 @@ function flyerHTML(S, qr) {
 
 // ------------------------------------------------------------------ data
 const store = Biz.store('wk-website-v1');
-const BLANK = () => ({ n: '', c: 'guesthouse', hl: '', ab: '', sv: [], gal: [], lg: '', w: '', tel: '', em: '', h: '', ad: '', l: '', fb: '', ig: '', tt: '', th: 'teal', st: '', sd: '', wu: '', pw: true, pl: '', tr: '', ct: '' });
+const BLANK = () => ({ n: '', c: 'guesthouse', hl: '', ab: '', sv: [], gal: [], lg: '', w: '', tel: '', em: '', h: '', ad: '', l: '', fb: '', ig: '', tt: '', th: 'teal', st: '', sd: '', wu: '', pw: true, pl: '', tr: '', ct: '', bm: '', bg: '', bb: '', bt: '', br: '' });
 let S = Object.assign(BLANK(), store.load() || {}); if (!CATS[S.c]) S.c = S.c === 'wellness' ? 'yoga' : 'other'; S.tr = S.tr || ''; S.ct = S.ct || ''; S.sv = Array.isArray(S.sv) ? S.sv : []; S.gal = Array.isArray(S.gal) ? S.gal : [];
-const clean = () => { const X = Object.assign({}, S, { n: S.n.trim() }); ['l', 'fb', 'ig', 'tt', 'wu'].forEach(k => X[k] = Biz.fixUrl(S[k])); return X; };
-const toLink = X => ({ v: 1, n: X.n, c: X.c, hl: X.hl, ab: X.ab, sv: X.sv.filter(s => s.n.trim()).map(s => [s.n, s.d, s.p]), h: X.h, ad: X.ad, l: X.l, w: X.w, tel: X.tel, em: X.em, fb: X.fb, ig: X.ig, tt: X.tt, th: X.th, st: X.st, sd: X.sd, wu: X.wu, ...(X.pw === false ? { po: 1 } : {}), ...(X.c === 'custom' && X.ct.trim() ? { ct: X.ct.trim() } : {}), ...(X.tr.trim() ? { tr: X.tr.trim() } : {}), ...(Biz.pageLang(X) !== 'en' ? { lg: Biz.pageLang(X) } : {}) });
-const fromLink = D => Object.assign(BLANK(), { n: D.n, c: D.c, hl: D.hl, ab: D.ab, sv: (D.sv || []).map(a => ({ n: a[0], d: a[1], p: a[2] })), h: D.h, ad: D.ad, l: D.l, w: D.w, tel: D.tel, em: D.em, fb: D.fb, ig: D.ig, tt: D.tt, th: D.th, st: D.st, sd: D.sd, wu: D.wu, pw: !D.po, pl: D.lg || 'en', ct: String(D.ct || ''), tr: String(D.tr || '') });
+const clean = () => { const X = Object.assign({}, S, { n: S.n.trim() }); ['l', 'fb', 'ig', 'tt', 'wu', 'bm', 'bg', 'bb', 'bt', 'br'].forEach(k => X[k] = Biz.fixUrl(S[k])); return X; };
+const toLink = X => ({ v: 1, n: X.n, c: X.c, hl: X.hl, ab: X.ab, sv: X.sv.filter(s => s.n.trim()).map(s => [s.n, s.d, s.p]), h: X.h, ad: X.ad, l: X.l, w: X.w, tel: X.tel, em: X.em, fb: X.fb, ig: X.ig, tt: X.tt, th: X.th, st: X.st, sd: X.sd, wu: X.wu, ...(X.pw === false ? { po: 1 } : {}), ...(X.bm || X.bg || X.bb || X.bt || X.br ? { bl: [X.bm, X.bg, X.bb, X.bt, X.br] } : {}), ...(X.c === 'custom' && X.ct.trim() ? { ct: X.ct.trim() } : {}), ...(X.tr.trim() ? { tr: X.tr.trim() } : {}), ...(Biz.pageLang(X) !== 'en' ? { lg: Biz.pageLang(X) } : {}) });
+const BLK = [['bm', '🍽️ Menu & prices'], ['bg', '🛎️ Guest welcome'], ['bb', '📅 Book now'], ['bt', '🗓️ Timetable'], ['br', '⭐ Leave a review']];
+const fromLink = D => Object.assign(BLANK(), { n: D.n, c: D.c, hl: D.hl, ab: D.ab, sv: (D.sv || []).map(a => ({ n: a[0], d: a[1], p: a[2] })), h: D.h, ad: D.ad, l: D.l, w: D.w, tel: D.tel, em: D.em, fb: D.fb, ig: D.ig, tt: D.tt, th: D.th, st: D.st, sd: D.sd, wu: D.wu, pw: !D.po, pl: D.lg || 'en', ct: String(D.ct || ''), tr: String(D.tr || ''), bm: (D.bl || [])[0] || '', bg: (D.bl || [])[1] || '', bb: (D.bl || [])[2] || '', bt: (D.bl || [])[3] || '', br: (D.bl || [])[4] || '' });
 if (document.documentElement.classList.contains('view')) {
-  (async () => { try { const D = await Biz.dec((window.RL_HASH || location.hash).slice(3)); const V = fromLink(D); ['l', 'fb', 'ig', 'tt', 'wu'].forEach(k => V[k] = Biz.fixUrl(V[k]));
+  (async () => { try { const D = await Biz.dec((window.RL_HASH || location.hash).slice(3)); const V = fromLink(D); ['l', 'fb', 'ig', 'tt', 'wu', 'bm', 'bg', 'bb', 'bt', 'br'].forEach(k => V[k] = Biz.fixUrl(V[k]));
     document.open(); document.write(pageHTML(V)); document.close(); } catch (e) { document.documentElement.classList.remove('view'); alert(Biz.tl(Biz.LANGS[(location.search.match(/lang=(\w+)/) || [])[1]] ? RegExp.$1 : 'en')('This link is damaged or your browser is too old to open it.')); } })();
   return;
 }
@@ -230,7 +233,7 @@ async function refresh() {
   if (S.w.trim() && !Biz.phoneOk(S.w)) probs.push('The WhatsApp number does not look right. Use digits only, like 0771234567.');
   if (S.tel.trim() && !Biz.phoneOk(S.tel)) probs.push('The phone number does not look right.');
   if (S.em.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.em.trim())) probs.push('The email address does not look right.');
-  ['l', 'fb', 'ig', 'tt', 'wu'].forEach(k => { if (S[k].trim() && !X[k]) probs.push('A link you typed is not valid. It should start with https://'); });
+  ['l', 'fb', 'ig', 'tt', 'wu', 'bm', 'bg', 'bb', 'bt', 'br'].forEach(k => { if (S[k].trim() && !X[k]) probs.push('A link you typed is not valid. It should start with https://'); });
   if (S.c === 'custom' && !S.ct.trim()) probs.push('Type your kind of business, for example Wedding photographer.');
   if (!S.ab.trim() && !S.sv.some(x => x.n.trim())) probs.push('Write a short “About you” or add at least one service.');
   const ok = Biz.problems($('probs'), probs); $('out').hidden = !ok;
@@ -250,7 +253,7 @@ const soon = Biz.debounce(refresh, 350);
 function bind() {
   $('pl').innerHTML = Object.entries(Biz.LANGS).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join(''); $('pl').value = Biz.pageLang(S); $('pl').onchange = () => { S.pl = $('pl').value; refresh(); };
   $('c').innerHTML = Biz.typeOptions(S.c, 'site'); $('pwBox').innerHTML = Biz.pwField(); Biz.pwBind(S, refresh); $('th').innerHTML = Biz.themeOptions(S.th);
-  ['n', 'c', 'ct', 'tr', 'hl', 'ab', 'w', 'tel', 'em', 'h', 'ad', 'l', 'fb', 'ig', 'tt', 'th', 'st', 'sd', 'wu'].forEach(k => { $(k).value = S[k]; $(k).oninput = () => { S[k] = $(k).value; soon(); }; });
+  ['n', 'c', 'ct', 'tr', 'hl', 'ab', 'w', 'tel', 'em', 'h', 'ad', 'l', 'fb', 'ig', 'tt', 'th', 'st', 'sd', 'wu', 'bm', 'bg', 'bb', 'bt', 'br'].forEach(k => { $(k).value = S[k]; $(k).oninput = () => { S[k] = $(k).value; soon(); }; });
   $('lgPrev').hidden = $('lgDel').hidden = !S.lg; if (S.lg) $('lgPrev').src = S.lg; drawSv(); drawGal();
 }
 function drawSv() {

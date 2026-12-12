@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealLanka Bundle Builder (private)</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7490'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../kit/biz.css">
+<style>
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .step>h2{display:flex;gap:10px;align-items:center}
+  .step>h2 .n{width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .row3{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+  .row3:first-of-type{border-top:0}
+  .row3 b{display:block}.row3 small{color:var(--dim);font-size:12.5px}
+  .st{font-size:13px;font-weight:700;white-space:nowrap}.st.ok{color:var(--ok)}.st.bad{color:var(--err)}.st.mid{color:#92400e}
+  .out{font-size:12.5px;word-break:break-all;background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-height:90px;overflow:auto}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .lock{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;font-size:13.5px}
+  .bad{color:var(--err)}
+  pre.cmd{background:#111827;color:#e5e7eb;border-radius:10px;padding:10px 12px;font-size:12.5px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+  .qrbox{text-align:center}.qrbox svg{width:100%;max-width:220px;height:auto}
+  @media (max-width:640px){.row3{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧰 Bundle Builder</h1>
+  <span class="ffl">Private</span>
+</header>
+<main>
+  <div class="wrap"><div>
+
+  <section class="card">
+    <h2>RealLanka Small Business Bundle</h2>
+    <p class="dim small" style="margin:0">One place to connect your website, menu, welcome page, booking link, timetable and review page, then print your QR cards. Everything stays on this device. Please do not share this page link.</p>
+    <p class="small" style="margin:8px 0 0"><span id="draft" class="dim"></span></p>
+  </section>
+
+  <section class="card step"><h2><span class="n">1</span> Your business</h2>
+    <div class="f">
+      <label for="n">Business name<input id="n" maxlength="60" placeholder="e.g. Ella Hill Guesthouse"></label>
+      <div class="two"><label for="c">Type of business<select id="c"></select></label><label for="th">Colour<select id="th"></select></label></div>
+      <div class="two"><label for="tn">Town<input id="tn" maxlength="40" placeholder="e.g. Ella"></label><label for="w">WhatsApp number<input id="w" type="tel" inputmode="tel" maxlength="20" placeholder="0771234567"></label></div>
+    </div>
+    <div class="btns"><button class="btn" id="sample">✨ Load sample (Ella guesthouse)</button><button class="btn" id="reset">↺ Start again</button></div>
+    <p class="msg bad small" id="probs1" style="margin:8px 0 0"></p>
+  </section>
+
+  <section class="card step"><h2><span class="n">2</span> Make each page, then paste its link</h2>
+    <p class="dim small" style="margin:0">Tap <b>Open</b>, fill the page in, copy its link, come back and paste it here. Your work in each page is saved on this device.</p>
+    <div id="rows"></div>
+    <p class="small" id="bookNote" style="margin:10px 0 0"></p>
+  </section>
+
+  <section class="card step"><h2><span class="n">3</span> Master link</h2>
+    <p class="dim small" style="margin:0">This is the main page of your business. It gets buttons to every page you pasted above. Your master QR card opens this page.</p>
+    <p class="msg bad small" id="probs3" style="margin:8px 0 0"></p>
+    <div id="masterBox" hidden>
+      <h3>Master page link</h3>
+      <div class="out" id="master">—</div>
+      <div class="btns"><button class="btn pri" id="mCopy">📋 Copy</button><a class="btn" id="mOpen" target="_blank" rel="noopener">↗ Open to check</a></div>
+      <h3>Short link (needed before you print)</h3>
+      <p class="dim small" style="margin:0">A short link never changes, so printed QR codes keep working when you change prices. Ask RealLanka for it on WhatsApp, then paste it here.</p>
+      <div class="btns"><button class="btn" id="mAsk">💬 Ask RealLanka for my short link</button></div>
+      <label class="lbl" for="short" style="margin-top:10px">My short link<input id="short" type="url" maxlength="200" placeholder="https://…/c/my-business/"></label>
+      <p class="small bad" id="shortMsg" style="margin:6px 0 0"></p>
+    </div>
+  </section>
+
+  <section class="card step"><h2><span class="n">4</span> QR cards</h2>
+    <div class="lock" id="qrLock" hidden>🔒 Printing opens when you paste your short link in step 3. This keeps your printed QR code working when prices change.</div>
+    <div id="qrArea" hidden>
+      <h3>⭐ Master QR — opens your page</h3>
+      <div class="two" style="align-items:center"><div class="qrbox" id="qrMaster"></div><div>
+        <p class="small" style="margin:0 0 6px">For your counter, vehicle window, shop door or reception. The code never changes.</p>
+        <div class="btns"><button class="btn pri" data-k="a6" data-w="m">🖨️ A6 card</button><button class="btn" data-k="tent" data-w="m">🖨️ Table tent</button><button class="btn" data-k="a4" data-w="m">🖨️ A4 counter / vehicle poster</button><button class="btn" data-k="sticker" data-w="m">🖨️ Sticker</button></div>
+        <div class="btns"><button class="btn" data-p="a6" data-w="m">⬇️ A6 picture</button><button class="btn" data-p="sticker" data-w="m">⬇️ Sticker picture</button></div>
+      </div></div>
+
+      <h3>⭐ Review QR — separate card for checkout or the bill folder</h3>
+      <label class="lbl" for="rv">Google review link <em>(not the master link)</em><input id="rv" type="url" maxlength="400" placeholder="https://g.page/r/…/review"></label>
+      <p class="small bad" id="rvMsg" style="margin:6px 0 0"></p>
+      <div id="rvOut" hidden><div class="two" style="align-items:center"><div class="qrbox" id="qrReview"></div><div>
+        <p class="small" style="margin:0 0 6px">Scan opens your Google review page. Ask every customer, not only happy ones. Never give a reward for a review.</p>
+        <div class="btns"><button class="btn pri" data-k="a6" data-w="r">🖨️ A6 card</button><button class="btn" data-k="sticker" data-w="r">🖨️ Sticker</button><button class="btn" data-p="a6" data-w="r">⬇️ A6 picture</button></div></div></div></div>
+
+      <h3>🛎️ Room or table QR — opens welcome info or the menu</h3>
+      <div class="two"><label class="lbl" for="rt">Opens<select id="rt"><option value="g">Guest welcome page</option><option value="m">Menu page</option></select></label><label class="lbl" for="rl">Label <em>(optional)</em><input id="rl" maxlength="20" placeholder="e.g. Room 3 or Table 5"></label></div>
+      <p class="small dim" id="rtNote" style="margin:6px 0 0"></p>
+      <div id="rtOut" hidden><div class="two" style="align-items:center"><div class="qrbox" id="qrRoom"></div><div>
+        <div class="btns"><button class="btn pri" data-k="a6" data-w="t">🖨️ A6 card</button><button class="btn" data-k="sticker" data-w="t">🖨️ Sticker</button><button class="btn" data-p="sticker" data-w="t">⬇️ Sticker picture</button></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="card step"><h2><span class="n">5</span> Invoices and quotations — private</h2>
+    <div class="lock">🔒 <b>Keep these private.</b> Invoices, quotations, receipts, bank details, customer phone numbers and amounts are for one customer only. Never put them on your website, master QR, menu or any public page.</div>
+    <ol class="small" style="margin:10px 0 0;padding-left:20px">
+      <li>Make the invoice or quotation in the Invoice tool on your own phone or computer.</li>
+      <li>Download the PDF. Check the customer name and amount.</li>
+      <li>Send it only to that customer, in a WhatsApp chat or email. Do not post it in a group or status.</li>
+      <li>Bank details: give them in a private WhatsApp message only when the customer asks.</li>
+      <li>Delete old invoices you no longer need from your phone.</li>
+    </ol>
+    <label class="lbl" style="margin-top:12px">Message to send with an invoice <em>(English)</em><textarea id="invEn" rows="4"></textarea></label>
+    <div class="btns"><button class="btn" id="invCopyEn">📋 Copy English</button><button class="btn" id="invCopySi">📋 Copy සිංහල</button></div>
+    <h3>Safety check of your public links</h3>
+    <p class="small" id="safe" style="margin:0"></p>
+  </section>
+
+  <section class="card step"><h2><span class="n">6</span> Message for your customers</h2>
+    <p class="dim small" style="margin:0">Public links only. Nothing private is included.</p>
+    <label class="lbl" style="margin-top:8px">English<textarea id="shEn" rows="7"></textarea></label>
+    <label class="lbl" style="margin-top:8px">සිංහල<textarea id="shSi" rows="7"></textarea></label>
+    <div class="btns"><button class="btn pri" id="shCopyEn">📋 Copy English</button><button class="btn" id="shCopySi">📋 Copy සිංහල</button><a class="btn" id="shWa" target="_blank" rel="noopener">💬 Share English on WhatsApp</a></div>
+  </section>
+
+  <p class="xs dim" style="text-align:center">RealLanka Business Services · WhatsApp +94701500743. No bookings or sales are guaranteed. Bookings are requests: the owner confirms on WhatsApp. No payment is taken on these pages.</p>
+  </div></div>
+</main>
+<div id="toast" role="status"></div>
+<script src="../kit/biz.js"></script>
+<script src="../kit/biz-data.js"></script>
+<script src="../kit/biz-i18n.js"></script>
+<script src="../kit/qr.js"></script>
+<script>
+(function () {
+'use strict';
+const { $, esc } = Biz;
+const store = Biz.store('rl-bundle-v1');
+const BLANK = () => ({ n: '', c: 'guesthouse', th: 'teal', tn: '', w: '', lk: { s: '', m: '', g: '', b: '', t: '', r: '' }, short: '', rv: '' });
+let S = Object.assign(BLANK(), store.load() || {}); S.lk = Object.assign(BLANK().lk, S.lk || {});
+if (!Biz.TYPES[S.c]) S.c = 'other';
+const NIGHT = ['guesthouse', 'homestay', 'hotel'];
+const PAGES = [
+  { k: 's', ic: '🌐', name: 'Website (master page)', tag: '#s=', path: 'website/', why: 'Your main page with all buttons.' },
+  { k: 'm', ic: '🍽️', name: 'Menu / price list', tag: '#m=', path: 'menu/', why: 'Items and LKR prices.' },
+  { k: 'g', ic: '🛎️', name: 'Guest welcome', tag: '#w=', path: 'welcome/', why: 'Wi-Fi, check-in, house rules.' },
+  { k: 'b', ic: '📅', name: 'Booking link', tag: '#b=', path: 'booking/', why: 'Requests come to your WhatsApp.' },
+  { k: 't', ic: '🗓️', name: 'Timetable', tag: '#t=', path: 'timetable/', why: 'Classes and sessions.' },
+  { k: 'r', ic: '⭐', name: 'Review page', tag: '#r=', path: 'review-qr/', why: 'Thank-you page and Google review.' },
+];
+const origin = () => location.origin;
+const openUrl = p => {
+  const u = '../' + p.path;
+  if (p.k === 'b') return u + '?rl=1' + (NIGHT.includes(S.c) ? '&k=n' : '');
+  return u + (Biz.TYPES[S.c] && (p.k !== 's' || Biz.TYPES[S.c].site) ? '?demo=' + S.c : '');   // starts with a sample of this business type
+};
+const isShort = u => /^https:\/\/[^\s/]+\/c\/[a-z0-9-]+\/?$/i.test(u);
+const kindOk = (p, u) => !u || isShort(u) || u.includes('/' + p.path.replace(/\/$/, '') + '/') && u.includes(p.tag);
+
+function save() { store.save(S) ? Biz.draftNote($('draft')) : Biz.toast('Your phone is full.'); }
+function rows() {
+  $('rows').innerHTML = PAGES.map(p => '<div class="row3" data-k="' + p.k + '"><div><b>' + p.ic + ' ' + esc(p.name) + '</b><small>' + esc(p.why) + '</small></div>' +
+    '<input type="url" maxlength="3000" data-k="' + p.k + '" aria-label="' + esc(p.name) + ' link" placeholder="Paste the link here" value="' + esc(S.lk[p.k]) + '">' +
+    '<div><a class="btn" href="' + esc(openUrl(p)) + '" target="_blank" rel="noopener" style="min-height:40px;padding:6px 14px">Open</a> <span class="st" data-st="' + p.k + '"></span></div></div>').join('');
+}
+function status() {
+  PAGES.forEach(p => { const u = S.lk[p.k].trim(), el = document.querySelector('[data-st="' + p.k + '"]'); if (!el) return;
+    if (!u) { el.textContent = ''; el.className = 'st'; }
+    else if (!Biz.urlOk(u)) { el.textContent = '✗ not a link'; el.className = 'st bad'; }
+    else if (!kindOk(p, u)) { el.textContent = '⚠ wrong page?'; el.className = 'st mid'; }
+    else { el.textContent = '✓'; el.className = 'st ok'; } });
+  $('bookNote').innerHTML = NIGHT.includes(S.c) ? '🛏️ <b>Guesthouse / hotel:</b> the booking link opens in <b>night booking</b> mode: check-in, check-out, nights, room, guests, breakfast, arrival time and price estimate.' : '';
+}
+
+// ---- master link: the website link + buttons to the other pages ----
+let MASTER = '', mTok = 0;
+async function master() {
+  const u = S.lk.s.trim(), probs = [];
+  $('masterBox').hidden = true; MASTER = '';
+  if (!u) { Biz.problems($('probs3'), ['Paste your website link in step 2 first.']); return render(); }
+  let D = null, i = u.indexOf('#s=');
+  if (i >= 0) { try { D = await Biz.dec(u.slice(i + 3)); } catch (e) { D = null; } }
+  if (isShort(u)) { Biz.problems($('probs3'), ['This is a short link. Paste the long website link (the one with #s=…) so the buttons can be added.']); return render(); }
+  if (!D) { Biz.problems($('probs3'), ['That website link looks damaged. Copy it again from the Website page.']); return render(); }
+  const my = ++mTok, other = k => { const x = S.lk[k].trim(); return x && Biz.urlOk(x) ? x : ''; };
+  D.bl = [other('m'), other('g'), other('b'), other('t'), other('r')];
+  if (!D.bl.some(Boolean)) delete D.bl;
+  const base = u.slice(0, i), link = base + '#s=' + await Biz.enc(D); if (my !== mTok) return;
+  MASTER = link; $('master').textContent = link; $('mOpen').href = link; $('masterBox').hidden = false; Biz.problems($('probs3'), probs);
+  render();
+}
+
+// ---- QR cards ----
+const acc = () => Biz.themes[S.th][0];
+const shortOk = () => isShort(S.short.trim());
+const googleOk = u => Biz.urlOk(u) && /(google\.|goo\.gl|g\.page)/i.test(u) && !/YOUR-CODE/.test(u);
+const stable = u => isShort(u.trim()) || googleOk(u);
+const T = {};   // current card targets
+function card(w) {
+  const name = S.n.trim() || 'Your business';
+  if (w === 'm') return { url: S.short.trim(), title: name, sub: S.tn ? S.tn + ' · Sri Lanka' : '', cta: 'Scan to see our page, prices and booking', si: 'අපේ පිටුව බලන්න scan කරන්න' };
+  if (w === 'r') return { url: S.rv.trim(), title: name, sub: 'We would love to hear about your visit', cta: 'Scan to leave an honest Google review', si: 'ඔබේ අවංක Google review එක ලියන්න' };
+  const m = $('rt').value === 'm', lab = $('rl').value.trim();
+  return { url: (m ? S.lk.m : S.lk.g).trim(), title: name + (lab ? ' · ' + lab : ''), sub: '', cta: m ? 'Scan for our menu' : 'Scan for welcome information', si: m ? 'මෙනුව බලන්න scan කරන්න' : 'ආයුබෝවන් තොරතුරු scan කරන්න' };
+}
+function full(w) { const c = card(w); return Object.assign(c, { accent: acc(), qr: Biz.qrSvg(c.url, 'M'), pw: true }); }
+function drawQr(id, url) { $(id).innerHTML = url && Biz.qrOk(url) ? Biz.qrSvg(url, 'M') : ''; }
+function render() {
+  const hasM = !!MASTER;
+  $('qrLock').hidden = !hasM || shortOk();
+  $('shortMsg').textContent = S.short.trim() && !shortOk() ? 'This does not look like a short link. It should end like /c/my-business/' : '';
+  const ready = hasM && shortOk();
+  $('qrArea').hidden = !ready;
+  if (!ready) { $('qrLock').hidden = false; $('qrLock').textContent = !hasM ? '🔒 Finish steps 2 and 3 first. QR cards open when your master link and short link are ready.' : '🔒 Printing opens when you paste your short link in step 3. This keeps your printed QR code working when prices change.'; }
+  drawQr('qrMaster', ready ? S.short.trim() : '');
+  const rv = S.rv.trim(); $('rvMsg').textContent = !rv ? '' : /YOUR-CODE/.test(rv) ? 'This is a sample link. Put your own Google review link in.' : !googleOk(rv) ? 'This does not look like a Google review link. It should start with https://g.page/ or a Google address.' : '';
+  $('rvOut').hidden = !googleOk(rv); drawQr('qrReview', googleOk(rv) ? rv : '');
+  const t = card('t').url, isM = $('rt').value === 'm';
+  $('rtNote').innerHTML = !t ? (isM ? 'Paste your Menu link in step 2.' : 'Paste your Guest Welcome link in step 2.') : isShort(t) ? '' : '⚠ This code opens the long link, so it changes if you edit that page. Print it only when the page is final, or ask RealLanka for a short link.';
+  $('rtOut').hidden = !t || !Biz.qrOk(t); drawQr('qrRoom', t && Biz.qrOk(t) ? t : '');
+  texts(); safety();
+}
+function check(w) {
+  const c = card(w);
+  if (!c.url) { Biz.toast('This card has no link yet.'); return null; }
+  if (w !== 't' && !stable(c.url)) { Biz.toast('Use a short link (or Google review link) so the QR never changes.'); return null; }
+  if (!Biz.qrOk(c.url)) { Biz.toast('That link is too long for a QR code. Ask RealLanka for a short link.'); return null; }
+  return c;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-w]'); if (!b) return; const w = b.dataset.w; if (!check(w)) return;
+  if (b.dataset.k) Biz.print(Biz.cardDoc(b.dataset.k, full(w)));
+  else if (b.dataset.p) Biz.download(await Biz.cardPng(b.dataset.p, Object.assign(full(w), { url: card(w).url })), 'reallanka-' + ({ m: 'master', r: 'review', t: 'room' }[w]) + '-' + b.dataset.p + '-' + Biz.slug(S.n) + '.png');
+});
+
+// ---- messages ----
+const pubLinks = () => PAGES.map(p => [p, p.k === 's' && shortOk() ? S.short.trim() : S.lk[p.k].trim()]).filter(x => x[1] && Biz.urlOk(x[1]));
+function texts() {
+  const n = S.n.trim() || 'our business', L = pubLinks();
+  const en = ['Hello! This is ' + n + (S.tn ? ' in ' + S.tn : '') + '. Here are our pages:']; const si = ['ආයුබෝවන්! මේ ' + n + (S.tn ? ' (' + S.tn + ')' : '') + '. අපේ පිටු:'];
+  const nm = { s: ['🌐 Our page', '🌐 අපේ පිටුව'], m: ['🍽️ Menu', '🍽️ මෙනුව'], g: ['🛎️ Guest welcome', '🛎️ ආගන්තුක තොරතුරු'], b: [NIGHT.includes(S.c) ? '📅 Book your stay' : '📅 Book', NIGHT.includes(S.c) ? '📅 නවාතැන් වෙන්කරගන්න' : '📅 වෙන්කරගන්න'], t: ['🗓️ Timetable', '🗓️ කාලසටහන'], r: ['⭐ Leave a review', '⭐ Review එකක් ලියන්න'] };
+  L.forEach(([p, u]) => { en.push(nm[p.k][0] + ': ' + u); si.push(nm[p.k][1] + ': ' + u); });
+  if (S.w.trim() && Biz.phoneOk(S.w)) { en.push('💬 WhatsApp: ' + Biz.wa(S.w)); si.push('💬 WhatsApp: ' + Biz.wa(S.w)); }
+  en.push('', 'RealLanka Business Services'); si.push('', 'RealLanka Business Services');
+  if (document.activeElement !== $('shEn')) $('shEn').value = en.join('\n'); if (document.activeElement !== $('shSi')) $('shSi').value = si.join('\n');
+  $('shWa').href = Biz.waShare($('shEn').value);
+}
+const INV_EN = n => 'Hello, this is ' + (n || 'our business') + '. Your invoice is attached. It is for you only, please do not share it. Thank you for choosing us!';
+const INV_SI = n => 'ආයුබෝවන්, මේ ' + (n || 'අපේ ව්‍යාපාරය') + '. ඔබේ ඉන්වොයිසිය අමුණා ඇත. එය ඔබට පමණි, කරුණාකර වෙනත් අයට යවන්න එපා. අප තෝරාගැනීමට ස්තූතියි!';
+function safety() {
+  const bad = [], all = [S.short, ...Object.values(S.lk), S.rv].join(' ').toLowerCase();
+  ['invoice', 'quotation', 'receipt', 'bank', 'account'].forEach(w => { if (all.includes(w)) bad.push(w); });
+  $('safe').innerHTML = bad.length ? '<span class="bad">⚠ One of your public links contains the word “' + esc(bad[0]) + '”. Public pages must never show invoices, receipts or bank details. Check it.</span>' : '✓ No invoice, receipt or bank word found in your public links.';
+}
+
+// ---- wiring ----
+function bind() {
+  $('c').innerHTML = Biz.typeOptions(S.c); $('th').innerHTML = Biz.themeOptions(S.th);
+  ['n', 'c', 'th', 'tn', 'w', 'short', 'rv'].forEach(k => { $(k).value = S[k]; });
+  $('invEn').value = INV_EN(S.n);
+  rows(); status();
+}
+const soon = Biz.debounce(() => { save(); status(); master(); }, 350);
+['n', 'c', 'th', 'tn', 'w', 'short', 'rv'].forEach(k => { $(k).oninput = $(k).onchange = () => { S[k] = $(k).value; if (k === 'c') { rows(); } if (k === 'n') $('invEn').value = INV_EN(S.n); soon(); }; });
+$('rows').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; S.lk[k] = e.target.value; soon(); });
+$('rt').onchange = $('rl').oninput = render;
+$('mCopy').onclick = () => Biz.copy(MASTER);
+$('mAsk').onclick = () => Biz.shortReq(S.n, MASTER);
+$('invCopyEn').onclick = () => Biz.copy($('invEn').value);
+$('invCopySi').onclick = () => Biz.copy(INV_SI(S.n));
+$('shCopyEn').onclick = () => Biz.copy($('shEn').value); $('shCopySi').onclick = () => Biz.copy($('shSi').value);
+$('shEn').oninput = () => $('shWa').href = Biz.waShare($('shEn').value);
+$('sample').onclick = async () => { if ((S.n || S.w) && !await Biz.confirm('Replace what you typed with the sample?', 'Load sample', false)) return; S = Object.assign(BLANK(), { n: 'Ella Hill Guesthouse', c: 'guesthouse', th: 'teal', tn: 'Ella', w: '0771234567' }); bind(); save(); master(); Biz.toast('Sample loaded.'); };
+$('reset').onclick = async () => { if (!await Biz.confirm('Delete everything you typed here and start again? This cannot be undone.', 'Delete all', true)) return; store.clear(); S = BLANK(); bind(); master(); Biz.toast('Cleared.'); };
+
+bind(); master();
+if (S.n || S.short) $('draft').innerHTML = '<b>✓ Draft recovered</b> from this device.';
+})();
+</script>
+</body>
+</html>

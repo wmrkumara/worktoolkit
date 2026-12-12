@@ -92,7 +92,7 @@
       '@keyframes rlIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:no-preference){body>*:not(script):not(style){animation:rlIn .55s ease-out both}body>*:nth-child(2){animation-delay:.08s}body>*:nth-child(3){animation-delay:.16s}body>*:nth-child(4){animation-delay:.24s}body>*:nth-child(n+5){animation-delay:.32s}}@media print{body>*{animation:none!important}}'; };
 
   // ---- RealLanka footer (customer-facing; never "Work Toolkit"): on by default, owners can turn it off (paid clients). Saved with the draft and carried in share links as po:1 when OFF. ----
-  Biz.PW = 'worktoolkit.app Business Services'; Biz.PW_NUM = '+94701500743'; Biz.PW_WA = 'https://wa.me/94701500743';
+  Biz.PW = 'RealLanka Business Services'; Biz.PW_NUM = '+94701500743'; Biz.PW_WA = 'https://wa.me/94701500743';
   Biz.pwHTML = on => on === false ? '' : '<p class="pw">' + esc(Biz.PW) + '<br><a href="' + Biz.PW_WA + '" target="_blank" rel="noopener">WhatsApp ' + Biz.PW_NUM + '</a></p>';
   Biz.pwField = () => '<label class="chk" for="pw"><input type="checkbox" id="pw"> <span>' + esc(Biz.t ? Biz.t('Show “{0}” at the bottom of the page, in print and on the QR card.', Biz.PW) : 'Show “' + Biz.PW + '” at the bottom of the page, in print and on the QR card.') + ' <em style="font-style:normal;color:var(--dim);font-weight:400">' + esc(Biz.tr ? Biz.tr('Turn it off for paid clients.') : 'Turn it off for paid clients.') + '</em></span></label>';
   Biz.pwBind = (S, after) => { const c = $('pw'); if (!c) return; c.checked = S.pw !== false; c.onchange = () => { S.pw = c.checked; after && after(); }; };

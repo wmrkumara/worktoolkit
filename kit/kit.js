@@ -94,9 +94,18 @@
   window.kitInstall = async () => {
     if (installEvt) { installEvt.prompt(); await installEvt.userChoice; installEvt = null;
       document.querySelectorAll('[data-kit-install]').forEach(b => b.hidden = true); return; }
-    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    alert(ios ? 'On iPhone/iPad: tap the Share button, then "Add to Home Screen".'
-              : 'Use your browser menu (⋮ or ⋯) → "Install app" / "Apps → Install this site as an app".');
+    const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua), android = /android/i.test(ua);
+    const steps = ios ? 'Tap the Share button (the square with an arrow) in Safari, then choose “Add to Home Screen”.'
+      : android ? 'Tap the ⋮ menu in Chrome, then choose “Install app” or “Add to Home screen”.'
+      : 'In Chrome or Edge, click the install icon at the right end of the address bar, or open the ⋮ menu and choose “Install”. Firefox and Safari on a computer cannot install this site.';
+    let d = document.getElementById('kit-install-dlg');
+    if (!d) {
+      d = document.createElement('dialog'); d.id = 'kit-install-dlg'; d.className = 'kit-dlg';
+      d.innerHTML = '<div class="h"><b>Install the app</b>Add it to your home screen or desktop.</div><div class="b"><p class="s" style="margin:0 0 8px"></p><p style="margin:0;font-size:14px;color:#55555a">The app opens like any other app. It works offline after you have opened it once with internet; the first time needs a connection.</p></div><div class="f"><button class="close" type="button">Close</button></div>';
+      document.body.append(d); d.querySelector('.close').onclick = () => d.close();
+      d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    }
+    d.querySelector('.s').textContent = steps; d.showModal();
   };
   const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 
@@ -215,7 +224,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addHelpBar); else addHelpBar();
 
   // ---- trust strip under each tool's title bar: only promises that are true for that tool (never "free forever") ----
-  const T = { su: '🙅 No sign-up', up: '🔒 Nothing uploaded', dev: '🔒 Saved only on your device', wm: '🚫 No watermark', off: '✈ Works offline' };
+  const T = { su: '🙅 No sign-up', up: '🔒 Files stay on your device', dev: '🔒 Saved only on your device', wm: '🚫 No watermark', off: '✈ Works offline after your first visit' };
   const TRUST = {
     photo: ['su','up','wm','off'], pdf: ['su','up','wm','off'], cv: ['su','up','wm','off'],
     docs: ['su','dev','wm','off'], sop: ['su','dev','wm','off'], qr: ['su','wm','off'],

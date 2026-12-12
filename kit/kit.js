@@ -22,6 +22,38 @@
 
   // ---- private usage counts: only the event name and a tool/type word. Never file names, contents or anything typed. ----
   window.kitTrack = (name, params) => { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {} };
+
+  // ---- keep the owner's own visits out of the numbers: open the site once in a browser with ?me=1 (undo with ?me=0) ----
+  try {
+    const m = /[?&]me=([01])(&|$)/.exec(location.search);
+    if (m) localStorage.setItem('kit_me', m[1]);
+    if (localStorage.getItem('kit_me') === '1' && B.gaId) window['ga-disable-' + B.gaId] = true;
+  } catch (e) {}
+
+  // ---- automatic usage events on EVERY page that loads this file.
+  //      Privacy: only a fixed event name + a fixed word. Never file names, anything typed, or any contents. ----
+  (function () {
+    let used = false;
+    const used1 = how => { if (used) return; used = true; window.kitTrack('tool_use', { how }); };   // once per page view
+    const WORDS = /\b(download|save|export|print|pdf|jpg|jpeg|png|zip|copy)\b/;
+    document.addEventListener('change', e => {
+      if (e.target && e.target.matches && e.target.matches('input[type=file]')) { window.kitTrack('file_chosen'); used1('file'); }
+    }, true);
+    document.addEventListener('input', e => {
+      if (e.target && e.target.matches && e.target.matches('input:not([type=file]):not([type=search]),textarea,select')) used1('typed');
+    }, true);
+    document.addEventListener('click', e => {
+      const el = e.target && e.target.closest && e.target.closest('a,button,[role=button]'); if (!el) return;
+      if (el.closest('dialog')) return window.kitTrack('share_click');                            // share / about panels
+      const href = el.getAttribute('href') || '';
+      if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) return window.kitTrack('whatsapp_click');
+      const hit = el.hasAttribute('download') ? 'download' : (WORDS.exec((el.textContent || '').toLowerCase()) || [])[0];
+      if (hit) { window.kitTrack('output_action', { action: hit }); used1('output'); return; }
+      if (el.closest('.kit-float,.kit-err') || el.tagName === 'A') return;                       // page chrome and plain links
+      used1('button');
+    }, true);
+  })();
+
   const DISC_TXT = 'Free tools, provided as is. Results are a guide only — for money, health, legal or visa decisions, confirm with your bank, doctor or the official office. Your data stays on this device.';
   const ASK = { en: 'Found a mistake? Please tell us.', si: 'වැරද්දක් තිබුණොත් අපට කියන්න.', ta: 'பிழை இருந்தால் எங்களுக்குச் சொல்லுங்கள்.' };
 

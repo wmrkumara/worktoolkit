@@ -166,6 +166,14 @@
   .vtext .vsi{color:#c2410c;font-weight:700;font-family:"Nirmala UI","Iskoola Pota",inherit}
   .vtext .cta{margin-top:6px}
   @media (max-width:600px){.vid{flex-direction:column;align-items:stretch}.vplayer{width:min(100%,320px);margin:0 auto}}
+  .help{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 24px}
+  .help h2{font-size:20px;margin:0 0 12px}
+  .help .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .help .opt{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#faf6f1}
+  .help .opt h3{font-size:16px;margin:0 0 6px}.help .opt p{margin:0 0 12px;color:#3a3a3e;font-size:15px}
+  .help .opt a.btn{display:inline-block;border:1.5px solid #14213d;color:#14213d;text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px}
+  .help .small{margin:12px 0 0;font-size:13px;color:var(--dim)}
+  @media(max-width:640px){.help .two{grid-template-columns:1fr}}
   .about,.faq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 24px}
   .about h2,.faq h2{font-size:20px;margin:0 0 10px}
   .about p{margin:0 0 10px;color:#3a3a3e;max-width:720px}
@@ -337,6 +345,15 @@
   </div>
   <p class="none" id="tnone" hidden>No tool found. Tell us what you need on WhatsApp: <a href="https://wa.me/94701500743" target="_blank" rel="noopener">+94 70 150 0743</a></p>
   </div>
+
+  <section class="help" aria-labelledby="helpH">
+    <h2 id="helpH">Need help setting it up?</h2>
+    <div class="two">
+      <div class="opt"><h3>Do it yourself</h3><p>Use any tool on this site. It is free. No sign-up, and it works on your phone.</p><a class="btn" href="#tq">Browse the tools</a></div>
+      <div class="opt"><h3>We do it for you</h3><p>We set up your business page, menu, booking link and QR codes for you, using these same tools. Tell us about your business on WhatsApp.</p><a class="wa" href="https://wa.me/94701500743?text=Hello%2C%20I%20would%20like%20help%20setting%20up%20my%20business%20with%20Work%20Toolkit." target="_blank" rel="noopener" data-help-wa>Ask us on WhatsApp</a></div>
+    </div>
+    <p class="small">We set it up for you. We cannot promise bookings, sales or reviews.</p>
+  </section>
 
   <section class="vid" aria-labelledby="vidH">
     <div class="vplayer" id="vplayer">

@@ -139,6 +139,19 @@ dialog h2{margin:0 0 14px;font-size:1.2rem}
 .tkhead h1{flex:1;min-width:0;font-size:18px;margin:0}
 .tkhead a.back{color:var(--navy);text-decoration:none;font-weight:700;font-size:20px;line-height:1;padding:4px 8px;border-radius:8px}
 .pg{font-size:1.5rem;margin:0;font-weight:800;letter-spacing:-.02em}
+.demobar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:12px;padding:9px 12px;margin-bottom:14px;font-size:.92rem}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}
+.heads{display:flex;gap:14px;align-items:center}
+.chip{display:inline-block;font-weight:800;font-size:.8rem;border-radius:99px;padding:2px 10px}
+.chip.green{background:var(--green-soft);color:var(--green)}.chip.gold{background:var(--gold-soft);color:var(--gold)}.chip.red{background:var(--red-soft);color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi span{font-size:.82rem;color:var(--muted)}.kpi b{display:block;font-size:1.3rem;font-weight:800;line-height:1.3}.kpi small{color:var(--muted);font-size:.8rem}
+.donutrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}
+.dleg{flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.dleg div{display:flex;align-items:center;gap:8px}.dleg i{width:12px;height:12px;border-radius:3px;flex:none}.dleg span{flex:1}.dleg small{color:var(--muted);min-width:46px;text-align:right}
+.chg{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0}.chg + .chg{border-top:1px solid var(--line)}
+@media print{.tkhead,nav.tabs,.fab,.noprint,.toast{display:none!important}body{padding:0;background:#fff}.wrap{max-width:none}.card,.kpi,.alert{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -148,7 +161,7 @@ dialog h2{margin:0 0 14px;font-size:1.2rem}
 <nav class="tabs" id="tabs">
   <button data-tab="home"><span class="ic">📊</span>This month</button>
   <button data-tab="budget"><span class="ic">🎯</span>Budget</button>
-  <button data-tab="flow"><span class="ic">💧</span>Cash flow</button>
+  <button data-tab="reports"><span class="ic">📈</span>Reports</button>
   <button data-tab="plan"><span class="ic">🧭</span>Plan</button>
   <button data-tab="future"><span class="ic">🔭</span>Future</button>
   <button data-tab="setup"><span class="ic">⚙️</span>Setup</button>
@@ -275,8 +288,8 @@ const alertHTML=a=>`<div class="alerts">${a.map(([c,t,d])=>`<div class="alert ${
 /* ---------- render ---------- */
 function render(){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
-  document.getElementById("fab").style.display=(tab==="home"||tab==="flow")?"":"none";
-  document.getElementById("app").innerHTML=({home,budget,flow,plan,future,setup})[tab]();
+  document.getElementById("fab").style.display=tab==="home"?"":"none";
+  document.getElementById("app").innerHTML=demoBar()+({home,budget,reports,plan,future,setup,welcome})[tab]();
 }
 function go(t){tab=t;render();window.scrollTo(0,0)}
 function shiftMonth(n){cur.setMonth(cur.getMonth()+n);render()}
@@ -443,6 +456,7 @@ function setup(){
   const s=db.settings;
   const f=(id,label,val,hint,attr="")=>`<div class="field"><label for="s_${id}">${label}</label><input id="s_${id}" inputmode="decimal" value="${val}" ${attr} onchange="setS('${id}',this.value)">${hint?`<div class="hint">${hint}</div>`:""}</div>`;
   return `<div class="top"><h2 class="pg">Setup</h2></div>
+  ${!db.demo&&!db.tx.length?`<div class="card" style="margin-bottom:14px"><b>Want to see how it looks first?</b><p class="muted" style="margin:4px 0 10px;font-size:.92rem">Load made-up example data to explore every tab. You can clear it with one tap.</p><button class="btn ghost small" onclick="loadExample()">👀 See an example</button></div>`:""}
   <div class="card">
     <div class="field"><label for="s_currency">Currency</label><select id="s_currency" onchange="setS('currency',this.value,true)">
       ${["LKR","AED","USD","INR","SAR","QAR","GBP","EUR"].map(c=>`<option ${c===s.currency?"selected":""}>${c}</option>`).join("")}</select></div>
@@ -747,6 +761,171 @@ function plan(){
   <div class="btns"><button class="btn ghost small" onclick="editLoan()">+ Add loan</button></div>`;
 }
 
+/* ---------- example data (always fresh: dates are relative to today) ---------- */
+function exampleDB(){
+  const d=blank(), cid=n=>d.cats.find(c=>c.name===n).id, P=n=>String(n).padStart(2,"0");
+  d.demo=true;d.welcomed=true;
+  Object.assign(d.settings,{income:185000,savings:420000,raise:6,inflation:7,savingsReturn:5,targetSave:20,years:10});
+  const lim={"Housing / rent":45000,"Food & groceries":40000,"Transport":15000,"Electricity, water, phone":13000,"Loans / EMI":22000,"Money sent home":15000,"Children & education":10000,"Health":5000,"Shopping & personal":10000,"Fun & eating out":10000,"Other":5000};
+  d.cats.forEach(c=>c.limit=lim[c.name]||0);
+  const now=new Date(),today=now.getDate(),w=(i,j)=>1+Math.sin(i*7.3+j*3.1)*.11;
+  const recs={};const keys=[];
+  for(let i=5;i>=0;i--){
+    const m=new Date(now.getFullYear(),now.getMonth()-i,1),k=mkey(m),dim=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();keys.push(k);
+    const add=(type,cat,amt,day,note,rk)=>{if(i===0&&day>today)return false;
+      d.tx.push({id:uid(),type,amount:Math.round(amt/100)*100,cat,date:`${k}-${P(Math.min(day,dim))}`,note});
+      if(rk){(recs[rk]=recs[rk]||[]).push(k)}return true};
+    add("inc","Salary",185000,25,"Monthly salary");
+    if(i===4)add("inc","Web development",38000,12,"Shop website for a client");
+    if(i===2)add("inc","Web development",62000,16,"Online store project");
+    if(i===1)add("inc","Part-time job",25000,20,"Weekend tutoring");
+    if(i===0)add("inc","Web development",30000,9,"Logo + landing page");
+    add("exp",cid("Housing / rent"),45000,1,"Rent","rent");
+    add("exp",cid("Loans / EMI"),22000,5,"Car loan EMI","emi");
+    add("exp",cid("Money sent home"),15000,6,"Sent to parents");
+    add("exp",cid("Children & education"),9500,3,"School fees");
+    add("exp",cid("Electricity, water, phone"),4490,8,"Internet");
+    add("exp",cid("Electricity, water, phone"),6200*w(i,1),12,"Electricity");
+    add("exp",cid("Food & groceries"),12500*w(i,2),4,"Groceries");add("exp",cid("Food & groceries"),13200*w(i,3),14,"Groceries");add("exp",cid("Food & groceries"),11800*w(i,4),24,"Groceries");
+    add("exp",cid("Transport"),7000*w(i,5),9,"Fuel");add("exp",cid("Transport"),6500*w(i,6),22,"Fuel");
+    add("exp",cid("Health"),i===3?18500:3200*w(i,7),18,i===3?"Hospital visit":"Pharmacy");
+    add("exp",cid("Shopping & personal"),(i===2?15500:8200)*w(i,8),20,"Clothes & personal");
+    add("exp",cid("Fun & eating out"),(i===2?15800:6200)*w(i,9),15,"Eating out");add("exp",cid("Fun & eating out"),3600*w(i,10),27,"Cinema & outings");
+  }
+  d.recurring=[{id:uid(),type:"exp",cat:cid("Housing / rent"),amount:45000,day:1,note:"Rent",start:keys[0],done:recs.rent||[]},
+    {id:uid(),type:"exp",cat:cid("Loans / EMI"),amount:22000,day:5,note:"Car loan EMI",start:keys[0],done:recs.emi||[]}];
+  const mk=n=>{const t=new Date(now.getFullYear(),now.getMonth()+n,1);return mkey(t)};
+  d.goals=[{id:uid(),name:"Emergency fund (6 months)",target:600000,saved:420000,deadline:mk(10)},
+    {id:uid(),name:"Family trip to Kandy",target:120000,saved:85000,deadline:mk(3)},
+    {id:uid(),name:"House deposit",target:2500000,saved:310000,deadline:mk(48)}];
+  d.loans=[{id:uid(),name:"Car loan",balance:1150000,rate:12,payment:22000}];
+  const due=n=>{const t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+n);return `${t.getFullYear()}-${P(t.getMonth()+1)}-${P(t.getDate())}`};
+  const oth=cid("Other");
+  d.bills=[{id:uid(),name:"Electricity (CEB)",amount:6200,minDue:0,due:due(3),monthly:true,cat:cid("Electricity, water, phone")},
+    {id:uid(),name:"HNB credit card ···4521",amount:48500,minDue:5000,due:due(6),monthly:true,cat:oth},
+    {id:uid(),name:"Home internet",amount:4490,minDue:0,due:due(9),monthly:true,cat:cid("Electricity, water, phone")}];
+  return d;
+}
+const needWelcome=()=>!db.welcomed&&!db.demo&&!db.tx.length&&!db.settings.income;
+function loadExample(){
+  if(db.tx.length&&!db.demo){toast("Example only loads on an empty page");return}
+  db=exampleDB();save();tab="home";cur=new Date();cur.setDate(1);render();window.scrollTo(0,0);toast("Example loaded — explore every tab");
+}
+async function clearExample(){
+  if(!await askConfirm("Clear the example and start with your own numbers? Everything shown now is made-up sample data, so nothing of yours is lost.","Clear example"))return;
+  db=blank();db.welcomed=true;save();tab="setup";cur=new Date();cur.setDate(1);render();window.scrollTo(0,0);toast("Example cleared — enter your own income first");
+}
+function startOwn(){db.welcomed=true;save();tab="setup";render()}
+const demoBar=()=>db.demo?`<div class="demobar noprint"><span>📘 <b>Example data</b> — not yours. Look around, then start your own.</span><button class="btn small" onclick="clearExample()">Clear example &amp; start mine</button></div>`:"";
+
+function welcome(){
+  const pts=[["📊","See every month at a glance","Money in, money out and what is left, with a bar showing how much is spent."],
+    ["🔔","Never miss a bill","Paste a card or bill message — the amount and due date are picked out for you."],
+    ["🏦","Know when your loan ends","See the date you are debt-free and the interest you would save by paying a little more."],
+    ["🔭","See your next 10 years","A clear picture of whether your income keeps up with rising prices."]];
+  return `<div class="hero"><h2 class="pg" style="font-size:1.7rem">Know where your money goes — and where it is heading.</h2>
+  <p class="muted" style="margin:8px 0 0">A simple money planner for everyday people. Free, no sign-up, and your numbers never leave this device.</p></div>
+  <div class="cats" style="margin-top:16px">${pts.map(([i,t,d])=>`<div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:1.6rem;line-height:1">${i}</span><div><b>${t}</b><div class="muted" style="font-size:.92rem">${d}</div></div></div>`).join("")}</div>
+  <div class="btns" style="margin-top:18px"><button class="btn" onclick="loadExample()">👀 See it with an example</button><button class="btn ghost" onclick="startOwn()">✏️ Start with my own numbers</button></div>
+  <p class="muted" style="font-size:.88rem;margin-top:10px">The example is made-up data. Clear it with one tap when you are ready.</p>`;
+}
+
+/* ---------- reports ---------- */
+const kv=v=>money(v,true).replace(db.settings.currency+" ","");
+const mlab=(k,o)=>new Date(k+"-01").toLocaleDateString(undefined,o||{month:"short"});
+const PAL=["#22306B","#C9971C","#2B7A4B","#B23A3A","#6C7FD8","#D2792F","#3A8FA3","#8A5BB5","#7A8B99"];
+function ringSVG(frac,txt,sub,col){
+  const R=44,C=2*Math.PI*R,f=Math.max(0,Math.min(1,frac));
+  return `<svg viewBox="0 0 110 110" width="110" height="110" role="img" aria-label="${esc(txt)} ${esc(sub)}"><circle cx="55" cy="55" r="${R}" fill="none" stroke="var(--navy-soft)" stroke-width="12"/>
+  <circle cx="55" cy="55" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${f*C} ${C}" transform="rotate(-90 55 55)"/>
+  <text x="55" y="56" text-anchor="middle" font-size="21" font-weight="800" fill="var(--ink)">${esc(txt)}</text><text x="55" y="73" text-anchor="middle" font-size="9.5" fill="var(--muted)">${esc(sub)}</text></svg>`;
+}
+function inOutChart(ms){
+  const W=420,H=250,bw=W/ms.length,top=24,base=H-46,max=Math.max(1,...ms.map(s=>Math.max(s.exp,s.inc)))*1.05;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Money in versus money out for the last ${ms.length} months">`+
+    [0,.5,1].map(p=>`<line x1="0" x2="${W}" y1="${base-(base-top)*p}" y2="${base-(base-top)*p}" stroke="var(--line)"/>`).join("")+
+    ms.map((s,i)=>{const x=i*bw,hi=s.inc/max*(base-top),he=s.exp/max*(base-top),has=s.exp>0,over=s.exp>s.inc;
+      return `<rect x="${x+bw*.12}" y="${base-hi}" width="${bw*.35}" height="${hi}" rx="3" fill="var(--navy)"/>
+      <rect x="${x+bw*.52}" y="${base-he}" width="${bw*.35}" height="${he}" rx="3" fill="${over?"var(--red)":"#C9971C"}"/>
+      ${has?`<text x="${x+bw*.295}" y="${base-hi-4}" text-anchor="middle" font-size="10" fill="var(--muted)">${kv(s.inc)}</text><text x="${x+bw*.695}" y="${base-he-4}" text-anchor="middle" font-size="10" fill="var(--muted)">${kv(s.exp)}</text>`:""}
+      <text x="${x+bw/2}" y="${H-26}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${mlab(s.k)}${s.k===mkey(new Date())?"*":""}</text>
+      <text x="${x+bw/2}" y="${H-9}" text-anchor="middle" font-size="11" font-weight="700" fill="${has?(s.left<0?"var(--red)":"var(--green)"):"var(--muted)"}">${has?(s.left<0?"":"+")+kv(s.left):"—"}</text>`}).join("")+`</svg>`;
+}
+function donutHTML(items){
+  const tot=items.reduce((a,i)=>a+i.v,0)||1,R=62,C=2*Math.PI*R;let off=0;
+  const segs=items.map(i=>{const len=i.v/tot*C,s=`<circle r="${R}" cx="90" cy="90" fill="none" stroke="${i.c}" stroke-width="28" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"/>`;off+=len;return s}).join("");
+  return `<div class="donutrow"><svg viewBox="0 0 180 180" width="190" height="190" role="img" aria-label="Where your money goes, by category">${segs}
+  <text x="90" y="85" text-anchor="middle" font-size="11" fill="var(--muted)">Spent / month</text><text x="90" y="106" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">${kv(tot)}</text></svg>
+  <div class="dleg">${items.map(i=>`<div><i style="background:${i.c}"></i><span>${esc(i.n)}</span><b>${Math.round(i.v/tot*100)}%</b><small>${kv(i.v)}</small></div>`).join("")}</div></div>`;
+}
+function potChart(ms){
+  const vals=new Array(ms.length);let b=db.settings.savings;
+  for(let i=ms.length-1;i>=0;i--){vals[i]=b;b-=(ms[i].exp>0?ms[i].left:0)}
+  const W=420,H=170,P=10,lo=Math.min(...vals),hi=Math.max(...vals),span=(hi-lo)||1,X=i=>P+(W-2*P)*i/Math.max(1,ms.length-1),Y=v=>H-34-(H-62)*(v-lo)/span;
+  const pts=vals.map((v,i)=>X(i)+","+Y(v)).join(" ");
+  return {change:vals[vals.length-1]-vals[0],svg:`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Estimated savings over the last months">
+    <polygon points="${X(0)},${H-34} ${pts} ${X(vals.length-1)},${H-34}" fill="var(--navy-soft)"/><polyline points="${pts}" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/>
+    ${vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="var(--navy)"/><text x="${X(i)}" y="${H-14}" text-anchor="middle" font-size="11" fill="var(--muted)">${mlab(ms[i].k)}</text>${i===0||i===vals.length-1?`<text x="${Math.min(W-24,Math.max(24,X(i)))}" y="${Y(v)-10}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">${kv(v)}</text>`:""}`).join("")}</svg>`};
+}
+function futureMini(f){
+  const s=db.settings,W=420,H=170,P=8,n=f.rows.length-1,max=Math.max(...f.rows.map(r=>Math.max(r.inc,r.exp)))*1.08,X=y=>P+(W-2*P)*y/n,Y=v=>H-28-(H-44)*v/max;
+  const ln=(k,c)=>`<polyline fill="none" stroke="${c}" stroke-width="3" points="${f.rows.map(r=>X(r.y)+","+Y(r[k])).join(" ")}"/>`;
+  const L=f.rows[n];
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Income versus costs over the next ${s.years} years">${ln("inc","var(--navy)")}${ln("exp","var(--red)")}
+  ${f.crossYear?`<line x1="${X(f.crossYear)}" x2="${X(f.crossYear)}" y1="10" y2="${H-28}" stroke="var(--red)" stroke-dasharray="4 4"/>`:""}
+  <text x="${P}" y="${H-8}" font-size="11" fill="var(--muted)">${new Date().getFullYear()}</text><text x="${W-P}" y="${H-8}" text-anchor="end" font-size="11" fill="var(--muted)">${new Date().getFullYear()+s.years}</text>
+  <text x="${W-P}" y="${Y(L.inc)-6}" text-anchor="end" font-size="11" font-weight="800" fill="var(--navy)">${kv(L.inc)}</text><text x="${W-P}" y="${Y(L.exp)+14}" text-anchor="end" font-size="11" font-weight="800" fill="var(--red)">${kv(L.exp)}</text></svg>`;
+}
+function reports(){
+  const nowK=mkey(new Date()),s=db.settings,ms=recentMonths(6).reverse().map(k=>({k,...monthStats(k)})),wd=ms.filter(x=>x.exp>0);
+  if(!wd.length) return `<div class="top"><h2 class="pg">Reports</h2></div><div class="card"><b>Your reports appear here.</b>
+    <p class="muted">Add a few expenses and income entries and this page turns them into charts, trends and plain advice — where your money goes, how much you keep, bills coming up and where you will be in 10 years.</p>
+    ${db.tx.length?"":`<div class="btns"><button class="btn small" onclick="loadExample()">👀 See an example report</button></div>`}</div>`;
+  const av=wd.filter(x=>x.k!==nowK),aw=av.length>=2?av:wd,n=aw.length,avgIn=aw.reduce((a,x)=>a+x.inc,0)/n,avgOut=aw.reduce((a,x)=>a+x.exp,0)/n,avgLeft=avgIn-avgOut,rate=avgIn>0?avgLeft/avgIn:0,tgt=s.targetSave/100;
+  const verdict=rate>=tgt?["green","On track",`You keep ${Math.round(rate*100)}% — at or above your ${s.targetSave}% target.`]:rate>0?["gold","Close",`You keep ${Math.round(rate*100)}%. Your target is ${s.targetSave}% — about ${money(avgIn*tgt-avgLeft)} more a month gets you there.`]:["red","Overspending","You are spending more than you earn. Start with the biggest category below."];
+  const col={green:"var(--green)",gold:"var(--gold)",red:"var(--red)"}[verdict[0]];
+  const efm=avgOut>0?s.savings/avgOut:0;
+  let free=null;db.loans.forEach(l=>{if(l.balance>0){const p=payoff(l.balance,l.rate,l.payment);if(isFinite(p.n))free=Math.max(free||0,Math.ceil(p.n))}});
+  const freeD=free?new Date(new Date().getFullYear(),new Date().getMonth()+free,1).toLocaleDateString(undefined,{month:"short",year:"numeric"}):null;
+  const debt=db.loans.reduce((a,l)=>a+l.balance,0);
+  // where money goes (average of up to last 3 months)
+  const last3=wd.slice(-3),tc={};last3.forEach(x=>Object.entries(x.byCat).forEach(([c,v])=>tc[c]=(tc[c]||0)+v/last3.length));
+  const sorted=Object.entries(tc).sort((a,b)=>b[1]-a[1]);let items=sorted.slice(0,6).map(([c,v],i)=>({n:catName(c),v,c:PAL[i]}));
+  const rest=sorted.slice(6).reduce((a,[,v])=>a+v,0);if(rest>0)items.push({n:"Everything else",v:rest,c:PAL[8]});
+  // changes vs previous full month
+  const full=wd.filter(x=>x.k!==nowK),pair=full.length>=2?full.slice(-2):null;let chg="";
+  if(pair){const[a,b]=pair,ids=new Set([...Object.keys(a.byCat),...Object.keys(b.byCat)]);
+    const rows=[...ids].map(c=>({c,d:(b.byCat[c]||0)-(a.byCat[c]||0),p:a.byCat[c]?((b.byCat[c]||0)-a.byCat[c])/a.byCat[c]:null})).filter(r=>Math.abs(r.d)>=1000).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d)).slice(0,4);
+    chg=rows.length?`<h3>What changed in ${mlab(b.k,{month:"long"})}</h3><div class="card">${rows.map(r=>`<div class="chg"><span>${r.d>0?`<b class="neg">▲</b>`:`<b class="pos">▼</b>`} ${esc(catName(r.c))}</span><span><b class="${r.d>0?"neg":"pos"}">${r.d>0?"+":"−"}${money(Math.abs(r.d))}</b>${r.p!==null?` <span class="muted">(${r.d>0?"+":"−"}${Math.round(Math.abs(r.p)*100)}%)</span>`:""}</span></div>`).join("")}<p class="muted" style="margin:8px 0 0;font-size:.85rem">Compared with ${mlab(a.k,{month:"long"})}.</p></div>`:""}
+  const pot=potChart(ms.filter(x=>true));
+  const bills=db.bills.filter(b=>daysLeft(b.due)<=30).sort((a,b)=>a.due.localeCompare(b.due));
+  const f=s.income?forecast():null;
+  const latest=wd[wd.length-1];
+  return `<div class="top"><h2 class="pg">Reports</h2><span class="muted">Last ${ms.length} months</span></div>
+  <div class="card heads"><div>${ringSVG(rate,Math.round(rate*100)+"%","kept",col)}</div><div><span class="chip ${verdict[0]}">${verdict[1]}</span>
+    <p style="margin:6px 0 0">On average you bring in <b>${money(avgIn)}</b>, spend <b>${money(avgOut)}</b> and keep <b class="${avgLeft<0?"neg":"pos"}">${money(avgLeft)}</b> a month. ${verdict[2]}</p></div></div>
+  <div class="kpis">
+    <div class="kpi"><span>Saved in a year</span><b class="${avgLeft<0?"neg":"pos"}">${money(avgLeft*12,true)}</b><small>if every month looks like this</small></div>
+    <div class="kpi"><span>Emergency cover</span><b>${efm.toFixed(1)} months</b><small>${efm>=3?"a healthy cushion":"aim for 3–6 months"}</small></div>
+    <div class="kpi"><span>Total owed</span><b>${money(debt,true)}</b><small>${db.loans.length?db.loans.length+" loan"+(db.loans.length>1?"s":""):"no loans recorded"}</small></div>
+    <div class="kpi"><span>Debt-free</span><b>${freeD||"—"}</b><small>${freeD?"at current payments":"add a loan in Plan"}</small></div></div>
+  <h3>Money in vs money out</h3>
+  <div class="card">${inOutChart(ms)}<div class="legend"><span><i style="background:var(--navy)"></i>In</span><span><i style="background:#C9971C"></i>Out</span><span><i style="background:var(--red)"></i>Out &gt; in</span><span class="muted">Number under each month = left over${ms.some(x=>x.k===nowK)?" · *month so far":""}</span></div></div>
+  <h3>Where your money goes</h3><div class="card">${donutHTML(items)}<p class="muted" style="margin:10px 0 0;font-size:.88rem">Average of the last ${last3.length} month${last3.length>1?"s":""}. ${items[0]?`<b>${esc(items[0].n)}</b> is the biggest slice — cutting it by 10% saves about <b>${money(items[0].v*.1*12)}</b> a year.`:""}</p></div>
+  ${chg}
+  <h3>${mlab(latest.k,{month:"long"})}: spending vs budget</h3>${catBars(latest)}
+  <h3>Your savings pot</h3><div class="card">${pot.svg}<p class="muted" style="margin:6px 0 0;font-size:.88rem">Estimated from your entries. ${pot.change>=0?`Up <b class="pos">${money(pot.change)}</b>`:`Down <b class="neg">${money(-pot.change)}</b>`} over these months.</p></div>
+  <h3>Bills coming up</h3>${bills.length?`<div class="card">${bills.map(b=>{const d=daysLeft(b.due);return `<div class="chg"><span>${esc(b.name)}<small class="muted" style="display:block">${fmtDate(b.due)}</small></span><span style="text-align:right"><b>${money(b.amount)}</b><small style="display:block" class="${d<0?"neg":d<=5?"":"muted"}">${d<0?"overdue":d===0?"today":"in "+d+" days"}</small></span></div>`}).join("")}<div class="chg" style="border-top:1px solid var(--line);padding-top:8px"><b>Total in the next 30 days</b><b>${money(bills.reduce((a,b)=>a+b.amount,0))}</b></div></div>`:`<div class="card muted">Nothing due in the next 30 days. Add bills in the Plan tab to see them here.</div>`}
+  ${db.goals.length?`<h3>Savings goals</h3><div class="card">${db.goals.map(g=>{const p=g.target>0?Math.min(100,g.saved/g.target*100):0,rem=Math.max(0,g.target-g.saved),mo=g.deadline?monthsUntil(g.deadline):0;return `<div class="cat" style="margin-bottom:12px"><div class="row"><span>${esc(g.name)}</span><span><b>${Math.round(p)}%</b> <span class="muted">${kv(g.saved)} / ${kv(g.target)}</span></span></div><div class="bar"><i style="width:${p}%;background:${p>=100?"var(--green)":"var(--navy)"}"></i></div>${rem>0&&g.deadline?`<small class="muted">Save ${money(rem/mo)} a month to finish by ${esc(g.deadline)}</small>`:""}</div>`}).join("")}</div>`:""}
+  ${db.loans.length?`<h3>Loans</h3><div class="card">${db.loans.map(l=>{const p=payoff(l.balance,l.rate,l.payment);return `<div class="chg"><span>${esc(l.name)}<small class="muted" style="display:block">${money(l.payment)} / month · ${l.rate}%</small></span><span style="text-align:right"><b>${money(l.balance)}</b><small class="muted" style="display:block">${isFinite(p.n)?Math.ceil(p.n)+" months · interest "+money(p.interest,true):"payment too low"}</small></span></div>`}).join("")}</div>`:""}
+  ${f?`<h3>The next ${s.years} years</h3><div class="card">${futureMini(f)}<div class="legend"><span><i style="background:var(--navy)"></i>Monthly income</span><span><i style="background:var(--red)"></i>Monthly costs</span></div>
+    <p style="margin:8px 0 0">${f.crossYear?`<b class="neg">Around ${new Date().getFullYear()+f.crossYear}, costs overtake income.</b> Open the Future tab to see what to change.`:`<b class="pos">Income stays ahead of costs.</b> In ${new Date().getFullYear()+s.years} you could have about <b>${money(f.rows[f.rows.length-1].bal,true)}</b> saved.`}</p></div>`:""}
+  <h3>What to do next</h3>${alertHTML(buildAlerts(nowK).slice(0,4))}
+  <div class="btns noprint" style="margin-top:16px"><button class="btn small" onclick="window.print()">🖨 Print / save as PDF</button><button class="btn ghost small" onclick="exportCSV()">Export to Excel (CSV)</button></div>
+  <details class="noprint" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Full 12-month cash-flow table</summary>${flow()}</details>
+  <p class="muted" style="font-size:.82rem">Reports are made on this device from your own entries. They are a guide, not financial advice.</p>`;
+}
+
 /* ---------- backup ---------- */
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
 function exportData(){download(`money-backup-${isoToday()}.json`,JSON.stringify(db,null,2),"application/json");toast("Backup downloaded")}
@@ -757,10 +936,10 @@ function exportCSV(){
 document.getElementById("importFile").onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();
   r.onload=async()=>{try{const d=JSON.parse(r.result);if(!d.tx||!d.settings)throw 0;if(await askConfirm("Replace current data with this backup?","Replace")){const b=blank();db=fixSrc({...b,...d,settings:{...b.settings,...d.settings}});applyRecurring();save();render();toast("Backup restored")}}catch(err){toast("That file is not a Money Compass backup")}};
   r.readAsText(file);e.target.value=""};
-async function wipe(){if(await askConfirm("Delete ALL data on this device? This cannot be undone.","Delete everything")){db=blank();save();render();toast("All data deleted")}}
+async function wipe(){if(await askConfirm("Delete ALL data on this device? This cannot be undone.","Delete everything")){db=blank();db.welcomed=true;save();render();toast("All data deleted")}}
 
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
-if(!db.settings.income) tab="setup";
+if(needWelcome()) tab="welcome"; else if(!db.settings.income) tab="setup";
 if(applyRecurring()) setTimeout(()=>toast("Repeating entries added"),400);
 render();
 </script>

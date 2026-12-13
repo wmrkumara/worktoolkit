@@ -940,7 +940,7 @@ function welcome(){
   return `<div class="hero"><h2 class="pg" style="font-size:1.7rem">Know where your money goes — and where it is heading.</h2>
   <p class="muted" style="margin:8px 0 0">A simple money planner for everyday people. Free, no sign-up, and your numbers never leave this device.</p></div>
   <div class="cats" style="margin-top:16px">${pts.map(([i,t,d])=>`<div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:1.6rem;line-height:1">${i}</span><div><b>${t}</b><div class="muted" style="font-size:.92rem">${d}</div></div></div>`).join("")}</div>
-  <div class="btns" style="margin-top:18px"><button class="btn" onclick="loadExample()">👀 See it with an example</button><button class="btn ghost" onclick="startOwn()">✏️ Start with my own numbers</button><a class="btn ghost" href="_sample-report.pdf" download="Money-Compass-sample-report.pdf">📄 Download a sample report (PDF)</a></div>
+  <div class="btns" style="margin-top:18px"><button class="btn" onclick="loadExample()">👀 See it with an example</button><button class="btn ghost" onclick="startOwn()">✏️ Start with my own numbers</button><a class="btn ghost" href="_sample-report.pdf" download="Money-Compass-sample-report.pdf">📄 Download a sample report (PDF)</a><a class="btn ghost" href="_how-to-use.pdf" download="How-to-use-Money-Compass.pdf">📘 How to use (PDF)</a></div>
   <p class="muted" style="font-size:.88rem;margin-top:10px">The example is made-up and never saved, so your own numbers are never touched. Leave it any time.</p>`;
 }
 

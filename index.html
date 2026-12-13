@@ -132,6 +132,10 @@
   .hero.mc:hover{box-shadow:0 14px 36px rgba(34,48,107,.38)}
   .hero.mc .go{color:#22306b}
   .mcsample{display:inline-block;margin:0 0 10px 6px;font-size:14px;font-weight:600;color:#22306b}
+  .mcwatch{all:unset;cursor:pointer;display:inline-block;margin:0 0 10px 12px;font-size:14px;font-weight:700;color:#b3123a;padding:4px 0}
+  .mcwatch:hover{text-decoration:underline}
+  .mcplayer{display:none;margin:4px 0 14px 6px;width:260px;max-width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .mcplayer iframe{width:100%;height:100%;border:0;display:block}
   @keyframes mcSpin{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
   @media (prefers-reduced-motion:no-preference){
     .hero.mc img{animation:mcSpin 4.2s ease-in-out infinite;transform-origin:50% 50%}
@@ -251,6 +255,8 @@
       </div>
     </a>
     <a class="mcsample" href="money/_sample-report.pdf" download="Money-Compass-sample-report.pdf">📄 See a sample report (PDF)</a>
+    <button type="button" class="mcwatch" id="mcWatch" aria-expanded="false">▶ Watch the Money Compass video</button> <a class="mcwatch" href="https://youtu.be/wD6saNsXL0A" target="_blank" rel="noopener">Open on YouTube ↗</a>
+    <div class="mcplayer" id="mcPlayer"></div>
   </div>
   <nav class="qstart" aria-label="Quick start">
     <a href="resize-image-to-50kb/" data-q="photo"><span aria-hidden="true">📷</span>Resize a photo<small>under 20, 50 or 100 KB</small></a>
@@ -475,6 +481,13 @@
   const promoId=()=>PROMO_SHORT_ID||PROMO_VIDEO_ID;
   function promoLink(){const yt=document.getElementById('vYT');const id=promoId();yt.href=id===PROMO_SHORT_ID?'https://youtube.com/shorts/'+id:'https://youtu.be/'+id}
   if(PROMO_VIDEO_ID){document.getElementById('vWatch').hidden=false;promoLink();document.getElementById('vYT').hidden=false}
+  // Money Compass video: the iframe is only created when tapped (nothing loads from YouTube before that).
+  const MC_VIDEO_ID='wD6saNsXL0A';
+  document.getElementById('mcWatch').addEventListener('click',function(){
+    const p=document.getElementById('mcPlayer');
+    if(p.style.display==='block'){p.style.display='none';p.innerHTML='';this.setAttribute('aria-expanded','false');return}
+    p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+MC_VIDEO_ID+'?autoplay=1&rel=0&playsinline=1" title="Money Compass video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';p.style.display='block';this.setAttribute('aria-expanded','true');
+  });
   document.getElementById('vplay').addEventListener('click',()=>{
     if(!PROMO_VIDEO_ID)return;
     document.getElementById('vplayer').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${promoId()}?autoplay=1&rel=0&playsinline=1" title="Work Toolkit video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;

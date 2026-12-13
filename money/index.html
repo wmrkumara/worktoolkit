@@ -183,7 +183,7 @@ dialog h2{margin:0 0 14px;font-size:1.2rem}
 </nav>
 <dialog id="dlg"><form id="dlgForm"></form></dialog>
 <dialog id="dlg2"><form id="dlg2Form"></form></dialog>
-<input type="file" id="importFile" accept="application/json" hidden>
+<input type="file" id="importFile" accept=".json,application/json,text/plain" hidden>
 <div class="toast" id="toast"></div>
 
 
@@ -585,10 +585,11 @@ function setup(){
   <p class="muted" style="font-size:.85rem;margin:10px 0 0">Tick "Regular" only for fixed pay like salary. Everything else counts as extra income.</p></div>
   <h3>Backup</h3>
   <div class="card btns"><button class="btn small" onclick="exportData()">Download backup</button>
+  <button class="btn small" onclick="shareBackup()">📤 Share backup (WhatsApp)</button>
   <button class="btn ghost small" onclick="if(!noDemo())document.getElementById('importFile').click()">Restore backup</button>
   <button class="btn ghost small" onclick="exportCSV()">Export to Excel (CSV)</button>
   <button class="btn danger small" onclick="wipe()">Delete everything</button></div>
-  <p class="muted" style="font-size:.88rem">Your data stays only on this device. Download a backup now and then.</p>
+  <p class="muted" style="font-size:.88rem">Your data stays only on this device. Download a backup now and then. Tip: tap Share backup and send it to yourself on WhatsApp, so it is easy to find and restore. It holds your money numbers, so send it only to yourself.</p>
   ${feedbackCard()}`;
 }
 function setS(k,v,re){db.settings[k]=k==="currency"?v:(k==="years"?Math.min(30,Math.max(3,Math.round(num(v)))):k==="targetSave"?Math.min(90,Math.max(0,num(v))):num(v));save();toast("Saved");if(re)render()}
@@ -1045,6 +1046,7 @@ function reports(){
 
 /* ---------- backup ---------- */
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+async function shareBackup(){if(noDemo())return;const f=new File([JSON.stringify(db,null,2)],`money-backup-${isoToday()}.json`,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Money Compass backup"});toast("Backup shared")}catch(e){if(e.name!=="AbortError")toast("Could not share. Use Download backup instead.")}}else{exportData();toast("Sharing is not available here, so the backup was downloaded.")}}
 function exportData(){if(noDemo())return;download(`money-backup-${isoToday()}.json`,JSON.stringify(db,null,2),"application/json");toast("Backup downloaded")}
 function exportCSV(){if(noDemo())return;
   const rows=[["Date","Type","Category","Amount","Note"],...db.tx.sort((a,b)=>a.date.localeCompare(b.date)).map(t=>[t.date,t.type==="inc"?"Income":"Expense",t.type==="inc"?t.cat:catName(t.cat),t.amount,t.note||""])];

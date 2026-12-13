@@ -1046,7 +1046,7 @@ function reports(){
 
 /* ---------- backup ---------- */
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
-async function shareBackup(){if(noDemo())return;const f=new File([JSON.stringify(db,null,2)],`money-backup-${isoToday()}.json`,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Money Compass backup"});toast("Backup shared")}catch(e){if(e.name!=="AbortError")toast("Could not share. Use Download backup instead.")}}else{exportData();toast("Sharing is not available here, so the backup was downloaded.")}}
+async function shareBackup(){if(noDemo())return;const txt=JSON.stringify(db,null,2),nm=`money-backup-${isoToday()}.json`;const tries=[new File([txt],nm,{type:"application/json"}),new File([txt],nm+".txt",{type:"text/plain"})];if(navigator.share&&navigator.canShare){for(const f of tries){if(!navigator.canShare({files:[f]}))continue;try{await navigator.share({files:[f]});toast("Backup shared");return}catch(e){if(e.name==="AbortError")return}}}exportData();toast("Sharing did not work here, so the backup was downloaded instead.")}
 function exportData(){if(noDemo())return;download(`money-backup-${isoToday()}.json`,JSON.stringify(db,null,2),"application/json");toast("Backup downloaded")}
 function exportCSV(){if(noDemo())return;
   const rows=[["Date","Type","Category","Amount","Note"],...db.tx.sort((a,b)=>a.date.localeCompare(b.date)).map(t=>[t.date,t.type==="inc"?"Income":"Expense",t.type==="inc"?t.cat:catName(t.cat),t.amount,t.note||""])];

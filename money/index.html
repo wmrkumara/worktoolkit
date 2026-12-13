@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--seo-->
-<title>Free Money Compass – Budget, Bills &amp; Savings Planner</title>
+<title>Money Compass – Budget, Bills &amp; Savings Planner</title>
 <script>window.KIT_TITLE=document.title</script>
 <meta name="kit-name" content="Money Compass">
-<meta name="description" content="Free budget and money planner: track spending, due dates for card and utility bills, savings goals and loans, and see how your money looks in the future. Nothing uploaded.">
+<meta name="description" content="Budget and money planner: track spending, due dates for card and utility bills, savings goals and loans, and see how your money looks in the future. No sign-up. Use it now.">
 <link rel="canonical" href="https://worktoolkit.app/money/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Work Toolkit">
-<meta property="og:title" content="Free Money Compass – Budget, Bills &amp; Savings Planner">
-<meta property="og:description" content="Free budget and money planner: track spending, due dates for card and utility bills, savings goals and loans, and see how your money looks in the future. Nothing uploaded.">
+<meta property="og:title" content="Money Compass – Budget, Bills &amp; Savings Planner">
+<meta property="og:description" content="Budget and money planner: track spending, due dates for card and utility bills, savings goals and loans, and see how your money looks in the future. No sign-up. Use it now.">
 <meta property="og:url" content="https://worktoolkit.app/money/">
 <meta property="og:image" content="https://worktoolkit.app/icons/money-512.png">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Money Compass","url":"https://worktoolkit.app/money/","description":"Free budget and money planner: track spending, due dates for card and utility bills, savings goals and loans, and see how your money looks in the future. Nothing uploaded.","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Money Compass","url":"https://worktoolkit.app/money/","description":"Budget and money planner: track spending, due dates for card and utility bills, savings goals and loans, and see how your money looks in the future. No sign-up. Use it now.","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
 <meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
@@ -461,11 +461,11 @@ function futureNeed(c){
 }
 function futureIdeas(c,n,o){
   const ideas=[["🎓","Teach what you know","Tuition, online classes or training. Start with 2–3 students and grow from there.","",""],
-    ["💻","Freelance online","Web, design, writing, translation or data entry for local or overseas clients.","../website/","Make a free one-page website"],
-    ["🍰","Sell from home","Food, cakes, crafts or tailoring. Take orders on WhatsApp and Facebook.","../menu/","Make a free menu / order page"],
+    ["💻","Freelance online","Web, design, writing, translation or data entry for local or overseas clients.","../website/","Make a one-page website"],
+    ["🍰","Sell from home","Food, cakes, crafts or tailoring. Take orders on WhatsApp and Facebook.","../menu/","Make a menu / order page"],
     ["🚗","Use what you own","Rent a spare room, vehicle, tools or equipment. Weekend rides or deliveries if you have a vehicle.","",""],
-    ["📈","Earn a raise or a better job","Learn one skill that pays more (English, IT, accounting) and keep your CV up to date.","../cv/","Free CV maker"],
-    ["🧾","Start a small side business","Keep track of clients and send professional invoices from day one.","../invoices/","Free invoice maker"]];
+    ["📈","Earn a raise or a better job","Learn one skill that pays more (English, IT, accounting) and keep your CV up to date.","../cv/","CV maker"],
+    ["🧾","Start a small side business","Keep track of clients and send professional invoices from day one.","../invoices/","Invoice maker"]];
   const list=`<div class="ideas">${ideas.slice(0,n||6).map(i=>`<div class="idea"><span class="ie" aria-hidden="true">${i[0]}</span><div><b>${i[1]}</b><div class="muted">${i[2]}</div>${i[3]?`<a href="${i[3]}">${i[4]} →</a>`:""}</div></div>`).join("")}</div>`;
   return c.level==="green"?`<details${o?" open":""} class="card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Ideas to grow even faster</summary>${list}</details>`:`<h3>Ways to earn more</h3>${list}`;
 }
@@ -941,7 +941,7 @@ function welcome(){
     ["🏦","Know when your loan ends","See the date you are debt-free and the interest you would save by paying a little more."],
     ["🔭","See your next 10 years","A clear picture of whether your income keeps up with rising prices."]];
   return `<div class="hero"><h2 class="pg" style="font-size:1.7rem">Know where your money goes — and where it is heading.</h2>
-  <p class="muted" style="margin:8px 0 0">A simple money planner for everyday people. Free, no sign-up, and your numbers never leave this device.</p></div>
+  <p class="muted" style="margin:8px 0 0">A simple money planner for everyday people. No sign-up, and your numbers never leave this device. Use it now.</p></div>
   <div class="cats" style="margin-top:16px">${pts.map(([i,t,d])=>`<div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:1.6rem;line-height:1">${i}</span><div><b>${t}</b><div class="muted" style="font-size:.92rem">${d}</div></div></div>`).join("")}</div>
   <div class="btns" style="margin-top:18px"><button class="btn" onclick="loadExample()">👀 See it with an example</button><button class="btn ghost" onclick="startOwn()">✏️ Start with my own numbers</button><a class="btn ghost" href="_sample-report.pdf" download="Money-Compass-sample-report.pdf">📄 Download a sample report (PDF)</a><a class="btn ghost" href="_how-to-use.pdf" download="How-to-use-Money-Compass.pdf">📘 How to use (PDF)</a></div>
   <p class="muted" style="font-size:.88rem;margin-top:10px">The example is made-up and never saved, so your own numbers are never touched. Leave it any time.</p>`;

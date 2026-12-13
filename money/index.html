@@ -119,6 +119,9 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-t
 nav.tabs button{flex:1;min-width:0;background:none;border:0;padding:6px 2px;cursor:pointer;color:var(--muted);
   display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.76rem;border-radius:10px}
 nav.tabs button .ic{font-size:1.3rem;line-height:1}
+html[lang="si"] nav.tabs button,html[lang="ta"] nav.tabs button{font-size:.66rem;line-height:1.2;padding:6px 1px;overflow:hidden;text-align:center;overflow-wrap:anywhere}
+html[lang="si"] body,html[lang="ta"] body{line-height:1.6}
+html[lang="si"] .btn,html[lang="ta"] .btn{line-height:1.4}
 nav.tabs button.on{color:var(--navy);font-weight:800;background:var(--navy-soft)}
 .fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;
   border:0;background:var(--navy);color:var(--paper);font-size:2rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:6}
@@ -139,6 +142,13 @@ dialog h2{margin:0 0 14px;font-size:1.2rem}
 .tkhead h1{flex:1;min-width:0;font-size:18px;margin:0}
 .tkhead a.back{color:var(--navy);text-decoration:none;font-weight:700;font-size:20px;line-height:1;padding:4px 8px;border-radius:8px}
 .pg{font-size:1.5rem;margin:0;font-weight:800;letter-spacing:-.02em}
+.langbar{display:flex;gap:6px;justify-content:flex-end;margin:-4px 0 12px}.langbar button{border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:5px 14px;font-weight:700;cursor:pointer;font-size:.88rem}.langbar button.on{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+.verdict{border-radius:16px;padding:14px 16px;border-left:6px solid;margin-top:14px}.verdict b{font-size:1.08rem;display:block}.verdict p{margin:6px 0 0}
+.verdict.red{background:var(--red-soft);border-color:var(--red)}.verdict.amber{background:var(--gold-soft);border-color:var(--gold)}.verdict.green{background:var(--green-soft);border-color:var(--green)}
+.need{margin-top:10px}.need .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.92rem;margin-bottom:4px}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.idea{display:flex;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}.idea .ie{font-size:1.5rem;line-height:1}.idea .muted{font-size:.9rem}.idea a{display:inline-block;margin-top:6px;font-weight:700;color:var(--navy)}
 .demobar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:12px;padding:9px 12px;margin-bottom:14px;font-size:.92rem}
 .hero{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}
 .heads{display:flex;gap:14px;align-items:center}
@@ -151,7 +161,9 @@ dialog h2{margin:0 0 14px;font-size:1.2rem}
 .dleg{flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
 .dleg div{display:flex;align-items:center;gap:8px}.dleg i{width:12px;height:12px;border-radius:3px;flex:none}.dleg span{flex:1}.dleg small{color:var(--muted);min-width:46px;text-align:right}
 .chg{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0}.chg + .chg{border-top:1px solid var(--line)}
-@media print{.tkhead,nav.tabs,.fab,.noprint,.toast{display:none!important}body{padding:0;background:#fff}.wrap{max-width:none}.card,.kpi,.alert{break-inside:avoid}}
+.printhead,.printfoot{display:none}
+.fbk .btn.wa{display:inline-flex;align-items:center;gap:8px;background:#0f7a3d;color:#fff;text-decoration:none;border:0}.fbk .btn.wa svg{width:18px;height:18px;fill:#fff}
+@media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--paper:#fff;--ink:#18213A;--muted:#5E6782;--line:#DCE1EC;--navy:#22306B;--navy-soft:#DFE4F6;--gold:#B88A12;--gold-soft:#F7EDCF;--red:#B23A3A;--red-soft:#F7DEDE;--green:#2B7A4B;--green-soft:#DCEFE3;color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.printhead{display:block;border-bottom:2px solid var(--navy);padding:0 0 8px;margin-bottom:14px}.printhead b{font-size:1.15rem}.printhead span{display:block;color:var(--muted);font-size:.85rem}.verdict,.need,.idea,.chg,.steps li{break-inside:avoid}h3{break-after:avoid}.langbar,.demobar,.kit-help,.kit-float,.kit-trust{display:none!important}.printfoot{display:block!important;margin-top:18px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;break-inside:avoid}.tkhead,nav.tabs,.fab,.noprint,.toast{display:none!important}body{padding:0;background:#fff}.wrap{max-width:none}.card,.kpi,.alert{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -174,12 +186,14 @@ dialog h2{margin:0 0 14px;font-size:1.2rem}
 
 <script src="../kit/brand.js"></script>
 <script src="../kit/kit.js"></script>
+<script src="i18n-dict.js"></script>
+<script src="i18n.js"></script>
 <script>
 const KEY="moneyCompass_v1";
 const DEFAULT_CATS=[["Housing / rent",0],["Food & groceries",0],["Transport",0],["Electricity, water, phone",0],
  ["Loans / EMI",0],["Money sent home",0],["Children & education",0],["Health",0],["Shopping & personal",0],["Fun & eating out",0],["Other",0]];
 const blank=()=>({
-  settings:{currency:"LKR",income:0,raise:5,inflation:6,savings:0,savingsReturn:4,years:10,targetSave:20,hardInf:3,hardRaise:2,goodRaise:5},
+  settings:{currency:"LKR",income:0,raise:5,inflation:6,savings:0,savingsReturn:6,years:10,targetSave:20,hardInf:3,hardRaise:2,goodRaise:5},
   cats:DEFAULT_CATS.map(([n,l])=>({id:uid(),name:n,limit:l})),
   incomeSrc:[{name:"Salary",regular:true},{name:"Web development",regular:false},{name:"Part-time job",regular:false},{name:"Side business",regular:false},{name:"Other income",regular:false}],
   tx:[],recurring:[],goals:[],loans:[],bills:[]
@@ -187,19 +201,21 @@ const blank=()=>({
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 let db=load(), tab="home", cur=new Date(); cur.setDate(1);
 let futureMode="normal";
+let demoOn=false;try{demoOn=sessionStorage.getItem("mc_demo")==="1"}catch(e){}
+const QP=new URLSearchParams(location.search);if(QP.get("example")==="1"){demoOn=true;try{sessionStorage.setItem("mc_demo","1")}catch(e){}}
 
 function fixSrc(d){if(d.incomeSrc.some(s=>typeof s==="string")){d.incomeSrc=d.incomeSrc.map(s=>typeof s==="string"?{name:s,regular:s==="Salary"}:s);d.incomeSrc.splice(1,0,{name:"Web development",regular:false},{name:"Part-time job",regular:false})}return d}
-function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);const b=blank();return fixSrc({...b,...d,settings:{...b.settings,...d.settings}})}}catch(e){}return blank()}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d.demo)return blank();const b=blank();return fixSrc({...b,...d,settings:{...b.settings,...d.settings}})}}catch(e){}return blank()}
 let futureExtra=false, q="", fcat="";
 const isRegular=name=>{const s=db.incomeSrc.find(x=>x.name===name);return s?s.regular:false};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast("Could not save on this device")}}
+function save(){if(demoOn)return;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast("Could not save on this device")}}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=parseFloat(String(v).replace(/,/g,""));return isFinite(n)?n:0};
 const money=(n,short)=>{const c=db.settings.currency;const a=Math.abs(n);
   let s= short&&a>=1e6? (a/1e6).toFixed(a>=1e7?0:1)+"M" : short&&a>=1e4? Math.round(a/1e3)+"k" : Math.round(a).toLocaleString();
   return (n<0?"−":"")+c+" "+s};
 const mkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
-const mname=d=>d.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+const mname=d=>d.toLocaleDateString(LOC(),{month:"long",year:"numeric"});
 const isoToday=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 /* in-page replacements for confirm() / prompt() (browser popups are blocked in some viewers) */
 function modal(html,read){return new Promise(res=>{const d=document.getElementById("dlg2"),f=document.getElementById("dlg2Form");let done=false;const end=v=>{if(done)return;done=true;if(d.open)d.close();res(v)};
@@ -289,7 +305,7 @@ const alertHTML=a=>`<div class="alerts">${a.map(([c,t,d])=>`<div class="alert ${
 function render(){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   document.getElementById("fab").style.display=tab==="home"?"":"none";
-  document.getElementById("app").innerHTML=demoBar()+({home,budget,reports,plan,future,setup,welcome})[tab]();
+  document.getElementById("app").innerHTML=langBar()+demoBar()+({home,budget,reports,plan,future,setup,welcome})[tab]();
 }
 function go(t){tab=t;render();window.scrollTo(0,0)}
 function shiftMonth(n){cur.setMonth(cur.getMonth()+n);render()}
@@ -319,7 +335,8 @@ function home(){
     <select id="fcat" aria-label="Filter entries" onchange="fcat=this.value;refreshTx()" style="padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)">
       <option value="">All entries</option><option value="__inc" ${fcat==="__inc"?"selected":""}>Income only</option>
       ${db.cats.map(c=>`<option value="${c.id}" ${fcat===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select></div>
-  <div id="txlist">${txList()}</div>`;
+  <div id="txlist">${txList()}</div>
+  ${feedbackCard()}`;
 }
 function txList(){
   const searching=!!(q||fcat), ql=q.trim().toLowerCase();
@@ -349,7 +366,7 @@ function incomeBox(st){
   return html+`</div>`;
 }
 function txRow(t,long){
-  return `<div class="tx" onclick="editTx('${t.id}')"><div class="l">${esc(t.type==="inc"?t.cat:catName(t.cat))}<small>${new Date(t.date).toLocaleDateString(undefined,long?{day:"numeric",month:"short",year:"numeric"}:{day:"numeric",month:"short"})}${t.note?" · "+esc(t.note):""}${t.rid?" · repeats":""}</small></div>
+  return `<div class="tx" onclick="editTx('${t.id}')"><div class="l">${esc(t.type==="inc"?t.cat:catName(t.cat))}<small>${new Date(t.date).toLocaleDateString(LOC(),long?{day:"numeric",month:"short",year:"numeric"}:{day:"numeric",month:"short"})}${t.note?" · "+esc(t.note):""}${t.rid?" · repeats":""}</small></div>
   <div class="amt ${t.type==="inc"?"pos":""}">${t.type==="inc"?"+":"−"}${money(t.amount)}</div></div>`;
 }
 
@@ -361,7 +378,7 @@ function budget(){
   <p style="margin:8px 0 0" class="${inc-tot<0?"neg":"pos"}"><b>${inc-tot>=0?"Plan leaves "+money(inc-tot)+" to save":"Plan is "+money(tot-inc)+" more than income"}</b>${inc>0?` (${Math.round((inc-tot)/inc*100)}% of income)`:""}</p></div>
   <h3>Set a limit for each category</h3>
   <div class="card">${db.cats.map(c=>`<div class="field row2" style="align-items:end;margin-bottom:10px">
-    <div><label for="n_${c.id}">Category</label><input id="n_${c.id}" value="${esc(c.name)}" onchange="setCat('${c.id}','name',this.value)"></div>
+    <div><label for="n_${c.id}">Category</label><input id="n_${c.id}" data-tv value="${esc(c.name)}" onchange="setCat('${c.id}','name',this.value)"></div>
     <div><label for="l_${c.id}">Limit per month</label><input id="l_${c.id}" inputmode="decimal" value="${c.limit||""}" placeholder="0" onchange="setCat('${c.id}','limit',this.value)"></div>
     <button class="btn danger small" style="grid-column:1/-1;justify-self:end" onclick="delCat('${c.id}')" aria-label="Remove ${esc(c.name)}">Remove</button></div>`).join("")}
   <div class="btns"><button class="btn ghost small" onclick="addCat()">+ Add category</button></div></div>
@@ -386,7 +403,7 @@ function flow(){
   const max=Math.max(1,...stats.map(s=>Math.max(s.exp, s.exp>0?s.inc:0)));
   const W=700,H=240,bw=W/12;
   const bars=stats.map((s,i)=>{const x=i*bw;const hi=s.exp>0?s.inc/max*(H-30):0, he=s.exp/max*(H-30);
-    const lab=new Date(s.k+"-01").toLocaleDateString(undefined,{month:"short"});
+    const lab=new Date(s.k+"-01").toLocaleDateString(LOC(),{month:"short"});
     return `<rect x="${x+bw*.14}" y="${H-20-hi}" width="${bw*.34}" height="${hi}" rx="3" fill="var(--navy)"/>
     <rect x="${x+bw*.52}" y="${H-20-he}" width="${bw*.34}" height="${he}" rx="3" fill="${s.exp>s.inc?"var(--red)":"var(--gold)"}"/>
     <text x="${x+bw/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--muted)">${lab}</text>`}).join("");
@@ -397,8 +414,88 @@ function flow(){
   ${withData.length?`<div class="alerts"><div class="alert ${avgIn-avgOut<0?"red":"green"}"><b>Average month: ${money(avgIn)} in, ${money(avgOut)} out</b>That leaves ${money(avgIn-avgOut)} a month — about ${money((avgIn-avgOut)*12)} a year. Extra income averages ${money(avgExtra())} a month.</div></div>`:""}
   <h3>Month by month</h3>
   <div class="card tablewrap"><table><thead><tr><th>Month</th><th>Regular</th><th>Extra</th><th>Total in</th><th>Out</th><th>Left</th><th>Running total</th></tr></thead><tbody>
-  ${stats.filter(s=>s.exp>0).map(s=>{run+=s.left;return `<tr class="${s.left<0?"bad":""}"><td>${new Date(s.k+"-01").toLocaleDateString(undefined,{month:"short",year:"numeric"})}</td><td>${money(s.regular)}</td><td>${money(s.extra)}</td><td>${money(s.inc)}</td><td>${money(s.exp)}</td><td>${money(s.left)}</td><td>${money(run)}</td></tr>`}).join("")||`<tr><td colspan="7" class="muted" style="text-align:left">Add expenses to see your cash flow.</td></tr>`}
+  ${stats.filter(s=>s.exp>0).map(s=>{run+=s.left;return `<tr class="${s.left<0?"bad":""}"><td>${new Date(s.k+"-01").toLocaleDateString(LOC(),{month:"short",year:"numeric"})}</td><td>${money(s.regular)}</td><td>${money(s.extra)}</td><td>${money(s.inc)}</td><td>${money(s.exp)}</td><td>${money(s.left)}</td><td>${money(run)}</td></tr>`}).join("")||`<tr><td colspan="7" class="muted" style="text-align:left">Add expenses to see your cash flow.</td></tr>`}
   </tbody></table></div>`;
+}
+
+/* ---------- future check: verdict, income needed, ways to earn more ---------- */
+function futureCheck(mode){
+  const s=db.settings;if(!s.income)return null;
+  const sc={normal:{},bad:{inflation:s.inflation+s.hardInf,raise:Math.max(0,s.raise-s.hardRaise)},good:{raise:s.raise+s.goodRaise}}[mode||"normal"];
+  const f=forecast(sc),rr=sc.raise??s.raise,ii=sc.inflation??s.inflation,Y=s.years,last=f.rows[Y],t=s.targetSave/100,yr=new Date().getFullYear();
+  const need=y=>f.E0*Math.pow(1+ii/100,y)/(1-t),have=y=>f.I0*Math.pow(1+rr/100,y);
+  const y5=Math.min(5,Y),n5=need(y5),h5=have(y5),gap5=Math.max(0,n5-h5);
+  const reqGrow=Math.max(ii,(Math.pow(n5/f.I0,1/y5)-1)*100),real=last.bal/Math.pow(1+ii/100,Y),efm=f.E0>0?s.savings/f.E0:0;
+  const level=(f.crossYear!==null||last.bal<0)?"red":(rr<ii||last.rate<t||efm<3)?"amber":"green";
+  const hourly=f.I0/(52/12*40),gapToday=gap5/Math.pow(1+ii/100,y5),hours=hourly>0?gapToday/hourly/(52/12):0;
+  return {f,rr,ii,Y,last,yr,y5,n5,h5,gap5,nY:need(Y),hY:have(Y),reqGrow,real,efm,level,hourly,gapToday,hours,t,s};
+}
+function futureVerdict(c){
+  const L=c.level,f=c.f,yr=c.yr,icon={red:"🔴",amber:"🟡",green:"🟢"}[L];
+  const head={red:"Hard times ahead — act now",amber:"You are fine today, but watch the gap",green:"Healthy path — keep the same discipline"}[L];
+  let body;
+  if(L==="red") body=f.crossYear===0?"Your costs are already higher than your income. Every month you wait makes the gap bigger.":
+    f.crossYear!==null?(f.crossYear===1?`Around ${yr+f.crossYear}, your costs will be higher than your income. You have about ${f.crossYear} year to act.`:`Around ${yr+f.crossYear}, your costs will be higher than your income. You have about ${f.crossYear} years to act.`):
+    `Your income stays ahead, but your savings run out around ${yr+f.brokeYear}. Act before then.`;
+  else if(L==="amber") body=c.rr<c.ii?`Your income grows ${c.rr}% a year but prices grow ${c.ii}%. Today it is fine, but over time the gap eats your savings. Small changes now protect you later.`:
+    c.efm<3?`Your emergency money covers only ${c.efm.toFixed(1)} months. Build it up first, then you are safe.`:
+    `In the coming years you would save less than your ${c.s.targetSave}% target. A small extra income now fixes it.`;
+  else body=`Your income stays ahead of prices. In ${yr+c.Y} you could have about ${money(c.last.bal,true)} saved (about ${money(c.real,true)} in today's money). Keep doing what you are doing.`;
+  return `<div class="verdict ${L}"><b><span aria-hidden="true">${icon}</span> ${head}</b><p>${body}</p></div>`;
+}
+function futureNeed(c){
+  const rows=[c.y5,...(c.Y>c.y5?[c.Y]:[])].map(y=>{const n=y===c.y5?c.n5:c.nY,h=y===c.y5?c.h5:c.hY,ok=h>=n;
+    return `<div class="need"><div class="row"><b>${c.yr+y}</b><span class="muted">Needed ${money(n,true)} · Your plan ${money(h,true)}</span></div>
+    <div class="bar" role="img" aria-label="${Math.round(Math.min(100,h/n*100))}% covered"><i style="width:${Math.min(100,h/n*100)}%;background:${ok?"var(--green)":"var(--red)"}"></i></div></div>`}).join("");
+  return `<h3>How much income will you need?</h3><div class="card">
+  <p style="margin:0 0 10px">Prices rise about <b>${c.ii}%</b> a year and you plan a <b>${c.rr}%</b> raise. To keep today's lifestyle and still save ${c.s.targetSave}%, your income must grow about <b>${c.reqGrow.toFixed(1)}% a year</b>.</p>
+  ${rows}
+  ${c.gap5>0?`<p class="neg" style="margin:10px 0 0"><b>Gap in ${c.yr+c.y5}: ${money(c.gap5)} a month.</b></p>
+  <p class="muted" style="margin:4px 0 0;font-size:.9rem">At your pay rate of about ${money(c.hourly)} an hour, closing this gap (${money(c.gapToday)} a month in today's money) takes about ${Math.max(1,Math.round(c.hours))} extra hours a week.</p>`
+  :`<p class="pos" style="margin:10px 0 0"><b>No gap — your plan keeps you ahead.</b></p>`}</div>`;
+}
+function futureIdeas(c,n,o){
+  const ideas=[["🎓","Teach what you know","Tuition, online classes or training. Start with 2–3 students and grow from there.","",""],
+    ["💻","Freelance online","Web, design, writing, translation or data entry for local or overseas clients.","../website/","Make a free one-page website"],
+    ["🍰","Sell from home","Food, cakes, crafts or tailoring. Take orders on WhatsApp and Facebook.","../menu/","Make a free menu / order page"],
+    ["🚗","Use what you own","Rent a spare room, vehicle, tools or equipment. Weekend rides or deliveries if you have a vehicle.","",""],
+    ["📈","Earn a raise or a better job","Learn one skill that pays more (English, IT, accounting) and keep your CV up to date.","../cv/","Free CV maker"],
+    ["🧾","Start a small side business","Keep track of clients and send professional invoices from day one.","../invoices/","Free invoice maker"]];
+  const list=`<div class="ideas">${ideas.slice(0,n||6).map(i=>`<div class="idea"><span class="ie" aria-hidden="true">${i[0]}</span><div><b>${i[1]}</b><div class="muted">${i[2]}</div>${i[3]?`<a href="${i[3]}">${i[4]} →</a>`:""}</div></div>`).join("")}</div>`;
+  return c.level==="green"?`<details${o?" open":""} class="card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Ideas to grow even faster</summary>${list}</details>`:`<h3>Ways to earn more</h3>${list}`;
+}
+function futurePlan(c){
+  const s=c.s,st=monthStats(mkey(new Date())),top=Object.entries(st.byCat).sort((a,b)=>b[1]-a[1])[0],steps=[];
+  if(c.level==="green"){
+    steps.push(`Pay yourself first: move ${money(c.f.I0*c.t)} to savings as soon as your salary arrives.`);
+    steps.push(`Keep 3–6 months of expenses (${money(c.f.E0*3)} to ${money(c.f.E0*6)}) as emergency money.`);
+    steps.push(`Ask for a raise at least as big as inflation (${c.ii}% a year).`);
+    steps.push("Put extra savings where they beat inflation, such as fixed deposits (check with a licensed advisor).");
+    steps.push("Review your numbers every 3 months and update the Setup page.");
+    return `<h3>Keep up the good work</h3><div class="card"><ol class="steps">${steps.map(x=>`<li>${x}</li>`).join("")}</ol></div>`;
+  }
+  if(c.gap5>0) steps.push(`Add about <b>${money(c.gapToday)}</b> a month of extra income within ${c.y5} years. At your own pay rate that is about ${Math.max(1,Math.round(c.hours))} hours a week.`);
+  if(top&&top[1]>0) steps.push(`Spend less where it counts: your biggest cost this month is ${catName(top[0])} (${money(top[1])}). Trimming 10% saves <b>${money(top[1]*.1*12)}</b> a year.`);
+  steps.push(`Ask for a raise of at least <b>${c.reqGrow.toFixed(1)}% a year</b>, or learn a skill that pays more.`);
+  if(c.efm<3) steps.push(`Build emergency money first: <b>${money(Math.max(0,c.f.E0*3-s.savings))}</b> more gives you 3 months of safety.`);
+  if(db.loans.some(l=>l.balance>0)) steps.push("Pay a little extra on your loan. It ends sooner and saves interest (see the Plan tab).");
+  if(s.savingsReturn<c.ii) steps.push(`Your savings earn ${s.savingsReturn}% but prices rise ${c.ii}%, so savings lose value. Look at fixed deposits or other options that beat inflation (check with a licensed advisor).`);
+  return `<h3>Your action plan</h3><div class="card"><ol class="steps">${steps.map(x=>`<li>${x}</li>`).join("")}</ol></div>`;
+}
+function futureSection(f){
+  const c=futureCheck("normal");if(!c||!f)return "";
+  const sc=[["bad","Hard times"],["normal","As planned"],["good","If I earn more"]].map(([m,l])=>{const k=futureCheck(m),ic={red:"🔴",amber:"🟡",green:"🟢"}[k.level];
+    return `<div class="chg"><span><span aria-hidden="true">${ic}</span> ${l}</span><span style="text-align:right"><b class="${k.last.bal<0?"neg":"pos"}">${money(k.last.bal,true)}</b> <small class="muted">in ${k.yr+k.Y}</small></span></div>`}).join("");
+  return `<h3>Where you are heading — the next ${c.Y} years</h3>
+  <div class="card">${futureMini(f)}<div class="legend"><span><i style="background:var(--navy)"></i>Monthly income</span><span><i style="background:var(--red)"></i>Monthly costs</span></div></div>
+  ${futureVerdict(c)}${futureNeed(c)}
+  <h3>Three possible futures</h3><div class="card">${sc}<p class="muted" style="margin:8px 0 0;font-size:.88rem">Same income and costs, three different paths. Aim for the green one.</p></div>
+  ${futurePlan(c)}${futureIdeas(c,6,true)}`;
+}
+function futureReport(c){
+  const rows=`<div class="chg"><span>${c.yr+c.y5}: Needed ${money(c.n5,true)}</span><span class="${c.gap5>0?"neg":"pos"}"><b>Your plan ${money(c.h5,true)}</b></span></div>`;
+  return `${futureVerdict(c)}<div class="card" style="margin-top:10px"><div class="chg"><span>Income must grow at least</span><b>${c.reqGrow.toFixed(1)}% a year</b></div>${rows}</div>
+  <div class="btns noprint" style="margin-top:10px"><button class="btn ghost small" onclick="go('future')">Open the Future tab for the full plan</button></div>`;
 }
 
 function future(){
@@ -414,7 +511,7 @@ function future(){
   const grid=[0,.25,.5,.75,1].map(p=>`<line x1="${P}" x2="${W-10}" y1="${Y(max*p)}" y2="${Y(max*p)}" stroke="var(--line)"/><text x="${P-6}" y="${Y(max*p)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${money(max*p,true).replace(s.currency+" ","")}</text>`).join("");
   const xl=f.rows.filter(r=>r.y%Math.ceil(n/10)===0).map(r=>`<text x="${X(r.y)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--muted)">${new Date().getFullYear()+r.y}</text>`).join("");
   const cross=f.crossYear?`<line x1="${X(f.crossYear)}" x2="${X(f.crossYear)}" y1="20" y2="${H-28}" stroke="var(--red)" stroke-dasharray="5 4"/><text x="${X(f.crossYear)+6}" y="32" font-size="12" font-weight="800" fill="var(--red)">Costs overtake income</text>`:"";
-  const last=f.rows[f.rows.length-1];
+  const last=f.rows[f.rows.length-1], fc=futureCheck(futureMode);
   const needInc=f.E0*(1/(1-s.targetSave/100));
   const rr=futureMode==="normal"?s.raise:(scen[futureMode].raise??s.raise), ii=futureMode==="normal"?s.inflation:(scen[futureMode].inflation??s.inflation);
 
@@ -439,12 +536,10 @@ function future(){
   <p class="muted" style="margin-top:-6px;font-size:.9rem">Income +${rr}% a year · prices +${ii}% a year · spending starts at ${money(f.E0)} a month (${be.from}).</p>
   <div class="card"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly income versus monthly costs over the coming years">${grid}${cross}${line("inc","var(--navy)")}${line("exp","var(--red)")}${xl}</svg>
   <div class="legend"><span><i style="background:var(--navy)"></i>Monthly income</span><span><i style="background:var(--red)"></i>Monthly costs</span></div></div>
-  <div class="alerts">
-  ${f.crossYear!==null?`<div class="alert red"><b>${f.crossYear===0?"Your costs are already higher than your income":`Around ${new Date().getFullYear()+f.crossYear}, costs overtake income`}</b>${f.brokeYear!==null?`At this pace your savings run out around ${new Date().getFullYear()+f.brokeYear}.`:"After that, you'll be using savings every month."}</div>`
-   :`<div class="alert green"><b>Income stays ahead of costs for the next ${s.years} years</b>In ${new Date().getFullYear()+s.years} you'd have about ${money(last.bal)} saved.</div>`}
-  </div>
-  <h3>What to do</h3>
-  <div class="card"><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px">${acts.map(a=>`<li>${a}</li>`).join("")}</ol></div>
+  ${futureVerdict(fc)}
+  ${futureNeed(fc)}
+  ${futurePlan(fc)}
+  ${futureIdeas(fc)}
   <h3>Year by year</h3>
   <div class="card tablewrap"><table><thead><tr><th>Year</th><th>Income / mo</th><th>Costs / mo</th><th>Left / mo</th><th>Savings</th></tr></thead><tbody>
   ${f.rows.map(r=>`<tr class="${r.surplus<0?"bad":""}"><td>${new Date().getFullYear()+r.y}</td><td>${money(r.inc)}</td><td>${money(r.exp)}</td><td>${money(r.surplus)}</td><td>${money(r.bal)}</td></tr>`).join("")}
@@ -456,7 +551,7 @@ function setup(){
   const s=db.settings;
   const f=(id,label,val,hint,attr="")=>`<div class="field"><label for="s_${id}">${label}</label><input id="s_${id}" inputmode="decimal" value="${val}" ${attr} onchange="setS('${id}',this.value)">${hint?`<div class="hint">${hint}</div>`:""}</div>`;
   return `<div class="top"><h2 class="pg">Setup</h2></div>
-  ${!db.demo&&!db.tx.length?`<div class="card" style="margin-bottom:14px"><b>Want to see how it looks first?</b><p class="muted" style="margin:4px 0 10px;font-size:.92rem">Load made-up example data to explore every tab. You can clear it with one tap.</p><button class="btn ghost small" onclick="loadExample()">👀 See an example</button></div>`:""}
+  ${!demoOn?`<div class="card" style="margin-bottom:14px"><b>Want to see how it looks first?</b><p class="muted" style="margin:4px 0 10px;font-size:.92rem">Open a made-up example to explore every tab. It is never saved, so your own numbers are never touched.</p><button class="btn ghost small" onclick="loadExample()">👀 See an example</button></div>`:""}
   <div class="card">
     <div class="field"><label for="s_currency">Currency</label><select id="s_currency" onchange="setS('currency',this.value,true)">
       ${["LKR","AED","USD","INR","SAR","QAR","GBP","EUR"].map(c=>`<option ${c===s.currency?"selected":""}>${c}</option>`).join("")}</select></div>
@@ -464,10 +559,10 @@ function setup(){
     ${f("savings","Savings you have now",s.savings||"","Bank, fixed deposits, cash you can use in an emergency.")}
     <div class="row2">
       ${f("raise","Income increase per year (%)",s.raise,"Your expected yearly raise.")}
-      ${f("inflation","Cost of living increase per year (%)",s.inflation,"How fast prices rise for you.")}
+      ${f("inflation","Cost of living increase per year (%)",s.inflation,"How fast prices rise for you. Sri Lanka's Central Bank targets 5%; official inflation was about 1.6%–5.4% in early 2026 (cbsl.gov.lk). Your own costs often rise faster, so 6–8% is a careful figure.")}
     </div>
     <div class="row2">
-      ${f("savingsReturn","Return on savings per year (%)",s.savingsReturn,"Interest your savings earn.")}
+      ${f("savingsReturn","Return on savings per year (%)",s.savingsReturn,"Interest your savings earn. One-year fixed deposits paid roughly 6.5%–8% in 2026 — check your bank.")}
       ${f("targetSave","Saving target (% of income)",s.targetSave,"20% is a common goal.")}
     </div>
     ${f("years","Years to look ahead",s.years,"Between 3 and 30.")}
@@ -478,16 +573,17 @@ function setup(){
     ${f("goodRaise","If I earn more: extra raise (%)",s.goodRaise,"Added to your yearly raise.")}
   </div>
   <h3>Income sources</h3>
-  <div class="card">${db.incomeSrc.map((s,i)=>`<div class="row2" style="align-items:center;margin-bottom:8px"><input value="${esc(s.name)}" aria-label="Income source name" style="padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)" onchange="renameSrc(${i},this.value)">
+  <div class="card">${db.incomeSrc.map((s,i)=>`<div class="row2" style="align-items:center;margin-bottom:8px"><input data-tv value="${esc(s.name)}" aria-label="Income source name" style="padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)" onchange="renameSrc(${i},this.value)">
   <label style="display:flex;gap:8px;align-items:center;font-size:.92rem"><input type="checkbox" ${s.regular?"checked":""} onchange="db.incomeSrc[${i}].regular=this.checked;save();toast('Saved')"> Regular monthly pay</label></div>`).join("")}
   <button class="btn ghost small" onclick="addSrc()">+ Add income source</button>
   <p class="muted" style="font-size:.85rem;margin:10px 0 0">Tick "Regular" only for fixed pay like salary. Everything else counts as extra income.</p></div>
   <h3>Backup</h3>
   <div class="card btns"><button class="btn small" onclick="exportData()">Download backup</button>
-  <button class="btn ghost small" onclick="document.getElementById('importFile').click()">Restore backup</button>
+  <button class="btn ghost small" onclick="if(!noDemo())document.getElementById('importFile').click()">Restore backup</button>
   <button class="btn ghost small" onclick="exportCSV()">Export to Excel (CSV)</button>
   <button class="btn danger small" onclick="wipe()">Delete everything</button></div>
-  <p class="muted" style="font-size:.88rem">Your data stays only on this device. Download a backup now and then.</p>`;
+  <p class="muted" style="font-size:.88rem">Your data stays only on this device. Download a backup now and then.</p>
+  ${feedbackCard()}`;
 }
 function setS(k,v,re){db.settings[k]=k==="currency"?v:(k==="years"?Math.min(30,Math.max(3,Math.round(num(v)))):num(v));save();toast("Saved");if(re)render()}
 function renameSrc(i,v){const n=v.trim();if(!n)return render();const old=db.incomeSrc[i].name;db.incomeSrc[i].name=n;db.tx.forEach(t=>{if(t.type==="inc"&&t.cat===old)t.cat=n});save();toast("Saved")}
@@ -617,7 +713,7 @@ function loanCard(l){
   if(l.balance<=0) info="🎉 Paid off!";
   else if(!isFinite(p.n)) info=`<span class="neg">Your payment does not cover the monthly interest, so the loan never ends. Pay more.</span>`;
   else{const d=new Date();d.setMonth(d.getMonth()+Math.ceil(p.n));
-    info=`Paid off in about <b>${Math.ceil(p.n)} months</b> (${d.toLocaleDateString(undefined,{month:"short",year:"numeric"})}). Interest you will pay: <b>${money(p.interest)}</b>.`+
+    info=`Paid off in about <b>${Math.ceil(p.n)} months</b> (${d.toLocaleDateString(LOC(),{month:"short",year:"numeric"})}). Interest you will pay: <b>${money(p.interest)}</b>.`+
       (isFinite(p2.n)&&p.n-p2.n>=1?` Paying 10% more (${money(l.payment*1.1)}) saves ${Math.round(p.n-p2.n)} months and ${money(p.interest-p2.interest)} interest.`:"")}
   return `<div class="card" style="margin-bottom:10px"><div class="row2" style="align-items:center"><b>${esc(l.name)}</b><span style="text-align:right"><b>${money(l.balance)}</b> <span class="muted">left</span></span></div>
   <p class="muted" style="margin:6px 0 10px;font-size:.9rem">${money(l.payment)} a month · ${l.rate}% a year<br>${info}</p>
@@ -689,7 +785,7 @@ function smartAdd(){
   dlg.showModal();
 }
 const daysLeft=iso=>{const t=new Date();t.setHours(0,0,0,0);const[y,m,d]=iso.split("-").map(Number);return Math.round((new Date(y,m-1,d)-t)/86400000)};
-const fmtDate=iso=>{const[y,m,d]=iso.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})};
+const fmtDate=iso=>{const[y,m,d]=iso.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(LOC(),{day:"numeric",month:"short",year:"numeric"})};
 function billCard(b){
   const d=daysLeft(b.due),cls=d<0?"neg":d<=5?"":"muted",when=d<0?`Overdue by ${-d} day${d<-1?"s":""}`:d===0?"Due today":d===1?"Due tomorrow":`Due in ${d} days`;
   return `<div class="card" style="margin-bottom:10px"><div class="row2" style="align-items:center"><b>${esc(b.name)}</b><span style="text-align:right"><b>${money(b.amount)}</b></span></div>
@@ -765,7 +861,7 @@ function plan(){
 function exampleDB(){
   const d=blank(), cid=n=>d.cats.find(c=>c.name===n).id, P=n=>String(n).padStart(2,"0");
   d.demo=true;d.welcomed=true;
-  Object.assign(d.settings,{income:185000,savings:420000,raise:6,inflation:7,savingsReturn:5,targetSave:20,years:10});
+  Object.assign(d.settings,{income:200000,savings:650000,raise:4,inflation:7,savingsReturn:6,targetSave:20,years:10});
   const lim={"Housing / rent":45000,"Food & groceries":40000,"Transport":15000,"Electricity, water, phone":13000,"Loans / EMI":22000,"Money sent home":15000,"Children & education":10000,"Health":5000,"Shopping & personal":10000,"Fun & eating out":10000,"Other":5000};
   d.cats.forEach(c=>c.limit=lim[c.name]||0);
   const now=new Date(),today=now.getDate(),w=(i,j)=>1+Math.sin(i*7.3+j*3.1)*.11;
@@ -775,7 +871,7 @@ function exampleDB(){
     const add=(type,cat,amt,day,note,rk)=>{if(i===0&&day>today)return false;
       d.tx.push({id:uid(),type,amount:Math.round(amt/100)*100,cat,date:`${k}-${P(Math.min(day,dim))}`,note});
       if(rk){(recs[rk]=recs[rk]||[]).push(k)}return true};
-    add("inc","Salary",185000,25,"Monthly salary");
+    add("inc","Salary",200000,25,"Monthly salary");
     if(i===4)add("inc","Web development",38000,12,"Shop website for a client");
     if(i===2)add("inc","Web development",62000,16,"Online store project");
     if(i===1)add("inc","Part-time job",25000,20,"Weekend tutoring");
@@ -795,7 +891,7 @@ function exampleDB(){
   d.recurring=[{id:uid(),type:"exp",cat:cid("Housing / rent"),amount:45000,day:1,note:"Rent",start:keys[0],done:recs.rent||[]},
     {id:uid(),type:"exp",cat:cid("Loans / EMI"),amount:22000,day:5,note:"Car loan EMI",start:keys[0],done:recs.emi||[]}];
   const mk=n=>{const t=new Date(now.getFullYear(),now.getMonth()+n,1);return mkey(t)};
-  d.goals=[{id:uid(),name:"Emergency fund (6 months)",target:600000,saved:420000,deadline:mk(10)},
+  d.goals=[{id:uid(),name:"Emergency fund (6 months)",target:1100000,saved:650000,deadline:mk(18)},
     {id:uid(),name:"Family trip to Kandy",target:120000,saved:85000,deadline:mk(3)},
     {id:uid(),name:"House deposit",target:2500000,saved:310000,deadline:mk(48)}];
   d.loans=[{id:uid(),name:"Car loan",balance:1150000,rate:12,payment:22000}];
@@ -806,17 +902,30 @@ function exampleDB(){
     {id:uid(),name:"Home internet",amount:4490,minDue:0,due:due(9),monthly:true,cat:cid("Electricity, water, phone")}];
   return d;
 }
-const needWelcome=()=>!db.welcomed&&!db.demo&&!db.tx.length&&!db.settings.income;
+const langBar=()=>`<div class="langbar noprint" role="group" aria-label="Language">${[["en","English"],["si","සිංහල"],["ta","தமிழ்"]].map(([c,n])=>`<button class="${I18N.lang===c?"on":""}" lang="${c}" onclick="I18N.set('${c}')" ${I18N.lang===c?'aria-pressed="true"':'aria-pressed="false"'}>${n}</button>`).join("")}</div>`;
+const needWelcome=()=>!demoOn&&!db.welcomed&&!db.tx.length&&!db.settings.income;
+/* The example lives only in memory. It is never written to storage, so your own numbers are never touched. */
 function loadExample(){
-  if(db.tx.length&&!db.demo){toast("Example only loads on an empty page");return}
-  db=exampleDB();save();tab="home";cur=new Date();cur.setDate(1);render();window.scrollTo(0,0);toast("Example loaded — explore every tab");
+  try{sessionStorage.setItem("mc_demo","1")}catch(e){}
+  demoOn=true;db=exampleDB();tab="home";cur=new Date();cur.setDate(1);render();window.scrollTo(0,0);toast("Example loaded — explore every tab");
 }
 async function clearExample(){
-  if(!await askConfirm("Clear the example and start with your own numbers? Everything shown now is made-up sample data, so nothing of yours is lost.","Clear example"))return;
-  db=blank();db.welcomed=true;save();tab="setup";cur=new Date();cur.setDate(1);render();window.scrollTo(0,0);toast("Example cleared — enter your own income first");
+  if(!await askConfirm("Leave the example? Your own numbers stay exactly as they were — the example never touches them.","Leave example"))return;
+  try{sessionStorage.removeItem("mc_demo")}catch(e){}
+  demoOn=false;db=load();const empty=!db.tx.length&&!db.settings.income;
+  if(empty){db.welcomed=true;save()}
+  tab=empty?"setup":"home";cur=new Date();cur.setDate(1);render();window.scrollTo(0,0);
+  toast(empty?"Back to your own page — enter your own income first":"Back to your own numbers");
 }
+const noDemo=()=>{if(!demoOn)return false;toast("You are viewing the example. Leave it first to use this.");return true};
 function startOwn(){db.welcomed=true;save();tab="setup";render()}
-const demoBar=()=>db.demo?`<div class="demobar noprint"><span>📘 <b>Example data</b> — not yours. Look around, then start your own.</span><button class="btn small" onclick="clearExample()">Clear example &amp; start mine</button></div>`:"";
+const waNum=()=>{try{const m=(window.kitReportLink?window.kitReportLink(""):"").match(/wa\.me\/(\d+)/);return m?m[1]:""}catch(e){return ""}};
+const feedbackCard=()=>{const n=waNum();if(!n)return "";
+  const msg="Hello! I am using Money Compass and I have an idea or a problem to tell you:\n";
+  return `<div class="card fbk noprint"><b>💡 Have an idea to make this better?</b><p class="muted" style="margin:4px 0 10px;font-size:.92rem">Found a mistake, missing something, or want a new feature? Message us on WhatsApp. We read every one and use them to improve this app.</p>
+  <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(msg)}">${window.KIT_WA_ICON||""}Tell us on WhatsApp</a>
+  <p class="muted" style="margin:8px 0 0;font-size:.82rem">Only the message you type is sent. Your money numbers never leave this device.</p></div>`};
+const demoBar=()=>demoOn?`<div class="demobar noprint"><span>📘 <b>Example data</b> — made up, not yours. Nothing you do here is saved, and your own numbers are never touched.</span><button class="btn small" onclick="clearExample()">Leave example</button></div>`:"";
 
 function welcome(){
   const pts=[["📊","See every month at a glance","Money in, money out and what is left, with a bar showing how much is spent."],
@@ -826,13 +935,13 @@ function welcome(){
   return `<div class="hero"><h2 class="pg" style="font-size:1.7rem">Know where your money goes — and where it is heading.</h2>
   <p class="muted" style="margin:8px 0 0">A simple money planner for everyday people. Free, no sign-up, and your numbers never leave this device.</p></div>
   <div class="cats" style="margin-top:16px">${pts.map(([i,t,d])=>`<div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:1.6rem;line-height:1">${i}</span><div><b>${t}</b><div class="muted" style="font-size:.92rem">${d}</div></div></div>`).join("")}</div>
-  <div class="btns" style="margin-top:18px"><button class="btn" onclick="loadExample()">👀 See it with an example</button><button class="btn ghost" onclick="startOwn()">✏️ Start with my own numbers</button></div>
-  <p class="muted" style="font-size:.88rem;margin-top:10px">The example is made-up data. Clear it with one tap when you are ready.</p>`;
+  <div class="btns" style="margin-top:18px"><button class="btn" onclick="loadExample()">👀 See it with an example</button><button class="btn ghost" onclick="startOwn()">✏️ Start with my own numbers</button><a class="btn ghost" href="_sample-report.pdf" download="Money-Compass-sample-report.pdf">📄 Download a sample report (PDF)</a></div>
+  <p class="muted" style="font-size:.88rem;margin-top:10px">The example is made-up and never saved, so your own numbers are never touched. Leave it any time.</p>`;
 }
 
 /* ---------- reports ---------- */
 const kv=v=>money(v,true).replace(db.settings.currency+" ","");
-const mlab=(k,o)=>new Date(k+"-01").toLocaleDateString(undefined,o||{month:"short"});
+const mlab=(k,o)=>new Date(k+"-01").toLocaleDateString(LOC(),o||{month:"short"});
 const PAL=["#22306B","#C9971C","#2B7A4B","#B23A3A","#6C7FD8","#D2792F","#3A8FA3","#8A5BB5","#7A8B99"];
 function ringSVG(frac,txt,sub,col){
   const R=44,C=2*Math.PI*R,f=Math.max(0,Math.min(1,frac));
@@ -886,7 +995,7 @@ function reports(){
   const col={green:"var(--green)",gold:"var(--gold)",red:"var(--red)"}[verdict[0]];
   const efm=avgOut>0?s.savings/avgOut:0;
   let free=null;db.loans.forEach(l=>{if(l.balance>0){const p=payoff(l.balance,l.rate,l.payment);if(isFinite(p.n))free=Math.max(free||0,Math.ceil(p.n))}});
-  const freeD=free?new Date(new Date().getFullYear(),new Date().getMonth()+free,1).toLocaleDateString(undefined,{month:"short",year:"numeric"}):null;
+  const freeD=free?new Date(new Date().getFullYear(),new Date().getMonth()+free,1).toLocaleDateString(LOC(),{month:"short",year:"numeric"}):null;
   const debt=db.loans.reduce((a,l)=>a+l.balance,0);
   // where money goes (average of up to last 3 months)
   const last3=wd.slice(-3),tc={};last3.forEach(x=>Object.entries(x.byCat).forEach(([c,v])=>tc[c]=(tc[c]||0)+v/last3.length));
@@ -901,7 +1010,7 @@ function reports(){
   const bills=db.bills.filter(b=>daysLeft(b.due)<=30).sort((a,b)=>a.due.localeCompare(b.due));
   const f=s.income?forecast():null;
   const latest=wd[wd.length-1];
-  return `<div class="top"><h2 class="pg">Reports</h2><span class="muted">Last ${ms.length} months</span></div>
+  return `<div class="printhead"><b>💰 Money Compass</b><span>Money report · ${new Date().toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"})}${demoOn?" · Sample report — made-up example numbers":""}</span></div><div class="top"><h2 class="pg">Reports</h2><span class="muted">Last ${ms.length} months</span></div>
   <div class="card heads"><div>${ringSVG(rate,Math.round(rate*100)+"%","kept",col)}</div><div><span class="chip ${verdict[0]}">${verdict[1]}</span>
     <p style="margin:6px 0 0">On average you bring in <b>${money(avgIn)}</b>, spend <b>${money(avgOut)}</b> and keep <b class="${avgLeft<0?"neg":"pos"}">${money(avgLeft)}</b> a month. ${verdict[2]}</p></div></div>
   <div class="kpis">
@@ -909,6 +1018,7 @@ function reports(){
     <div class="kpi"><span>Emergency cover</span><b>${efm.toFixed(1)} months</b><small>${efm>=3?"a healthy cushion":"aim for 3–6 months"}</small></div>
     <div class="kpi"><span>Total owed</span><b>${money(debt,true)}</b><small>${db.loans.length?db.loans.length+" loan"+(db.loans.length>1?"s":""):"no loans recorded"}</small></div>
     <div class="kpi"><span>Debt-free</span><b>${freeD||"—"}</b><small>${freeD?"at current payments":"add a loan in Plan"}</small></div></div>
+  ${futureSection(f)}
   <h3>Money in vs money out</h3>
   <div class="card">${inOutChart(ms)}<div class="legend"><span><i style="background:var(--navy)"></i>In</span><span><i style="background:#C9971C"></i>Out</span><span><i style="background:var(--red)"></i>Out &gt; in</span><span class="muted">Number under each month = left over${ms.some(x=>x.k===nowK)?" · *month so far":""}</span></div></div>
   <h3>Where your money goes</h3><div class="card">${donutHTML(items)}<p class="muted" style="margin:10px 0 0;font-size:.88rem">Average of the last ${last3.length} month${last3.length>1?"s":""}. ${items[0]?`<b>${esc(items[0].n)}</b> is the biggest slice — cutting it by 10% saves about <b>${money(items[0].v*.1*12)}</b> a year.`:""}</p></div>
@@ -918,9 +1028,9 @@ function reports(){
   <h3>Bills coming up</h3>${bills.length?`<div class="card">${bills.map(b=>{const d=daysLeft(b.due);return `<div class="chg"><span>${esc(b.name)}<small class="muted" style="display:block">${fmtDate(b.due)}</small></span><span style="text-align:right"><b>${money(b.amount)}</b><small style="display:block" class="${d<0?"neg":d<=5?"":"muted"}">${d<0?"overdue":d===0?"today":"in "+d+" days"}</small></span></div>`}).join("")}<div class="chg" style="border-top:1px solid var(--line);padding-top:8px"><b>Total in the next 30 days</b><b>${money(bills.reduce((a,b)=>a+b.amount,0))}</b></div></div>`:`<div class="card muted">Nothing due in the next 30 days. Add bills in the Plan tab to see them here.</div>`}
   ${db.goals.length?`<h3>Savings goals</h3><div class="card">${db.goals.map(g=>{const p=g.target>0?Math.min(100,g.saved/g.target*100):0,rem=Math.max(0,g.target-g.saved),mo=g.deadline?monthsUntil(g.deadline):0;return `<div class="cat" style="margin-bottom:12px"><div class="row"><span>${esc(g.name)}</span><span><b>${Math.round(p)}%</b> <span class="muted">${kv(g.saved)} / ${kv(g.target)}</span></span></div><div class="bar"><i style="width:${p}%;background:${p>=100?"var(--green)":"var(--navy)"}"></i></div>${rem>0&&g.deadline?`<small class="muted">Save ${money(rem/mo)} a month to finish by ${esc(g.deadline)}</small>`:""}</div>`}).join("")}</div>`:""}
   ${db.loans.length?`<h3>Loans</h3><div class="card">${db.loans.map(l=>{const p=payoff(l.balance,l.rate,l.payment);return `<div class="chg"><span>${esc(l.name)}<small class="muted" style="display:block">${money(l.payment)} / month · ${l.rate}%</small></span><span style="text-align:right"><b>${money(l.balance)}</b><small class="muted" style="display:block">${isFinite(p.n)?Math.ceil(p.n)+" months · interest "+money(p.interest,true):"payment too low"}</small></span></div>`}).join("")}</div>`:""}
-  ${f?`<h3>The next ${s.years} years</h3><div class="card">${futureMini(f)}<div class="legend"><span><i style="background:var(--navy)"></i>Monthly income</span><span><i style="background:var(--red)"></i>Monthly costs</span></div>
-    <p style="margin:8px 0 0">${f.crossYear?`<b class="neg">Around ${new Date().getFullYear()+f.crossYear}, costs overtake income.</b> Open the Future tab to see what to change.`:`<b class="pos">Income stays ahead of costs.</b> In ${new Date().getFullYear()+s.years} you could have about <b>${money(f.rows[f.rows.length-1].bal,true)}</b> saved.`}</p></div>`:""}
   <h3>What to do next</h3>${alertHTML(buildAlerts(nowK).slice(0,4))}
+  ${feedbackCard()}
+  <p class="printfoot">A guide only, not financial advice. For big money decisions, check with your bank or a licensed advisor. Made with Money Compass — worktoolkit.app/money${waNum()?`<span style="display:block">Ideas or problems? WhatsApp us on +${waNum()}</span>`:""}</p>
   <div class="btns noprint" style="margin-top:16px"><button class="btn small" onclick="window.print()">🖨 Print / save as PDF</button><button class="btn ghost small" onclick="exportCSV()">Export to Excel (CSV)</button></div>
   <details class="noprint" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Full 12-month cash-flow table</summary>${flow()}</details>
   <p class="muted" style="font-size:.82rem">Reports are made on this device from your own entries. They are a guide, not financial advice.</p>`;
@@ -928,20 +1038,21 @@ function reports(){
 
 /* ---------- backup ---------- */
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
-function exportData(){download(`money-backup-${isoToday()}.json`,JSON.stringify(db,null,2),"application/json");toast("Backup downloaded")}
-function exportCSV(){
+function exportData(){if(noDemo())return;download(`money-backup-${isoToday()}.json`,JSON.stringify(db,null,2),"application/json");toast("Backup downloaded")}
+function exportCSV(){if(noDemo())return;
   const rows=[["Date","Type","Category","Amount","Note"],...db.tx.sort((a,b)=>a.date.localeCompare(b.date)).map(t=>[t.date,t.type==="inc"?"Income":"Expense",t.type==="inc"?t.cat:catName(t.cat),t.amount,t.note||""])];
   download(`money-entries-${isoToday()}.csv`,rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n"),"text/csv");toast("CSV downloaded");
 }
-document.getElementById("importFile").onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();
+document.getElementById("importFile").onchange=e=>{const file=e.target.files[0];if(!file)return;if(noDemo()){e.target.value="";return}const r=new FileReader();
   r.onload=async()=>{try{const d=JSON.parse(r.result);if(!d.tx||!d.settings)throw 0;if(await askConfirm("Replace current data with this backup?","Replace")){const b=blank();db=fixSrc({...b,...d,settings:{...b.settings,...d.settings}});applyRecurring();save();render();toast("Backup restored")}}catch(err){toast("That file is not a Money Compass backup")}};
   r.readAsText(file);e.target.value=""};
-async function wipe(){if(await askConfirm("Delete ALL data on this device? This cannot be undone.","Delete everything")){db=blank();db.welcomed=true;save();render();toast("All data deleted")}}
+async function wipe(){if(noDemo())return;if(await askConfirm("Delete ALL data on this device? This cannot be undone.","Delete everything")){db=blank();db.welcomed=true;save();render();toast("All data deleted")}}
 
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
-if(needWelcome()) tab="welcome"; else if(!db.settings.income) tab="setup";
+if(demoOn){db=exampleDB();tab=["home","budget","reports","plan","future","setup"].includes(QP.get("tab"))?QP.get("tab"):"home"} else if(needWelcome()) tab="welcome"; else if(!db.settings.income) tab="setup";
 if(applyRecurring()) setTimeout(()=>toast("Repeating entries added"),400);
 render();
+I18N.init();
 </script>
 </body>
 </html>

@@ -78,7 +78,7 @@
     loc:function(){return LOCS[lang]},
     set:function(l){if(!IDX.hasOwnProperty(l))return;lang=l;try{localStorage.setItem(LS,l)}catch(e){}document.documentElement.lang=l;
       STAT.forEach(function(s){if(s[1])s[0].setAttribute(s[1],s[2]);else s[0].nodeValue=s[2]});
-      if(window.render)render();["tabs","fab","mic"].forEach(function(id){apply(document.getElementById(id))})},
+      if(window.render)render();["app","dlg","dlg2","toast","tabs","fab","mic"].forEach(function(id){apply(document.getElementById(id))})},
     apply:apply,init:init
   };
   window.LOC=function(){return LOCS[lang]};

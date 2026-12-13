@@ -341,7 +341,7 @@ function home(){
       <option value="">All entries</option><option value="__inc" ${fcat==="__inc"?"selected":""}>Income only</option>
       ${db.cats.map(c=>`<option value="${c.id}" ${fcat===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select></div>
   <div id="txlist">${txList()}</div>
-  ${feedbackCard()}`;
+  ${helpCard()}${feedbackCard()}`;
 }
 function txList(){
   const searching=!!(q||fcat), ql=q.trim().toLowerCase();
@@ -556,6 +556,7 @@ function setup(){
   const s=db.settings;
   const f=(id,label,val,hint,attr="")=>`<div class="field"><label for="s_${id}">${label}</label><input id="s_${id}" inputmode="decimal" value="${val}" ${attr} onchange="setS('${id}',this.value)">${hint?`<div class="hint">${hint}</div>`:""}</div>`;
   return `<div class="top"><h2 class="pg">Setup</h2></div>
+  ${helpCard()}
   ${!demoOn?`<div class="card" style="margin-bottom:14px"><b>Want to see how it looks first?</b><p class="muted" style="margin:4px 0 10px;font-size:.92rem">Open a made-up example to explore every tab. It is never saved, so your own numbers are never touched.</p><button class="btn ghost small" onclick="loadExample()">👀 See an example</button></div>`:""}
   <div class="card">
     <div class="field"><label for="s_currency">Currency</label><select id="s_currency" onchange="setS('currency',this.value,true)">
@@ -925,6 +926,7 @@ async function clearExample(){
 const noDemo=()=>{if(!demoOn)return false;toast("You are viewing the example. Leave it first to use this.");return true};
 function startOwn(){db.welcomed=true;save();tab="setup";render()}
 const waNum=()=>{try{const m=(window.kitReportLink?window.kitReportLink(""):"").match(/wa\.me\/(\d+)/);return m?m[1]:""}catch(e){return ""}};
+const helpCard=()=>`<div class="card noprint"><b>Help guides</b><div class="btns" style="margin-top:10px"><a class="btn ghost" href="_how-to-use.pdf" download="How-to-use-Money-Compass.pdf">📘 How to use (PDF)</a><a class="btn ghost" href="_sample-report.pdf" download="Money-Compass-sample-report.pdf">📄 Download a sample report (PDF)</a></div></div>`;
 const feedbackCard=()=>{const n=waNum();if(!n)return "";
   const msg="Hello! I am using Money Compass and I have an idea or a problem to tell you:\n";
   return `<div class="card fbk noprint"><b>💡 Have an idea to make this better?</b><p class="muted" style="margin:4px 0 10px;font-size:.92rem">Found a mistake, missing something, or want a new feature? Message us on WhatsApp. We read every one and use them to improve this app.</p>
@@ -1034,7 +1036,7 @@ function reports(){
   ${db.goals.length?`<h3>Savings goals</h3><div class="card">${db.goals.map(g=>{const p=g.target>0?Math.min(100,g.saved/g.target*100):0,rem=Math.max(0,g.target-g.saved),mo=g.deadline?monthsUntil(g.deadline):0;return `<div class="cat" style="margin-bottom:12px"><div class="row"><span>${esc(g.name)}</span><span><b>${Math.round(p)}%</b> <span class="muted">${kv(g.saved)} / ${kv(g.target)}</span></span></div><div class="bar"><i style="width:${p}%;background:${p>=100?"var(--green)":"var(--navy)"}"></i></div>${rem>0&&g.deadline?`<small class="muted">Save ${money(rem/mo)} a month to finish by ${esc(g.deadline)}</small>`:""}</div>`}).join("")}</div>`:""}
   ${db.loans.length?`<h3>Loans</h3><div class="card">${db.loans.map(l=>{const p=payoff(l.balance,l.rate,l.payment);return `<div class="chg"><span>${esc(l.name)}<small class="muted" style="display:block">${money(l.payment)} / month · ${l.rate}%</small></span><span style="text-align:right"><b>${money(l.balance)}</b><small class="muted" style="display:block">${isFinite(p.n)?Math.ceil(p.n)+" months · interest "+money(p.interest,true):"payment too low"}</small></span></div>`}).join("")}</div>`:""}
   <h3>What to do next</h3>${alertHTML(buildAlerts(nowK).slice(0,4))}
-  ${feedbackCard()}
+  ${helpCard()}${feedbackCard()}
   <p class="printfoot">A guide only, not financial advice. For big money decisions, check with your bank or a licensed advisor. Made with Money Compass — worktoolkit.app/money${waNum()?`<span style="display:block">Ideas or problems? WhatsApp us on +${waNum()}</span>`:""}</p>
   <div class="btns noprint" style="margin-top:16px"><button class="btn small" onclick="window.print()">🖨 Print / save as PDF</button><button class="btn ghost small" onclick="exportCSV()">Export to Excel (CSV)</button></div>
   <details class="noprint" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Full 12-month cash-flow table</summary>${flow()}</details>

@@ -317,6 +317,7 @@ P("Only the message you type is sent. Your money numbers never leave this device
 P("Ideas or problems? WhatsApp us on {0}","අදහස් හෝ ගැටලු? අපට WhatsApp කරන්න {0}","யோசனைகள் அல்லது சிக்கல்கள்? WhatsApp செய்யுங்கள் {0}");
 P("📄 Download a sample report (PDF)","📄 නියැදි වාර්තාවක් බාගන්න (PDF)","📄 மாதிரி அறிக்கையைப் பதிவிறக்குங்கள் (PDF)");
 P("📘 How to use (PDF)","📘 භාවිතා කරන ආකාරය (PDF)","📘 பயன்படுத்துவது எப்படி (PDF)");
+P("Help guides","උපකාර මාර්ගෝපදේශ","உதவி வழிகாட்டிகள்");
 /* ---- Voice commands ---- */
 P("Speak a command","විධානයක් කියන්න","கட்டளையைச் சொல்லுங்கள்");
 P("🎤 Use your voice","🎤 ඔබේ හඬ භාවිතා කරන්න","🎤 உங்கள் குரலைப் பயன்படுத்துங்கள்");

@@ -61,9 +61,9 @@
   function apply(root){if(lang==="en")return;busy=true;try{walk(root)}finally{busy=false}if(mo)mo.takeRecords()}
   function init(){
     document.documentElement.lang=lang==="en"?"en":lang;
-    ["app","dlg","dlg2","toast","tabs","fab"].forEach(function(id){var e=document.getElementById(id);if(e)roots.push(e)});
+    ["app","dlg","dlg2","toast","tabs","fab","mic"].forEach(function(id){var e=document.getElementById(id);if(e)roots.push(e)});
     /* remember the English of the fixed bar (tabs, + button) so it can be switched back and forth */
-    ["tabs","fab"].forEach(function(id){var r=document.getElementById(id);if(!r)return;
+    ["tabs","fab","mic"].forEach(function(id){var r=document.getElementById(id);if(!r)return;
       (function rec(e){for(var a=0;a<ATTR.length;a++){var v=e.getAttribute&&e.getAttribute(ATTR[a]);if(v)STAT.push([e,ATTR[a],v])}
         for(var c=e.firstChild;c;c=c.nextSibling){if(c.nodeType===3)STAT.push([c,null,c.nodeValue]);else if(c.nodeType===1)rec(c)}})(r)});
     var pending=false;
@@ -78,7 +78,7 @@
     loc:function(){return LOCS[lang]},
     set:function(l){if(!IDX.hasOwnProperty(l))return;lang=l;try{localStorage.setItem(LS,l)}catch(e){}document.documentElement.lang=l;
       STAT.forEach(function(s){if(s[1])s[0].setAttribute(s[1],s[2]);else s[0].nodeValue=s[2]});
-      if(window.render)render();["tabs","fab"].forEach(function(id){apply(document.getElementById(id))})},
+      if(window.render)render();["tabs","fab","mic"].forEach(function(id){apply(document.getElementById(id))})},
     apply:apply,init:init
   };
   window.LOC=function(){return LOCS[lang]};

@@ -162,14 +162,17 @@ dialog h2{margin:0 0 14px;font-size:1.2rem}
 .dleg div{display:flex;align-items:center;gap:8px}.dleg i{width:12px;height:12px;border-radius:3px;flex:none}.dleg span{flex:1}.dleg small{color:var(--muted);min-width:46px;text-align:right}
 .chg{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0}.chg + .chg{border-top:1px solid var(--line)}
 .printhead,.printfoot{display:none}
+.mic.low{bottom:calc(88px + env(safe-area-inset-bottom,0px));right:20px}
+.mic{position:fixed;right:24px;bottom:calc(152px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:1.5px solid var(--navy);background:var(--paper);color:var(--navy);font-size:1.3rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);z-index:6}
 .fbk .btn.wa{display:inline-flex;align-items:center;gap:8px;background:#0f7a3d;color:#fff;text-decoration:none;border:0}.fbk .btn.wa svg{width:18px;height:18px;fill:#fff}
-@media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--paper:#fff;--ink:#18213A;--muted:#5E6782;--line:#DCE1EC;--navy:#22306B;--navy-soft:#DFE4F6;--gold:#B88A12;--gold-soft:#F7EDCF;--red:#B23A3A;--red-soft:#F7DEDE;--green:#2B7A4B;--green-soft:#DCEFE3;color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.printhead{display:block;border-bottom:2px solid var(--navy);padding:0 0 8px;margin-bottom:14px}.printhead b{font-size:1.15rem}.printhead span{display:block;color:var(--muted);font-size:.85rem}.verdict,.need,.idea,.chg,.steps li{break-inside:avoid}h3{break-after:avoid}.langbar,.demobar,.kit-help,.kit-float,.kit-trust{display:none!important}.printfoot{display:block!important;margin-top:18px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;break-inside:avoid}.tkhead,nav.tabs,.fab,.noprint,.toast{display:none!important}body{padding:0;background:#fff}.wrap{max-width:none}.card,.kpi,.alert{break-inside:avoid}}
+@media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--paper:#fff;--ink:#18213A;--muted:#5E6782;--line:#DCE1EC;--navy:#22306B;--navy-soft:#DFE4F6;--gold:#B88A12;--gold-soft:#F7EDCF;--red:#B23A3A;--red-soft:#F7DEDE;--green:#2B7A4B;--green-soft:#DCEFE3;color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.printhead{display:block;border-bottom:2px solid var(--navy);padding:0 0 8px;margin-bottom:14px}.printhead b{font-size:1.15rem}.printhead span{display:block;color:var(--muted);font-size:.85rem}.verdict,.need,.idea,.chg,.steps li{break-inside:avoid}h3{break-after:avoid}.langbar,.demobar,.mic,.kit-help,.kit-float,.kit-trust{display:none!important}.printfoot{display:block!important;margin-top:18px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;break-inside:avoid}.tkhead,nav.tabs,.fab,.noprint,.toast{display:none!important}body{padding:0;background:#fff}.wrap{max-width:none}.card,.kpi,.alert{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header class="tkhead"><a class="back" href="../" aria-label="All tools">←</a><h1>💰 Money Compass</h1><span id="kit-slot"></span></header>
 <main class="wrap" id="app"></main>
 <button class="fab" id="fab" aria-label="Add expense or income" onclick="editTx()">+</button>
+<button class="mic" id="mic" aria-label="Speak a command" title="Speak a command" onclick="openVoice()">🎤</button>
 <nav class="tabs" id="tabs">
   <button data-tab="home"><span class="ic">📊</span>This month</button>
   <button data-tab="budget"><span class="ic">🎯</span>Budget</button>
@@ -188,6 +191,7 @@ dialog h2{margin:0 0 14px;font-size:1.2rem}
 <script src="../kit/kit.js"></script>
 <script src="i18n-dict.js"></script>
 <script src="i18n.js"></script>
+<script src="voice.js"></script>
 <script>
 const KEY="moneyCompass_v1";
 const DEFAULT_CATS=[["Housing / rent",0],["Food & groceries",0],["Transport",0],["Electricity, water, phone",0],
@@ -305,6 +309,7 @@ const alertHTML=a=>`<div class="alerts">${a.map(([c,t,d])=>`<div class="alert ${
 function render(){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   document.getElementById("fab").style.display=tab==="home"?"":"none";
+  {const m=document.getElementById("mic");m.style.display=tab==="welcome"?"none":"";m.classList.toggle("low",tab!=="home")}
   document.getElementById("app").innerHTML=langBar()+demoBar()+({home,budget,reports,plan,future,setup,welcome})[tab]();
 }
 function go(t){tab=t;render();window.scrollTo(0,0)}
@@ -422,7 +427,7 @@ function flow(){
 function futureCheck(mode){
   const s=db.settings;if(!s.income)return null;
   const sc={normal:{},bad:{inflation:s.inflation+s.hardInf,raise:Math.max(0,s.raise-s.hardRaise)},good:{raise:s.raise+s.goodRaise}}[mode||"normal"];
-  const f=forecast(sc),rr=sc.raise??s.raise,ii=sc.inflation??s.inflation,Y=s.years,last=f.rows[Y],t=s.targetSave/100,yr=new Date().getFullYear();
+  const f=forecast(sc),rr=sc.raise??s.raise,ii=sc.inflation??s.inflation,Y=s.years,last=f.rows[Y],t=Math.min(.9,Math.max(0,s.targetSave/100)),yr=new Date().getFullYear();
   const need=y=>f.E0*Math.pow(1+ii/100,y)/(1-t),have=y=>f.I0*Math.pow(1+rr/100,y);
   const y5=Math.min(5,Y),n5=need(y5),h5=have(y5),gap5=Math.max(0,n5-h5);
   const reqGrow=Math.max(ii,(Math.pow(n5/f.I0,1/y5)-1)*100),real=last.bal/Math.pow(1+ii/100,Y),efm=f.E0>0?s.savings/f.E0:0;
@@ -512,7 +517,7 @@ function future(){
   const xl=f.rows.filter(r=>r.y%Math.ceil(n/10)===0).map(r=>`<text x="${X(r.y)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--muted)">${new Date().getFullYear()+r.y}</text>`).join("");
   const cross=f.crossYear?`<line x1="${X(f.crossYear)}" x2="${X(f.crossYear)}" y1="20" y2="${H-28}" stroke="var(--red)" stroke-dasharray="5 4"/><text x="${X(f.crossYear)+6}" y="32" font-size="12" font-weight="800" fill="var(--red)">Costs overtake income</text>`:"";
   const last=f.rows[f.rows.length-1], fc=futureCheck(futureMode);
-  const needInc=f.E0*(1/(1-s.targetSave/100));
+  const needInc=f.E0*(1/(1-Math.min(.9,Math.max(0,s.targetSave/100))));
   const rr=futureMode==="normal"?s.raise:(scen[futureMode].raise??s.raise), ii=futureMode==="normal"?s.inflation:(scen[futureMode].inflation??s.inflation);
 
   // action plan
@@ -585,7 +590,7 @@ function setup(){
   <p class="muted" style="font-size:.88rem">Your data stays only on this device. Download a backup now and then.</p>
   ${feedbackCard()}`;
 }
-function setS(k,v,re){db.settings[k]=k==="currency"?v:(k==="years"?Math.min(30,Math.max(3,Math.round(num(v)))):num(v));save();toast("Saved");if(re)render()}
+function setS(k,v,re){db.settings[k]=k==="currency"?v:(k==="years"?Math.min(30,Math.max(3,Math.round(num(v)))):k==="targetSave"?Math.min(90,Math.max(0,num(v))):num(v));save();toast("Saved");if(re)render()}
 function renameSrc(i,v){const n=v.trim();if(!n)return render();const old=db.incomeSrc[i].name;db.incomeSrc[i].name=n;db.tx.forEach(t=>{if(t.type==="inc"&&t.cat===old)t.cat=n});save();toast("Saved")}
 async function addSrc(){const n=await askText("New income source name");if(n&&!db.incomeSrc.some(s=>s.name===n)){db.incomeSrc.push({name:n,regular:false});save();render()}}
 

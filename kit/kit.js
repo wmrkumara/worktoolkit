@@ -55,7 +55,7 @@
     }, true);
   })();
 
-  const DISC_TXT = 'Free tools, provided as is. Results are a guide only — for money, health, legal or visa decisions, confirm with your bank, doctor or the official office. Your data stays on this device.';
+  const DISC_TXT = 'Work Toolkit tools are provided as is. Results are a guide only — for money, health, legal or visa decisions, confirm with your bank, doctor or the official office. Your data stays on this device.';
   const ASK = { en: 'Found a mistake? Please tell us.', si: 'වැරද්දක් තිබුණොත් අපට කියන්න.', ta: 'பிழை இருந்தால் எங்களுக்குச் சொல்லுங்கள்.' };
 
   // ---- automatic error notice (pages can handle their own by setting window.KIT_OWN_ERRORS) ----

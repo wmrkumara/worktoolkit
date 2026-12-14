@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food Cost & Menu Profit Calculator – Free | Work Toolkit</title>
+<meta name="description" content="Free food cost calculator for restaurants in Sri Lanka. Work out cost per portion, food cost %, profit and the right selling price. English and Sinhala. Runs on your phone, no signup.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#667085;--line:#e4e7ec;--pri:#0f766e;--pri2:#115e59;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Noto Sans Sinhala","Iskoola Pota",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--pri);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header h1{font-size:18px;margin:0}
+.lang button{background:transparent;color:#fff;border:1px solid #fff8;border-radius:6px;padding:5px 10px;font-size:14px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--pri)}
+main{max-width:880px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+input{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--pri);border-color:var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ing{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:6px;align-items:end;margin-bottom:8px}
+.ing .cost{padding:9px 0;font-weight:600;text-align:right}
+.ing .head{font-size:12px;color:var(--mut)}
+.x{background:none;border:none;color:var(--bad);font-size:22px;cursor:pointer;padding:4px 8px}
+.btn{background:var(--pri);color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--pri2)}
+.btn.sec{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fafbfc}
+.box b{display:block;font-size:22px}
+.box span{font-size:12px;color:var(--mut)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;color:#fff;font-size:13px;font-weight:600}
+.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+.note{font-size:12px;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:560px){.ing{grid-template-columns:1fr 1fr 1fr auto}.ing .name{grid-column:1/-1}.ing .head{display:none}}
+</style>
+<link rel="canonical" href="https://worktoolkit.app/food-cost-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Food Cost & Menu Profit Calculator – Free | Work Toolkit">
+<meta property="og:description" content="Free food cost calculator for restaurants in Sri Lanka. Work out cost per portion, food cost %, profit and the right selling price. English and Sinhala. Runs on your phone, no signup.">
+<meta property="og:url" content="https://worktoolkit.app/food-cost-calculator/">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+</head>
+<body>
+<header>
+  <h1 data-t="title">Food Cost Calculator</h1>
+  <div class="lang"><button data-l="en" class="on">EN</button> <button data-l="si">සිං</button></div>
+</header>
+<main>
+
+<div class="card">
+  <h2 data-t="dish">1. Dish</h2>
+  <div class="grid">
+    <div><label data-t="dishName">Dish name</label><input id="dname" placeholder="Chicken fried rice"></div>
+    <div><label data-t="price">Selling price per portion (LKR)</label><input id="price" type="number" min="0" inputmode="decimal" value="900"></div>
+    <div><label data-t="portions">Portions this recipe makes</label><input id="portions" type="number" min="1" inputmode="decimal" value="4"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 data-t="ingTitle">2. Ingredients for the whole recipe</h2>
+  <div class="ing head"><span data-t="ingName">Ingredient</span><span data-t="bought">Bought price (LKR)</span><span data-t="boughtQty">Bought qty</span><span data-t="usedQty">Used qty</span><span></span></div>
+  <div id="ings"></div>
+  <button class="btn sec" id="addIng" data-t="addIng">+ Add ingredient</button>
+  <p class="note" data-t="unitNote">Use the same unit for "bought qty" and "used qty" (for example 1000 g bought, 250 g used). Eggs: 10 bought, 3 used.</p>
+</div>
+
+<div class="card">
+  <h2 data-t="extraTitle">3. Other costs and target</h2>
+  <div class="grid">
+    <div><label data-t="waste">Wastage (%)</label><input id="waste" type="number" min="0" inputmode="decimal" value="5"></div>
+    <div><label data-t="pack">Packaging per portion (LKR)</label><input id="pack" type="number" min="0" inputmode="decimal" value="0"></div>
+    <div><label data-t="gas">Gas / labour per portion (LKR)</label><input id="gas" type="number" min="0" inputmode="decimal" value="0"></div>
+    <div><label data-t="target">Target food cost (%)</label><input id="target" type="number" min="1" max="99" inputmode="decimal" value="30"></div>
+  </div>
+</div>
+
+<div class="card" aria-live="polite">
+  <h2 data-t="resTitle">Result</h2>
+  <div class="res">
+    <div class="box"><span data-t="rBatch">Ingredient cost (whole recipe)</span><b id="rBatch">0</b></div>
+    <div class="box"><span data-t="rPortion">Cost per portion</span><b id="rPortion">0</b></div>
+    <div class="box"><span data-t="rPct">Food cost %</span><b id="rPct">0%</b><div id="rTag"></div></div>
+    <div class="box"><span data-t="rProfit">Profit per portion</span><b id="rProfit">0</b></div>
+    <div class="box"><span data-t="rMargin">Profit margin</span><b id="rMargin">0%</b></div>
+    <div class="box"><span data-t="rSugg">Price for target food cost</span><b id="rSugg">0</b></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="save" data-t="save">Save to my menu</button>
+    <button class="btn sec" id="copy" data-t="copy">Copy summary</button>
+    <button class="btn sec" id="reset" data-t="reset">Clear form</button>
+  </div>
+  <p class="note" id="copied"></p>
+</div>
+
+<div class="card">
+  <h2 data-t="menuTitle">My menu (saved in this browser only)</h2>
+  <div id="menuEmpty" class="note" data-t="menuEmpty">No dishes saved yet.</div>
+  <table id="menu" hidden>
+    <thead><tr><th data-t="mDish">Dish</th><th data-t="mCost">Cost</th><th data-t="mPrice">Price</th><th>%</th><th data-t="mProfit">Profit</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<p class="note" data-t="disc">Estimates only. Check supplier prices and your own wastage. Everything runs on your device; nothing is sent anywhere. Rule of thumb: restaurants usually aim for 25–35% food cost.</p>
+</main>
+
+<script>
+const T={
+en:{title:"Food Cost Calculator",dish:"1. Dish",dishName:"Dish name",price:"Selling price per portion (LKR)",portions:"Portions this recipe makes",
+ingTitle:"2. Ingredients for the whole recipe",ingName:"Ingredient",bought:"Bought price (LKR)",boughtQty:"Bought qty",usedQty:"Used qty",addIng:"+ Add ingredient",
+unitNote:"Use the same unit for \"bought qty\" and \"used qty\" (for example 1000 g bought, 250 g used). Eggs: 10 bought, 3 used.",
+extraTitle:"3. Other costs and target",waste:"Wastage (%)",pack:"Packaging per portion (LKR)",gas:"Gas / labour per portion (LKR)",target:"Target food cost (%)",
+resTitle:"Result",rBatch:"Ingredient cost (whole recipe)",rPortion:"Cost per portion",rPct:"Food cost %",rProfit:"Profit per portion",rMargin:"Profit margin",rSugg:"Price for target food cost",
+save:"Save to my menu",copy:"Copy summary",reset:"Clear form",menuTitle:"My menu (saved in this browser only)",menuEmpty:"No dishes saved yet.",mDish:"Dish",mCost:"Cost",mPrice:"Price",mProfit:"Profit",
+disc:"Estimates only. Check supplier prices and your own wastage. Everything runs on your device; nothing is sent anywhere. Rule of thumb: restaurants usually aim for 25–35% food cost.",
+good:"Good",watch:"Watch it",high:"Too high",copied:"Copied!",need:"Enter a dish name and price first.",ing:"Ingredient",del:"Remove",
+sum:(d,c,p,pc,pr,s)=>`${d}\nCost per portion: LKR ${c}\nSelling price: LKR ${p}\nFood cost: ${pc}%\nProfit per portion: LKR ${pr}\nPrice for target: LKR ${s}\n(Work Toolkit Food Cost Calculator)`},
+si:{title:"ආහාර පිරිවැය ගණකය",dish:"1. ආහාරය",dishName:"ආහාරයේ නම",price:"කොටසක විකුණුම් මිල (රු.)",portions:"මෙම රෙසිපියෙන් කොටස් ගණන",
+ingTitle:"2. සම්පූර්ණ රෙසිපියට අවශ්‍ය අමුද්‍රව්‍ය",ingName:"අමුද්‍රව්‍යය",bought:"ගත් මිල (රු.)",boughtQty:"ගත් ප්‍රමාණය",usedQty:"භාවිත ප්‍රමාණය",addIng:"+ අමුද්‍රව්‍යයක් එක් කරන්න",
+unitNote:"\"ගත් ප්‍රමාණය\" සහ \"භාවිත ප්‍රමාණය\" සඳහා එකම ඒකකය භාවිත කරන්න (උදා: ග්‍රෑම් 1000ක් ගත්තා, 250ක් භාවිත). බිත්තර: 10ක් ගත්තා, 3ක් භාවිත.",
+extraTitle:"3. වෙනත් වියදම් සහ ඉලක්කය",waste:"අපතේ යාම (%)",pack:"කොටසකට ඇසුරුම් (රු.)",gas:"කොටසකට ගෑස් / වැඩ (රු.)",target:"ඉලක්ක ආහාර පිරිවැය (%)",
+resTitle:"ප්‍රතිඵලය",rBatch:"අමුද්‍රව්‍ය පිරිවැය (මුළු රෙසිපිය)",rPortion:"කොටසක පිරිවැය",rPct:"ආහාර පිරිවැය %",rProfit:"කොටසක ලාභය",rMargin:"ලාභ ආන්තිකය",rSugg:"ඉලක්කයට අදාළ මිල",
+save:"මෙනුවට සුරකින්න",copy:"සාරාංශය පිටපත් කරන්න",reset:"හිස් කරන්න",menuTitle:"මගේ මෙනුව (මෙම බ්‍රවුසරයේ පමණක් සුරැකේ)",menuEmpty:"තවම ආහාර සුරකා නැත.",mDish:"ආහාරය",mCost:"පිරිවැය",mPrice:"මිල",mProfit:"ලාභය",
+disc:"ඇස්තමේන්තු පමණි. සැපයුම්කරුගේ මිල සහ ඔබේ අපතේ යාම පරීක්ෂා කරන්න. සියල්ල ඔබේ උපාංගයේම ක්‍රියාත්මක වේ; කිසිවක් යවන්නේ නැත. සාමාන්‍යයෙන් අවන්හල් 25–35% ආහාර පිරිවැයක් ඉලක්ක කරයි.",
+good:"හොඳයි",watch:"සැලකිලිමත් වන්න",high:"ඉතා ඉහළයි",copied:"පිටපත් කළා!",need:"පළමුව ආහාරයේ නම සහ මිල ඇතුළත් කරන්න.",ing:"අමුද්‍රව්‍යය",del:"ඉවත් කරන්න",
+sum:(d,c,p,pc,pr,s)=>`${d}\nකොටසක පිරිවැය: රු. ${c}\nවිකුණුම් මිල: රු. ${p}\nආහාර පිරිවැය: ${pc}%\nකොටසක ලාභය: රු. ${pr}\nඉලක්ක මිල: රු. ${s}\n(Work Toolkit Food Cost Calculator)`}
+};
+let lang=localStorage.getItem('fc_lang')||'en';
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-LK',{maximumFractionDigits:2});
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function addIng(d){
+  const r=document.createElement('div');r.className='ing';
+  r.innerHTML=`<div class="name"><input class="i-n" placeholder="${T[lang].ing}"></div><div><input class="i-p" type="number" min="0" inputmode="decimal" placeholder="${T[lang].bought}"></div><div><input class="i-b" type="number" min="0" inputmode="decimal" placeholder="${T[lang].boughtQty}"></div><div><input class="i-u" type="number" min="0" inputmode="decimal" placeholder="${T[lang].usedQty}"></div><div><button class="x" title="${T[lang].del}" aria-label="${T[lang].del}">×</button></div><div class="cost" style="grid-column:1/-1;text-align:right;font-size:13px;color:#667085"></div>`;
+  if(d){r.querySelector('.i-n').value=d.n||'';r.querySelector('.i-p').value=d.p||'';r.querySelector('.i-b').value=d.b||'';r.querySelector('.i-u').value=d.u||''}
+  r.querySelector('.x').onclick=()=>{r.remove();calc()};
+  r.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+  $('ings').appendChild(r);
+}
+function ingredients(){return [...document.querySelectorAll('#ings .ing')].map(r=>({n:r.querySelector('.i-n').value,p:r.querySelector('.i-p').value,b:r.querySelector('.i-b').value,u:r.querySelector('.i-u').value,row:r}))}
+
+let R={};
+function calc(){
+  let total=0;
+  ingredients().forEach(i=>{
+    const c=num(i.b)>0?num(i.p)/num(i.b)*num(i.u):0;total+=c;
+    i.row.querySelector('.cost').textContent=c?'= LKR '+fmt(c):'';
+  });
+  const w=num($('waste').value)/100, por=Math.max(num($('portions').value),1);
+  const batch=total*(1+w), per=batch/por+num($('pack').value)+num($('gas').value);
+  const price=num($('price').value), pct=price>0?per/price*100:0, profit=price-per;
+  const margin=price>0?profit/price*100:0, tg=Math.min(Math.max(num($('target').value),1),99);
+  const sugg=per/(tg/100);
+  R={d:$('dname').value||'—',per,price,pct,profit,sugg,batch};
+  $('rBatch').textContent=fmt(batch);$('rPortion').textContent=fmt(per);
+  $('rPct').textContent=fmt(pct)+'%';$('rProfit').textContent=fmt(profit);
+  $('rMargin').textContent=fmt(margin)+'%';$('rSugg').textContent=fmt(sugg);
+  const cls=pct<=tg?'ok':pct<=tg+10?'warn':'bad', txt=pct<=tg?T[lang].good:pct<=tg+10?T[lang].watch:T[lang].high;
+  $('rTag').innerHTML=price>0&&per>0?`<span class="pill ${cls}">${txt}</span>`:'';
+  persist();
+}
+function persist(){
+  store.set('fc_form',{d:$('dname').value,price:$('price').value,por:$('portions').value,waste:$('waste').value,pack:$('pack').value,gas:$('gas').value,target:$('target').value,ings:ingredients().map(({n,p,b,u})=>({n,p,b,u}))});
+}
+function load(){
+  const f=store.get('fc_form',null);
+  if(f){$('dname').value=f.d||'';$('price').value=f.price;$('portions').value=f.por;$('waste').value=f.waste;$('pack').value=f.pack;$('gas').value=f.gas;$('target').value=f.target;(f.ings||[]).forEach(addIng)}
+  else{[{n:'Rice',p:350,b:1000,u:400},{n:'Chicken',p:1800,b:1000,u:500},{n:'Eggs',p:540,b:10,u:3},{n:'Vegetables',p:600,b:1000,u:300},{n:'Oil',p:900,b:1000,u:60}].forEach(addIng)}
+  if(!ingredients().length)addIng();
+}
+function menu(){
+  const m=store.get('fc_menu',[]), tb=document.querySelector('#menu tbody');tb.innerHTML='';
+  $('menu').hidden=!m.length;$('menuEmpty').hidden=!!m.length;
+  m.forEach((x,i)=>{const tr=document.createElement('tr');
+    tr.innerHTML=`<td></td><td>${fmt(x.per)}</td><td>${fmt(x.price)}</td><td>${fmt(x.pct)}%</td><td>${fmt(x.profit)}</td><td><button class="x" aria-label="${T[lang].del}">×</button></td>`;
+    tr.firstChild.textContent=x.d;
+    tr.querySelector('.x').onclick=()=>{m.splice(i,1);store.set('fc_menu',m);menu()};tb.appendChild(tr)});
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[lang][e.dataset.t];if(typeof v==='string')e.textContent=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  document.querySelectorAll('.i-n').forEach(i=>i.placeholder=T[lang].ing);
+  [['.i-p','bought'],['.i-b','boughtQty'],['.i-u','usedQty']].forEach(([q,k])=>document.querySelectorAll(q).forEach(i=>i.placeholder=T[lang][k]));
+  document.title=T[lang].title+' | Work Toolkit';
+  calc();menu();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem('fc_lang',lang);applyLang()});
+['dname','price','portions','waste','pack','gas','target'].forEach(id=>$(id).addEventListener('input',calc));
+$('addIng').onclick=()=>addIng();
+$('save').onclick=()=>{
+  if(!$('dname').value.trim()||!(R.price>0)){$('copied').textContent=T[lang].need;return}
+  const m=store.get('fc_menu',[]);const k=m.findIndex(x=>x.d===R.d);
+  const item={d:R.d,per:R.per,price:R.price,pct:R.pct,profit:R.profit};
+  if(k>=0)m[k]=item;else m.push(item);
+  store.set('fc_menu',m);menu();$('copied').textContent='';
+};
+$('copy').onclick=async()=>{
+  const s=T[lang].sum(R.d,fmt(R.per),fmt(R.price),fmt(R.pct),fmt(R.profit),fmt(R.sugg));
+  try{await navigator.clipboard.writeText(s)}catch(e){const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+  $('copied').textContent=T[lang].copied;
+};
+$('reset').onclick=()=>{$('ings').innerHTML='';$('dname').value='';$('price').value='';addIng();calc()};
+load();applyLang();
+</script>
+</body>
+</html>

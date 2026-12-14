@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trip Fuel & Profit Calculator for Drivers – Free | Work Toolkit</title>
+<meta name="description" content="Free trip profit calculator for tuk, taxi, van and tour drivers in Sri Lanka. Work out fuel cost, profit per km and the minimum fare to charge. English and Sinhala.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#667085;--line:#e4e7ec;--pri:#b45309;--pri2:#92400e;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Noto Sans Sinhala","Iskoola Pota",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--pri);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header h1{font-size:18px;margin:0}
+.lang button{background:transparent;color:#fff;border:1px solid #fff8;border-radius:6px;padding:5px 10px;font-size:14px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--pri)}
+main{max-width:880px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+input[type=number],input[type=text]{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--pri);border-color:var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px}
+.chk input{width:20px;height:20px}
+.btn{background:var(--pri);color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--pri2)}
+.btn.sec{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fafbfc}
+.box b{display:block;font-size:22px}
+.box span{font-size:12px;color:var(--mut)}
+.box.good b{color:var(--ok)}.box.loss b{color:var(--bad)}
+.big{background:#fffbeb;border-color:#f59e0b}
+.note{font-size:12px;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+<link rel="canonical" href="https://worktoolkit.app/trip-profit-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Trip Fuel & Profit Calculator for Drivers – Free | Work Toolkit">
+<meta property="og:description" content="Free trip profit calculator for tuk, taxi, van and tour drivers in Sri Lanka. Work out fuel cost, profit per km and the minimum fare to charge. English and Sinhala.">
+<meta property="og:url" content="https://worktoolkit.app/trip-profit-calculator/">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+</head>
+<body>
+<header>
+  <h1 data-t="title">Trip Profit Calculator</h1>
+  <div class="lang"><button data-l="en" class="on">EN</button> <button data-l="si">සිං</button></div>
+</header>
+<main>
+
+<div class="card">
+  <h2 data-t="s1">1. The trip</h2>
+  <div class="grid">
+    <div><label data-t="dist">Trip distance, one way (km)</label><input id="dist" type="number" min="0" inputmode="decimal" value="120"></div>
+    <div><label data-t="fare">Fare you charge (LKR)</label><input id="fare" type="number" min="0" inputmode="decimal" value="30000"></div>
+    <div><label data-t="toll">Tolls, parking, permits (LKR)</label><input id="toll" type="number" min="0" inputmode="decimal" value="1500"></div>
+    <div><label data-t="other">Driver meals / other trip costs (LKR)</label><input id="other" type="number" min="0" inputmode="decimal" value="1000"></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="ret" checked><span data-t="ret">You drive back empty (count the return distance)</span></label>
+</div>
+
+<div class="card">
+  <h2 data-t="s2">2. Your vehicle</h2>
+  <div class="grid">
+    <div><label data-t="kmpl">Fuel efficiency (km per litre)</label><input id="kmpl" type="number" min="0.1" inputmode="decimal" value="12"></div>
+    <div><label data-t="fuel">Fuel price per litre (LKR)</label><input id="fuel" type="number" min="0" inputmode="decimal" value="300"></div>
+    <div><label data-t="run">Wear and tear per km (tyres, oil, service) (LKR)</label><input id="run" type="number" min="0" inputmode="decimal" value="12"></div>
+    <div><label data-t="fixed">Daily fixed cost (lease, insurance, licence) (LKR)</label><input id="fixed" type="number" min="0" inputmode="decimal" value="2000"></div>
+  </div>
+  <p class="note" data-t="fuelNote">The fuel price is an example. Type today's price at your pump.</p>
+</div>
+
+<div class="card">
+  <h2 data-t="s3">3. Your target</h2>
+  <div class="grid">
+    <div><label data-t="tgt">Profit you want per km (LKR)</label><input id="tgt" type="number" min="0" inputmode="decimal" value="60"></div>
+    <div><label data-t="tpd">Trips like this per day</label><input id="tpd" type="number" min="0" inputmode="decimal" value="1"></div>
+    <div><label data-t="dpm">Working days per month</label><input id="dpm" type="number" min="0" max="31" inputmode="decimal" value="22"></div>
+  </div>
+</div>
+
+<div class="card" aria-live="polite">
+  <h2 data-t="rt">Result</h2>
+  <div class="res">
+    <div class="box"><span data-t="rKm">Total km driven</span><b id="rKm">0</b></div>
+    <div class="box"><span data-t="rL">Fuel used (litres)</span><b id="rL">0</b></div>
+    <div class="box"><span data-t="rFuel">Fuel cost</span><b id="rFuel">0</b></div>
+    <div class="box"><span data-t="rCost">Total trip cost</span><b id="rCost">0</b></div>
+    <div class="box" id="bP"><span data-t="rProfit">Profit for this trip</span><b id="rProfit">0</b></div>
+    <div class="box"><span data-t="rPkm">Profit per km</span><b id="rPkm">0</b></div>
+    <div class="box"><span data-t="rMargin">Profit margin</span><b id="rMargin">0%</b></div>
+    <div class="box"><span data-t="rBE">Break-even fare (no profit)</span><b id="rBE">0</b></div>
+    <div class="box big"><span data-t="rMin">Minimum fare to hit your target</span><b id="rMin">0</b></div>
+    <div class="box" id="bM"><span data-t="rMonth">Profit per month at this rate</span><b id="rMonth">0</b></div>
+  </div>
+  <p class="note" id="warn"></p>
+  <div class="row">
+    <button class="btn" id="copy" data-t="copy">Copy summary</button>
+    <span class="note" id="copied" style="align-self:center"></span>
+  </div>
+</div>
+
+<p class="note" data-t="disc">Estimates only. Real fuel use changes with traffic, load and road. The daily fixed cost is shared across the trips you do each day. Everything runs on your device; nothing is sent anywhere.</p>
+</main>
+
+<script>
+const T={
+en:{title:"Trip Profit Calculator",s1:"1. The trip",dist:"Trip distance, one way (km)",fare:"Fare you charge (LKR)",toll:"Tolls, parking, permits (LKR)",other:"Driver meals / other trip costs (LKR)",ret:"You drive back empty (count the return distance)",
+s2:"2. Your vehicle",kmpl:"Fuel efficiency (km per litre)",fuel:"Fuel price per litre (LKR)",run:"Wear and tear per km (tyres, oil, service) (LKR)",fixed:"Daily fixed cost (lease, insurance, licence) (LKR)",fuelNote:"The fuel price is an example. Type today's price at your pump.",
+s3:"3. Your target",tgt:"Profit you want per km (LKR)",tpd:"Trips like this per day",dpm:"Working days per month",
+rt:"Result",rKm:"Total km driven",rL:"Fuel used (litres)",rFuel:"Fuel cost",rCost:"Total trip cost",rProfit:"Profit for this trip",rPkm:"Profit per km",rMargin:"Profit margin",rBE:"Break-even fare (no profit)",rMin:"Minimum fare to hit your target",rMonth:"Profit per month at this rate",
+copy:"Copy summary",copied:"Copied!",disc:"Estimates only. Real fuel use changes with traffic, load and road. The daily fixed cost is shared across the trips you do each day. Everything runs on your device; nothing is sent anywhere.",
+lossWarn:"This trip loses money at this fare. Raise the fare or cut the empty return.",
+sum:o=>`Trip: ${o.km} km\nFare: LKR ${o.fare}\nFuel: ${o.l} L = LKR ${o.f}\nTotal cost: LKR ${o.c}\nProfit: LKR ${o.p} (LKR ${o.pk}/km)\nMinimum fare for target: LKR ${o.m}\n(Work Toolkit Trip Profit Calculator)`},
+si:{title:"ගමන් ලාභ ගණකය",s1:"1. ගමන",dist:"ගමනේ දුර, එක් පැත්තකට (km)",fare:"ඔබ අය කරන ගාස්තුව (රු.)",toll:"අධිවේගී ගාස්තු, වාහන නැවතුම්, බලපත්‍ර (රු.)",other:"රියදුරු ආහාර / වෙනත් ගමන් වියදම් (රු.)",ret:"හිස්ව ආපසු එනවා (ආපසු දුරද ගණන් ගන්න)",
+s2:"2. ඔබේ වාහනය",kmpl:"ඉන්ධන කාර්යක්ෂමතාව (ලීටරයකට km)",fuel:"ලීටරයක ඉන්ධන මිල (රු.)",run:"km එකකට ගෙවෙන වියදම (ටයර්, ඔයිල්, සර්විස්) (රු.)",fixed:"දෛනික ස්ථාවර වියදම (ලීසිං, රක්ෂණය, බලපත්‍රය) (රු.)",fuelNote:"ඉන්ධන මිල උදාහරණයකි. අදට ඔබේ පොම්පයේ මිල ඇතුළත් කරන්න.",
+s3:"3. ඔබේ ඉලක්කය",tgt:"km එකකට ඔබට අවශ්‍ය ලාභය (රු.)",tpd:"දිනකට මෙවැනි ගමන් ගණන",dpm:"මසකට වැඩ කරන දින ගණන",
+rt:"ප්‍රතිඵලය",rKm:"ධාවනය කළ මුළු km",rL:"භාවිත ඉන්ධන (ලීටර්)",rFuel:"ඉන්ධන වියදම",rCost:"ගමනේ මුළු වියදම",rProfit:"මෙම ගමනේ ලාභය",rPkm:"km එකකට ලාභය",rMargin:"ලාභ ආන්තිකය",rBE:"ලාභ-අලාභ නොමැති ගාස්තුව",rMin:"ඉලක්කයට අවශ්‍ය අවම ගාස්තුව",rMonth:"මෙම මට්ටමෙන් මසක ලාභය",
+copy:"සාරාංශය පිටපත් කරන්න",copied:"පිටපත් කළා!",disc:"ඇස්තමේන්තු පමණි. සැබෑ ඉන්ධන භාවිතය රථවාහන, බර සහ මාර්ගය අනුව වෙනස් වේ. දෛනික ස්ථාවර වියදම දිනකට කරන ගමන් අතර බෙදේ. සියල්ල ඔබේ උපාංගයේම ක්‍රියාත්මක වේ.",
+lossWarn:"මෙම ගාස්තුවෙන් මේ ගමන අලාභයකි. ගාස්තුව ඉහළ දමන්න හෝ හිස් ආපසු ගමන අඩු කරන්න.",
+sum:o=>`ගමන: ${o.km} km\nගාස්තුව: රු. ${o.fare}\nඉන්ධන: ${o.l} L = රු. ${o.f}\nමුළු වියදම: රු. ${o.c}\nලාභය: රු. ${o.p} (km එකකට රු. ${o.pk})\nඉලක්ක අවම ගාස්තුව: රු. ${o.m}\n(Work Toolkit Trip Profit Calculator)`}
+};
+let lang=localStorage.getItem('tp_lang')||'en', O={};
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-LK',{maximumFractionDigits:2});
+const ids=['dist','fare','toll','other','kmpl','fuel','run','fixed','tgt','tpd','dpm'];
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function calc(){
+  const km=num($('dist').value)*($('ret').checked?2:1), kmpl=Math.max(num($('kmpl').value),0.1);
+  const l=km/kmpl, fuelC=l*num($('fuel').value), wear=km*num($('run').value);
+  const tpd=Math.max(num($('tpd').value),1), fixedShare=num($('fixed').value)/tpd;
+  const cost=fuelC+wear+num($('toll').value)+num($('other').value)+fixedShare;
+  const fare=num($('fare').value), profit=fare-cost;
+  const pkm=km>0?profit/km:0, margin=fare>0?profit/fare*100:0;
+  const minFare=cost+km*num($('tgt').value), monthly=profit*tpd*num($('dpm').value);
+  O={km:fmt(km),fare:fmt(fare),l:fmt(l),f:fmt(fuelC),c:fmt(cost),p:fmt(profit),pk:fmt(pkm),m:fmt(minFare)};
+  $('rKm').textContent=fmt(km);$('rL').textContent=fmt(l);$('rFuel').textContent=fmt(fuelC);$('rCost').textContent=fmt(cost);
+  $('rProfit').textContent=fmt(profit);$('rPkm').textContent=fmt(pkm);$('rMargin').textContent=fmt(margin)+'%';
+  $('rBE').textContent=fmt(cost);$('rMin').textContent=fmt(minFare);$('rMonth').textContent=fmt(monthly);
+  ['bP','bM'].forEach(b=>$(b).className='box '+(profit>0?'good':profit<0?'loss':''));
+  $('warn').textContent=profit<0?T[lang].lossWarn:'';
+  const s={ret:$('ret').checked};ids.forEach(i=>s[i]=$(i).value);store.set('tp_form',s);
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[lang][e.dataset.t];if(typeof v==='string')e.textContent=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  document.title=T[lang].title+' | Work Toolkit';calc();
+}
+const sv=store.get('tp_form',null);if(sv){ids.forEach(i=>{if(sv[i]!==undefined)$(i).value=sv[i]});$('ret').checked=!!sv.ret}
+ids.forEach(i=>$(i).addEventListener('input',calc));$('ret').addEventListener('change',calc);
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem('tp_lang',lang);applyLang()});
+$('copy').onclick=async()=>{const s=T[lang].sum(O);
+  try{await navigator.clipboard.writeText(s)}catch(e){const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+  $('copied').textContent=T[lang].copied};
+applyLang();
+</script>
+</body>
+</html>

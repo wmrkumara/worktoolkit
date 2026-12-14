@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direct Booking Price Calculator for Guesthouses – Free | Work Toolkit</title>
+<meta name="description" content="Free calculator for Sri Lankan guesthouses and small hotels. See how much commission you lose to Booking.com and Agoda, and what direct-booking discount you can offer. English and Sinhala.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#667085;--line:#e4e7ec;--pri:#1d4ed8;--pri2:#1e40af;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Noto Sans Sinhala","Iskoola Pota",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--pri);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header h1{font-size:18px;margin:0}
+.lang button{background:transparent;color:#fff;border:1px solid #fff8;border-radius:6px;padding:5px 10px;font-size:14px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--pri)}
+main{max-width:880px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+input,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--pri);border-color:var(--pri)}
+textarea{min-height:110px;resize:vertical;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.btn{background:var(--pri);color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--pri2)}
+.btn.sec{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fafbfc}
+.box b{display:block;font-size:22px}
+.box span{font-size:12px;color:var(--mut)}
+.box.good b{color:var(--ok)}.box.loss b{color:var(--bad)}
+.note{font-size:12px;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp tr.t td{font-weight:700}
+</style>
+<link rel="canonical" href="https://worktoolkit.app/direct-booking-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Direct Booking Price Calculator for Guesthouses – Free | Work Toolkit">
+<meta property="og:description" content="Free calculator for Sri Lankan guesthouses and small hotels. See how much commission you lose to Booking.com and Agoda, and what direct-booking discount you can offer. English and Sinhala.">
+<meta property="og:url" content="https://worktoolkit.app/direct-booking-calculator/">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+</head>
+<body>
+<header>
+  <h1 data-t="title">Direct Booking Calculator</h1>
+  <div class="lang"><button data-l="en" class="on">EN</button> <button data-l="si">සිං</button></div>
+</header>
+<main>
+
+<div class="card">
+  <h2 data-t="s1">1. Your room and the booking site</h2>
+  <div class="grid">
+    <div><label data-t="rate">Room price per night on the booking site (LKR)</label><input id="rate" type="number" min="0" inputmode="decimal" value="12000"></div>
+    <div><label data-t="nights">Average nights per stay</label><input id="nights" type="number" min="1" inputmode="decimal" value="2"></div>
+    <div><label data-t="comm">Booking site commission (%)</label><input id="comm" type="number" min="0" max="99" inputmode="decimal" value="15"></div>
+    <div><label data-t="cost">Your cost per night (cleaning, breakfast, laundry) (LKR)</label><input id="cost" type="number" min="0" inputmode="decimal" value="2500"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 data-t="s2">2. Your direct booking offer</h2>
+  <div class="grid">
+    <div><label data-t="disc">Discount you offer direct guests (%)</label><input id="disc" type="number" min="0" max="99" inputmode="decimal" value="8"></div>
+    <div><label data-t="fee">Payment fee on direct bookings (%)</label><input id="fee" type="number" min="0" max="99" inputmode="decimal" value="0"></div>
+    <div><label data-t="mo">Stays you want to move to direct per month</label><input id="mo" type="number" min="0" inputmode="decimal" value="10"></div>
+  </div>
+  <p class="note" data-t="feeNote">Bank transfer or cash = 0%. Card payments usually cost about 2–3%.</p>
+</div>
+
+<div class="card" aria-live="polite">
+  <h2 data-t="rt">Result per stay</h2>
+  <table class="cmp">
+    <thead><tr><th></th><th data-t="cOta">Booking site</th><th data-t="cDir">Direct</th></tr></thead>
+    <tbody>
+      <tr><td data-t="cPrice">Guest pays</td><td id="oPrice"></td><td id="dPrice"></td></tr>
+      <tr><td data-t="cFee">Commission / payment fee</td><td id="oFee"></td><td id="dFee"></td></tr>
+      <tr><td data-t="cGet">You receive</td><td id="oGet"></td><td id="dGet"></td></tr>
+      <tr><td data-t="cCost">Your costs</td><td id="oCost"></td><td id="dCost"></td></tr>
+      <tr class="t"><td data-t="cProfit">Your profit</td><td id="oPro"></td><td id="dPro"></td></tr>
+    </tbody>
+  </table>
+  <div class="res" style="margin-top:12px">
+    <div class="box" id="bExtra"><span data-t="rExtra">Extra profit per direct stay</span><b id="rExtra">0</b></div>
+    <div class="box" id="bMonth"><span data-t="rMonth">Extra profit per month</span><b id="rMonth">0</b></div>
+    <div class="box" id="bYear"><span data-t="rYear">Extra profit per year</span><b id="rYear">0</b></div>
+    <div class="box"><span data-t="rMax">Biggest discount that still beats the booking site</span><b id="rMax">0%</b></div>
+    <div class="box"><span data-t="rLost">Commission paid per stay</span><b id="rLost">0</b></div>
+  </div>
+  <p class="note" id="warn"></p>
+</div>
+
+<div class="card">
+  <h2 data-t="msgT">Message to send to past guests (WhatsApp / Facebook)</h2>
+  <textarea id="msg"></textarea>
+  <div class="row">
+    <label style="flex:1;min-width:160px"><span data-t="hotel">Your guesthouse name</span><input id="hname" placeholder="Lake View Guesthouse"></label>
+    <label style="flex:1;min-width:160px"><span data-t="contact">Your WhatsApp number</span><input id="hnum" placeholder="07X XXX XXXX" inputmode="tel"></label>
+  </div>
+  <div class="row">
+    <button class="btn" id="copy" data-t="copy">Copy message</button>
+    <a class="btn sec" id="wa" data-t="wa" href="#" target="_blank" rel="noopener" style="text-decoration:none">Open in WhatsApp</a>
+  </div>
+  <p class="note" id="copied"></p>
+</div>
+
+<p class="note" data-t="disc2">Estimates only. Check your contract: some booking sites have parity rules about publicly advertising a lower price. A private offer to past guests is usually fine, but confirm with your own contract. Everything runs on your device; nothing is sent anywhere.</p>
+</main>
+
+<script>
+const T={
+en:{title:"Direct Booking Calculator",s1:"1. Your room and the booking site",rate:"Room price per night on the booking site (LKR)",nights:"Average nights per stay",comm:"Booking site commission (%)",cost:"Your cost per night (cleaning, breakfast, laundry) (LKR)",
+s2:"2. Your direct booking offer",disc:"Discount you offer direct guests (%)",fee:"Payment fee on direct bookings (%)",mo:"Stays you want to move to direct per month",feeNote:"Bank transfer or cash = 0%. Card payments usually cost about 2–3%.",
+rt:"Result per stay",cOta:"Booking site",cDir:"Direct",cPrice:"Guest pays",cFee:"Commission / payment fee",cGet:"You receive",cCost:"Your costs",cProfit:"Your profit",
+rExtra:"Extra profit per direct stay",rMonth:"Extra profit per month",rYear:"Extra profit per year",rMax:"Biggest discount that still beats the booking site",rLost:"Commission paid per stay",
+msgT:"Message to send to past guests (WhatsApp / Facebook)",hotel:"Your guesthouse name",contact:"Your WhatsApp number",copy:"Copy message",wa:"Open in WhatsApp",copied:"Copied!",
+disc2:"Estimates only. Check your contract: some booking sites have parity rules about publicly advertising a lower price. A private offer to past guests is usually fine, but confirm with your own contract. Everything runs on your device; nothing is sent anywhere.",
+lossWarn:"With these numbers a direct booking earns you LESS than the booking site. Lower the discount.",
+m:(n,d,w)=>`Hello! Thank you for staying with us at ${n||'our guesthouse'}. 🌴\n\nWhen you book your next stay directly with us, you get ${d}% off the price you see on booking sites.\n\nJust message us on WhatsApp${w?' ('+w+')':''} with your dates and we will confirm your room.\n\nWe would love to welcome you back!`},
+si:{title:"ඩිරෙක්ට් බුකින් ගණකය",s1:"1. ඔබේ කාමරය සහ බුකින් අඩවිය",rate:"බුකින් අඩවියේ රාත්‍රියකට කාමර මිල (රු.)",nights:"සාමාන්‍ය රාත්‍රි ගණන",comm:"බුකින් අඩවියේ කොමිස් (%)",cost:"රාත්‍රියකට ඔබේ වියදම (පිරිසිදු කිරීම, උදෑසන ආහාර, රෙදි සේදීම) (රු.)",
+s2:"2. ඔබේ ඩිරෙක්ට් බුකින් දීමනාව",disc:"ඩිරෙක්ට් අමුත්තන්ට දෙන වට්ටම (%)",fee:"ඩිරෙක්ට් බුකින් සඳහා ගෙවීම් ගාස්තුව (%)",mo:"මසකට ඩිරෙක්ට් වෙත ගෙන එන්න බලාපොරොත්තු වන නවාතැන් ගණන",feeNote:"බැංකු මාරුව හෝ මුදල් = 0%. කාඩ් ගෙවීම් සාමාන්‍යයෙන් 2–3% පමණ.",
+rt:"නවාතැනකට ප්‍රතිඵලය",cOta:"බුකින් අඩවිය",cDir:"ඩිරෙක්ට්",cPrice:"අමුත්තා ගෙවන්නේ",cFee:"කොමිස් / ගෙවීම් ගාස්තුව",cGet:"ඔබට ලැබෙන්නේ",cCost:"ඔබේ වියදම්",cProfit:"ඔබේ ලාභය",
+rExtra:"ඩිරෙක්ට් නවාතැනකින් අමතර ලාභය",rMonth:"මසකට අමතර ලාභය",rYear:"වසරකට අමතර ලාභය",rMax:"බුකින් අඩවියට වඩා ලාභ වන උපරිම වට්ටම",rLost:"නවාතැනකට ගෙවන කොමිස්",
+msgT:"පරණ අමුත්තන්ට යවන පණිවිඩය (WhatsApp / Facebook)",hotel:"ඔබේ ගෙස්ට්හවුස් නම",contact:"ඔබේ WhatsApp අංකය",copy:"පණිවිඩය පිටපත් කරන්න",wa:"WhatsApp හි විවෘත කරන්න",copied:"පිටපත් කළා!",
+disc2:"ඇස්තමේන්තු පමණි. ඔබේ ගිවිසුම පරීක්ෂා කරන්න: සමහර බුකින් අඩවිවලට අඩු මිලක් ප්‍රසිද්ධියේ ප්‍රචාරය කිරීම පිළිබඳ නීති ඇත. පරණ අමුත්තන්ට පෞද්ගලික දීමනාවක් සාමාන්‍යයෙන් ගැටලුවක් නොවේ, නමුත් ඔබේ ගිවිසුම තහවුරු කරගන්න. සියල්ල ඔබේ උපාංගයේම ක්‍රියාත්මක වේ.",
+lossWarn:"මෙම අගයන් සමඟ ඩිරෙක්ට් බුකින් එකකින් ඔබට ලැබෙන්නේ බුකින් අඩවියට වඩා අඩුවෙනි. වට්ටම අඩු කරන්න.",
+m:(n,d,w)=>`ආයුබෝවන්! ${n||'අපේ ගෙස්ට්හවුස්'} හි නැවතුණාට ස්තූතියි. 🌴\n\nඊළඟ වතාවේ අපෙන් කෙලින්ම වෙන් කළොත්, බුකින් අඩවිවල පෙනෙන මිලෙන් ${d}% ක වට්ටමක් ලැබේ.\n\nඔබේ දිනයන් සමඟ WhatsApp${w?' ('+w+')':''} පණිවිඩයක් එවන්න, අපි කාමරය තහවුරු කරන්නම්.\n\nඔබව නැවත පිළිගැනීමට බලාපොරොත්තුවෙන්!`}
+};
+let lang=localStorage.getItem('db_lang')||'en', msgEdited=false;
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-LK',{maximumFractionDigits:2});
+const ids=['rate','nights','comm','cost','disc','fee','mo','hname','hnum'];
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function calc(){
+  const rate=num($('rate').value), n=Math.max(num($('nights').value),1), c=Math.min(num($('comm').value),99)/100,
+        cost=num($('cost').value)*n, d=Math.min(num($('disc').value),99)/100, f=Math.min(num($('fee').value),99)/100, mo=num($('mo').value);
+  const oP=rate*n, oFee=oP*c, oGet=oP-oFee, oPro=oGet-cost;
+  const dP=oP*(1-d), dFee=dP*f, dGet=dP-dFee, dPro=dGet-cost;
+  const extra=dPro-oPro, maxD=Math.max(0,(1-(1-c)/(1-f)))*100;
+  [['oPrice',oP],['dPrice',dP],['oFee',-oFee],['dFee',-dFee],['oGet',oGet],['dGet',dGet],['oCost',-cost],['dCost',-cost],['oPro',oPro],['dPro',dPro]].forEach(([i,v])=>$(i).textContent=fmt(v));
+  $('rExtra').textContent=fmt(extra);$('rMonth').textContent=fmt(extra*mo);$('rYear').textContent=fmt(extra*mo*12);
+  $('rMax').textContent=fmt(maxD)+'%';$('rLost').textContent=fmt(oFee);
+  ['bExtra','bMonth','bYear'].forEach(b=>$(b).className='box '+(extra>0?'good':extra<0?'loss':''));
+  $('warn').textContent=extra<0?T[lang].lossWarn:'';
+  if(!msgEdited)$('msg').value=T[lang].m($('hname').value.trim(),fmt(num($('disc').value)),$('hnum').value.trim());
+  $('wa').href='https://wa.me/?text='+encodeURIComponent($('msg').value);
+  store.set('db_form',Object.fromEntries(ids.map(i=>[i,$(i).value])));
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[lang][e.dataset.t];if(typeof v==='string')e.textContent=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  document.title=T[lang].title+' | Work Toolkit';
+  msgEdited=false;calc();
+}
+const saved=store.get('db_form',null);if(saved)ids.forEach(i=>{if(saved[i]!==undefined)$(i).value=saved[i]});
+ids.forEach(i=>$(i).addEventListener('input',calc));
+$('msg').addEventListener('input',()=>{msgEdited=true;$('wa').href='https://wa.me/?text='+encodeURIComponent($('msg').value)});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem('db_lang',lang);applyLang()});
+$('copy').onclick=async()=>{const s=$('msg').value;
+  try{await navigator.clipboard.writeText(s)}catch(e){$('msg').select();document.execCommand('copy')}
+  $('copied').textContent=T[lang].copied};
+
+applyLang();
+</script>
+</body>
+</html>

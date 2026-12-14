@@ -1,6 +1,6 @@
 # Work Toolkit
 
-> Discover 28 free online tools for AI prompts, CVs, invoices, PDFs, calculators, photos, QR codes, study and more. No sign-up required. Works worldwide.
+> Discover 31 free online tools for AI prompts, CVs, invoices, PDFs, calculators, photos, QR codes, study and more. No sign-up required. Works worldwide.
 
 Work Toolkit is a free collection of online tools that run in the web browser on Android, iPhone, Windows and Mac. No account or sign-up. After the first visit the tools work offline. What people type, and their photos and files, stay on their own device: nothing is uploaded. Created in Sri Lanka by Rathna Kumara, for people all over the world. It can be installed like an app.
 
@@ -45,6 +45,9 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Photo for Forms](https://worktoolkit.app/photo/): Make a photo or signature smaller than 20, 50 or 100 KB for online applications, and passport or visa photos (35×45 mm, 2×2 in) with a print sheet.
 - [PDF Kit](https://worktoolkit.app/pdf/): Split a PDF, delete or rotate pages, reorder pages, join PDFs, turn JPG photos into one PDF and make a PDF smaller than 200 KB. Free, nothing is uploaded.
 - [Menu & Price-List Page](https://worktoolkit.app/menu/): Make a mobile menu or price list for your restaurant, café, shop, salon or tours. Share a link and QR code. Customers send orders or bookings to your WhatsApp.
+- [Food Cost Calculator](https://worktoolkit.app/food-cost-calculator/): Not sure which dishes make money? Work out cost per portion, food cost % and the right selling price for your menu. Free, English and Sinhala.
+- [Direct Booking Calculator](https://worktoolkit.app/direct-booking-calculator/): Paying 15% to Booking.com? See how much more you keep from direct bookings, and send past guests a ready WhatsApp offer.
+- [Trip Profit Calculator](https://worktoolkit.app/trip-profit-calculator/): Is that hire really making money? Work out fuel cost, profit per km and the minimum fare to charge. For taxi, van and tuk drivers.
 - [Review Request QR](https://worktoolkit.app/review-qr/): Make a printable QR card that opens your Google review page, with a thank-you page and a polite WhatsApp review request in English and Sinhala. Free, no sign-up.
 - [One-Page Website Builder](https://worktoolkit.app/website/): Make a free one-page website for carpenters, plumbers, electricians, cleaners, tutors, drivers, shops, salons and more. Share a link and QR code. No sign-up.
 - [Timetable & Class Schedule](https://worktoolkit.app/timetable/): Make a weekly timetable for surf, yoga, cooking classes or appointments. Customers see today and upcoming sessions and book on WhatsApp. Free, with a printable QR card.
@@ -238,7 +241,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 
 ## Questions and answers
 
-- **What is Work Toolkit?** Work Toolkit is a collection of 28 free online tools for business, education, productivity, financial calculations, document processing and everyday tasks.
+- **What is Work Toolkit?** Work Toolkit is a collection of 31 free online tools for business, education, productivity, financial calculations, document processing and everyday tasks.
 - **Is Work Toolkit free?** Yes. All the tools are free to use, with no account and no sign-up.
 - **Do I need to create an account?** No. You can use every tool without signing up.
 - **Can I use Work Toolkit on my mobile phone?** Yes. Work Toolkit works on Android phones, iPhones, Windows computers and Mac computers.

@@ -31,3 +31,7 @@
 .rel a{display:block;border:1px solid #ece4da;border-radius:12px;padding:10px 12px;text-decoration:none;font-weight:600;font-size:15px;background:#fff}
 .rel a:hover{border-color:#d4520f}
 .rel small{display:block;color:#66666b;font-weight:400;font-size:13px}
+
+.fx-stage{position:relative;width:100%;margin:12px 0 0;background:#111;border-radius:12px;overflow:hidden;height:200px}
+.fx-stage[hidden],#fxVid[hidden]{display:none}
+.fx-stage video{position:absolute;left:50%;top:50%;margin:-0px;translate:-50% -50%;transform-origin:center;max-width:none}

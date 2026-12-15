@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Free Voice to Text – Type Sinhala &amp; English by Speaking</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Voice to Text">
+<meta name="description" content="Speak and your words are typed for you, in Sinhala or English. Copy, save as a text file or send on WhatsApp. Free, no sign-up, works in Chrome and Edge.">
+<link rel="canonical" href="https://worktoolkit.app/voice/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Free Voice to Text – Type Sinhala &amp; English by Speaking">
+<meta property="og:description" content="Speak and your words are typed for you, in Sinhala or English. Copy, save as a text file or send on WhatsApp. Free, no sign-up, works in Chrome and Edge.">
+<meta property="og:url" content="https://worktoolkit.app/voice/">
+<meta property="og:image" content="https://worktoolkit.app/icons/voice-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Voice to Text","url":"https://worktoolkit.app/voice/","description":"Speak and your words are typed for you, in Sinhala or English. Copy, save as a text file or send on WhatsApp. Free, no sign-up, works in Chrome and Edge.","applicationCategory":"ProductivityApplication","operatingSystem":"Any (web browser): Android, Windows, Mac","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f4f8fe">
+<link rel="icon" type="image/png" href="../icons/voice-192.png">
+<link rel="apple-touch-icon" href="../icons/voice-192.png">
+<style>
+  :root{--bg:#f4f8fe;--ink:#1d1d1f;--muted:#5f6670;--line:#dbe3ee;--accent:#1f7ae0;--rec:#d92d20}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI","Iskoola Pota","Noto Sans Sinhala",system-ui,sans-serif}
+  header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  h1{font-size:16px;margin:0;flex:1;white-space:nowrap}
+  button,select{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+  button:hover{border-color:#b9c7da}
+  main{max-width:760px;margin:0 auto;padding:16px}
+  .lang{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .lang button{flex:1;min-width:120px;font-weight:600}
+  .lang button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .lang select{flex:1;min-width:140px}
+  .stage{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0}
+  #mic{width:96px;height:96px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:40px;padding:0;box-shadow:0 4px 14px rgba(31,122,224,.35);transition:transform .1s}
+  #mic:active{transform:scale(.96)}
+  #mic.on{background:var(--rec);box-shadow:0 0 0 0 rgba(217,45,32,.5);animation:pulse 1.4s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 22px rgba(217,45,32,0)}100%{box-shadow:0 0 0 0 rgba(217,45,32,0)}}
+  @media (prefers-reduced-motion:reduce){#mic.on{animation:none}}
+  #status{font-size:14px;color:var(--muted);min-height:21px;text-align:center}
+  #status.err{color:var(--rec)}
+  #out{width:100%;min-height:260px;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;font-size:var(--fs,18px);line-height:1.6;background:#fff;resize:vertical}
+  #out:focus{outline:2px solid var(--accent);outline-offset:1px}
+  #live{min-height:22px;padding:2px 4px;color:var(--muted);font-style:italic}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .acts button{flex:1;min-width:110px}
+  .wa{background:#25d366;border-color:#25d366;color:#fff;font-weight:600}
+  .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:14px}
+  .box h2{font-size:14px;margin:0 0 6px}
+  .box ul{margin:0;padding-left:18px}
+  .box p{margin:4px 0}
+  #unsup{display:none;background:#fff4e5;border:1px solid #f5c37a;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+  .sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎙️ Voice to Text</h1>
+  <span id="kit-slot"></span>
+</header>
+<main>
+  <div id="unsup"><b>This browser can’t listen.</b> Open this page in <b>Chrome</b> (Android or computer) or <b>Edge</b>. Safari on iPhone and Firefox don’t support it yet. You can still type or paste into the box below.</div>
+
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="si-LK" aria-pressed="true">සිංහල</button>
+    <button type="button" data-l="en-US" aria-pressed="false">English</button>
+    <select id="dialect" aria-label="English accent" hidden>
+      <option value="en-US">English (US)</option>
+      <option value="en-GB">English (UK)</option>
+      <option value="en-IN">English (India)</option>
+      <option value="en-AU">English (Australia)</option>
+    </select>
+  </div>
+
+  <div class="stage">
+    <button id="mic" type="button" aria-label="Start speaking">🎤</button>
+    <div id="status" role="status" aria-live="polite">Tap the microphone and start speaking.</div>
+  </div>
+
+  <div id="live" aria-hidden="true"></div>
+  <label class="sr" for="out">Your text</label>
+  <textarea id="out" placeholder="Your words will appear here. You can also type or fix mistakes by hand." spellcheck="false"></textarea>
+  <div class="meta"><span id="count">0 words</span><span>Saved on this device as you go</span></div>
+
+  <div class="acts">
+    <button id="copy" type="button">📋 Copy</button>
+    <button id="txt" type="button">⬇ Save .txt</button>
+    <button id="wa" type="button" class="wa">WhatsApp</button>
+    <button id="clear" type="button">🗑 Clear</button>
+  </div>
+  <div class="acts">
+    <button id="smaller" type="button" aria-label="Smaller text">A−</button>
+    <button id="bigger" type="button" aria-label="Bigger text">A+</button>
+  </div>
+
+  <div class="box">
+    <h2>Tips for better results</h2>
+    <ul>
+      <li>Speak clearly, a little slower than normal, and keep the phone close.</li>
+      <li>Say <b>“full stop”</b>, <b>“comma”</b>, <b>“question mark”</b> or <b>“new line”</b> in English to add them. In Sinhala, add punctuation by hand.</li>
+      <li>Always read the result once. Names, numbers and mixed Sinhala–English words can be wrong.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h2>About your privacy</h2>
+    <p>Your text is saved only on this device. The listening itself is done by your browser’s own speech service (for Chrome and Edge, the browser company’s servers), so it needs internet and your voice is sent there while you speak. Work Toolkit never receives your voice or your text.</p>
+  </div>
+</main>
+<script>
+(function(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var $=function(i){return document.getElementById(i)};
+  var out=$('out'),mic=$('mic'),status=$('status'),live=$('live'),dialect=$('dialect');
+  var KEY='voice-text-v1',LKEY='voice-lang-v1',FKEY='voice-fs-v1';
+  var lang='si-LK',listening=false,rec=null,wantOn=false,restarts=0,startedAt=0;
+
+  try{out.value=localStorage.getItem(KEY)||''}catch(e){}
+  try{var sl=localStorage.getItem(LKEY);if(sl)lang=sl}catch(e){}
+  var fs=18;try{fs=+localStorage.getItem(FKEY)||18}catch(e){} out.style.setProperty('--fs',fs+'px');
+
+  function save(){try{localStorage.setItem(KEY,out.value)}catch(e){}}
+  function count(){var t=out.value.trim();$('count').textContent=(t?t.split(/\s+/).length:0)+' words · '+out.value.length+' characters'}
+  function say(m,err){status.textContent=m;status.className=err?'err':''}
+  out.addEventListener('input',function(){save();count()});
+
+  function setLang(l,keepDialect){
+    lang=l;try{localStorage.setItem(LKEY,l)}catch(e){}
+    var en=l.indexOf('en')===0;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(en?b.dataset.l==='en-US':b.dataset.l===l))});
+    dialect.hidden=!en; if(en)dialect.value=l;
+    if(listening){stop();setTimeout(start,250)}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l==='en-US'?dialect.value:b.dataset.l)}});
+  dialect.onchange=function(){setLang(dialect.value)};
+  setLang(lang);
+
+  /* English spoken punctuation (Sinhala has none; guess: keep it English-only) */
+  function punct(t){
+    if(lang.indexOf('en')!==0)return t;
+    return t.replace(/\s*\b(full stop|period)\b\s*/gi,'. ').replace(/\s*\bcomma\b\s*/gi,', ')
+      .replace(/\s*\bquestion mark\b\s*/gi,'? ').replace(/\s*\bexclamation (mark|point)\b\s*/gi,'! ')
+      .replace(/\s*\b(new line|next line)\b\s*/gi,'\n').replace(/\s*\bnew paragraph\b\s*/gi,'\n\n');
+  }
+  function insert(txt){
+    txt=punct(txt.trim()); if(!txt)return;
+    var s=out.selectionStart,e=out.selectionEnd,v=out.value;
+    if(document.activeElement!==out){s=e=v.length}
+    var before=v.slice(0,s),after=v.slice(e);
+    var sep=(before&&!/[\s\n]$/.test(before)&&!/^[\n.,?!]/.test(txt))?' ':'';
+    if(/^[.,?!]/.test(txt)&&/\s$/.test(before))before=before.replace(/\s+$/,'');
+    var ins=sep+txt+(after&&!/^\s/.test(after)?' ':'');
+    out.value=before+ins+after;
+    var p=(before+ins).length;out.setSelectionRange(p,p);
+    save();count();out.scrollTop=out.scrollHeight;
+  }
+
+  function start(){
+    if(!SR)return;
+    wantOn=true;restarts=0;listen();
+  }
+  function listen(){
+    rec=new SR();rec.lang=lang;rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+    rec.onstart=function(){listening=true;startedAt=Date.now();mic.classList.add('on');mic.textContent='⏹';mic.setAttribute('aria-label','Stop');say('Listening… speak now.')};
+    rec.onresult=function(ev){
+      var interim='';
+      for(var i=ev.resultIndex;i<ev.results.length;i++){
+        var r=ev.results[i];
+        if(r.isFinal)insert(r[0].transcript);else interim+=r[0].transcript;
+      }
+      live.textContent=interim;
+    };
+    rec.onerror=function(ev){
+      var m={'not-allowed':'Microphone is blocked. Allow the microphone for this site in your browser settings, then try again.',
+        'service-not-allowed':'Microphone is blocked. Allow the microphone for this site in your browser settings, then try again.',
+        'audio-capture':'No microphone found.','network':'No internet, so the speech service can’t be reached.',
+        'language-not-supported':'This browser does not support this language for voice typing.'}[ev.error];
+      if(ev.error==='no-speech'||ev.error==='aborted')return;
+      wantOn=false;say(m||('Problem: '+ev.error),true);
+    };
+    rec.onend=function(){
+      live.textContent='';
+      /* Chrome ends the session after a pause; keep going while the person wants it on */
+      if(wantOn&&restarts<200){restarts++;setTimeout(function(){if(wantOn)try{listen()}catch(e){wantOn=false;ui()}},Date.now()-startedAt<800?500:50);return}
+      ui();
+    };
+    try{rec.start()}catch(e){wantOn=false;say('Could not start the microphone.',true)}
+  }
+  function stop(){wantOn=false;if(rec)try{rec.stop()}catch(e){}ui()}
+  function ui(){listening=false;mic.classList.remove('on');mic.textContent='🎤';mic.setAttribute('aria-label','Start speaking');
+    if(!status.classList.contains('err'))say('Tap the microphone and start speaking.')}
+  mic.onclick=function(){status.className='';if(wantOn)stop();else start()};
+  if(!SR){$('unsup').style.display='block';mic.disabled=true;mic.style.opacity=.4;say('Voice typing is not available in this browser.',true)}
+
+  $('copy').onclick=function(){
+    var t=out.value;if(!t)return;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){out.select();document.execCommand('copy')}).then(function(){say('Copied.')},function(){say('Copied.')});
+  };
+  $('txt').onclick=function(){
+    if(!out.value)return;
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+out.value],{type:'text/plain;charset=utf-8'}));
+    a.download='voice-text-'+new Date().toISOString().slice(0,10)+'.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  };
+  $('wa').onclick=function(){if(out.value)window.open('https://wa.me/?text='+encodeURIComponent(out.value),'_blank','noopener')};
+  $('clear').onclick=function(){if(out.value&&confirm('Clear all the text?')){out.value='';save();count();out.focus()}};
+  function size(d){fs=Math.min(32,Math.max(14,fs+d));out.style.setProperty('--fs',fs+'px');try{localStorage.setItem(FKEY,fs)}catch(e){}}
+  $('bigger').onclick=function(){size(2)};$('smaller').onclick=function(){size(-2)};
+  window.addEventListener('pagehide',function(){wantOn=false;if(rec)try{rec.abort()}catch(e){}});
+  count();
+})();
+</script>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

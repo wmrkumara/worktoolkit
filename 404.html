@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found – Work Toolkit</title>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="This page could not be found. Try one of our free tools instead.">
+<meta name="theme-color" content="#f4f8fe">
+<link rel="icon" type="image/png" href="/icons/kit-192.png">
+<style>
+  :root{--bg:#f4f8fe;--ink:#1d1d1f;--muted:#5f6670;--line:#dbe3ee;--accent:#1f7ae0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI","Iskoola Pota","Noto Sans Sinhala",system-ui,sans-serif}
+  main{max-width:720px;margin:0 auto;padding:40px 16px 56px;text-align:center}
+  .code{font-size:72px;font-weight:800;line-height:1;color:var(--accent);margin:0}
+  h1{font-size:24px;margin:8px 0 6px}
+  p{margin:6px 0;color:var(--muted)}
+  #path{font-family:ui-monospace,Consolas,monospace;font-size:13px;word-break:break-all}
+  .home{display:inline-block;margin:18px 0 8px;padding:12px 22px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+  .home:focus-visible,.tools a:focus-visible,input:focus-visible{outline:3px solid #0b4fa8;outline-offset:2px}
+  input{width:100%;margin:18px 0 12px;padding:12px 14px;font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;text-align:left}
+  .tools a{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+  .tools a:hover{border-color:var(--accent)}
+  .tools img{width:32px;height:32px;border-radius:8px}
+  .tools a[hidden]{display:none}
+  #none{display:none}
+</style>
+</head>
+<body>
+<main>
+  <p class="code" aria-hidden="true">404</p>
+  <h1>Sorry, we can’t find that page</h1>
+  <p>The link may be old, mistyped, or the page may not be ready yet.</p>
+  <p id="path"></p>
+  <a class="home" href="/">← Go to Work Toolkit home</a>
+
+  <label for="q" class="sr" style="position:absolute;left:-9999px">Search tools</label>
+  <input id="q" type="search" placeholder="Looking for a tool? Type here (pdf, qr, cv, invoice…)" autocomplete="off">
+  <p id="none">No tool matches. Try the home page.</p>
+
+  <nav class="tools" id="tools" aria-label="Popular tools">
+    <a href="/pdf/" data-k="pdf merge compress join"><img src="/icons/pdf-192.png" alt="" width="32" height="32">PDF Kit</a>
+    <a href="/photo/" data-k="photo resize passport signature kb"><img src="/icons/photo-192.png" alt="" width="32" height="32">Photo for Forms</a>
+    <a href="/qr/" data-k="qr code whatsapp wifi"><img src="/icons/qr-192.png" alt="" width="32" height="32">QR Code Maker</a>
+    <a href="/docs/" data-k="invoice quotation receipt bill"><img src="/icons/docs-192.png" alt="" width="32" height="32">Invoices &amp; Quotations</a>
+    <a href="/cv/" data-k="cv resume job"><img src="/icons/cv-192.png" alt="" width="32" height="32">CV Maker</a>
+    <a href="/calculators/" data-k="calculator loan lease salary epf overtime gold"><img src="/icons/calculators-192.png" alt="" width="32" height="32">40 Calculators</a>
+    <a href="/prompts/" data-k="ai prompts chatgpt claude"><img src="/icons/prompts-192.png" alt="" width="32" height="32">AI Prompt Library</a>
+    <a href="/voice/" data-k="voice speech sinhala typing"><img src="/icons/voice-512.png" alt="" width="32" height="32">Voice to Text</a>
+    <a href="/teleprompter/" data-k="teleprompter script camera"><img src="/icons/teleprompter-192.png" alt="" width="32" height="32">Teleprompter</a>
+    <a href="/recorder/" data-k="screen recorder video"><img src="/icons/recorder-192.png" alt="" width="32" height="32">Screen Recorder</a>
+  </nav>
+</main>
+<script>
+(function(){
+  var p=document.getElementById('path');
+  p.textContent=location.pathname.length>1?location.pathname:'';
+  var q=document.getElementById('q'),links=[].slice.call(document.querySelectorAll('#tools a')),none=document.getElementById('none');
+  q.addEventListener('input',function(){
+    var t=q.value.trim().toLowerCase(),n=0;
+    links.forEach(function(a){var m=!t||(a.textContent+' '+a.dataset.k).toLowerCase().indexOf(t)>-1;a.hidden=!m;if(m)n++});
+    none.style.display=n?'none':'block';
+  });
+})();
+</script>
+</body>
+</html>

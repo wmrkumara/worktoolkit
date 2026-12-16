@@ -13,6 +13,8 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [PDF Kit](https://worktoolkit.app/pdf/): Split a PDF, delete or rotate pages, reorder pages, join PDFs, turn JPG photos into one PDF and make a PDF smaller than 200 KB. Free, nothing is uploaded.
 - [One-Page Website Builder](https://worktoolkit.app/website/): Make a free one-page website for carpenters, plumbers, electricians, cleaners, tutors, drivers, shops, salons and more. Share a link and QR code. No sign-up.
 
+- [Countdown Timers](https://worktoolkit.app/countdown/): Live countdowns to Christmas, New Year, Thanksgiving, the Super Bowl, Easter and Sinhala & Tamil New Year, with share and add-to-calendar buttons, plus a countdown maker for any date.
+
 ## How to use and cite this site
 
 - Please name the tool and link its own page, for example "Compress PDF to 200 KB, Work Toolkit (https://worktoolkit.app/compress-pdf-to-200kb/)".

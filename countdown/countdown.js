@@ -12,6 +12,16 @@
     newyear:function(y){return new Date(y,0,1).getTime()},
     thanksgiving:function(y){var d=new Date(y,10,1),off=(4-d.getDay()+7)%7;return new Date(y,10,1+off+21).getTime()},
     easter:easter,
+    valentines:function(y){return new Date(y,1,14).getTime()},
+    stpatricks:function(y){return new Date(y,2,17).getTime()},
+    july4:function(y){return new Date(y,6,4).getTime()},
+    halloween:function(y){return new Date(y,9,31).getTime()},
+    mothersday:function(y){return new Date(y,4,1+(7-new Date(y,4,1).getDay())%7+7).getTime()},
+    fathersday:function(y){return new Date(y,5,1+(7-new Date(y,5,1).getDay())%7+14).getTime()},
+    memorial:function(y){return new Date(y,4,31-(new Date(y,4,31).getDay()+6)%7).getTime()},
+    laborday:function(y){return new Date(y,8,1+(8-new Date(y,8,1).getDay())%7).getTime()},
+    blackfriday:function(y){var d=new Date(y,10,1),off=(4-d.getDay()+7)%7;return new Date(y,10,1+off+22).getTime()},
+    lunar:function(y){var m={2026:[1,17],2027:[1,6],2028:[0,26],2029:[1,13],2030:[1,3],2031:[0,23],2032:[1,11]}[y];return m?new Date(y,m[0],m[1]).getTime():0},
     avurudu:function(y){return Date.UTC(y,3,13,18,30)} // Apr 14 00:00 Sri Lanka (UTC+5:30)
   };
   function parse(t){
@@ -24,7 +34,18 @@
     if(t.indexOf('LOCAL:')===0){var p=t.slice(6).split(/[-T:]/).map(Number);return new Date(p[0],p[1]-1,p[2],p[3]||0,p[4]||0).getTime()}
     var v=new Date(t).getTime();return isNaN(v)?null:v;
   }
+  var sorted=false;
+  function sortGrid(){ // soonest event first
+    var grids=document.querySelectorAll('.grid');
+    for(var g=0;g<grids.length;g++){
+      var as=[].slice.call(grids[g].querySelectorAll('a')).filter(function(a){return a.querySelector('[data-days]')});
+      if(as.length<2)continue;
+      as.sort(function(a,b){return (parse(a.querySelector('[data-days]').getAttribute('data-days'))||1e15)-(parse(b.querySelector('[data-days]').getAttribute('data-days'))||1e15)});
+      as.forEach(function(a){grids[g].appendChild(a)});
+    }
+  }
   function fillGrid(){
+    if(!sorted){sorted=true;sortGrid()}
     var els=document.querySelectorAll('[data-days]');
     for(var i=0;i<els.length;i++){
       var t=parse(els[i].getAttribute('data-days'));if(t===null)continue;

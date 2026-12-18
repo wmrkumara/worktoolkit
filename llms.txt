@@ -54,6 +54,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [One-Page Website Builder](https://worktoolkit.app/website/): Make a free one-page website for carpenters, plumbers, electricians, cleaners, tutors, drivers, shops, salons and more. Share a link and QR code. No sign-up.
 - [Timetable & Class Schedule](https://worktoolkit.app/timetable/): Make a weekly timetable for surf, yoga, cooking classes or appointments. Customers see today and upcoming sessions and book on WhatsApp. Free, with a printable QR card.
 - [Voice to Text](https://worktoolkit.app/voice/): Speak in Sinhala or English and your words are typed for you. Copy, save as a text file or send on WhatsApp. Free, no sign-up, works in Chrome and Edge.
+- [Singlish to Sinhala](https://worktoolkit.app/singlish/): Type Sinhala with English letters and get Sinhala Unicode as you type. Copy, share or download. Free, private, nothing leaves your device.
 - [Sticky Notes](https://worktoolkit.app/notes/): Colourful sticky notes in your browser that save as you type. Pin, search and back up your notes. Free, works offline, no sign-up.
 - [Money Compass](https://worktoolkit.app/money/): Budget and money planner: track spending, due dates for card and utility bills, savings goals and loans, and see how your money looks in the future. No sign-up. Use it now.
 - [Focus Timer](https://worktoolkit.app/focus/): Free Pomodoro-style focus timer: 25-minute focus sessions with short breaks and a daily count. Works offline in your browser, no sign-up.

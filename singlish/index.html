@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Free Singlish to Sinhala Converter – Type Sinhala with English Letters</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Singlish to Sinhala">
+<meta name="description" content="Type Singlish (Sinhala in English letters) and get Sinhala Unicode as you type. Copy, share or download. Free, private, nothing leaves your device.">
+<link rel="canonical" href="https://worktoolkit.app/singlish/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Free Singlish to Sinhala Converter – Type Sinhala with English Letters">
+<meta property="og:description" content="Type Singlish (Sinhala in English letters) and get Sinhala Unicode as you type. Copy, share or download. Free, private, nothing leaves your device.">
+<meta property="og:url" content="https://worktoolkit.app/singlish/">
+<meta property="og:image" content="https://worktoolkit.app/icons/singlish-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Singlish to Sinhala","url":"https://worktoolkit.app/singlish/","description":"Type Singlish (Sinhala in English letters) and get Sinhala Unicode as you type. Copy, share or download. Free, private, nothing leaves your device.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser): Android, Windows, Mac","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f4f8fe">
+<link rel="icon" type="image/png" href="../icons/singlish-192.png">
+<link rel="apple-touch-icon" href="../icons/singlish-192.png">
+<style>
+  :root{--bg:#f4f8fe;--ink:#1d1d1f;--muted:#5f6670;--line:#dbe3ee;--accent:#1f7ae0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI","Iskoola Pota","Noto Sans Sinhala",system-ui,sans-serif}
+  header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  h1{font-size:16px;margin:0;flex:1;white-space:nowrap}
+  button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+  button:hover{border-color:#b9c7da}
+  main{max-width:820px;margin:0 auto;padding:16px}
+  .lead{margin:0 0 12px;color:var(--muted)}
+  label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+  textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;font-size:18px;line-height:1.6;background:#fff;resize:vertical}
+  textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  #out{background:#f9fbff}
+  .try{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .try button{border-radius:999px;padding:6px 12px;font-size:14px}
+  .try b{color:var(--accent);font-weight:600}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .acts button{flex:1;min-width:110px}
+  #copy{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:14px}
+  .box h2{font-size:14px;margin:0 0 6px}
+  .box ul{margin:0;padding-left:18px}
+  .box p{margin:4px 0}
+  code{background:#eef3fa;border-radius:4px;padding:0 4px}
+  .sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <h1>අ Singlish to Sinhala</h1>
+  <span id="kit-slot"></span>
+</header>
+<main>
+  <p class="lead">Type Sinhala with English letters and get Sinhala Unicode as you type. Free and private.</p>
+
+  <label for="inp">Singlish (English letters)</label>
+  <textarea id="inp" placeholder="kohomada&#10;sri lanka" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off"></textarea>
+
+  <label for="out">Sinhala (Unicode)</label>
+  <textarea id="out" readonly placeholder="කොහොමද&#10;ශ්‍රී ලංකා"></textarea>
+  <div class="meta"><span id="count" role="status">Characters: 0 · Words: 0</span><span>Saved on this device as you go</span></div>
+
+  <div class="try" id="try" aria-label="Try an example"><span style="align-self:center;font-size:13px;color:var(--muted)">Try:</span></div>
+
+  <div class="acts">
+    <button id="copy" type="button">📋 Copy</button>
+    <button id="share" type="button">📤 Share</button>
+    <button id="txt" type="button">⬇ Download</button>
+    <button id="clear" type="button">✖ Clear</button>
+  </div>
+  <div id="status" class="meta" role="status" aria-live="polite" style="min-height:20px"></div>
+
+  <div class="box">
+    <h2>How to type</h2>
+    <ul>
+      <li>Short and long vowels: <code>a</code> අ, <code>aa</code> ආ, <code>i</code> ඉ, <code>ii</code> ඊ, <code>u</code> උ, <code>uu</code> ඌ, <code>e</code> එ, <code>o</code> ඔ.</li>
+      <li>Capital letters give the heavy sounds: <code>T</code> ට, <code>D</code> ඩ, <code>N</code> ණ, <code>L</code> ළ, <code>S</code> ෂ. Write <code>karuNaa</code> for කරුණා.</li>
+      <li>Words fully in capitals, such as <b>AI</b> or <b>CV</b>, stay in English.</li>
+      <li>Check names and long words once. Singlish has more than one way to spell the same word.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h2>About your privacy</h2>
+    <p>The conversion happens inside your browser. What you type never leaves your device, and Work Toolkit never receives it.</p>
+  </div>
+</main>
+<script src="singlish.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},inp=$('inp'),out=$('out'),st=$('status'),KEY='singlish-text-v1';
+  var EX=[['ayubowan','ආයුබෝවන්'],['kohomada','කොහොමද'],['sri lanka','ශ්‍රී ලංකා'],['sthuthi','ස්තූති']];
+  function say(m){st.textContent=m;clearTimeout(say.t);say.t=setTimeout(function(){st.textContent=''},2500)}
+  function update(){
+    out.value=Singlish.convert(inp.value);
+    var t=inp.value.trim();
+    $('count').textContent='Characters: '+inp.value.length+' · Words: '+(t?t.split(/\s+/).length:0);
+    try{localStorage.setItem(KEY,inp.value)}catch(e){}
+  }
+  inp.addEventListener('input',update);
+  try{inp.value=localStorage.getItem(KEY)||''}catch(e){}
+  EX.forEach(function(x){
+    var b=document.createElement('button');b.type='button';b.innerHTML=x[0]+' → <b></b>';b.lastChild.textContent=x[1];
+    b.onclick=function(){inp.value=(inp.value&&!/\s$/.test(inp.value)?inp.value+' ':inp.value)+x[0];update();inp.focus()};
+    $('try').appendChild(b);
+  });
+  $('copy').onclick=function(){
+    var t=out.value;if(!t){say('Nothing to copy yet.');return}
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){out.select();document.execCommand('copy')}).then(function(){say('Copied.')},function(){say('Copied.')});
+  };
+  $('share').onclick=function(){
+    var t=out.value;if(!t){say('Nothing to share yet.');return}
+    if(navigator.share)navigator.share({text:t}).catch(function(){});
+    else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
+  };
+  $('txt').onclick=function(){
+    if(!out.value){say('Nothing to download yet.');return}
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+out.value],{type:'text/plain;charset=utf-8'}));
+    a.download='sinhala-'+new Date().toISOString().slice(0,10)+'.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  };
+  $('clear').onclick=function(){inp.value='';update();inp.focus()};
+  update();
+})();
+</script>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

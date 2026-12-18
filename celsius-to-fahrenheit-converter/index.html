@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Celsius to Fahrenheit Converter – °C to °F and Back, Free</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Convert Celsius to Fahrenheit and Fahrenheit to Celsius instantly. °F = °C × 9 ÷ 5 + 32. Free, no sign-up, nothing uploaded.">
+<link rel="canonical" href="https://worktoolkit.app/celsius-to-fahrenheit-converter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Celsius to Fahrenheit Converter – °C to °F and Back, Free">
+<meta property="og:description" content="Convert Celsius to Fahrenheit and Fahrenheit to Celsius instantly. °F = °C × 9 ÷ 5 + 32. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://worktoolkit.app/celsius-to-fahrenheit-converter/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Celsius to Fahrenheit Converter","url":"https://worktoolkit.app/celsius-to-fahrenheit-converter/","description":"Convert Celsius to Fahrenheit and Fahrenheit to Celsius instantly. °F = °C × 9 ÷ 5 + 32. Free, no sign-up, nothing uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert Celsius to Fahrenheit?","acceptedAnswer":{"@type":"Answer","text":"Multiply by 9, divide by 5, and add 32."}},{"@type":"Question","name":"How do I convert Fahrenheit to Celsius?","acceptedAnswer":{"@type":"Answer","text":"Subtract 32, multiply by 5, and divide by 9."}},{"@type":"Question","name":"What is 37 °C in Fahrenheit?","acceptedAnswer":{"@type":"Answer","text":"98.6 °F."}},{"@type":"Question","name":"Is this converter free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🧮 Calculator · free</p>
+  <h1>Celsius to Fahrenheit converter</h1>
+  <p class="lead">Type a temperature in <b>Celsius</b> or <b>Fahrenheit</b> and see the other straight away. Free, no sign-up, and nothing is uploaded.</p>
+
+  <section class="gc" aria-label="Celsius to Fahrenheit converter">
+    <div class="row">
+      <label>Celsius (°C)<input id="a" type="number" step="any" inputmode="decimal" placeholder="e.g. 37"></label>
+      <label>Fahrenheit (°F)<input id="b" type="number" step="any" inputmode="decimal" placeholder="e.g. 98.6"></label>
+    </div>
+    <div class="out" id="o" aria-live="polite"></div>
+    <p class="dim">Fahrenheit = Celsius × 9 ÷ 5 + 32. Type in either box. Results are rounded to 4 decimals at most.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    var g=function(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d==null?2:d})};
+    var f=function(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+    var out=function(h){$('o').innerHTML=h};
+    var bad=function(m){out('<span class="bad">'+m+'</span>')};
+    var track=function(p){if(window.kitTrack)kitTrack('calc_use',{page:p})};
+  
+    var did=false;function hit(){if(!did){did=true;track('celsius-to-fahrenheit-converter')}}
+    $('a').oninput=function(){var v=$('a').value;if(v===''||isNaN(+v)){$('b').value='';return}$('b').value=String(+(+v*9/5+32).toFixed(4));hit()};
+    $('b').oninput=function(){var v=$('b').value;if(v===''||isNaN(+v)){$('a').value='';return}$('a').value=String(+((+v-32)*5/9).toFixed(4));hit()};
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>The formulas</h2>
+    <p><b>°F = °C × 9 ÷ 5 + 32</b> and <b>°C = (°F − 32) × 5 ÷ 9</b>.</p>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>Quick reference</h2>
+    <table class="fix-t"><thead><tr><th>Celsius</th><th>Fahrenheit</th><th>What it is</th></tr></thead><tbody><tr><td>0 °C</td><td>32 °F</td><td>Water freezes</td></tr><tr><td>25 °C</td><td>77 °F</td><td>A warm day</td></tr><tr><td>37 °C</td><td><b>98.6 °F</b></td><td>Often quoted as normal body temperature</td></tr><tr><td>100 °C</td><td>212 °F</td><td>Water boils at sea level</td></tr><tr><td>−40 °C</td><td>−40 °F</td><td>Where the scales meet</td></tr></tbody></table><p>And in the other direction: 72 °F is 22.2 °C.</p>
+  </section>
+
+  <section class="lesson" id="s3">
+    <h2><span>3</span>A quick mental trick</h2>
+    <p>For a rough Celsius to Fahrenheit guess, double the number and add 30. For 20 °C that gives 70 °F, close to the exact 68 °F. Use the converter when you need it exact, for example for cooking or a medical reading. If a thermometer reading worries you, ask a doctor.</p>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../cm-to-inches-converter/">Centimetres to inches<small>Exact conversion</small></a></li>
+      <li><a href="../kg-to-pounds-converter/">Kilograms to pounds<small>Exact conversion</small></a></li>
+      <li><a href="../calculators/#c/units">Unit converter (full version)<small>Length, weight, volume, temperature</small></a></li>
+      <li><a href="../electricity-cost-calculator/">Electricity cost calculator<small>Cost of a heater or fan</small></a></li>
+      <li><a href="../calculators/">All 40 calculators<small>Loans, salary, health, school and more</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>How do I convert Celsius to Fahrenheit?</summary><p>Multiply by 9, divide by 5, and add 32.</p></details><details><summary>How do I convert Fahrenheit to Celsius?</summary><p>Subtract 32, multiply by 5, and divide by 9.</p></details><details><summary>What is 37 °C in Fahrenheit?</summary><p>98.6 °F.</p></details><details><summary>Is this converter free?</summary><p>Yes. No sign-up, and nothing you type is uploaded.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Found this useful? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=A%20free%20Celsius%20to%20Fahrenheit%20converter%3A%20https%3A%2F%2Fworktoolkit.app%2Fcelsius-to-fahrenheit-converter%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Fcelsius-to-fahrenheit-converter%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'celsius-to-fahrenheit-converter', via: a.className}); });
+</script>
+</body>
+</html>

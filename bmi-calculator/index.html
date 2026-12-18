@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>BMI Calculator – International and South Asian Cut-offs</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Work out your BMI from height in cm and weight in kg, with the WHO categories and the lower South Asian cut-offs. Free, no sign-up, nothing uploaded.">
+<link rel="canonical" href="https://worktoolkit.app/bmi-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="BMI Calculator – International and South Asian Cut-offs">
+<meta property="og:description" content="Work out your BMI from height in cm and weight in kg, with the WHO categories and the lower South Asian cut-offs. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://worktoolkit.app/bmi-calculator/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"BMI Calculator","url":"https://worktoolkit.app/bmi-calculator/","description":"Work out your BMI from height in cm and weight in kg, with the WHO categories and the lower South Asian cut-offs. Free, no sign-up, nothing uploaded.","applicationCategory":"HealthApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is BMI calculated?","acceptedAnswer":{"@type":"Answer","text":"Weight in kilograms divided by height in metres squared."}},{"@type":"Question","name":"Why are there South Asian cut-offs?","acceptedAnswer":{"@type":"Answer","text":"Health risks can rise at a lower BMI in South Asian people, so WHO Asia-Pacific advice uses lower cut-offs for overweight and obese."}},{"@type":"Question","name":"Is BMI accurate?","acceptedAnswer":{"@type":"Answer","text":"It is a rough screening number. It does not measure fat or muscle, and it is not for children or pregnancy."}},{"@type":"Question","name":"Is this calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🧮 Calculator · free</p>
+  <h1>BMI calculator</h1>
+  <p class="lead">Enter your <b>height in cm</b> and <b>weight in kg</b> to see your body mass index, the international category and the <b>South Asian cut-offs</b>. Free, no sign-up, and nothing you type is uploaded.</p>
+
+  <section class="gc" aria-label="BMI calculator">
+    <div class="row">
+      <label>Height (cm)<input id="h" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 165"></label>
+      <label>Weight (kg)<input id="w" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 65"></label>
+    </div>
+    <button class="go" id="go" type="button">Calculate BMI</button>
+    <div class="out" id="o" aria-live="polite"></div>
+    <p class="dim">BMI is a screening number, not a diagnosis. It does not measure fat or muscle, and it is not for children, teenagers or pregnancy. Talk to a doctor about your health.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    var g=function(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d==null?2:d})};
+    var f=function(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+    var out=function(h){$('o').innerHTML=h};
+    var bad=function(m){out('<span class="bad">'+m+'</span>')};
+    var track=function(p){if(window.kitTrack)kitTrack('calc_use',{page:p})};
+  
+    $('go').onclick=function(){
+      var H=+$('h').value,W=+$('w').value;
+      if(!(H>=100&&H<=250)||!(W>=20&&W<=400))return bad('Enter your height in cm (100 to 250) and your weight in kg.');
+      var m=H/100,b=W/(m*m);
+      var intl=b<18.5?'Underweight':b<25?'Healthy range':b<30?'Overweight':'Obese';
+      var asia=b<18.5?'Underweight':b<23?'Healthy range':b<25?'Overweight (at risk)':'Obese';
+      out('<div>Your BMI</div><div class="big">'+f(b,1)+'</div><div class="dim">International (WHO) category: <b>'+intl+'</b><br>South Asian cut-offs: <b>'+asia+'</b><br>Healthy weight for your height: '+f(18.5*m*m,1)+' to '+f(24.9*m*m,1)+' kg (international), '+f(18.5*m*m,1)+' to '+f(22.9*m*m,1)+' kg (South Asian cut-offs)</div>');
+      track('bmi-calculator');
+    };
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>How BMI is worked out</h2>
+    <p><b>BMI = weight (kg) ÷ height (m)²</b>. For 165 cm and 65 kg: 65 ÷ (1.65 × 1.65) = <b>23.9</b>.</p><table class="fix-t"><thead><tr><th>BMI</th><th>International (WHO)</th><th>South Asian cut-offs</th></tr></thead><tbody><tr><td>below 18.5</td><td>Underweight</td><td>Underweight</td></tr><tr><td>18.5 to 22.9</td><td>Healthy range</td><td>Healthy range</td></tr><tr><td>23 to 24.9</td><td>Healthy range</td><td>Overweight (at risk)</td></tr><tr><td>25 to 29.9</td><td>Overweight</td><td>Obese</td></tr><tr><td>30 and over</td><td>Obese</td><td>Obese</td></tr></tbody></table><p>The South Asian cut-offs are lower because health risks can rise at a lower BMI in South Asian people. They follow WHO Asia-Pacific advice.</p>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>Worked examples</h2>
+    <table class="fix-t"><thead><tr><th>Height</th><th>Weight</th><th>BMI</th><th>International</th><th>South Asian</th></tr></thead><tbody><tr><td>165 cm</td><td>65 kg</td><td><b>23.9</b></td><td>Healthy range</td><td>Overweight (at risk)</td></tr><tr><td>170 cm</td><td>80 kg</td><td><b>27.7</b></td><td>Overweight</td><td>Obese</td></tr><tr><td>160 cm</td><td>45 kg</td><td><b>17.6</b></td><td>Underweight</td><td>Underweight</td></tr></tbody></table>
+  </section>
+
+  <section class="lesson" id="s3">
+    <h2><span>3</span>What BMI cannot tell you</h2>
+    <ul class="steps"><li>It does <b>not measure fat or muscle</b>. A muscular person can have a high BMI and be healthy.</li><li>It is <b>not for children, teenagers or pregnancy</b>.</li><li>It is a screening number, <b>not a diagnosis</b>. Talk to a doctor about your health, weight or diet.</li></ul><p>Working in pounds or feet and inches? Convert first with <a href="../kg-to-pounds-converter/">kg to pounds</a> and <a href="../cm-to-inches-converter/">cm to inches</a>.</p>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../calculators/#c/bmi">BMI (full version)<small>In the Calculators hub</small></a></li>
+      <li><a href="../calculators/#c/calories">Daily calories<small>Maintenance calories</small></a></li>
+      <li><a href="../kg-to-pounds-converter/">Kilograms to pounds<small>Exact conversion</small></a></li>
+      <li><a href="../cm-to-inches-converter/">Centimetres to inches<small>Exact conversion</small></a></li>
+      <li><a href="../calculators/">All 40 calculators<small>Loans, salary, health, school and more</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>How is BMI calculated?</summary><p>Weight in kilograms divided by height in metres squared.</p></details><details><summary>Why are there South Asian cut-offs?</summary><p>Health risks can rise at a lower BMI in South Asian people, so WHO Asia-Pacific advice uses lower cut-offs for overweight and obese.</p></details><details><summary>Is BMI accurate?</summary><p>It is a rough screening number. It does not measure fat or muscle, and it is not for children or pregnancy.</p></details><details><summary>Is this calculator free?</summary><p>Yes. No sign-up, and nothing you type is uploaded.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Found this useful? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=A%20free%20BMI%20calculator%20with%20South%20Asian%20cut-offs%3A%20https%3A%2F%2Fworktoolkit.app%2Fbmi-calculator%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Fbmi-calculator%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'bmi-calculator', via: a.className}); });
+</script>
+</body>
+</html>

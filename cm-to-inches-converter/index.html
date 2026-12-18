@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>CM to Inches Converter – cm to Inches and Feet, Free</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Convert centimetres to inches and to feet and inches, and back. 1 inch is exactly 2.54 cm. Free, no sign-up, nothing uploaded.">
+<link rel="canonical" href="https://worktoolkit.app/cm-to-inches-converter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="CM to Inches Converter – cm to Inches and Feet, Free">
+<meta property="og:description" content="Convert centimetres to inches and to feet and inches, and back. 1 inch is exactly 2.54 cm. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://worktoolkit.app/cm-to-inches-converter/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Centimetres to Inches Converter","url":"https://worktoolkit.app/cm-to-inches-converter/","description":"Convert centimetres to inches and to feet and inches, and back. 1 inch is exactly 2.54 cm. Free, no sign-up, nothing uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many centimetres are in an inch?","acceptedAnswer":{"@type":"Answer","text":"Exactly 2.54 centimetres."}},{"@type":"Question","name":"How do I convert cm to inches?","acceptedAnswer":{"@type":"Answer","text":"Divide the centimetres by 2.54."}},{"@type":"Question","name":"How tall is 170 cm in feet and inches?","acceptedAnswer":{"@type":"Answer","text":"About 5 feet 6.93 inches (66.93 inches)."}},{"@type":"Question","name":"Is this converter free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🧮 Calculator · free</p>
+  <h1>Centimetres to inches converter</h1>
+  <p class="lead">Type a value in <b>centimetres</b> or <b>inches</b> and see the other, plus feet and inches. Free, no sign-up, and nothing is uploaded.</p>
+
+  <section class="gc" aria-label="Centimetres to inches converter">
+    <div class="row">
+      <label>Centimetres (cm)<input id="a" type="number" step="any" inputmode="decimal" placeholder="e.g. 170"></label>
+      <label>Inches (in)<input id="b" type="number" step="any" inputmode="decimal" placeholder="e.g. 66.93"></label>
+    </div>
+    <div class="out" id="o" aria-live="polite"></div>
+    <p class="dim">1 inch is exactly 2.54 centimetres. Type in either box. Results are rounded to 6 decimals at most.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    var g=function(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d==null?2:d})};
+    var f=function(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+    var out=function(h){$('o').innerHTML=h};
+    var bad=function(m){out('<span class="bad">'+m+'</span>')};
+    var track=function(p){if(window.kitTrack)kitTrack('calc_use',{page:p})};
+  
+    var K=1/2.54,did=false;
+    function show(){var v=$('a').value;if(v===''||isNaN(+v)){out('');return}var t=+v/2.54,ft=Math.floor(t/12+0.000001),i=t-ft*12;out('<div class="dim">'+g(+v,4)+' cm is about <b>'+ft+' ft '+g(i,2)+' in</b></div>')}
+    function hit(){if(!did){did=true;track('cm-to-inches-converter')}}
+    $('a').oninput=function(){var v=$('a').value;if(v===''||isNaN(+v)){$('b').value='';show();return}$('b').value=String(+(+v*K).toFixed(6));hit();show()};
+    $('b').oninput=function(){var v=$('b').value;if(v===''||isNaN(+v)){$('a').value='';show();return}$('a').value=String(+(+v/K).toFixed(6));hit();show()};
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>The exact rule</h2>
+    <p><b>1 inch = 2.54 centimetres</b>, exactly. So inches = cm ÷ 2.54, and cm = inches × 2.54. There are 12 inches in a foot.</p>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>Quick reference</h2>
+    <table class="fix-t"><thead><tr><th>Centimetres</th><th>Inches</th><th>Feet and inches</th></tr></thead><tbody><tr><td>30 cm</td><td>11.81</td><td>0 ft 11.81 in</td></tr><tr><td>100 cm</td><td>39.37</td><td>3 ft 3.37 in</td></tr><tr><td>170 cm</td><td><b>66.93</b></td><td>5 ft 6.93 in</td></tr><tr><td>180 cm</td><td>70.87</td><td>5 ft 10.87 in</td></tr></tbody></table>
+  </section>
+
+  <section class="lesson" id="s3">
+    <h2><span>3</span>Handy when…</h2>
+    <ul class="steps"><li>An online form or a product page uses a different unit from the one you know.</li><li>You are filling in a height. For the BMI, use the <a href="../bmi-calculator/">BMI calculator</a>, which takes cm.</li><li>You need to resize a photo: <a href="../photo/">Photo for Forms</a> has ready sizes such as 35 × 45 mm and 2 × 2 inch.</li></ul>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../kg-to-pounds-converter/">Kilograms to pounds<small>Exact conversion</small></a></li>
+      <li><a href="../celsius-to-fahrenheit-converter/">Celsius to Fahrenheit<small>Both directions</small></a></li>
+      <li><a href="../calculators/#c/units">Unit converter (full version)<small>Length, weight, volume, temperature</small></a></li>
+      <li><a href="../bmi-calculator/">BMI calculator<small>Height and weight</small></a></li>
+      <li><a href="../calculators/">All 40 calculators<small>Loans, salary, health, school and more</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>How many centimetres are in an inch?</summary><p>Exactly 2.54 centimetres.</p></details><details><summary>How do I convert cm to inches?</summary><p>Divide the centimetres by 2.54.</p></details><details><summary>How tall is 170 cm in feet and inches?</summary><p>About 5 feet 6.93 inches (66.93 inches).</p></details><details><summary>Is this converter free?</summary><p>Yes. No sign-up, and nothing you type is uploaded.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Found this useful? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=A%20free%20cm%20to%20inches%20converter%3A%20https%3A%2F%2Fworktoolkit.app%2Fcm-to-inches-converter%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Fcm-to-inches-converter%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'cm-to-inches-converter', via: a.className}); });
+</script>
+</body>
+</html>

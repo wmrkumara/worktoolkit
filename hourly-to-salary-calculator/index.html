@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Hourly to Salary Calculator – Weekly, Monthly and Yearly Pay</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Turn an hourly rate into weekly, monthly and yearly pay, or a yearly salary into an hourly rate. Set your own hours and paid weeks. Free, no sign-up.">
+<link rel="canonical" href="https://worktoolkit.app/hourly-to-salary-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Hourly to Salary Calculator – Weekly, Monthly and Yearly Pay">
+<meta property="og:description" content="Turn an hourly rate into weekly, monthly and yearly pay, or a yearly salary into an hourly rate. Set your own hours and paid weeks. Free, no sign-up.">
+<meta property="og:url" content="https://worktoolkit.app/hourly-to-salary-calculator/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Hourly to Salary Calculator","url":"https://worktoolkit.app/hourly-to-salary-calculator/","description":"Turn an hourly rate into weekly, monthly and yearly pay, or a yearly salary into an hourly rate. Set your own hours and paid weeks. Free, no sign-up.","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert hourly pay to a yearly salary?","acceptedAnswer":{"@type":"Answer","text":"Multiply the hourly rate by the hours per week and then by the paid weeks per year."}},{"@type":"Question","name":"How do I convert a salary to an hourly rate?","acceptedAnswer":{"@type":"Answer","text":"Divide the yearly salary by hours per week times paid weeks."}},{"@type":"Question","name":"Is the result before or after tax?","acceptedAnswer":{"@type":"Answer","text":"Before. This page only does the arithmetic."}},{"@type":"Question","name":"Is this calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🧮 Calculator · free</p>
+  <h1>Hourly to salary calculator</h1>
+  <p class="lead">Convert an <b>hourly rate</b> to weekly, monthly and yearly pay, or a <b>yearly salary</b> to an hourly rate. You set the hours per week and the paid weeks. Free, no sign-up, and nothing is uploaded.</p>
+
+  <section class="gc" aria-label="Hourly to salary calculator">
+    <div class="row">
+      <label>I know my<select id="m" style="font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff"><option value="hr">hourly rate</option><option value="yr">yearly salary</option></select></label>
+      <label id="lv">Amount<input id="v" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 20"></label>
+      <label>Hours per week<input id="hw" type="number" min="1" max="168" step="any" inputmode="decimal" value="40"></label>
+      <label>Paid weeks per year<input id="wy" type="number" min="1" max="53" step="any" inputmode="decimal" value="52"></label>
+    </div>
+    <button class="go" id="go" type="button">Convert</button>
+    <div class="out" id="o" aria-live="polite"></div>
+    <p class="dim">This is pay before tax and other deductions. Unpaid leave, overtime rates and bonuses change the real figure. It only does the arithmetic.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    var g=function(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d==null?2:d})};
+    var f=function(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+    var out=function(h){$('o').innerHTML=h};
+    var bad=function(m){out('<span class="bad">'+m+'</span>')};
+    var track=function(p){if(window.kitTrack)kitTrack('calc_use',{page:p})};
+  
+    $('m').onchange=function(){$('v').placeholder=$('m').value==='yr'?'e.g. 41600':'e.g. 20'};
+    $('go').onclick=function(){
+      var V=+$('v').value,HW=+$('hw').value,WY=+$('wy').value,yr=$('m').value==='yr';
+      if(!(V>0)||!(HW>0&&HW<=168)||!(WY>0&&WY<=53))return bad('Enter an amount, the hours per week and the paid weeks per year.');
+      var hour=yr?V/(HW*WY):V,year=yr?V:V*HW*WY;
+      out('<div>'+(yr?'Hourly rate':'Yearly pay')+'</div><div class="big">'+f(yr?hour:year)+'</div><div class="dim">Hourly '+f(hour)+' · weekly '+f(hour*HW)+' · monthly '+f(year/12)+' · yearly '+f(year)+'<br>Based on '+g(HW)+' hours a week for '+g(WY)+' paid weeks.</div>');
+      track('hourly-to-salary-calculator');
+    };
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>The formulas</h2>
+    <table class="fix-t"><thead><tr><th>You want</th><th>Formula</th></tr></thead><tbody><tr><td>Weekly pay</td><td>hourly rate × hours per week</td></tr><tr><td>Yearly pay</td><td>weekly pay × paid weeks per year</td></tr><tr><td>Monthly pay</td><td>yearly pay ÷ 12</td></tr><tr><td>Hourly rate from a salary</td><td>yearly salary ÷ (hours per week × paid weeks)</td></tr></tbody></table>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>Worked examples (made-up numbers)</h2>
+    <table class="fix-t"><thead><tr><th>Start</th><th>Hours a week</th><th>Weeks</th><th>Weekly</th><th>Monthly</th><th>Yearly</th></tr></thead><tbody><tr><td>20 an hour</td><td>40</td><td>52</td><td>800.00</td><td>3,466.67</td><td><b>41,600.00</b></td></tr><tr><td>30 an hour</td><td>37.5</td><td>52</td><td>1,125.00</td><td>4,875.00</td><td><b>58,500.00</b></td></tr><tr><td>41,600 a year</td><td>40</td><td>52</td><td colspan="3"><b>20.00 an hour</b></td></tr></tbody></table>
+  </section>
+
+  <section class="lesson" id="s3">
+    <h2><span>3</span>Why the real number can differ</h2>
+    <ul class="steps"><li>This is pay <b>before tax</b> and other deductions.</li><li>If you are not paid for holidays or sick days, lower the <b>paid weeks</b>. 52 assumes every week is paid.</li><li>Overtime, bonuses and allowances change the total. For overtime, check the rate your employer or local rules use.</li></ul>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../calculators/#c/salary">Sri Lanka take-home salary<small>After deductions (Sri Lanka)</small></a></li>
+      <li><a href="../calculators/#c/overtime">Overtime pay<small>Extra hours</small></a></li>
+      <li><a href="../percentage-calculator/">Percentage calculator<small>Percent of, percent change</small></a></li>
+      <li><a href="../free-invoice-maker/">Free invoice maker<small>Bill your hours</small></a></li>
+      <li><a href="../calculators/">All 40 calculators<small>Loans, salary, health, school and more</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>How do I convert hourly pay to a yearly salary?</summary><p>Multiply the hourly rate by the hours per week and then by the paid weeks per year.</p></details><details><summary>How do I convert a salary to an hourly rate?</summary><p>Divide the yearly salary by hours per week times paid weeks.</p></details><details><summary>Is the result before or after tax?</summary><p>Before. This page only does the arithmetic.</p></details><details><summary>Is this calculator free?</summary><p>Yes. No sign-up, and nothing you type is uploaded.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Found this useful? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=A%20free%20hourly%20to%20salary%20calculator%3A%20https%3A%2F%2Fworktoolkit.app%2Fhourly-to-salary-calculator%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Fhourly-to-salary-calculator%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'hourly-to-salary-calculator', via: a.className}); });
+</script>
+</body>
+</html>

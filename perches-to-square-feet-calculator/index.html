@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Perches to Square Feet Calculator – Also Acres, Roods, m²</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Convert perches to square feet, square metres, roods, acres and hectares, and back. 1 perch = 272.25 sq ft. Free, no sign-up, nothing uploaded.">
+<link rel="canonical" href="https://worktoolkit.app/perches-to-square-feet-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Perches to Square Feet Calculator – Also Acres, Roods, m²">
+<meta property="og:description" content="Convert perches to square feet, square metres, roods, acres and hectares, and back. 1 perch = 272.25 sq ft. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://worktoolkit.app/perches-to-square-feet-calculator/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Perches to Square Feet Calculator","url":"https://worktoolkit.app/perches-to-square-feet-calculator/","description":"Convert perches to square feet, square metres, roods, acres and hectares, and back. 1 perch = 272.25 sq ft. Free, no sign-up, nothing uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many square feet are in a perch?","acceptedAnswer":{"@type":"Answer","text":"On this page, 1 perch = 272.25 square feet (25.29 square metres)."}},{"@type":"Question","name":"How many perches are in an acre?","acceptedAnswer":{"@type":"Answer","text":"160 perches make 1 acre, which is 4 roods."}},{"@type":"Question","name":"Is the perch the same everywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The size of a perch or similar unit differs in some places, so check your deed or ask a surveyor."}},{"@type":"Question","name":"Is this calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🧮 Calculator · free</p>
+  <h1>Perches to square feet calculator</h1>
+  <p class="lead">Buying or selling land? Enter an area in <b>perches, roods, acres, hectares, square feet or square metres</b> and see it in all the other units. Free, no sign-up, and nothing is uploaded.</p>
+
+  <section class="gc" aria-label="Perches to square feet converter">
+    <div class="row">
+      <label>Area<input id="v" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 10"></label>
+      <label>Unit<select id="u" style="font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff"><option value="perch">Perches</option><option value="rood">Roods</option><option value="acre">Acres</option><option value="ha">Hectares</option><option value="sqft">Square feet</option><option value="sqm">Square metres</option></select></label>
+    </div>
+    <button class="go" id="go" type="button">Convert</button>
+    <div class="out" id="o" aria-live="polite"></div>
+    <p class="dim">Uses 1 perch = 272.25 square feet = 25.29 square metres. A “perch” or similar unit can mean a different size in some countries and regions, so check your deed or ask your surveyor.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    var g=function(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d==null?2:d})};
+    var f=function(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+    var out=function(h){$('o').innerHTML=h};
+    var bad=function(m){out('<span class="bad">'+m+'</span>')};
+    var track=function(p){if(window.kitTrack)kitTrack('calc_use',{page:p})};
+  
+    var U={sqm:1,sqft:0.09290304,perch:25.29285264,rood:1011.7141056,acre:4046.8564224,ha:10000};
+    var N={perch:'Perches',rood:'Roods',acre:'Acres',ha:'Hectares',sqft:'Square feet',sqm:'Square metres'};
+    var S1={perch:'perch',rood:'rood',acre:'acre',ha:'hectare',sqft:'square foot',sqm:'square metre'};
+    $('go').onclick=function(){
+      var v=+$('v').value,u=$('u').value;
+      if(!(v>0))return bad('Enter an area above 0.');
+      var m2=v*U[u],h='<div>'+g(v,4)+' '+(v===1?S1[u]:N[u].toLowerCase())+' equals</div>';
+      for(var k in N){if(k!==u)h+='<div style="margin:4px 0"><b>'+g(m2/U[k],4)+'</b> '+N[k].toLowerCase()+'</div>'}
+      out(h);track('perches-to-square-feet-calculator');
+    };
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>The sizes this page uses</h2>
+    <table class="fix-t"><thead><tr><th>Unit</th><th>Equals</th></tr></thead><tbody><tr><td>1 perch</td><td><b>272.25 sq ft</b> = 25.29 m²</td></tr><tr><td>40 perches</td><td>1 rood</td></tr><tr><td>160 perches (4 roods)</td><td>1 acre = 43,560 sq ft</td></tr><tr><td>1 acre</td><td>4,046.86 m² = 0.4047 hectares</td></tr><tr><td>1 hectare</td><td>10,000 m² = 2.471 acres</td></tr></tbody></table>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>Worked examples</h2>
+    <table class="fix-t"><thead><tr><th>Start</th><th>Square feet</th><th>Square metres</th><th>Other</th></tr></thead><tbody><tr><td>10 perches</td><td><b>2,722.5</b></td><td>252.93</td><td>0.25 rood, 0.0625 acre</td></tr><tr><td>1,000 sq ft</td><td>1,000</td><td>92.90</td><td><b>3.6731 perches</b></td></tr><tr><td>1 acre</td><td>43,560</td><td>4,046.86</td><td><b>160 perches</b></td></tr></tbody></table>
+  </section>
+
+  <section class="lesson" id="s3">
+    <h2><span>3</span>Before you rely on a number</h2>
+    <ul class="steps"><li><b>Check the size of the unit.</b> A “perch” or a similar unit can mean a different area in some countries and regions. This page uses the common Sri Lankan size of 272.25 sq ft.</li><li><b>The deed and the survey plan decide</b>, not a calculator. Ask your surveyor or lawyer to confirm the area before you pay.</li><li>For price per perch, multiply the price by the number of perches. The <a href="../calculators/#c/land">Land calculator</a> in the hub can do this too.</li></ul>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../calculators/#c/land">Land (full version)<small>Perches, roods, acres, price per perch</small></a></li>
+      <li><a href="../calculators/#c/units">Unit converter<small>Length, weight, volume, temperature</small></a></li>
+      <li><a href="../cm-to-inches-converter/">Centimetres to inches<small>Exact conversion</small></a></li>
+      <li><a href="../percentage-calculator/">Percentage calculator<small>Percent of, percent change</small></a></li>
+      <li><a href="../calculators/">All 40 calculators<small>Loans, salary, health, school and more</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>How many square feet are in a perch?</summary><p>On this page, 1 perch = 272.25 square feet (25.29 square metres).</p></details><details><summary>How many perches are in an acre?</summary><p>160 perches make 1 acre, which is 4 roods.</p></details><details><summary>Is the perch the same everywhere?</summary><p>No. The size of a perch or similar unit differs in some places, so check your deed or ask a surveyor.</p></details><details><summary>Is this calculator free?</summary><p>Yes. No sign-up, and nothing you type is uploaded.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Found this useful? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=A%20free%20perches%20to%20square%20feet%20calculator%3A%20https%3A%2F%2Fworktoolkit.app%2Fperches-to-square-feet-calculator%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Fperches-to-square-feet-calculator%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'perches-to-square-feet-calculator', via: a.className}); });
+</script>
+</body>
+</html>

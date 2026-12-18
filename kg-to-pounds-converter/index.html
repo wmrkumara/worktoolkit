@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>KG to Pounds Converter – kg to lb and Ounces, Free</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Convert kilograms to pounds (and pounds and ounces), and back. 1 pound is exactly 0.45359237 kg. Free, no sign-up, nothing uploaded.">
+<link rel="canonical" href="https://worktoolkit.app/kg-to-pounds-converter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="KG to Pounds Converter – kg to lb and Ounces, Free">
+<meta property="og:description" content="Convert kilograms to pounds (and pounds and ounces), and back. 1 pound is exactly 0.45359237 kg. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://worktoolkit.app/kg-to-pounds-converter/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Kilograms to Pounds Converter","url":"https://worktoolkit.app/kg-to-pounds-converter/","description":"Convert kilograms to pounds (and pounds and ounces), and back. 1 pound is exactly 0.45359237 kg. Free, no sign-up, nothing uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many pounds are in a kilogram?","acceptedAnswer":{"@type":"Answer","text":"About 2.2046 pounds."}},{"@type":"Question","name":"How do I convert kg to pounds?","acceptedAnswer":{"@type":"Answer","text":"Divide the kilograms by 0.45359237, or multiply by about 2.2046."}},{"@type":"Question","name":"How heavy is 65 kg in pounds?","acceptedAnswer":{"@type":"Answer","text":"About 143.30 pounds, or 143 lb 4.8 oz."}},{"@type":"Question","name":"Is this converter free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🧮 Calculator · free</p>
+  <h1>Kilograms to pounds converter</h1>
+  <p class="lead">Type a weight in <b>kilograms</b> or <b>pounds</b> and see the other, plus pounds and ounces. Free, no sign-up, and nothing is uploaded.</p>
+
+  <section class="gc" aria-label="Kilograms to pounds converter">
+    <div class="row">
+      <label>Kilograms (kg)<input id="a" type="number" step="any" inputmode="decimal" placeholder="e.g. 65"></label>
+      <label>Pounds (lb)<input id="b" type="number" step="any" inputmode="decimal" placeholder="e.g. 143.3"></label>
+    </div>
+    <div class="out" id="o" aria-live="polite"></div>
+    <p class="dim">1 pound is exactly 0.45359237 kilograms. Type in either box. Results are rounded to 6 decimals at most.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    var g=function(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d==null?2:d})};
+    var f=function(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+    var out=function(h){$('o').innerHTML=h};
+    var bad=function(m){out('<span class="bad">'+m+'</span>')};
+    var track=function(p){if(window.kitTrack)kitTrack('calc_use',{page:p})};
+  
+    var K=1/0.45359237,did=false;
+    function show(){var v=$('a').value;if(v===''||isNaN(+v)){out('');return}var lb=+v/0.45359237,w=Math.floor(lb+0.000001),oz=(lb-w)*16;out('<div class="dim">'+g(+v,4)+' kg is about <b>'+w+' lb '+g(oz,1)+' oz</b></div>')}
+    function hit(){if(!did){did=true;track('kg-to-pounds-converter')}}
+    $('a').oninput=function(){var v=$('a').value;if(v===''||isNaN(+v)){$('b').value='';show();return}$('b').value=String(+(+v*K).toFixed(6));hit();show()};
+    $('b').oninput=function(){var v=$('b').value;if(v===''||isNaN(+v)){$('a').value='';show();return}$('a').value=String(+(+v/K).toFixed(6));hit();show()};
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>The exact rule</h2>
+    <p><b>1 pound = 0.45359237 kilograms</b>, exactly. So pounds = kg ÷ 0.45359237, which is about kg × 2.2046. There are 16 ounces in a pound.</p>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>Quick reference</h2>
+    <table class="fix-t"><thead><tr><th>Kilograms</th><th>Pounds</th></tr></thead><tbody><tr><td>1 kg</td><td>2.2046 lb</td></tr><tr><td>65 kg</td><td><b>143.30 lb</b> (143 lb 4.8 oz)</td></tr><tr><td>100 kg</td><td>220.46 lb</td></tr><tr><td>68.04 kg</td><td>150 lb</td></tr></tbody></table>
+  </section>
+
+  <section class="lesson" id="s3">
+    <h2><span>3</span>Handy when…</h2>
+    <ul class="steps"><li>A form, an airline or a recipe uses a different unit.</li><li>Checking a luggage or parcel limit: use the limit in the unit the airline or courier states.</li><li>For BMI, use the <a href="../bmi-calculator/">BMI calculator</a>, which takes kg and cm.</li></ul>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../cm-to-inches-converter/">Centimetres to inches<small>Exact conversion</small></a></li>
+      <li><a href="../celsius-to-fahrenheit-converter/">Celsius to Fahrenheit<small>Both directions</small></a></li>
+      <li><a href="../calculators/#c/units">Unit converter (full version)<small>Length, weight, volume, temperature</small></a></li>
+      <li><a href="../bmi-calculator/">BMI calculator<small>Height and weight</small></a></li>
+      <li><a href="../calculators/">All 40 calculators<small>Loans, salary, health, school and more</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>How many pounds are in a kilogram?</summary><p>About 2.2046 pounds.</p></details><details><summary>How do I convert kg to pounds?</summary><p>Divide the kilograms by 0.45359237, or multiply by about 2.2046.</p></details><details><summary>How heavy is 65 kg in pounds?</summary><p>About 143.30 pounds, or 143 lb 4.8 oz.</p></details><details><summary>Is this converter free?</summary><p>Yes. No sign-up, and nothing you type is uploaded.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Found this useful? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=A%20free%20kg%20to%20pounds%20converter%3A%20https%3A%2F%2Fworktoolkit.app%2Fkg-to-pounds-converter%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Fkg-to-pounds-converter%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'kg-to-pounds-converter', via: a.className}); });
+</script>
+</body>
+</html>

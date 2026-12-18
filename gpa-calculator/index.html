@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>GPA Calculator – Weighted by Credits, Free</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Work out your GPA from credits and grade points for up to 10 courses. Uses your own grade-point values. Free, no sign-up, nothing uploaded.">
+<link rel="canonical" href="https://worktoolkit.app/gpa-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="GPA Calculator – Weighted by Credits, Free">
+<meta property="og:description" content="Work out your GPA from credits and grade points for up to 10 courses. Uses your own grade-point values. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://worktoolkit.app/gpa-calculator/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"GPA Calculator","url":"https://worktoolkit.app/gpa-calculator/","description":"Work out your GPA from credits and grade points for up to 10 courses. Uses your own grade-point values. Free, no sign-up, nothing uploaded.","applicationCategory":"EducationApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate my GPA?","acceptedAnswer":{"@type":"Answer","text":"Multiply each course’s credits by its grade points, add them up, and divide by the total credits."}},{"@type":"Question","name":"What are grade points?","acceptedAnswer":{"@type":"Answer","text":"The number your university gives to each grade, for example 4.0 for the top grade on a 4.0 scale. Check your university’s table."}},{"@type":"Question","name":"Does this tell me my degree class?","acceptedAnswer":{"@type":"Answer","text":"No. Class boundaries are set by each university."}},{"@type":"Question","name":"Is this calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🧮 Calculator · free</p>
+  <h1>GPA calculator</h1>
+  <p class="lead">Enter the <b>credits</b> and <b>grade points</b> for each course to get your GPA, weighted by credits. You use your own university’s grade-point values. Free, no sign-up, and nothing is uploaded.</p>
+
+  <section class="gc" aria-label="GPA calculator">
+    <p class="dim" style="margin:0 0 8px">Enter the credits and the grade points for each course. Leave unused rows empty.</p>
+    <div id="rows"></div>
+    <button class="go" id="go" type="button">Calculate GPA</button>
+    <div class="out" id="o" aria-live="polite"></div>
+    <p class="dim">GPA = total quality points (credits × grade points) divided by total credits. Use your university’s own grade-point values. Scales and class boundaries differ between universities.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    var g=function(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d==null?2:d})};
+    var f=function(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+    var out=function(h){$('o').innerHTML=h};
+    var bad=function(m){out('<span class="bad">'+m+'</span>')};
+    var track=function(p){if(window.kitTrack)kitTrack('calc_use',{page:p})};
+  
+    var R=$('rows'),h='';
+    for(var i=0;i<10;i++){h+='<div class="row" style="margin-bottom:6px"><label>Course '+(i+1)+' credits<input id="c'+i+'" type="number" min="0" step="any" inputmode="decimal"></label><label>Grade points<input id="p'+i+'" type="number" min="0" step="any" inputmode="decimal"></label></div>'}
+    R.innerHTML=h;
+    $('go').onclick=function(){
+      var cr=0,qp=0,n=0;
+      for(var i=0;i<10;i++){var c=$('c'+i).value,p=$('p'+i).value;if(c===''&&p==='')continue;if(c===''||p===''||+c<=0||+p<0)return bad('Row '+(i+1)+': enter both credits (above 0) and grade points (0 or more).');cr+=+c;qp+=(+c)*(+p);n++}
+      if(!n)return bad('Enter at least one course.');
+      out('<div>Your GPA</div><div class="big">'+f(qp/cr,2)+'</div><div class="dim">'+n+' course'+(n>1?'s':'')+' · '+g(cr,2)+' credits · '+f(qp,2)+' quality points</div>');
+      track('gpa-calculator');
+    };
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>How GPA is worked out</h2>
+    <p><b>GPA = sum of (credits × grade points) ÷ sum of credits</b>. A 4-credit course counts twice as much as a 2-credit course.</p><table class="fix-t"><thead><tr><th>Course</th><th>Credits</th><th>Grade points</th><th>Credits × points</th></tr></thead><tbody><tr><td>A</td><td>3</td><td>4.0</td><td>12.0</td></tr><tr><td>B</td><td>4</td><td>3.0</td><td>12.0</td></tr><tr><td>C</td><td>2</td><td>3.7</td><td>7.4</td></tr><tr><td><b>Total</b></td><td><b>9</b></td><td></td><td><b>31.4</b></td></tr></tbody></table><p>GPA = 31.4 ÷ 9 = <b>3.49</b>. These are example numbers.</p>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>Use your own scale</h2>
+    <ul class="steps"><li><b>Grade points differ.</b> Many universities use a 4.0 scale, but the points for each letter grade, and the scale itself, are set by your university. Look them up in your handbook.</li><li><b>Class boundaries differ too.</b> This page does not say what class or honours your GPA gives. Your university’s rules decide.</li><li>Repeated courses, pass/fail courses and transfer credits may be counted differently. Check how yours are treated.</li></ul>
+  </section>
+
+  <section class="lesson" id="s3">
+    <h2><span>3</span>Planning ahead</h2>
+    <p>To see what you need in your remaining courses for a target GPA, use the <a href="../calculators/#c/gpatarget">GPA target calculator</a> in the hub. For school marks and percentages, see <a href="../percentage-calculator/">Percentage calculator</a>.</p>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../calculators/#c/gpa">GPA and degree class (full version)<small>In the Calculators hub</small></a></li>
+      <li><a href="../calculators/#c/gpatarget">GPA I need for a class<small>Work backwards from a target</small></a></li>
+      <li><a href="../attendance-calculator/">Attendance calculator<small>How many classes can I miss?</small></a></li>
+      <li><a href="../percentage-calculator/">Percentage calculator<small>Percent of, percent change</small></a></li>
+      <li><a href="../calculators/">All 40 calculators<small>Loans, salary, health, school and more</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>How do I calculate my GPA?</summary><p>Multiply each course’s credits by its grade points, add them up, and divide by the total credits.</p></details><details><summary>What are grade points?</summary><p>The number your university gives to each grade, for example 4.0 for the top grade on a 4.0 scale. Check your university’s table.</p></details><details><summary>Does this tell me my degree class?</summary><p>No. Class boundaries are set by each university.</p></details><details><summary>Is this calculator free?</summary><p>Yes. No sign-up, and nothing you type is uploaded.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Found this useful? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=A%20free%20GPA%20calculator%20weighted%20by%20credits%3A%20https%3A%2F%2Fworktoolkit.app%2Fgpa-calculator%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Fgpa-calculator%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'gpa-calculator', via: a.className}); });
+</script>
+</body>
+</html>

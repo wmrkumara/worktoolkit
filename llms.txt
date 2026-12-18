@@ -47,6 +47,7 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Photo for Forms](https://worktoolkit.app/photo/): Make a photo or signature smaller than 20, 50 or 100 KB for online applications, and passport or visa photos (35×45 mm, 2×2 in) with a print sheet.
 - [PDF Kit](https://worktoolkit.app/pdf/): Split a PDF, delete or rotate pages, reorder pages, join PDFs, turn JPG photos into one PDF and make a PDF smaller than 200 KB. Free, nothing is uploaded.
 - [Menu & Price-List Page](https://worktoolkit.app/menu/): Make a mobile menu or price list for your restaurant, café, shop, salon or tours. Share a link and QR code. Customers send orders or bookings to your WhatsApp.
+- [Korea Severance Pay Calculator](https://worktoolkit.app/severance/): Estimate Korean severance pay (퇴직금) before tax from your dates, 3-month pay, bonuses and leave pay, with every step shown. Free, English and Sinhala.
 - [Food Cost Calculator](https://worktoolkit.app/food-cost-calculator/): Not sure which dishes make money? Work out cost per portion, food cost % and the right selling price for your menu. Free, English and Sinhala.
 - [Direct Booking Calculator](https://worktoolkit.app/direct-booking-calculator/): Paying 15% to Booking.com? See how much more you keep from direct bookings, and send past guests a ready WhatsApp offer.
 - [Trip Profit Calculator](https://worktoolkit.app/trip-profit-calculator/): Is that hire really making money? Work out fuel cost, profit per km and the minimum fare to charge. For taxi, van and tuk drivers.

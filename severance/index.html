@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korea Severance Pay Calculator (퇴직금) – Free, English & Sinhala | Work Toolkit</title>
+<meta name="description" content="Free Korea severance pay (retirement allowance) calculator. Enter your dates, 3-month pay, bonuses and leave pay to get a pre-tax estimate with every step shown. English and Sinhala. Runs on your phone.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#667085;--line:#e4e7ec;--pri:#0f766e;--pri2:#115e59;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Noto Sans Sinhala","Iskoola Pota",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--pri);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header h1{font-size:18px;margin:0}
+header a{color:#fff;font-size:13px;text-decoration:none;opacity:.9}
+.lang{display:flex;gap:6px}
+.lang button{background:transparent;color:#fff;border:1px solid #fff8;border-radius:6px;padding:5px 10px;font-size:14px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--pri)}
+main{max-width:880px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}
+.lead{color:var(--mut);margin:0 0 14px;font-size:14px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+label small{display:block;font-size:12px;color:#8a93a3}
+input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--pri);border-color:var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.btn{background:var(--pri);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--pri2)}
+.btn.sec{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.big{font-size:30px;font-weight:700;color:var(--pri);margin:2px 0}
+.msg{border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.msg.bad{background:#fef2f2;color:var(--bad);border:1px solid #fecaca}
+.msg.warn{background:#fffbeb;color:var(--warn);border:1px solid #fde68a}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.note{font-size:12.5px;color:var(--mut)}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+details summary{cursor:pointer;font-weight:600;font-size:15px}
+details p{margin:6px 0 2px;color:#344054;font-size:14px}
+ul.src{font-size:13px;padding-left:18px;margin:6px 0}
+[hidden]{display:none!important}
+</style>
+<link rel="canonical" href="https://worktoolkit.app/severance/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Korea Severance Pay Calculator (퇴직금) – Free | Work Toolkit">
+<meta property="og:description" content="Pre-tax Korea severance estimate with every step shown. For Korean and foreign workers. English and Sinhala. Runs on your phone, no signup.">
+<meta property="og:url" content="https://worktoolkit.app/severance/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Korea Severance Pay Calculator","url":"https://worktoolkit.app/severance/","description":"Free pre-tax estimate of Korean severance pay (retirement allowance) with the calculation shown step by step. English and Sinhala.","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is severance pay calculated in Korea?","acceptedAnswer":{"@type":"Answer","text":"The law gives at least 30 days of average wage for every year of continuous service. The average daily wage is the pay of the last 3 months (plus 3/12 of bonuses and annual-leave pay from the last 12 months) divided by the calendar days in those 3 months."}},{"@type":"Question","name":"Do foreign workers get severance pay in Korea?","acceptedAnswer":{"@type":"Answer","text":"Yes, under the same Act, if they have worked at least one year and average at least 15 hours a week. Some visa holders, such as E-9 workers, are paid through departure insurance."}},{"@type":"Question","name":"When must severance be paid?","acceptedAnswer":{"@type":"Answer","text":"Within 14 days of the day you leave, unless both sides agree to a later date."}}]}]</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+</head>
+<body>
+<header>
+  <div><h1 data-t="title">Korea Severance Pay Calculator</h1><a href="../calculators/">← <span data-t="more">More calculators</span></a></div>
+  <div class="lang"><button data-l="en" class="on">EN</button><button data-l="si">සිං</button></div>
+</header>
+<main>
+
+<div class="card">
+  <p class="lead" data-t="lead">Estimate your severance pay (퇴직금) before tax. Everything is worked out on your device, nothing is sent anywhere.</p>
+  <h2 data-t="h_in">Your details</h2>
+  <div class="grid">
+    <div><label for="s" data-t="l_start">First day of work</label><input type="date" id="s"></div>
+    <div><label for="e"><span data-t="l_last">Last working day</span></label><input type="date" id="e"></div>
+    <div><label for="w3"><span data-t="l_w3">Total pay, last 3 months (KRW)</span><small data-t="h_w3">Before tax, everything paid: basic, overtime, allowances. Pay for the 3 calendar months before you leave.</small></label><input type="number" inputmode="numeric" min="0" id="w3" placeholder="7800000"></div>
+    <div><label for="bn"><span data-t="l_bn">Bonuses, last 12 months (KRW)</span><small data-t="h_bn">Regular bonuses in your contract. Put 0 if none.</small></label><input type="number" inputmode="numeric" min="0" id="bn" value="0"></div>
+    <div><label for="lv"><span data-t="l_lv">Unused-leave pay, last 12 months (KRW)</span><small data-t="h_lv">Paid for annual leave you did not take. Put 0 if none.</small></label><input type="number" inputmode="numeric" min="0" id="lv" value="0"></div>
+    <div><label for="od"><span data-t="l_od">Daily ordinary wage (KRW), optional</span><small data-t="h_od">Your normal daily pay without overtime. If it is higher than your average wage, the law uses it instead.</small></label><input type="number" inputmode="numeric" min="0" id="od"></div>
+    <div><label for="hr" data-t="l_hr">Contract hours per week</label><input type="number" inputmode="decimal" min="0" max="68" id="hr" value="40"></div>
+    <div><label for="fx"><span data-t="l_fx">1 KRW = ? LKR, optional</span><small data-t="h_fx">Type today's rate to see the amount in rupees. About 0.2 in 2026; check your bank.</small></label><input type="number" inputmode="decimal" min="0" step="0.001" id="fx"></div>
+  </div>
+  <div class="row"><button class="btn" id="go" data-t="calc">Calculate</button><button class="btn sec" id="reset" data-t="reset">Clear</button></div>
+</div>
+
+<div class="card" id="out" hidden aria-live="polite">
+  <div id="msgs"></div>
+  <div id="res" hidden>
+    <div class="note" data-t="r_est">Estimated severance, before tax</div>
+    <div class="big" id="total"></div>
+    <div class="note" id="lkr"></div>
+    <h2 style="margin-top:14px" data-t="r_steps">How this was worked out</h2>
+    <table id="steps"></table>
+    <div class="row"><button class="btn sec" id="copy" data-t="copy">Copy summary</button><button class="btn sec" onclick="window.print()" data-t="print">Print</button></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 data-t="h_note">Good to know</h2>
+  <ul style="margin:0;padding-left:18px;font-size:14px" id="notes"></ul>
+</div>
+
+<div class="card">
+  <h2 data-t="h_faq">Questions</h2>
+  <div id="faq"></div>
+</div>
+
+<div class="card">
+  <h2 data-t="h_src">Sources</h2>
+  <ul class="src">
+    <li><a href="https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=60203" target="_blank" rel="noopener">Act on the Guarantee of Employees' Retirement Benefits (KLRI)</a></li>
+    <li><a href="https://www.moel.go.kr/english/main.do" target="_blank" rel="noopener">Ministry of Employment and Labor</a></li>
+    <li><a href="https://www.eps.go.kr" target="_blank" rel="noopener">EPS Korea (E-9 workers)</a></li>
+  </ul>
+  <p class="note" data-t="disc">This is an estimate for reference only, not legal advice. Your real payment can differ because of your contract and company rules. Retirement income tax is not included. Checked December 2026.</p>
+</div>
+</main>
+
+<script>
+const T={
+en:{title:'Korea Severance Pay Calculator',more:'More calculators',lead:'Estimate your severance pay (퇴직금) before tax. Everything is worked out on your device, nothing is sent anywhere.',h_in:'Your details',l_start:'First day of work',l_last:'Last working day',l_w3:'Total pay, last 3 months (KRW)',h_w3:'Before tax, everything paid: basic, overtime, allowances. Pay for the 3 calendar months before you leave.',l_bn:'Bonuses, last 12 months (KRW)',h_bn:'Regular bonuses in your contract. Put 0 if none.',l_lv:'Unused-leave pay, last 12 months (KRW)',h_lv:'Paid for annual leave you did not take. Put 0 if none.',l_od:'Daily ordinary wage (KRW), optional',h_od:'Your normal daily pay without overtime. If it is higher than your average wage, the law uses it instead.',l_hr:'Contract hours per week',l_fx:'1 KRW = ? LKR, optional',h_fx:"Type today's rate to see the amount in rupees. About 0.2 in 2026; check your bank.",calc:'Calculate',reset:'Clear',r_est:'Estimated severance, before tax',r_steps:'How this was worked out',copy:'Copy summary',print:'Print',copied:'Copied',h_note:'Good to know',h_faq:'Questions',h_src:'Sources',disc:'This is an estimate for reference only, not legal advice. Your real payment can differ because of your contract and company rules. Retirement income tax is not included. Checked December 2026.',
+e_dates:'Enter both dates.',e_order:'The last working day must be after the first day.',e_w3:'Enter your total pay for the last 3 months.',e_hr:'Enter your weekly contract hours.',
+n_short:'Under 1 year of service: the law does not require severance pay.',n_hours:'Under 15 hours a week on average: the law does not require severance pay.',n_floor:'Your daily ordinary wage is higher than your average wage, so it was used.',
+s_serv:'Time worked',s_ret:'Retirement date (day after last working day)',s_win:'3-month pay window',s_days3:'Calendar days in that window',s_w3:'Pay, last 3 months',s_bn:'Bonuses × 3 ÷ 12',s_lv:'Leave pay × 3 ÷ 12',s_sum:'Total for the window',s_avg:'Average daily wage',s_od:'Daily ordinary wage',s_used:'Daily wage used',s_f:'Severance = daily wage × 30 × days worked ÷ 365',s_tot:'Severance (before tax)',
+y:'yr',m:'mo',d:'d',days:'days',
+notes:['Payment is due within 14 days of your last day, unless both sides agree to a later date.','Retirement income tax is taken from the payment. This tool shows the amount before that tax.','E-9 workers: severance is normally paid through departure insurance. If the insurance pays less than your severance, your employer owes the difference.','Bonuses count only if they are paid regularly under your contract or rules. A one-off discretionary bonus usually does not count.','Unpaid? Call the Ministry of Employment and Labor on 1350 (English and other languages available).'],
+faq:[['How is severance worked out?','At least 30 days of average wage for each year of service. Average daily wage is the last 3 months of pay, plus 3/12 of the year\'s bonuses and unused-leave pay, divided by the calendar days in those 3 months (usually 89 to 92).'],['Do foreign workers get it?','Yes, under the same law, if you worked at least one year and averaged 15 hours or more a week.'],['Why use the day after my last day?','Korean practice counts the retirement date as the day after your last working day. The 3 months are counted back from that date.'],['What if my average wage is low?','The law says the average wage cannot be less than your ordinary wage. Enter your daily ordinary wage and the tool uses the higher figure.']]},
+si:{title:'කොරියාවේ සේවා ප්‍රතිලාභ (Severance) ගණකය',more:'තවත් ගණක',lead:'බදු කැපීමට පෙර ඔබේ severance (퇴직금) ගෙවීම ගණනය කරන්න. සියල්ල ඔබේ උපාංගයේම ගණනය වේ, කිසිවක් යවන්නේ නැහැ.',h_in:'ඔබේ විස්තර',l_start:'වැඩ ආරම්භ කළ දිනය',l_last:'අවසාන වැඩ කළ දිනය',l_w3:'අවසාන මාස 3 මුළු පඩිය (KRW)',h_w3:'බදු කැපීමට පෙර, ගෙවූ සියල්ල: මූලික, අතිකාල, දීමනා. ඉවත්වන්නට පෙර මාස 3 ක පඩිය.',l_bn:'අවසාන මාස 12 බෝනස් (KRW)',h_bn:'ගිවිසුමේ ඇති සාමාන්‍ය බෝනස්. නැත්නම් 0.',l_lv:'නොගත් නිවාඩු ගෙවීම, අවසාන මාස 12 (KRW)',h_lv:'නොගත් වාර්ෂික නිවාඩු වෙනුවෙන් ගෙවූ මුදල. නැත්නම් 0.',l_od:'දෛනික සාමාන්‍ය වැටුප (KRW), අවශ්‍ය නම්',h_od:'අතිකාල නැති ඔබේ සාමාන්‍ය දවසේ පඩිය. එය සාමාන්‍ය වැටුපට වඩා වැඩි නම් නීතිය එය භාවිත කරයි.',l_hr:'ගිවිසුම අනුව සතියට පැය ගණන',l_fx:'1 KRW = ? LKR, අවශ්‍ය නම්',h_fx:'රුපියල්වලින් බැලීමට අද අනුපාතය ඇතුළත් කරන්න. 2026 දී ආසන්න වශයෙන් 0.2; බැංකුවෙන් බලන්න.',calc:'ගණනය කරන්න',reset:'මකන්න',r_est:'බදු කැපීමට පෙර ඇස්තමේන්තුගත severance',r_steps:'ගණනය කළ ආකාරය',copy:'සාරාංශය පිටපත් කරන්න',print:'මුද්‍රණය',copied:'පිටපත් කළා',h_note:'දැනගත යුතු දේ',h_faq:'ප්‍රශ්න',h_src:'මූලාශ්‍ර',disc:'මෙය යොමුවක් ලෙස පමණක් දෙන ඇස්තමේන්තුවකි, නීති උපදෙසක් නොවේ. ඔබේ ගිවිසුම සහ සමාගම් රීති අනුව සැබෑ ගෙවීම වෙනස් විය හැක. විශ්‍රාම ආදායම් බදු ඇතුළත් නැත. 2026 දෙසැම්බර් පරීක්ෂා කළා.',
+e_dates:'දින දෙකම ඇතුළත් කරන්න.',e_order:'අවසාන වැඩ දිනය ආරම්භක දිනයට පසු විය යුතුයි.',e_w3:'අවසාන මාස 3 මුළු පඩිය ඇතුළත් කරන්න.',e_hr:'සතියට ගිවිසුම් පැය ගණන ඇතුළත් කරන්න.',
+n_short:'සේවා කාලය අවුරුද්දකට අඩුයි: නීතිය අනුව severance ගෙවීම අනිවාර්ය නැහැ.',n_hours:'සාමාන්‍යයෙන් සතියට පැය 15 ට අඩුයි: නීතිය අනුව severance ගෙවීම අනිවාර්ය නැහැ.',n_floor:'ඔබේ දෛනික සාමාන්‍ය වැටුප සාමාන්‍ය වැටුපට වඩා වැඩි නිසා එය භාවිත කළා.',
+s_serv:'සේවය කළ කාලය',s_ret:'විශ්‍රාම දිනය (අවසාන දිනයට පසු දින)',s_win:'මාස 3 පඩි කාලය',s_days3:'ඒ කාලයේ දින ගණන',s_w3:'අවසාන මාස 3 පඩිය',s_bn:'බෝනස් × 3 ÷ 12',s_lv:'නිවාඩු ගෙවීම × 3 ÷ 12',s_sum:'කාලයේ මුළු එකතුව',s_avg:'සාමාන්‍ය දෛනික වැටුප',s_od:'දෛනික සාමාන්‍ය වැටුප',s_used:'භාවිත කළ දෛනික වැටුප',s_f:'Severance = දෛනික වැටුප × 30 × සේවා දින ÷ 365',s_tot:'Severance (බදු කැපීමට පෙර)',
+y:'අවු.',m:'මා.',d:'දි.',days:'දින',
+notes:['අවසාන දිනයෙන් දින 14ක් ඇතුළත ගෙවිය යුතුයි, දෙපාර්ශවය එකඟ වී පසු දිනයක් නියම කළොත් මිස.','ගෙවීමෙන් විශ්‍රාම ආදායම් බදු කපා ගනී. මෙම මෙවලම ඒ බදුවලට පෙර මුදල පෙන්වයි.','E-9 සේවකයන්: severance සාමාන්‍යයෙන් ගෙවන්නේ departure insurance හරහා. රක්ෂණයෙන් ලැබෙන්නේ අඩු නම් ඉතිරිය සේවා යෝජකයා ගෙවිය යුතුයි.','බෝනස් ගණන් ගන්නේ ගිවිසුම හෝ රීති අනුව නිතිපතා ගෙවන ඒවා පමණයි. එක් වරක් දෙන අභිමතයෙන් දෙන බෝනසයක් සාමාන්‍යයෙන් ගණන් ගන්නේ නැහැ.','ගෙවා නැද්ද? Ministry of Employment and Labor 1350 ට අමතන්න (ඉංග්‍රීසි සහ වෙනත් භාෂා තිබේ).'],
+faq:[['Severance ගණනය කරන්නේ කොහොමද?','සේවය කළ සෑම අවුරුද්දකටම අවම වශයෙන් සාමාන්‍ය වැටුපින් දින 30ක්. සාමාන්‍ය දෛනික වැටුප = අවසාන මාස 3 පඩිය + අවුරුද්දේ බෝනස් සහ නිවාඩු ගෙවීමෙන් 3/12, ඒ මාස 3 ක දින ගණනින් (සාමාන්‍යයෙන් 89–92) බෙදා.'],['විදේශිකයන්ට ලැබෙනවාද?','ඔව්, එකම නීතිය යටතේ, අවම වශයෙන් අවුරුද්දක් සේවය කර සතියට පැය 15 ක් හෝ ඊට වැඩි සාමාන්‍යයක් වැඩ කළා නම්.'],['අවසාන දිනයට පසු දිනය භාවිත කරන්නේ ඇයි?','කොරියානු පරිචයේ විශ්‍රාම දිනය යනු අවසාන වැඩ දිනයට පසු දිනයයි. මාස 3 ගණන් ගන්නේ ඒ දිනයේ සිට ආපස්සටයි.'],['සාමාන්‍ය වැටුප අඩු නම්?','සාමාන්‍ය වැටුප, සාමාන්‍ය (ordinary) වැටුපට වඩා අඩු විය නොහැකි බව නීතිය කියයි. දෛනික සාමාන්‍ය වැටුප ඇතුළත් කළොත් වැඩි අගය භාවිත කරයි.']]}
+};
+let L=localStorage.getItem('sev_lang')||'en';
+const $=id=>document.getElementById(id);
+const t=k=>T[L][k];
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const U=(y,m,d)=>Date.UTC(y,m,d);
+const parse=v=>{if(!v)return null;const [y,m,d]=v.split('-').map(Number);return U(y,m-1,d)};
+const dd=(a,b)=>Math.round((b-a)/864e5);
+const iso=ms=>new Date(ms).toISOString().slice(0,10);
+// date 3 calendar months before, day clamped to month length
+function minus3m(ms){const x=new Date(ms),y=x.getUTCFullYear(),m=x.getUTCMonth()-3,d=x.getUTCDate();const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return U(y,m,Math.min(d,last))}
+function ymd(a,b){const A=new Date(a),B=new Date(b);let y=B.getUTCFullYear()-A.getUTCFullYear(),m=B.getUTCMonth()-A.getUTCMonth(),d=B.getUTCDate()-A.getUTCDate();if(d<0){m--;d+=new Date(Date.UTC(B.getUTCFullYear(),B.getUTCMonth(),0)).getUTCDate()}if(m<0){y--;m+=12}return{y,m,d}}
+
+// Pure calculation. start/end are dates in ms (UTC). end = last working day.
+function calc(i){
+  const err=[];
+  if(i.start==null||i.end==null)return{err:'e_dates'};
+  if(i.end<=i.start)return{err:'e_order'};
+  if(!(i.w3>0))return{err:'e_w3'};
+  if(!(i.hours>0))return{err:'e_hr'};
+  const ret=i.end+864e5;                      // retirement date = day after last working day
+  const days=dd(i.start,ret);                 // days employed
+  const winStart=minus3m(ret);
+  const days3=dd(winStart,ret);
+  const sum=i.w3+(i.bonus||0)*3/12+(i.leave||0)*3/12;
+  const avg=sum/days3;
+  const od=i.ordinary>0?i.ordinary:0;
+  const floored=od>avg;
+  const used=floored?od:avg;
+  const total=used*30*days/365;
+  return{ret,days,winStart,days3,sum,avg,od,floored,used,total,
+    shortService:days<365,fewHours:i.hours<15,t:ymd(i.start,ret)};
+}
+
+function render(r,i){
+  const out=$('out'),msgs=$('msgs'),res=$('res');
+  out.hidden=false;msgs.innerHTML='';
+  const add=(cls,txt)=>{const d=document.createElement('div');d.className='msg '+cls;d.textContent=txt;msgs.appendChild(d)};
+  if(r.err){res.hidden=true;add('bad',t(r.err));return}
+  if(r.shortService)add('warn',t('n_short'));
+  if(r.fewHours)add('warn',t('n_hours'));
+  if(r.floored)add('warn',t('n_floor'));
+  res.hidden=false;
+  const eligible=!r.shortService&&!r.fewHours;
+  $('total').textContent=(eligible?'':'≈ ')+'₩ '+fmt(r.total);
+  $('total').style.opacity=eligible?1:.55;
+  const fx=parseFloat($('fx').value);
+  $('lkr').textContent=fx>0?'≈ Rs. '+fmt(r.total*fx):'';
+  const tt=r.t;
+  const rows=[
+    [t('s_serv'),`${tt.y} ${t('y')} ${tt.m} ${t('m')} ${tt.d} ${t('d')} (${fmt(r.days)} ${t('days')})`],
+    [t('s_ret'),iso(r.ret)],
+    [t('s_win'),`${iso(r.winStart)} → ${iso(r.ret-864e5)}`],
+    [t('s_days3'),fmt(r.days3)],
+    [t('s_w3'),'₩ '+fmt(i.w3)],
+    [t('s_bn'),'₩ '+fmt(i.bonus*3/12)],
+    [t('s_lv'),'₩ '+fmt(i.leave*3/12)],
+    [t('s_sum'),'₩ '+fmt(r.sum)],
+    [t('s_avg'),'₩ '+fmt(r.avg)+' /day'],
+  ];
+  if(r.od>0)rows.push([t('s_od'),'₩ '+fmt(r.od)+' /day']);
+  rows.push([t('s_used'),'₩ '+fmt(r.used)+' /day'],[t('s_f'),`${fmt(r.used)} × 30 × ${fmt(r.days)} ÷ 365`],[t('s_tot'),'₩ '+fmt(r.total)]);
+  const tb=$('steps');tb.innerHTML='';
+  rows.forEach(([a,b],n)=>{const tr=document.createElement('tr');const th=document.createElement('td');th.textContent=a;const td=document.createElement('td');td.textContent=b;if(n===rows.length-1){th.style.fontWeight=td.style.fontWeight=700}tr.append(th,td);tb.appendChild(tr)});
+  window._summary=`${t('title')}\n`+rows.map(r=>r[0]+': '+r[1]).join('\n')+'\nworktoolkit.app/severance/';
+}
+
+function inputs(){
+  return{start:parse($('s').value),end:parse($('e').value),w3:parseFloat($('w3').value),bonus:parseFloat($('bn').value)||0,leave:parseFloat($('lv').value)||0,ordinary:parseFloat($('od').value)||0,hours:parseFloat($('hr').value)};
+}
+function run(){const i=inputs();render(calc(i),i)}
+function setLang(l){
+  L=l;localStorage.setItem('sev_lang',l);document.documentElement.lang=l==='si'?'si':'en';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  $('notes').innerHTML='';T[l].notes.forEach(n=>{const li=document.createElement('li');li.textContent=n;$('notes').appendChild(li)});
+  $('faq').innerHTML='';T[l].faq.forEach(([q,a])=>{const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p');s.textContent=q;p.textContent=a;d.append(s,p);$('faq').appendChild(d)});
+  if(!$('out').hidden)run();
+}
+$('go').onclick=run;
+$('reset').onclick=()=>{document.querySelectorAll('input').forEach(x=>x.value='');$('bn').value=0;$('lv').value=0;$('hr').value=40;$('out').hidden=true};
+$('copy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(window._summary||'').then(()=>{$('copy').textContent=t('copied');setTimeout(()=>$('copy').textContent=t('copy'),1500)})};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(L);
+</script>
+</body>
+</html>

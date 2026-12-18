@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Sinhala Phrases for Tourists in Sri Lanka – Free Phrasebook (6 Languages)</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Visit Sri Lanka Phrasebook">
+<meta name="description" content="Useful Sinhala phrases for tourists: taxi, food, hotel, shopping, directions and emergencies. Sinhala script, easy sound-out, audio and a show-to-driver screen. English, Hindi, Russian, German, Chinese and French. Free, no sign-up.">
+<link rel="canonical" href="https://worktoolkit.app/visit-sri-lanka/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Sinhala Phrases for Tourists in Sri Lanka – Free Phrasebook">
+<meta property="og:description" content="Taxi, food, hotel, shopping, directions and emergency phrases in Sinhala, with easy sound-out and audio. English, Hindi, Russian, German, Chinese, French. Free.">
+<meta property="og:url" content="https://worktoolkit.app/visit-sri-lanka/">
+<meta property="og:image" content="https://worktoolkit.app/icons/kit-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Visit Sri Lanka Phrasebook","url":"https://worktoolkit.app/visit-sri-lanka/","description":"Sinhala travel phrases for tourists with sound-out spelling and audio, in English, Hindi, Russian, German, Chinese and French.","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Person","name":"Rathna Kumara"}}</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/kit-192.png">
+<style>
+  :root{--bg:#faf6f1;--ink:#1d1d1f;--muted:#5f6670;--line:#ece4da;--accent:#c2410c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI","Nirmala UI","Iskoola Pota","Noto Sans Sinhala","Noto Sans Devanagari",system-ui,sans-serif}
+  header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{font-size:16px;margin:0;flex:1}
+  main{max-width:760px;margin:0 auto;padding:14px}
+  button{font:inherit;border:1px solid #d9cbbb;background:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;color:var(--ink);min-height:44px}
+  button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .langs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  input[type=search]{width:100%;font:inherit;padding:12px 14px;border:1px solid #d9cbbb;border-radius:12px;background:#fff;min-height:44px}
+  .note{background:#fff7e6;border:1px solid #f6d68f;border-radius:12px;padding:10px 14px;font-size:14px;margin:12px 0}
+  h2{font-size:17px;margin:22px 0 8px;color:var(--accent)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0}
+  .mean{color:var(--muted);font-size:15px}
+  .si{font-size:24px;line-height:1.35;margin:4px 0}
+  .snd{font-size:15px;color:#3a3a3e;letter-spacing:.02em}
+  .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  #msg{min-height:20px;font-size:14px;color:#9a3412}
+  #big{position:fixed;inset:0;background:#fff;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+  #big.on{display:flex}
+  #big .si{font-size:clamp(34px,9vw,64px)}
+  #big .mean{font-size:20px}
+  footer{font-size:13px;color:var(--muted);margin:26px 0 10px}
+</style>
+</head>
+<body>
+<header><h1>🇱🇰 <span id="ttl">Sinhala phrases for visitors</span></h1><span id="kit-slot"></span></header>
+<main>
+  <div class="langs" id="langs" role="group" aria-label="Your language">
+    <button type="button" data-l="en" aria-pressed="true">English</button>
+    <button type="button" data-l="hi" aria-pressed="false">हिन्दी</button>
+    <button type="button" data-l="ru" aria-pressed="false">Русский</button>
+    <button type="button" data-l="de" aria-pressed="false">Deutsch</button>
+    <button type="button" data-l="zh" aria-pressed="false">中文</button>
+    <button type="button" data-l="fr" aria-pressed="false">Français</button>
+  </div>
+  <input type="search" id="q" autocomplete="off" aria-label="Search phrases">
+  <p id="msg" role="status" aria-live="polite"></p>
+  <div class="note" id="note"></div>
+  <div id="list"></div>
+  <footer id="foot"></footer>
+</main>
+<div id="big" role="dialog" aria-modal="true"><div class="mean" id="bm"></div><div class="si" id="bs" lang="si"></div><div class="snd" id="bd"></div><div class="row"><button type="button" id="bplay"></button><button type="button" id="bx"></button></div></div>
+<script src="phrases.js"></script>
+<script>
+(function(){
+  var UI={
+   en:{ttl:'Sinhala phrases for visitors',q:'Search (for example: taxi, water, doctor)',note:'Pilot version. The Sinhala phrases and translations are still being checked by native speakers. If you see a mistake, please tell us on WhatsApp +94 70 150 0743.',play:'🔊 Hear it',show:'👁 Show to driver / staff',close:'✖ Close',none:'No phrase found.',novoice:'This phone has no Sinhala voice, so audio is not available. You can still show the Sinhala text to the person. On Android: Settings > Text-to-speech to add a Sinhala voice.',foot:'Nothing is uploaded. Free, no sign-up. Sound-out spelling is a simple guide, not exact.'},
+   hi:{ttl:'आगंतुकों के लिए सिंहली वाक्य',q:'खोजें (जैसे: टैक्सी, पानी, डॉक्टर)',note:'यह पायलट संस्करण है। सिंहली वाक्य और अनुवाद की अभी मूल भाषियों से जाँच हो रही है। कोई गलती दिखे तो WhatsApp +94 70 150 0743 पर बताइए।',play:'🔊 सुनिए',show:'👁 ड्राइवर / स्टाफ को दिखाएँ',close:'✖ बंद करें',none:'कोई वाक्य नहीं मिला।',novoice:'इस फ़ोन में सिंहली आवाज़ नहीं है, इसलिए ऑडियो उपलब्ध नहीं है। आप सिंहली लिखावट दिखा सकते हैं।',foot:'कुछ भी अपलोड नहीं होता। मुफ़्त, साइन-अप नहीं। उच्चारण की वर्तनी केवल मोटा मार्गदर्शन है।'},
+   de:{ttl:'Singhalesische Sätze für Reisende',q:'Suchen (z. B. Taxi, Wasser, Arzt)',note:'Pilotversion. Die singhalesischen Sätze und Übersetzungen werden noch von Muttersprachlern geprüft. Fehler gefunden? Bitte per WhatsApp an +94 70 150 0743.',play:'🔊 Anhören',show:'👁 Dem Fahrer / Personal zeigen',close:'✖ Schließen',none:'Kein Satz gefunden.',novoice:'Dieses Handy hat keine singhalesische Stimme, daher gibt es keinen Ton. Sie können den singhalesischen Text trotzdem zeigen.',foot:'Nichts wird hochgeladen. Kostenlos, ohne Anmeldung. Die Aussprachehilfe ist nur ungefähr.'},
+   zh:{ttl:'游客实用僧伽罗语',q:'搜索（例如：出租车、水、医生）',note:'试用版。僧伽罗语句子和翻译仍在由母语人士审核。如发现错误，请通过 WhatsApp +94 70 150 0743 告诉我们。',play:'🔊 听发音',show:'👁 给司机 / 工作人员看',close:'✖ 关闭',none:'没有找到句子。',novoice:'这部手机没有僧伽罗语语音，无法播放声音。您仍可以把僧伽罗语文字给对方看。',foot:'不会上传任何内容。免费，无需注册。拼读提示仅供参考。'},
+   fr:{ttl:'Phrases en cingalais pour les visiteurs',q:'Rechercher (ex. : taxi, eau, médecin)',note:'Version pilote. Les phrases en cingalais et les traductions sont encore vérifiées par des locuteurs natifs. Une erreur ? Écrivez-nous sur WhatsApp au +94 70 150 0743.',play:'🔊 Écouter',show:'👁 Montrer au chauffeur / personnel',close:'✖ Fermer',none:'Aucune phrase trouvée.',novoice:'Ce téléphone n’a pas de voix cingalaise, le son n’est donc pas disponible. Vous pouvez quand même montrer le texte en cingalais.',foot:'Rien n’est envoyé. Gratuit, sans inscription. La prononciation indiquée est approximative.'},
+   ru:{ttl:'Фразы на сингальском для туристов',q:'Поиск (например: такси, вода, врач)',note:'Пилотная версия. Сингальские фразы и переводы ещё проверяются носителями языка. Если заметите ошибку, напишите в WhatsApp +94 70 150 0743.',play:'🔊 Послушать',show:'👁 Показать водителю / персоналу',close:'✖ Закрыть',none:'Фраза не найдена.',novoice:'На этом телефоне нет сингальского голоса, поэтому звук недоступен. Можно показать сингальский текст человеку.',foot:'Ничего не загружается. Бесплатно, без регистрации. Транскрипция — лишь приблизительная подсказка.'}
+  };
+  var $=function(i){return document.getElementById(i)};
+  var lang='en';
+  try{var sv=localStorage.getItem('vsl-lang');if(UI[sv])lang=sv}catch(e){}
+  var S=window.speechSynthesis, cur=null;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function track(n,p){if(window.kitTrack)kitTrack(n,p)}
+  function say(si){
+    $('msg').textContent='';
+    if(!S||!window.SpeechSynthesisUtterance){$('msg').textContent=UI[lang].novoice;return}
+    var vs=S.getVoices(),v=vs.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('si')===0});
+    if(vs.length&&!v){$('msg').textContent=UI[lang].novoice;track('vsl_novoice',{lang:lang});return}
+    S.cancel();var u=new SpeechSynthesisUtterance(si.replace(/ \/ .*$/,'').replace(/…/g,''));
+    u.lang=v?v.lang:'si-LK';if(v)u.voice=v;u.rate=.85;S.speak(u);track('vsl_play',{lang:lang});
+  }
+  function render(){
+    var U=UI[lang],q=$('q').value.trim().toLowerCase(),h='',n=0;
+    document.documentElement.lang=lang;
+    $('ttl').textContent=U.ttl;$('q').placeholder=U.q;$('note').textContent=U.note;$('foot').textContent=U.foot;$('bplay').textContent=U.play;$('bx').textContent=U.close;
+    PHRASES.forEach(function(g,gi){
+      var items=g.items.map(function(it,ii){return{it:it,ii:ii}}).filter(function(o){
+        return !q||[o.it.en,o.it[lang],o.it.si,o.it.s,g.t[lang]].join(' ').toLowerCase().indexOf(q)>=0});
+      if(!items.length)return;
+      h+='<h2>'+esc(g.t[lang])+'</h2>';
+      items.forEach(function(o){n++;
+        h+='<div class="card"><div class="mean">'+esc(o.it[lang])+'</div><div class="si" lang="si">'+esc(o.it.si)+'</div><div class="snd">'+esc(o.it.s)+'</div>'+
+        '<div class="row"><button type="button" data-a="play" data-g="'+gi+'" data-i="'+o.ii+'">'+U.play+'</button><button type="button" data-a="show" data-g="'+gi+'" data-i="'+o.ii+'">'+U.show+'</button></div></div>'});
+    });
+    $('list').innerHTML=n?h:'<p>'+U.none+'</p>';
+    [].forEach.call($('langs').children,function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
+  }
+  $('langs').onclick=function(e){var b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('vsl-lang',lang)}catch(x){}track('vsl_lang',{lang:lang});render()};
+  $('q').oninput=render;
+  $('list').onclick=function(e){var b=e.target.closest('button');if(!b)return;var it=PHRASES[+b.dataset.g].items[+b.dataset.i];
+    if(b.dataset.a==='play')say(it.si);
+    else{cur=it;$('bm').textContent=it[lang];$('bs').textContent=it.si;$('bd').textContent=it.s;$('big').classList.add('on');track('vsl_show',{lang:lang})}};
+  $('bplay').onclick=function(){if(cur)say(cur.si)};
+  $('bx').onclick=function(){$('big').classList.remove('on')};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')$('big').classList.remove('on')});
+  if(S)S.onvoiceschanged=function(){};
+  render();
+})();
+</script>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

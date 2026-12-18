@@ -1,0 +1,14 @@
+name = "worktoolkit-shortlink"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Run:  npx wrangler kv namespace create LINKS   then paste the id below.
+[[kv_namespaces]]
+binding = "LINKS"
+id = "PASTE_KV_NAMESPACE_ID_HERE"
+
+# The domain's DNS must be on Cloudflare (orange cloud / proxied) for these routes to work.
+routes = [
+  { pattern = "worktoolkit.app/go/*", zone_name = "worktoolkit.app" },
+  { pattern = "worktoolkit.app/api/*", zone_name = "worktoolkit.app" }
+]

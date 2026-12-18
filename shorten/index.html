@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Free Short Link Maker – Shorten Any Link on worktoolkit.app</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Short Link Maker">
+<meta name="description" content="Turn a long link into a short worktoolkit.app link. Pick your own name, copy it, get a QR code and see how many people clicked. Free, no sign-up.">
+<link rel="canonical" href="https://worktoolkit.app/shorten/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Free Short Link Maker – Shorten Any Link on worktoolkit.app">
+<meta property="og:description" content="Turn a long link into a short worktoolkit.app link. Pick your own name, copy it, get a QR code and see how many people clicked. Free, no sign-up.">
+<meta property="og:url" content="https://worktoolkit.app/shorten/">
+<meta property="og:image" content="https://worktoolkit.app/icons/qr-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Short Link Maker","url":"https://worktoolkit.app/shorten/","description":"Turn a long link into a short worktoolkit.app link with a custom name, QR code and click count.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#f3f6f6">
+<link rel="icon" type="image/png" href="../icons/qr-192.png">
+<link rel="apple-touch-icon" href="../icons/qr-192.png">
+<style>
+  :root{--bg:#f3f6f6;--line:#dbe3e3;--ink:#17201f;--dim:#5f6f6e;--acc:#0f766e;--acc2:#115e59}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,"Nirmala UI",sans-serif}
+  button,input{font:inherit;color:inherit}
+  header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:18px;flex:1}
+  main{max-width:640px;margin:0 auto;padding:16px 14px 30px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+  h2{margin:0 0 6px;font-size:18px} .dim{color:var(--dim)} .small{font-size:13px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-top:12px}
+  label em{font-style:normal;font-weight:400;color:var(--dim)}
+  input{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;min-height:44px;background:#fff}
+  input:focus-visible,.btn:focus-visible{outline:3px solid #0b4f4a;outline-offset:2px}
+  .alias{display:flex;align-items:center;gap:6px} .alias span{white-space:nowrap;color:var(--dim);font-size:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+  .btn:hover{border-color:#a9b9b8}
+  .pri{background:var(--acc);border-color:var(--acc);color:#fff;width:100%;margin-top:14px} .pri:hover{background:var(--acc2)}
+  .pri:disabled{opacity:.6;cursor:wait}
+  .msg{font-size:13.5px;margin:10px 0 0;min-height:20px} .bad{color:#b91c1c;font-weight:600}
+  .res{text-align:center}
+  .short{font-size:20px;font-weight:700;color:var(--acc2);word-break:break-all;margin:6px 0 10px}
+  .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  canvas{width:100%;max-width:220px;height:auto;border:1px solid var(--line);border-radius:12px;margin:12px auto 0;display:block}
+  .recent{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .recent a{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  details{margin:6px 0} summary{cursor:pointer;font-weight:600}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>🔗 Short Link Maker</h1></header>
+<main>
+  <section class="card">
+    <h2>Make a long link short</h2>
+    <p class="dim small" style="margin:0">Your short link stays on worktoolkit.app, so people are not sent through another company's website first.</p>
+    <p class="msg bad" id="missing" hidden>That short link does not exist or was mistyped. You can make a new one below.</p>
+    <form id="f" novalidate>
+      <label for="url">Long link <em>(paste it here)</em>
+        <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://www.example.com/a/very/long/page?with=many&amp;things=in-it" required>
+      </label>
+      <label for="alias">Your own name <em>(optional, e.g. my-shop)</em>
+        <div class="alias"><span>worktoolkit.app/go/</span><input id="alias" autocomplete="off" maxlength="30" placeholder="abc123"></div>
+      </label>
+      <button class="btn pri" id="go" type="submit">✂️ Make short link</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="card res" id="res" hidden>
+    <div class="dim small">Your short link</div>
+    <div class="short" id="short"></div>
+    <div class="row">
+      <button class="btn" id="copy">📋 Copy</button>
+      <button class="btn" id="share">📤 Share</button>
+      <a class="btn" id="wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <button class="btn" id="png">⬇️ QR (PNG)</button>
+    </div>
+    <canvas id="qr" width="300" height="300" aria-label="QR code for the short link"></canvas>
+    <p class="dim small" id="clicks"></p>
+  </section>
+
+  <section class="card" id="recentCard" hidden>
+    <h2>Your recent links</h2>
+    <p class="dim small" style="margin:0">Saved on this device only. Tap one to see its click count.</p>
+    <div class="recent" id="recent"></div>
+  </section>
+
+  <section class="card">
+    <h2>Questions</h2>
+    <details open><summary>Do short links expire?</summary><p class="dim small">No. A short link keeps working until it is removed. Changing the destination later is not possible, so check the long link before you share it.</p></details>
+    <details><summary>Where does the short link go?</summary><p class="dim small">It goes straight to your long link from worktoolkit.app. There is no ad page in between.</p></details>
+    <details><summary>Can I see how many people clicked?</summary><p class="dim small">Yes. Make or tap a link in your recent list and the click count shows under the QR code. The count is approximate.</p></details>
+    <details><summary>Is it free?</summary><p class="dim small">Yes, free with no account. Please do not use it for spam, scams or harmful sites; such links are removed.</p></details>
+    <p class="dim small" style="margin-top:12px">More free tools: <a href="../qr/">QR Code Maker</a> · <a href="../pdf/">PDF Kit</a> · <a href="../docs/">Invoices &amp; Quotations</a></p>
+  </section>
+</main>
+
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="../kit/qr.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const KEY = 'shortlinks-v1';
+let recent = [];
+try { recent = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+const saveRecent = () => { try { localStorage.setItem(KEY, JSON.stringify(recent.slice(0, 20))); } catch (e) {} };
+const API = '';  // same origin: Cloudflare Worker handles /api/* and /go/*
+let cur = null;
+
+const q = new URLSearchParams(location.search);
+if (q.get('missing')) $('#missing').hidden = false;
+
+function renderRecent() {
+  $('#recentCard').hidden = !recent.length;
+  $('#recent').replaceChildren(...recent.map(r => {
+    const a = document.createElement('a');
+    a.href = '#'; a.textContent = r.short.replace('https://', '') + '  →  ' + r.url;
+    a.addEventListener('click', e => { e.preventDefault(); show(r); });
+    return a;
+  }));
+}
+
+async function loadClicks(code) {
+  $('#clicks').textContent = '';
+  try {
+    const r = await fetch(API + '/api/stats/' + encodeURIComponent(code));
+    if (!r.ok) return;
+    const d = await r.json();
+    if (cur && cur.code === code) $('#clicks').textContent = '👆 ' + d.clicks + ' click' + (d.clicks === 1 ? '' : 's') + ' so far';
+  } catch (e) {}
+}
+
+function show(r) {
+  cur = r;
+  $('#short').textContent = r.short.replace('https://', '');
+  $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(r.short);
+  KitQR.draw($('#qr'), r.short, {size: 600, ecl: 'M'});
+  $('#res').hidden = false;
+  $('#res').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  loadClicks(r.code);
+}
+
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('#msg'), btn = $('#go');
+  msg.className = 'msg'; msg.textContent = '';
+  const url = $('#url').value.trim();
+  if (!url) { msg.className = 'msg bad'; msg.textContent = 'Paste a link first.'; return; }
+  btn.disabled = true; btn.textContent = 'Making…';
+  try {
+    const r = await fetch(API + '/api/shorten', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({url, alias: $('#alias').value.trim()})});
+    let d = {};
+    try { d = await r.json(); } catch (x) {}
+    if (!r.ok || !d.short) { msg.className = 'msg bad'; msg.textContent = d.error || 'The short link service is not available right now. Please try again later.'; return; }
+    recent = [d, ...recent.filter(x => x.code !== d.code)];
+    saveRecent(); renderRecent(); show(d);
+    $('#url').value = ''; $('#alias').value = '';
+  } catch (x) {
+    msg.className = 'msg bad'; msg.textContent = 'Could not reach the service. Check your internet and try again.';
+  } finally { btn.disabled = false; btn.textContent = '✂️ Make short link'; }
+});
+
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(cur.short); $('#copy').textContent = '✅ Copied'; }
+  catch (e) { prompt('Copy this link:', cur.short); }
+  setTimeout(() => $('#copy').textContent = '📋 Copy', 1500);
+});
+$('#share').addEventListener('click', () => { if (navigator.share) navigator.share({url: cur.short}).catch(() => {}); else $('#copy').click(); });
+$('#png').addEventListener('click', () => { const a = document.createElement('a'); a.download = 'short-link-qr.png'; a.href = $('#qr').toDataURL('image/png'); a.click(); });
+renderRecent();
+</script>
+</body>
+</html>

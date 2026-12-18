@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Discount Calculator – Sale Price and How Much You Save</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Enter the original price and discount percentage to see the sale price and what you save, with optional sales tax or GST. Free, no sign-up.">
+<link rel="canonical" href="https://worktoolkit.app/discount-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Discount Calculator – Sale Price and How Much You Save">
+<meta property="og:description" content="Enter the original price and discount percentage to see the sale price and what you save, with optional sales tax or GST. Free, no sign-up.">
+<meta property="og:url" content="https://worktoolkit.app/discount-calculator/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Discount Calculator","url":"https://worktoolkit.app/discount-calculator/","description":"Enter the original price and discount percentage to see the sale price and what you save, with optional sales tax or GST. Free, no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate a discount?","acceptedAnswer":{"@type":"Answer","text":"Multiply the price by the discount percent divided by 100 to get what you save, and subtract it from the price."}},{"@type":"Question","name":"Is tax added before or after the discount?","acceptedAnswer":{"@type":"Answer","text":"Here it is added after. Shops and countries differ, so check the receipt."}},{"@type":"Question","name":"Is this calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🧮 Calculator · free</p>
+  <h1>Discount calculator</h1>
+  <p class="lead">Type the original price and the discount to see the <b>sale price</b> and <b>how much you save</b>. Add sales tax or GST if you like. Free, no sign-up.</p>
+
+  <section class="gc" aria-label="Discount calculator">
+    <div class="row">
+      <label>Original price<input id="p" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 80"></label>
+      <label>Discount (%)<input id="d" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="e.g. 25"></label>
+      <label>Sales tax or GST (%), optional<input id="t" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+    </div>
+    <button class="go" id="go" type="button">Calculate sale price</button>
+    <div class="out" id="o" aria-live="polite"></div>
+    <p class="dim">Tax, if you enter it, is added after the discount. Shops and countries can apply tax differently, so check the receipt.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    var f=function(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+    var out=function(h){$('o').innerHTML=h};
+    var bad=function(m){out('<span class="bad">'+m+'</span>')};
+    var track=function(p){if(window.kitTrack)kitTrack('calc_use',{page:p})};
+  
+    $('go').onclick=function(){
+      var P=+$('p').value,D=+$('d').value,T=+$('t').value||0;
+      if(!(P>0)||$('d').value===''||D<0||D>100){return bad('Enter the price and a discount between 0 and 100.')}
+      var s=P*(1-D/100),fin=s*(1+T/100);
+      out('<div>Sale price</div><div class="big">'+f(s)+'</div><div class="dim">You save '+f(P-s)+(T>0?' · with '+f(T,2).replace(/\.?0+$/,'')+'% tax added after the discount: <b>'+f(fin)+'</b>':'')+'</div>');
+      track('discount-calculator');
+    };
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>How it is worked out</h2>
+    <p><b>Sale price = price × (1 − discount ÷ 100)</b>. You save the difference. If you add tax, it is applied to the sale price: <b>final = sale price × (1 + tax ÷ 100)</b>.</p><table class="fix-t"><thead><tr><th>Price</th><th>Discount</th><th>Sale price</th><th>You save</th></tr></thead><tbody><tr><td>80</td><td>25%</td><td><b>60</b></td><td>20</td></tr><tr><td>250</td><td>15%</td><td><b>212.50</b></td><td>37.50</td></tr></tbody></table>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>Smart shopping tips</h2>
+    <ul class="steps"><li><b>“Up to 50% off” is not 50% off everything.</b> Check the price of the exact item.</li><li><b>Two discounts do not add up.</b> 20% off then another 10% off is 28% off in total, not 30%.</li><li><b>Compare the final price</b>, including delivery and tax, not the percentage.</li><li>For packs of different sizes, compare the price per unit with <a href="../calculators/#c/unitprice">Which pack is cheaper?</a>.</li></ul>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../percentage-calculator/">Percentage calculator<small>Percent of, percent change</small></a></li>
+      <li><a href="../calculators/#c/discount">Discount & sale price (full version)<small>In the Calculators hub</small></a></li>
+      <li><a href="../calculators/#c/unitprice">Which pack is cheaper?<small>Compare unit prices</small></a></li>
+      <li><a href="../bill-split-calculator/">Bill split and tip<small>Share a bill</small></a></li>
+      <li><a href="../calculators/">All 40 calculators<small>Loans, salary, health, school and more</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>How do I calculate a discount?</summary><p>Multiply the price by the discount percent divided by 100 to get what you save, and subtract it from the price.</p></details><details><summary>Is tax added before or after the discount?</summary><p>Here it is added after. Shops and countries differ, so check the receipt.</p></details><details><summary>Is this calculator free?</summary><p>Yes. No sign-up, and nothing you type is uploaded.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Found this useful? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=A%20free%20discount%20calculator%20with%20optional%20tax%3A%20https%3A%2F%2Fworktoolkit.app%2Fdiscount-calculator%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Fdiscount-calculator%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'discount-calculator', via: a.className}); });
+</script>
+</body>
+</html>

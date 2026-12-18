@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Loan EMI Calculator – Monthly Payment &amp; Total Interest, Free</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Work out your monthly loan payment (EMI), total interest and total cost from the amount, yearly rate and term. Free, no sign-up, nothing uploaded.">
+<link rel="canonical" href="https://worktoolkit.app/emi-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Loan EMI Calculator – Monthly Payment &amp; Total Interest, Free">
+<meta property="og:description" content="Work out your monthly loan payment (EMI), total interest and total cost from the amount, yearly rate and term. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://worktoolkit.app/emi-calculator/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Loan EMI Calculator","url":"https://worktoolkit.app/emi-calculator/","description":"Work out your monthly loan payment (EMI), total interest and total cost from the amount, yearly rate and term. Free, no sign-up, nothing uploaded.","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does EMI stand for?","acceptedAnswer":{"@type":"Answer","text":"Equated monthly instalment: the fixed amount you pay each month on a loan."}},{"@type":"Question","name":"Is this calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded."}},{"@type":"Question","name":"Why is my bank’s figure different?","acceptedAnswer":{"@type":"Answer","text":"Banks may add fees or insurance, use a different rate type, or round differently. Use their written offer for the final numbers."}},{"@type":"Question","name":"Does a shorter term cost less?","acceptedAnswer":{"@type":"Answer","text":"Usually yes in total interest, but the monthly payment is higher."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🧮 Calculator · free</p>
+  <h1>Loan EMI calculator</h1>
+  <p class="lead">Type the loan amount, the yearly interest rate and the term to see your <b>monthly payment (EMI)</b> and how much interest you pay in total. Free, no sign-up, and nothing you type is uploaded.</p>
+
+  <section class="gc" aria-label="Loan EMI calculator">
+    <div class="row">
+      <label>Loan amount<input id="p" type="number" min="0" inputmode="decimal" placeholder="e.g. 100000"></label>
+      <label>Yearly interest rate (%)<input id="r" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 10"></label>
+      <label>Loan term<input id="t" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 12"></label>
+      <label>Term is in<select id="u" style="font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff"><option value="m">months</option><option value="y">years</option></select></label>
+    </div>
+    <button class="go" id="go" type="button">Calculate EMI</button>
+    <div class="out" id="o" aria-live="polite"></div>
+    <p class="dim">Standard fixed-rate loan formula with equal monthly payments. Banks may add fees, insurance or a different way of counting interest, so your lender’s figure can differ.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    var f=function(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+    var out=function(h){$('o').innerHTML=h};
+    var bad=function(m){out('<span class="bad">'+m+'</span>')};
+    var track=function(p){if(window.kitTrack)kitTrack('calc_use',{page:p})};
+  
+    $('go').onclick=function(){
+      var P=+$('p').value,R=+$('r').value,T=+$('t').value,n=$('u').value==='y'?T*12:T;
+      if(!(P>0)||!(n>0)||R<0||$('r').value===''){return bad('Enter the loan amount, the yearly rate and the term.')}
+      var i=R/1200,e=i===0?P/n:P*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1),tot=e*n;
+      out('<div>Monthly payment (EMI)</div><div class="big">'+f(e)+'</div><div class="dim">Total paid '+f(tot)+' · total interest '+f(tot-P)+' · '+f(n,0)+' payments</div>');
+      track('emi-calculator');
+    };
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>How the EMI is worked out</h2>
+    <p>EMI means <b>equated monthly instalment</b>: a fixed payment every month that covers interest and part of the loan. The standard formula is:</p><p><b>EMI = P × i × (1 + i)<sup>n</sup> ÷ ((1 + i)<sup>n</sup> − 1)</b></p><p>where <b>P</b> is the loan amount, <b>i</b> is the monthly rate (yearly rate ÷ 12 ÷ 100) and <b>n</b> is the number of monthly payments. With a 0% rate the payment is simply P ÷ n.</p>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>A worked example (made-up numbers)</h2>
+    <table class="fix-t"><thead><tr><th>Loan</th><th>Rate</th><th>Term</th><th>EMI</th><th>Total paid</th><th>Interest</th></tr></thead><tbody><tr><td>100,000</td><td>10% a year</td><td>12 months</td><td><b>8,791.59</b></td><td>105,499.06</td><td>5,499.06</td></tr><tr><td>250,000</td><td>9% a year</td><td>5 years</td><td><b>5,189.59</b></td><td>311,375.33</td><td>61,375.33</td></tr></tbody></table><p class="dim">These are examples, not offers. Your lender’s rate and fees decide your real payment.</p>
+  </section>
+
+  <section class="lesson" id="s3">
+    <h2><span>3</span>Things this does not include</h2>
+    <ul class="steps"><li><b>Fees</b> such as processing, insurance or early-repayment charges.</li><li><b>Variable rates</b> that change during the loan.</li><li>Lenders that count interest a different way (for example flat-rate loans). Ask for the <b>total amount you will repay</b> and compare that number, not only the monthly payment.</li></ul><p>A longer term lowers the monthly payment but raises the total interest. Try the same loan with a shorter term to see the difference.</p>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../calculators/#c/loan">Loan / EMI (full version)<small>In the Calculators hub</small></a></li>
+      <li><a href="../calculators/#c/compare">Compare two loans<small>Side by side</small></a></li>
+      <li><a href="../credit-card-payoff-calculator/">Credit card payoff<small>How long to clear a balance</small></a></li>
+      <li><a href="../compound-interest-calculator/">Compound interest<small>Growth of savings</small></a></li>
+      <li><a href="../calculators/">All 40 calculators<small>Loans, salary, health, school and more</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>What does EMI stand for?</summary><p>Equated monthly instalment: the fixed amount you pay each month on a loan.</p></details><details><summary>Is this calculator free?</summary><p>Yes. No sign-up, and nothing you type is uploaded.</p></details><details><summary>Why is my bank’s figure different?</summary><p>Banks may add fees or insurance, use a different rate type, or round differently. Use their written offer for the final numbers.</p></details><details><summary>Does a shorter term cost less?</summary><p>Usually yes in total interest, but the monthly payment is higher.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Found this useful? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=A%20free%20loan%20EMI%20calculator%20with%20total%20interest%2C%20no%20sign-up%3A%20https%3A%2F%2Fworktoolkit.app%2Femi-calculator%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Femi-calculator%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'emi-calculator', via: a.className}); });
+</script>
+</body>
+</html>

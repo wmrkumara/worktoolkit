@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Percentage Calculator – Percent Of, Percent Change, Free</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Work out X% of a number, what percent one number is of another, and the percentage increase or decrease. Instant results. Free, no sign-up.">
+<link rel="canonical" href="https://worktoolkit.app/percentage-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Percentage Calculator – Percent Of, Percent Change, Free">
+<meta property="og:description" content="Work out X% of a number, what percent one number is of another, and the percentage increase or decrease. Instant results. Free, no sign-up.">
+<meta property="og:url" content="https://worktoolkit.app/percentage-calculator/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Percentage Calculator","url":"https://worktoolkit.app/percentage-calculator/","description":"Work out X% of a number, what percent one number is of another, and the percentage increase or decrease. Instant results. Free, no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate a percentage of a number?","acceptedAnswer":{"@type":"Answer","text":"Divide the percent by 100 and multiply by the number. 20% of 150 is 0.20 × 150 = 30."}},{"@type":"Question","name":"How do I find a percentage change?","acceptedAnswer":{"@type":"Answer","text":"Subtract the old value from the new one, divide by the old value, and multiply by 100."}},{"@type":"Question","name":"Is this calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🧮 Calculator · free</p>
+  <h1>Percentage calculator</h1>
+  <p class="lead">Three everyday percentage questions in one place: <b>what is X% of Y</b>, <b>X is what % of Y</b>, and <b>the percentage change from A to B</b>. Results appear as you type. Free, no sign-up.</p>
+
+  <section class="gc" aria-label="Percentage calculator">
+    <h3>What is X% of Y?</h3>
+    <div class="row"><label>Percent (%)<input id="a1" type="number" step="any" inputmode="decimal" placeholder="e.g. 20"></label><label>Of<input id="b1" type="number" step="any" inputmode="decimal" placeholder="e.g. 150"></label></div>
+    <p class="out" id="r1"></p>
+    <h3>X is what % of Y?</h3>
+    <div class="row"><label>X<input id="a2" type="number" step="any" inputmode="decimal" placeholder="e.g. 30"></label><label>Y<input id="b2" type="number" step="any" inputmode="decimal" placeholder="e.g. 150"></label></div>
+    <p class="out" id="r2"></p>
+    <h3>Percentage change from A to B</h3>
+    <div class="row"><label>From (A)<input id="a3" type="number" step="any" inputmode="decimal" placeholder="e.g. 80"></label><label>To (B)<input id="b3" type="number" step="any" inputmode="decimal" placeholder="e.g. 100"></label></div>
+    <p class="out" id="r3"></p>
+    <div class="out" id="o" aria-live="polite"></div>
+    <p class="dim">Results update as you type.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    var f=function(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+    var out=function(h){$('o').innerHTML=h};
+    var bad=function(m){out('<span class="bad">'+m+'</span>')};
+    var track=function(p){if(window.kitTrack)kitTrack('calc_use',{page:p})};
+  
+    function v(id){var s=$(id).value;return s===''?NaN:+s}
+    function calc(){
+      var a=v('a1'),b=v('b1');$('r1').innerHTML=isNaN(a)||isNaN(b)?'':'<b>'+f(a/100*b,4).replace(/\.?0+$/,'')+'</b>';
+      a=v('a2');b=v('b2');$('r2').innerHTML=isNaN(a)||isNaN(b)?'':(b===0?'<span class="bad">Y cannot be 0.</span>':'<b>'+f(a/b*100,4).replace(/\.?0+$/,'')+'%</b>');
+      a=v('a3');b=v('b3');$('r3').innerHTML=isNaN(a)||isNaN(b)?'':(a===0?'<span class="bad">A cannot be 0.</span>':'<b>'+(b>=a?'+':'')+f((b-a)/Math.abs(a)*100,4).replace(/\.?0+$/,'')+'%</b>'+(b>=a?' increase':' decrease'));
+      if(!window.__pt){window.__pt=1;track('percentage-calculator')}
+    }
+    ['a1','b1','a2','b2','a3','b3'].forEach(function(i){$(i).oninput=calc});
+    $('o').style.display='none';
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>The three formulas</h2>
+    <table class="fix-t"><thead><tr><th>Question</th><th>Formula</th><th>Example</th></tr></thead><tbody><tr><td>What is X% of Y?</td><td>X ÷ 100 × Y</td><td>20% of 150 = <b>30</b></td></tr><tr><td>X is what % of Y?</td><td>X ÷ Y × 100</td><td>30 is <b>20%</b> of 150</td></tr><tr><td>Percentage change, A to B</td><td>(B − A) ÷ A × 100</td><td>80 to 100 = <b>+25%</b></td></tr></tbody></table>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>Common mistakes</h2>
+    <ul class="steps"><li><b>Percent change is not symmetric.</b> Going from 80 to 100 is +25%, but 100 back to 80 is −20%. The starting number is what you divide by.</li><li><b>Percentage points are not percent.</b> A rate moving from 10% to 12% is up 2 percentage points, which is a 20% increase.</li><li><b>Discounts and increases do not cancel.</b> Add 20% then take off 20% and you are not back where you started.</li></ul>
+  </section>
+
+  <section class="lesson" id="s3">
+    <h2><span>3</span>Where this helps</h2>
+    <p>Discounts and sales (use the <a href="../discount-calculator/">Discount calculator</a>), tips (<a href="../bill-split-calculator/">Bill split</a>), marks and grades, price changes, and checking a loan or savings rate.</p>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../discount-calculator/">Discount calculator<small>Sale price and savings</small></a></li>
+      <li><a href="../bill-split-calculator/">Bill split and tip<small>Share a bill</small></a></li>
+      <li><a href="../calculators/#c/percent">Percentage (full version)<small>In the Calculators hub</small></a></li>
+      <li><a href="../calculators/#c/percentmarks">Marks to percentage<small>For school marks</small></a></li>
+      <li><a href="../calculators/">All 40 calculators<small>Loans, salary, health, school and more</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>How do I calculate a percentage of a number?</summary><p>Divide the percent by 100 and multiply by the number. 20% of 150 is 0.20 × 150 = 30.</p></details><details><summary>How do I find a percentage change?</summary><p>Subtract the old value from the new one, divide by the old value, and multiply by 100.</p></details><details><summary>Is this calculator free?</summary><p>Yes. No sign-up, and nothing you type is uploaded.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Found this useful? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=A%20free%20percentage%20calculator%3A%20percent%20of%2C%20percent%20change%3A%20https%3A%2F%2Fworktoolkit.app%2Fpercentage-calculator%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Fpercentage-calculator%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'percentage-calculator', via: a.className}); });
+</script>
+</body>
+</html>

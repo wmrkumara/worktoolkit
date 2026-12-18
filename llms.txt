@@ -74,6 +74,8 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [Resize Image to 1 MB](https://worktoolkit.app/resize-image-to-1mb/): Make a photo smaller than 1 MB for forms, email and uploads. Free, no sign-up, no watermark, and your photo never leaves your device.
 - [Compress PDF to 2 MB](https://worktoolkit.app/compress-pdf-to-2mb/): Make a PDF smaller than 2 MB for email, job portals and applications. Free, no sign-up, no watermark, and your document never leaves your device.
 - [Compress PDF to 50 KB](https://worktoolkit.app/compress-pdf-to-50kb/): Make a one-page PDF smaller than 50 KB for very strict forms. Free, no sign-up, no watermark, and your document never leaves your device.
+- [UAE Gratuity Calculator](https://worktoolkit.app/uae-gratuity-calculator/): Estimate your UAE end-of-service gratuity from your last basic salary and dates. Free, no sign-up, nothing uploaded. Private-sector employees; an estimate only.
+- [Send Money Home Calculator](https://worktoolkit.app/send-money-home-calculator/): Compare two ways of sending money home: type the fee and exchange rate of each and see which gives your family more. Free, no sign-up, works offline.
 - [Compress PDF to 100 KB](https://worktoolkit.app/compress-pdf-to-100kb/): Make a PDF smaller than 100 KB for tight online forms. Free, no sign-up, and your document never leaves your device.
 - [Resize Image to 100 KB](https://worktoolkit.app/resize-image-to-100kb/): Make any photo smaller than 100 KB for online forms, in seconds. Free, no sign-up, no watermark, and your photo never leaves your device.
 - [HEIC to JPG converter](https://worktoolkit.app/heic-to-jpg/): Convert iPhone HEIC photos to JPG in your browser. Free, no sign-up, no watermark, many photos at once, and your photos never leave your device.
@@ -239,6 +241,9 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 
 ## Guides
 
+- [CV for Gulf Jobs: What to Include, with a Free CV Maker](https://worktoolkit.app/cv-for-gulf-jobs/): What to put on a CV for jobs in the UAE and the Gulf, common mistakes, and how to make a clear PDF CV on your phone. Free CV maker, no sign-up, nothing uploaded.
+- [Photo for UAE Visa and Job Forms: Fix the Size Free, No Upload](https://worktoolkit.app/photo-for-uae-visa-forms/): Your photo or document is rejected as too big or the wrong size? How to read the limit on the form and make a photo fit, free and without uploading it.
+- [Documents for a Job Abroad: Make One Small PDF, Free and Private](https://worktoolkit.app/documents-for-job-abroad/): Passport, certificates, ID and CV: how to scan with your phone, join them into one PDF, and make it small enough to email or upload. Free, nothing uploaded.
 - [Free Kit for Tuk-tuk Drivers: Price List, Website, QR Sticker & Review Card](https://worktoolkit.app/tuk-tuk-driver-kit/): Make a trip price list, a one-page website, a QR sticker for your tuk-tuk and an honest review card on your phone. Free, no sign-up, with WhatsApp booking.
 - [How to Make a Monthly Budget | Money Compass](https://worktoolkit.app/learn/monthly-budget-planner/): Make a monthly budget in 5 steps: income, bills, spending limits and savings, then check your next 10 years. No sign-up. Use it now.
 - [Monthly Budget Planner Sri Lanka | Money Compass](https://worktoolkit.app/learn/monthly-budget-sri-lanka/): Plan your monthly budget in Sri Lanka in rupees. Track bills, manage expenses and see how your income and costs could change over 10 years. Use it now.

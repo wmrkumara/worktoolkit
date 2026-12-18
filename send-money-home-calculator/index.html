@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Send Money Home Calculator – Compare Fee and Exchange Rate</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Compare two ways of sending money home: type the fee and exchange rate of each and see which gives your family more. Free, no sign-up, works offline.">
+<link rel="canonical" href="https://worktoolkit.app/send-money-home-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Send Money Home Calculator – Compare Fee and Exchange Rate">
+<meta property="og:description" content="Compare two ways of sending money home: type the fee and exchange rate of each and see which gives your family more. Free, no sign-up, works offline.">
+<meta property="og:url" content="https://worktoolkit.app/send-money-home-calculator/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Send Money Home Calculator","url":"https://worktoolkit.app/send-money-home-calculator/","description":"Compare two ways of sending money home: type the fee and exchange rate of each and see which gives your family more. Free, no sign-up, works offline.","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded. It runs in your browser and works offline."}},{"@type":"Question","name":"Does it fetch today’s exchange rate?","acceptedAnswer":{"@type":"Answer","text":"No. You type the rate shown by the service you are using. That keeps it private and lets it work offline."}},{"@type":"Question","name":"Is the fee taken out of the amount?","acceptedAnswer":{"@type":"Answer","text":"In this calculator, yes: the family receives (amount − fee) × rate. If a service adds the fee on top, take it off your budget first."}},{"@type":"Question","name":"Can I compare more than two options?","acceptedAnswer":{"@type":"Answer","text":"Compare two at a time: run the best of the first pair against the next one."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">💸 For people working abroad · free</p>
+  <h1>Send money home: which option gives more?</h1>
+  <p class="lead">A lower fee is not always better. Type the <b>fee</b> and the <b>exchange rate</b> of two options and see how much your family really receives. Free, no sign-up, and nothing is uploaded.</p>
+
+  <section class="gc" aria-label="Compare two ways of sending money">
+    <div class="row">
+      <label>Amount you send<input id="r-amt" type="number" min="0" inputmode="decimal" placeholder="e.g. 1000"></label>
+    </div>
+    <div class="row">
+      <div><h3>Option A</h3>
+        <label>Fee<input id="r-f1" type="number" min="0" inputmode="decimal" value="0"></label>
+        <label>Exchange rate<input id="r-r1" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 80"></label></div>
+      <div><h3>Option B</h3>
+        <label>Fee<input id="r-f2" type="number" min="0" inputmode="decimal" value="0"></label>
+        <label>Exchange rate<input id="r-r2" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 81"></label></div>
+    </div>
+    <button class="go" id="r-go" type="button">Compare</button>
+    <div class="out" id="r-out" aria-live="polite"></div>
+    <p class="dim">Type the amount, the fee and the rate shown by each service. The fee is taken out of the amount. Rates here are for you to type; nothing is fetched.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)}, f=function(n){return Math.round(n).toLocaleString('en-US')};
+    $('r-go').onclick=function(){
+      var a=+$('r-amt').value, f1=+$('r-f1').value||0, f2=+$('r-f2').value||0, r1=+$('r-r1').value, r2=+$('r-r2').value, o=$('r-out');
+      if(!(a>0)||!(r1>0)||!(r2>0)){o.innerHTML='<span class="bad">Enter the amount and both exchange rates.</span>';return}
+      if(f1>=a||f2>=a){o.innerHTML='<span class="bad">A fee cannot be the same as or more than the amount.</span>';return}
+      var A=(a-f1)*r1, B=(a-f2)*r2, d=Math.abs(A-B);
+      o.innerHTML='<div>Option A: family receives <b>'+f(A)+'</b></div><div>Option B: family receives <b>'+f(B)+'</b></div>'+
+        (d<0.5?'<div class="big">Both give the same</div>':'<div class="big">Option '+(A>B?'A':'B')+' gives '+f(d)+' more</div>');
+      if(window.kitTrack)kitTrack('gulf_calc',{page:'send-money-home-calculator'});
+    };
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>Why the rate often matters more than the fee</h2>
+    <p>The family receives <b>(amount sent − fee) × exchange rate</b>. A small difference in the rate is multiplied by the whole amount, but the fee is taken only once. So compare the <b>final amount received</b>, not the fee alone.</p>
+<table class="fix-t"><thead><tr><th>Example (made-up numbers)</th><th>Option A</th><th>Option B</th></tr></thead><tbody>
+<tr><td>Amount sent</td><td>1,000</td><td>1,000</td></tr><tr><td>Fee</td><td>0</td><td>15</td></tr><tr><td>Rate</td><td>80.0</td><td>81.0</td></tr>
+<tr><td><b>Family receives</b></td><td><b>80,000</b></td><td><b>79,785</b></td></tr></tbody></table>
+<p class="dim">In this example Option A wins even though Option B has the better rate, because of the fee. With a bigger amount the rate would win. That is why you compare both. These are example numbers, not today’s rates.</p>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>Get the numbers right before you send</h2>
+    <ul class="steps"><li>Read the <b>rate</b> on the app or office screen <b>at the moment you send</b>. Rates change during the day.</li><li>Ask whether the fee is <b>added on top</b> of the amount or <b>taken out of it</b>. This calculator takes it out. If yours is added on top, subtract it from your budget first.</li><li>Check the <b>total to pay</b> and the <b>amount your family receives</b> on the confirmation screen, not only the fee.</li><li>Only use services that are licensed in the country you are sending from.</li></ul>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../calculators/#c/remit">Money home calculator (full version)<small>In the Calculators hub</small></a></li>
+      <li><a href="../uae-gratuity-calculator/">UAE gratuity calculator<small>Estimate your final settlement</small></a></li>
+      <li><a href="../calculators/">All calculators<small>Loans, leasing, salary, EPF and more</small></a></li>
+      <li><a href="../learn/monthly-budget-sri-lanka/">Monthly budget for Sri Lanka<small>Plan the money your family receives</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>Is this calculator free?</summary><p>Yes. No sign-up, and nothing you type is uploaded. It runs in your browser and works offline.</p></details><details><summary>Does it fetch today’s exchange rate?</summary><p>No. You type the rate shown by the service you are using. That keeps it private and lets it work offline.</p></details><details><summary>Is the fee taken out of the amount?</summary><p>In this calculator, yes: the family receives (amount − fee) × rate. If a service adds the fee on top, take it off your budget first.</p></details><details><summary>Can I compare more than two options?</summary><p>Compare two at a time: run the best of the first pair against the next one.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Know someone working abroad? Share this page.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=Compare%20two%20ways%20to%20send%20money%20home%20and%20see%20which%20gives%20your%20family%20more%2C%20free%20and%20private%3A%20https%3A%2F%2Fworktoolkit.app%2Fsend-money-home-calculator%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Fsend-money-home-calculator%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'send-money-home-calculator', via: a.className}); });
+</script>
+</body>
+</html>

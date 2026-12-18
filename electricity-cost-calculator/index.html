@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Electricity Cost Calculator – What Does an Appliance Cost to Run?</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Work out the kWh and the cost of running any appliance from its watts, hours a day and your price per unit. Free, no sign-up, nothing uploaded.">
+<link rel="canonical" href="https://worktoolkit.app/electricity-cost-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Electricity Cost Calculator – What Does an Appliance Cost to Run?">
+<meta property="og:description" content="Work out the kWh and the cost of running any appliance from its watts, hours a day and your price per unit. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://worktoolkit.app/electricity-cost-calculator/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Appliance Electricity Cost Calculator","url":"https://worktoolkit.app/electricity-cost-calculator/","description":"Work out the kWh and the cost of running any appliance from its watts, hours a day and your price per unit. Free, no sign-up, nothing uploaded.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate electricity cost?","acceptedAnswer":{"@type":"Answer","text":"Multiply watts ÷ 1000 by hours used to get kWh, then multiply by your price per kWh."}},{"@type":"Question","name":"What is a kWh?","acceptedAnswer":{"@type":"Answer","text":"A kilowatt-hour: using 1,000 watts for one hour. Many bills call it a unit."}},{"@type":"Question","name":"Where do I find my price per kWh?","acceptedAnswer":{"@type":"Answer","text":"On your electricity bill. Some bills have different prices at different usage levels."}},{"@type":"Question","name":"Is this calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🧮 Calculator · free</p>
+  <h1>Electricity cost calculator for appliances</h1>
+  <p class="lead">Find out what a heater, fan, kettle or any appliance costs to run. Enter its <b>watts</b>, the hours it runs and your <b>price per unit (kWh)</b>. Free, no sign-up, and nothing is uploaded.</p>
+
+  <section class="gc" aria-label="Appliance electricity cost calculator">
+    <div class="row">
+      <label>Power (watts)<input id="w" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 2000"></label>
+      <label>Hours used per day<input id="h" type="number" min="0" max="24" step="any" inputmode="decimal" placeholder="e.g. 3"></label>
+      <label>Days<input id="d" type="number" min="1" step="1" inputmode="numeric" value="30"></label>
+      <label>Price per kWh (unit)<input id="p" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 0.20"></label>
+    </div>
+    <button class="go" id="go" type="button">Calculate electricity cost</button>
+    <div class="out" id="o" aria-live="polite"></div>
+    <p class="dim">Find the watts on the appliance label and the price per unit (kWh) on your bill. Some bills charge different prices at different usage levels, so use your bill’s rate for the last units. Appliances that cycle on and off, like fridges, use less than their label rating all day.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    var f=function(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+    var out=function(h){$('o').innerHTML=h};
+    var bad=function(m){out('<span class="bad">'+m+'</span>')};
+    var track=function(p){if(window.kitTrack)kitTrack('calc_use',{page:p})};
+  
+    $('go').onclick=function(){
+      var W=+$('w').value,H=+$('h').value,D=+$('d').value,P=+$('p').value;
+      if(!(W>0)||!(H>0)||H>24||!(D>=1)||!(P>0))return bad('Enter the watts, hours a day (up to 24), days and the price per kWh.');
+      var k=W/1000*H*D;
+      out('<div>Cost for '+D+' days</div><div class="big">'+f(k*P)+'</div><div class="dim">'+f(k)+' kWh (units) · about '+f(k*P/D)+' per day</div>');
+      track('electricity-cost-calculator');
+    };
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>How it is worked out</h2>
+    <p><b>kWh = watts ÷ 1000 × hours per day × days</b>, then <b>cost = kWh × price per kWh</b>. A kWh is also what many bills call a “unit”.</p><table class="fix-t"><thead><tr><th>Watts</th><th>Hours a day</th><th>Days</th><th>Price per kWh</th><th>Energy</th><th>Cost</th></tr></thead><tbody><tr><td>2,000</td><td>3</td><td>30</td><td>0.20</td><td>180 kWh</td><td><b>36.00</b></td></tr><tr><td>100</td><td>8</td><td>30</td><td>0.20</td><td>24 kWh</td><td><b>4.80</b></td></tr></tbody></table><p class="dim">Examples only. Use your own appliance and tariff.</p>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>Where to find the numbers</h2>
+    <ul class="steps"><li><b>Watts:</b> on the label or plate on the appliance, or in its manual. If it only shows amps and volts, multiply them.</li><li><b>Price per kWh:</b> on your electricity bill. Some bills charge more for higher use, so use the rate for your last units.</li><li><b>Hours:</b> be honest. A device on standby still uses a little.</li></ul>
+  </section>
+
+  <section class="lesson" id="s3">
+    <h2><span>3</span>Limits of the estimate</h2>
+    <p>Appliances with a thermostat, such as fridges, air conditioners and heaters, cycle on and off, so they use less than their label rating all day. Fixed charges and taxes on the bill are not included.</p>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../fuel-cost-calculator/">Fuel cost calculator<small>What a trip costs</small></a></li>
+      <li><a href="../bill-split-calculator/">Bill split and tip<small>Share a bill</small></a></li>
+      <li><a href="../calculators/#c/power">Appliance electricity cost (full version)<small>In the Calculators hub</small></a></li>
+      <li><a href="../percentage-calculator/">Percentage calculator<small>Percent of, percent change</small></a></li>
+      <li><a href="../calculators/">All 40 calculators<small>Loans, salary, health, school and more</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>How do I calculate electricity cost?</summary><p>Multiply watts ÷ 1000 by hours used to get kWh, then multiply by your price per kWh.</p></details><details><summary>What is a kWh?</summary><p>A kilowatt-hour: using 1,000 watts for one hour. Many bills call it a unit.</p></details><details><summary>Where do I find my price per kWh?</summary><p>On your electricity bill. Some bills have different prices at different usage levels.</p></details><details><summary>Is this calculator free?</summary><p>Yes. No sign-up, and nothing you type is uploaded.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Found this useful? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=A%20free%20appliance%20electricity%20cost%20calculator%3A%20https%3A%2F%2Fworktoolkit.app%2Felectricity-cost-calculator%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Felectricity-cost-calculator%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'electricity-cost-calculator', via: a.className}); });
+</script>
+</body>
+</html>

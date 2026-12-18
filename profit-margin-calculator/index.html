@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Profit Margin &amp; Markup Calculator – Find Your Selling Price</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Work out profit, margin and markup from cost and price, or the selling price for a margin or markup you want. Free, no sign-up, nothing uploaded.">
+<link rel="canonical" href="https://worktoolkit.app/profit-margin-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Profit Margin &amp; Markup Calculator – Find Your Selling Price">
+<meta property="og:description" content="Work out profit, margin and markup from cost and price, or the selling price for a margin or markup you want. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://worktoolkit.app/profit-margin-calculator/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Profit Margin and Markup Calculator","url":"https://worktoolkit.app/profit-margin-calculator/","description":"Work out profit, margin and markup from cost and price, or the selling price for a margin or markup you want. Free, no sign-up, nothing uploaded.","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between margin and markup?","acceptedAnswer":{"@type":"Answer","text":"Margin is profit as a share of the selling price. Markup is profit as a share of cost."}},{"@type":"Question","name":"How do I find the price for a 25% margin?","acceptedAnswer":{"@type":"Answer","text":"Divide the cost by 0.75. A cost of 60 gives a price of 80."}},{"@type":"Question","name":"Is this calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🧮 Calculator · free</p>
+  <h1>Profit margin and markup calculator</h1>
+  <p class="lead">Enter your <b>cost</b> and <b>selling price</b> to see profit, margin and markup. Or enter the cost and the margin you want to find the <b>price to charge</b>. Free, no sign-up, and nothing is uploaded.</p>
+
+  <section class="gc" aria-label="Profit margin and markup calculator">
+    <h3>Find your margin</h3>
+    <div class="row"><label>Cost<input id="c1" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 60"></label><label>Selling price<input id="s1" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 100"></label></div>
+    <p class="out" id="r1"></p>
+    <h3>Find the price for a target</h3>
+    <div class="row"><label>Cost<input id="c2" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 60"></label><label>Target margin (%)<input id="t2" type="number" min="0" max="99.99" step="any" inputmode="decimal" placeholder="e.g. 25"></label><label>or target markup (%)<input id="k2" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 25"></label></div>
+    <p class="out" id="r2"></p>
+    <div class="out" id="o" aria-live="polite"></div>
+    <p class="dim">Margin is profit divided by the selling price. Markup is profit divided by cost. Results update as you type. Fees, tax and delivery are not included.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    var f=function(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+    var out=function(h){$('o').innerHTML=h};
+    var bad=function(m){out('<span class="bad">'+m+'</span>')};
+    var track=function(p){if(window.kitTrack)kitTrack('calc_use',{page:p})};
+  
+    function v(id){var x=$(id).value;return x===''?NaN:+x}
+    function calc(){
+      var c=v('c1'),s=v('s1');
+      $('r1').innerHTML=(isNaN(c)||isNaN(s))?'':(s<=0?'<span class="bad">Enter a selling price above 0.</span>':'Profit <b>'+f(s-c)+'</b> · margin <b>'+f((s-c)/s*100)+'%</b> · markup <b>'+(c>0?f((s-c)/c*100)+'%':'n/a')+'</b>');
+      c=v('c2');var t=v('t2'),k=v('k2'),h='';
+      if(!isNaN(c)){
+        if(!isNaN(t)){h+=(t>=100?'<span class="bad">Margin must be below 100%.</span>':'For a <b>'+f(t,2).replace(/\.?0+$/,'')+'% margin</b>, sell at <b>'+f(c/(1-t/100))+'</b>')}
+        if(!isNaN(k)){h+=(h?'<br>':'')+'For a <b>'+f(k,2).replace(/\.?0+$/,'')+'% markup</b>, sell at <b>'+f(c*(1+k/100))+'</b>'}
+      }
+      $('r2').innerHTML=h;
+      if(!window.__mt){window.__mt=1;track('profit-margin-calculator')}
+    }
+    ['c1','s1','c2','t2','k2'].forEach(function(i){$(i).oninput=calc});
+    $('o').style.display='none';
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>Margin and markup are not the same</h2>
+    <table class="fix-t"><thead><tr><th></th><th>Formula</th><th>Cost 60, price 100</th></tr></thead><tbody><tr><td>Profit</td><td>price − cost</td><td>40</td></tr><tr><td>Margin</td><td>profit ÷ <b>price</b> × 100</td><td><b>40%</b></td></tr><tr><td>Markup</td><td>profit ÷ <b>cost</b> × 100</td><td><b>66.67%</b></td></tr></tbody></table><p>Margin is a share of what the customer pays. Markup is how much you add on top of your cost. Mixing them up is the most common pricing mistake.</p>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>Finding the price you need</h2>
+    <table class="fix-t"><thead><tr><th>You want</th><th>Price formula</th><th>Cost 60</th></tr></thead><tbody><tr><td>A 25% margin</td><td>cost ÷ (1 − 0.25)</td><td><b>80.00</b></td></tr><tr><td>A 25% markup</td><td>cost × 1.25</td><td><b>75.00</b></td></tr></tbody></table><p>The same “25%” gives a different price, which is why it matters to be clear which one you mean. These numbers are examples.</p>
+  </section>
+
+  <section class="lesson" id="s3">
+    <h2><span>3</span>Before you set the price</h2>
+    <ul class="steps"><li><b>Count all your costs</b>: materials, delivery, fees, packaging and your time. A margin on only part of the cost is not real profit.</li><li><b>Add tax separately.</b> Use the <a href="../vat-calculator/">VAT, sales tax and GST calculator</a> for the final price.</li><li>Discounts cut your margin fast. A sale price can be checked here before you advertise it.</li></ul>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../vat-calculator/">VAT, sales tax and GST<small>Add tax to a price</small></a></li>
+      <li><a href="../discount-calculator/">Discount calculator<small>Sale price and savings</small></a></li>
+      <li><a href="../free-invoice-maker/">Free invoice maker<small>Invoice your customers</small></a></li>
+      <li><a href="../percentage-calculator/">Percentage calculator<small>Percent of, percent change</small></a></li>
+      <li><a href="../calculators/">All 40 calculators<small>Loans, salary, health, school and more</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>What is the difference between margin and markup?</summary><p>Margin is profit as a share of the selling price. Markup is profit as a share of cost.</p></details><details><summary>How do I find the price for a 25% margin?</summary><p>Divide the cost by 0.75. A cost of 60 gives a price of 80.</p></details><details><summary>Is this calculator free?</summary><p>Yes. No sign-up, and nothing you type is uploaded.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Found this useful? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=A%20free%20profit%20margin%20and%20markup%20calculator%3A%20https%3A%2F%2Fworktoolkit.app%2Fprofit-margin-calculator%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Fprofit-margin-calculator%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'profit-margin-calculator', via: a.className}); });
+</script>
+</body>
+</html>

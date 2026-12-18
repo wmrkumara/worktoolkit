@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Fuel Cost Calculator – Trip Cost and Cost Per Person</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Work out how much fuel a trip uses and what it costs, with round trip and cost per person. Works in km, miles, litres or gallons. Free, no sign-up.">
+<link rel="canonical" href="https://worktoolkit.app/fuel-cost-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Fuel Cost Calculator – Trip Cost and Cost Per Person">
+<meta property="og:description" content="Work out how much fuel a trip uses and what it costs, with round trip and cost per person. Works in km, miles, litres or gallons. Free, no sign-up.">
+<meta property="og:url" content="https://worktoolkit.app/fuel-cost-calculator/">
+<meta property="og:image" content="https://worktoolkit.app/icons/calculators-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Fuel Cost Calculator","url":"https://worktoolkit.app/fuel-cost-calculator/","description":"Work out how much fuel a trip uses and what it costs, with round trip and cost per person. Works in km, miles, litres or gallons. Free, no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate the fuel cost of a trip?","acceptedAnswer":{"@type":"Answer","text":"Work out the fuel used from the distance and your fuel use, then multiply by the fuel price."}},{"@type":"Question","name":"Does it work in miles and gallons?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose distance per litre, and enter miles, miles per gallon and the price per gallon."}},{"@type":"Question","name":"Does it include tolls?","acceptedAnswer":{"@type":"Answer","text":"No. Add tolls and parking yourself."}},{"@type":"Question","name":"Is this calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, and nothing you type is uploaded."}}]}]</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/calculators-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<link rel="stylesheet" href="../kit/fix.css">
+<style>
+.gc{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:16px;margin:18px 0}
+.gc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gc input{font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff}
+.gc button.go{margin-top:12px;font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:12px;background:#f26b1d;color:#fff;cursor:pointer}
+.gc .out{margin-top:14px;font-size:15px}
+.gc .big{font-size:26px;font-weight:800;margin:4px 0}
+.gc .bad{color:#b3261e}.gc .dim{color:#6b6b72;font-size:13px}
+.gc h3{margin:14px 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../calculators/">🧮 Calculators</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🧮 Calculator · free</p>
+  <h1>Fuel cost calculator</h1>
+  <p class="lead">Enter the distance, your vehicle’s fuel use and the fuel price to see <b>how much the trip will cost</b>, and what each person pays if you share. Free, no sign-up, and nothing is uploaded.</p>
+
+  <section class="gc" aria-label="Fuel cost calculator">
+    <div class="row">
+      <label>Distance<input id="d" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 120"></label>
+      <label>Fuel use<input id="e" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 8"></label>
+      <label>Fuel use is in<select id="u" style="font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff"><option value="l100">litres per 100 km</option><option value="per">distance per litre (km/L or mpg)</option></select></label>
+      <label>Fuel price per litre or gallon<input id="p" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1.50"></label>
+      <label>People sharing<input id="n" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
+      <label style="flex-direction:row;align-items:center;gap:8px;font-weight:600"><input id="rt" type="checkbox"> Round trip (double the distance)</label>
+    </div>
+    <button class="go" id="go" type="button">Calculate fuel cost</button>
+    <div class="out" id="o" aria-live="polite"></div>
+    <p class="dim">The price must match the fuel unit: per litre if you use litres, per gallon if you use gallons. Real use changes with traffic, load and driving style.</p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    var f=function(n,d){d=d==null?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+    var out=function(h){$('o').innerHTML=h};
+    var bad=function(m){out('<span class="bad">'+m+'</span>')};
+    var track=function(p){if(window.kitTrack)kitTrack('calc_use',{page:p})};
+  
+    $('go').onclick=function(){
+      var D=+$('d').value,E=+$('e').value,P=+$('p').value,N=Math.floor(+$('n').value)||1;
+      if(!(D>0)||!(E>0)||!(P>0))return bad('Enter the distance, the fuel use and the fuel price.');
+      if($('rt').checked)D*=2;
+      var L=$('u').value==='l100'?D*E/100:D/E,c=L*P;
+      out('<div>Fuel cost</div><div class="big">'+f(c)+'</div><div class="dim">'+f(L)+' of fuel for a distance of '+f(D,2).replace(/\.?0+$/,'')+(N>1?' · '+f(c/N)+' each for '+N+' people':'')+'</div>');
+      track('fuel-cost-calculator');
+    };
+  })();
+  </script>
+
+  <section class="lesson" id="s1">
+    <h2><span>1</span>How it is worked out</h2>
+    <p>If your fuel use is in <b>litres per 100 km</b>: fuel = distance × use ÷ 100. If it is <b>distance per litre</b> (km per litre, or miles per gallon): fuel = distance ÷ use. Then <b>cost = fuel × price</b>.</p><table class="fix-t"><thead><tr><th>Distance</th><th>Fuel use</th><th>Price</th><th>Fuel</th><th>Cost</th></tr></thead><tbody><tr><td>120 km</td><td>8 L per 100 km</td><td>1.50 per litre</td><td>9.6 L</td><td><b>14.40</b></td></tr><tr><td>240 km (round trip)</td><td>8 L per 100 km</td><td>1.50 per litre</td><td>19.2 L</td><td><b>28.80</b></td></tr><tr><td>120 km</td><td>15 km per litre</td><td>1.50 per litre</td><td>8 L</td><td><b>12.00</b></td></tr></tbody></table><p class="dim">Example numbers, not real prices.</p>
+  </section>
+
+  <section class="lesson" id="s2">
+    <h2><span>2</span>Using miles and gallons</h2>
+    <p>Choose “distance per litre” and enter your distance in miles, your miles per gallon, and the price <b>per gallon</b>. The units just have to match.</p>
+  </section>
+
+  <section class="lesson" id="s3">
+    <h2><span>3</span>For a more honest number</h2>
+    <ul class="steps"><li>Use your <b>real</b> fuel use from past tanks, not the brochure figure. Traffic, a full car and air conditioning raise it.</li><li>Add <b>tolls and parking</b> yourself.</li><li>Sharing a ride? Enter the number of people to see each share.</li></ul>
+  </section>
+
+  <section class="box alt">
+    <h2>More free tools</h2>
+    <ul class="rel">
+      <li><a href="../bill-split-calculator/">Bill split and tip<small>Share a cost fairly</small></a></li>
+      <li><a href="../electricity-cost-calculator/">Electricity cost calculator<small>What an appliance costs to run</small></a></li>
+      <li><a href="../calculators/#c/fuel">Fuel cost for a trip (full version)<small>In the Calculators hub</small></a></li>
+      <li><a href="../percentage-calculator/">Percentage calculator<small>Percent of, percent change</small></a></li>
+      <li><a href="../calculators/">All 40 calculators<small>Loans, salary, health, school and more</small></a></li>
+    </ul>
+  </section>
+
+  <section class="box alt faq" id="faq">
+    <h2>Questions</h2>
+    <!--faq--><details><summary>How do I calculate the fuel cost of a trip?</summary><p>Work out the fuel used from the distance and your fuel use, then multiply by the fuel price.</p></details><details><summary>Does it work in miles and gallons?</summary><p>Yes. Choose distance per litre, and enter miles, miles per gallon and the price per gallon.</p></details><details><summary>Does it include tolls?</summary><p>No. Add tolls and parking yourself.</p></details><details><summary>Is this calculator free?</summary><p>Yes. No sign-up, and nothing you type is uploaded.</p></details><!--/faq-->
+  </section>
+
+  <div class="share">
+    <b>Found this useful? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=A%20free%20fuel%20cost%20calculator%20for%20any%20trip%3A%20https%3A%2F%2Fworktoolkit.app%2Ffuel-cost-calculator%2F">Share on WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Ffuel-cost-calculator%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'fuel-cost-calculator', via: a.className}); });
+</script>
+</body>
+</html>

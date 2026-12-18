@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Hotel &amp; Guesthouse Booking Page Maker | WhatsApp Requests</title>
+<meta name="description" content="Make a free one-page booking website for your hotel, guesthouse or Airbnb. List your rooms, let guests pick dates and send a booking request to your WhatsApp. No sign-up.">
+<link rel="canonical" href="https://worktoolkit.app/website/hotel-guesthouse/build/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="Free Hotel &amp; Guesthouse Booking Page Maker">
+<meta property="og:description" content="List your rooms, let guests pick dates and receive booking requests on WhatsApp. Free, no sign-up.">
+<meta property="og:url" content="https://worktoolkit.app/website/hotel-guesthouse/build/">
+<meta property="og:image" content="https://worktoolkit.app/icons/website-512.png">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../../../icons/website-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#faf6f1;color:#1f1f23}
+a{color:#9a3412}
+.top{display:flex;flex-wrap:wrap;gap:14px;padding:12px 16px;background:#fff;border-bottom:1px solid #e6dccf;font-size:15px}
+.top a{text-decoration:none}
+.shell{max-width:1200px;margin:0 auto;padding:16px;display:grid;gap:18px}
+@media(min-width:960px){.shell{grid-template-columns:minmax(380px,460px) 1fr;align-items:start}.pv{position:sticky;top:12px}}
+h1{font-size:24px;line-height:1.25;margin:0 0 6px}
+.lead{margin:0 0 12px;color:#444}
+fieldset{border:1px solid #d9cfc2;border-radius:14px;background:#fff;margin:0 0 14px;padding:12px 14px 14px}
+legend{font-weight:700;padding:0 6px;color:#7c2d12}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 3px}
+input,textarea,select{width:100%;font:inherit;padding:9px 10px;border:1px solid #c9bdae;border-radius:10px;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px}
+.room{border:1px dashed #c9bdae;border-radius:12px;padding:10px;margin:10px 0;background:#fffaf4}
+.room .g2,.room .g3{margin-top:0}
+small,.hint{color:#55555a;font-size:13px}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid #9a3412;background:#fff;color:#9a3412;padding:9px 14px;font-weight:600}
+button.pri{background:#9a3412;color:#fff;font-size:17px;padding:12px 18px}
+button.pri:hover{background:#7c2d12}
+button.del{border-color:#b91c1c;color:#b91c1c;padding:5px 10px;font-size:13px;margin-top:8px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
+.pv h2{font-size:16px;margin:0 0 6px}
+.frame{border:1px solid #d9cfc2;border-radius:16px;overflow:hidden;background:#fff}
+.frame iframe{display:block;width:100%;height:78vh;min-height:520px;border:0}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;font-size:14.5px;margin:0 0 14px}
+.foot{max-width:1200px;margin:0 auto;padding:6px 16px 30px;font-size:14px;color:#55555a}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.thumbs img{width:56px;height:42px;object-fit:cover;border-radius:6px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../../../">🏠 Work Toolkit</a><a href="../../">🌐 Website Builder</a><a href="../">🏨 Hotels &amp; guesthouses</a><a href="../../../booking/">📅 Booking link</a></header>
+<div class="shell">
+<main>
+  <h1>Hotel &amp; guesthouse booking page maker</h1>
+  <p class="lead">Fill in your details on the left. The preview updates as you type. Then download one file and put it on any web host, or send the file to your phone.</p>
+  <p class="note"><b>Free. No sign-up. Nothing is uploaded.</b> Your details and photos stay on this device. Guests send a booking <b>request</b> to your WhatsApp and you confirm it, so there is no online payment and no live availability.</p>
+
+  <fieldset><legend>1. Your property</legend>
+    <label for="name">Name</label><input id="name" autocomplete="off">
+    <label for="tag">Headline</label><input id="tag">
+    <label for="loc">Location line (under the headline)</label><input id="loc">
+    <label for="badges">Badges, one per line <small>(registration number, review score… only what is true)</small></label><textarea id="badges"></textarea>
+    <label for="hero">Main photo <small>(optional)</small></label><input id="hero" type="file" accept="image/*">
+  </fieldset>
+
+  <fieldset><legend>2. Rooms</legend>
+    <div id="rooms"></div>
+    <button type="button" id="addRoom">+ Add a room</button>
+    <div class="g2">
+      <div><label for="cur">Currency label</label><input id="cur"></div>
+      <div><label for="bf">Breakfast per person per night <small>(blank = none)</small></label><input id="bf" inputmode="decimal"></div>
+    </div>
+    <label for="inc">What every room includes, one per line</label><textarea id="inc"></textarea>
+    <label for="policy">Booking note (e.g. free cancellation, pay at the hotel)</label><input id="policy">
+  </fieldset>
+
+  <fieldset><legend>3. Booking &amp; contact</legend>
+    <div class="g2">
+      <div><label for="wa">WhatsApp number <small>(with country code)</small></label><input id="wa" inputmode="tel" placeholder="94771234567"></div>
+      <div><label for="em">Email <small>(optional)</small></label><input id="em" type="email"></div>
+    </div>
+    <div class="g2">
+      <div><label for="cin">Check-in from</label><input id="cin"></div>
+      <div><label for="cout">Check-out until</label><input id="cout"></div>
+    </div>
+    <label for="blocked">Dates already booked <small>(one range per line, like 2027-01-10 to 2027-01-14)</small></label><textarea id="blocked"></textarea>
+    <p class="hint" style="margin:4px 0 0">Guests see a warning if their dates overlap, but you still confirm every request. Update this and download again when your bookings change.</p>
+  </fieldset>
+
+  <fieldset><legend>4. Facilities, photos &amp; place</legend>
+    <label for="fac">Facilities, one per line</label><textarea id="fac"></textarea>
+    <label for="gal">Gallery photos <small>(up to 8, optional)</small></label><input id="gal" type="file" accept="image/*" multiple>
+    <div class="thumbs" id="thumbs"></div>
+    <label for="addr">Address</label><textarea id="addr"></textarea>
+    <label for="map">Google Maps link <small>(optional: share → copy link)</small></label><input id="map" type="url">
+    <label for="near">Nearby distances, one per line</label><textarea id="near"></textarea>
+  </fieldset>
+
+  <div class="btns">
+    <button class="pri" type="button" id="dl">⬇ Download my page</button>
+    <button type="button" id="open">Open in new tab</button>
+    <button type="button" id="reset">Reset to sample</button>
+  </div>
+</main>
+<aside class="pv"><h2>Live preview</h2><div class="frame"><iframe id="pv" title="Preview of your booking page"></iframe></div></aside>
+</div>
+<p class="foot">Only write what is true: star ratings, "free cancellation", "hot water" or "air conditioning" must be real. Sample names and prices are made up, so replace every one. Layout inspired by direct-booking hotel sites. See also the <a href="../../../direct-booking-calculator/">direct booking calculator</a> and the <a href="../../../booking/">WhatsApp booking link</a>.</p>
+
+<script>
+"use strict";
+var KEY="wt-hotel-page-v1";
+var SAMPLE={name:"Sample Garden Stay",tag:"Arrive with ease. Stay in comfort.",loc:"Near the airport · about 25 minutes by car",
+badges:"Example badge: registration no. 0000\nExample badge: 4.5/5 guest reviews",
+cur:"US$",bf:"5",inc:"Air conditioning\nPrivate hot-water bathroom\nFree Wi-Fi\nDaily housekeeping",
+policy:"Free cancellation · Pay at the property",wa:"",em:"",cin:"2:00 pm",cout:"12:00 noon",blocked:"",
+fac:"Garden and pool\nFree parking\nAirport drop-off on request",addr:"No. 1, Example Road, Your Town",map:"",near:"13 km to the airport\n5 km to the beach",
+rooms:[{n:"Deluxe Twin Room",d:"16 m² · sleeps 2 · two single beds",p:"35",g:2},{n:"King Suite",d:"16 m² · sleeps 2 · balcony",p:"45",g:2},{n:"Family Room",d:"18 m² · sleeps 3 · garden view",p:"55",g:3}],
+heroImg:"",gal:[]};
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+if(!S||!S.rooms)S=JSON.parse(JSON.stringify(SAMPLE));
+var $=function(i){return document.getElementById(i)};
+var TXT=["name","tag","loc","badges","cur","bf","inc","policy","wa","em","cin","cout","blocked","fac","addr","map","near"];
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function lines(s){return String(s||"").split(/\n/).map(function(x){return x.trim()}).filter(Boolean)}
+
+/* ---------- page generator (used for preview and download) ---------- */
+function gen(d){
+  var rooms=d.rooms.filter(function(r){return r.n});
+  var wa=String(d.wa||"").replace(/\D/g,"");
+  var safeMap=/^https:\/\//i.test(d.map||"")?d.map:"";
+  var data={rooms:rooms.map(function(r){return{n:r.n,p:+r.p||0,g:+r.g||2}}),cur:d.cur||"",bf:+d.bf||0,wa:wa,em:d.em||"",name:d.name||"",
+    blocked:lines(d.blocked).map(function(l){var m=l.match(/(\d{4}-\d{2}-\d{2})\s*(?:to|-|–)\s*(\d{4}-\d{2}-\d{2})/i);return m?[m[1],m[2]]:null}).filter(Boolean)};
+  var j=JSON.stringify(data).replace(/</g,"\\u003c");
+  var roomHtml=rooms.map(function(r,i){return '<article class="room"><div><h3>'+esc(r.n)+'</h3><p>'+esc(r.d)+'</p><p class="inc">'+(d.bf?'Breakfast +'+esc(d.cur)+esc(d.bf)+' per person (optional)':'')+(d.policy?(d.bf?' · ':'')+esc(d.policy):'')+'</p></div><div class="pr"><b>'+esc(d.cur)+esc(r.p)+'</b><span>per night</span><a class="btn" href="#book" data-room="'+i+'">Book this room</a></div></article>'}).join("");
+  var opts=rooms.map(function(r,i){return '<option value="'+i+'">'+esc(r.n)+' — '+esc(d.cur)+esc(r.p)+'</option>'}).join("");
+  var li=function(a){return lines(a).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")};
+  var gal=(d.gal||[]).map(function(g){return /^data:image\//.test(g)?'<img src="'+g+'" alt="'+esc(d.name)+' photo" loading="lazy">':''}).join("");
+  var hero=/^data:image\//.test(d.heroImg||"")?'background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.55)),url('+d.heroImg+');background-size:cover;background-position:center;':'';
+  var waLink=wa?'https://wa.me/'+wa:'';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(d.name)+' — Rooms &amp; Booking</title><meta name="description" content="'+esc(d.tag)+' '+esc(d.loc)+'">'+
+'<style>*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1c1917;background:#faf7f2;padding-bottom:72px}a{color:#0f5132}'+
+'.hero{'+hero+'background-color:#0a3d27;color:#fff;text-align:center;padding:64px 18px 54px}.hero h1{margin:0;font-size:clamp(28px,6vw,44px);line-height:1.15}.hero .n{opacity:.9;margin:0 0 8px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:14px}.hero p{margin:10px auto 0;max-width:560px}.bd{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0;padding:0;list-style:none}.bd li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:14px}'+
+'.cta{display:inline-block;margin-top:20px;background:#fff;color:#0a3d27;border-radius:12px;padding:13px 22px;font-weight:700;text-decoration:none}'+
+'main{max-width:900px;margin:0 auto;padding:0 16px}section{padding:26px 0 6px}h2{font-size:24px;margin:0 0 12px}'+
+'.room{display:flex;gap:14px;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e7ddd0;border-radius:16px;padding:14px 16px;margin:0 0 12px}.room h3{margin:0 0 2px;font-size:19px}.room p{margin:2px 0;color:#44403c}.room .inc{font-size:14px;color:#57534e}.pr{text-align:right;white-space:nowrap}.pr b{display:block;font-size:22px}.pr span{display:block;font-size:13px;color:#57534e}'+
+'.btn{display:inline-block;margin-top:8px;background:#0f7a3d;color:#fff;border-radius:10px;padding:9px 14px;text-decoration:none;font-weight:700;font-size:15px}'+
+'@media(max-width:560px){.room{flex-direction:column;align-items:stretch}.pr{text-align:left}}'+
+'.inc2{columns:2 220px;padding-left:20px;margin:0}.form{background:#fff;border:1px solid #e7ddd0;border-radius:16px;padding:16px}.form label{display:block;font-weight:600;font-size:14px;margin:10px 0 3px}.form input,.form select,.form textarea{width:100%;font:inherit;padding:10px;border:1px solid #c7bcae;border-radius:10px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}'+
+'.est{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:10px 12px;margin:12px 0;font-size:15px;min-height:44px}.warn{background:#fff7ed;border-color:#fdba74}.send{width:100%;border:0;background:#0f7a3d;color:#fff;font:inherit;font-weight:700;font-size:17px;padding:14px;border-radius:12px;cursor:pointer}.send.alt{background:#fff;color:#0f5132;border:1px solid #0f7a3d;margin-top:8px}.fine{font-size:13px;color:#57534e;margin:8px 0 0}'+
+'.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.gal img{width:100%;height:160px;object-fit:cover;border-radius:12px}'+
+'footer{max-width:900px;margin:30px auto 0;padding:18px 16px;border-top:1px solid #e7ddd0;color:#57534e;font-size:14px}'+
+'.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #e7ddd0;z-index:9}.bar a{flex:1;text-align:center;border-radius:12px;padding:12px;font-weight:700;text-decoration:none}.bar .w{background:#25d366;color:#052e16}.bar .c{background:#0a3d27;color:#fff}</style></head><body>'+
+'<header class="hero"><p class="n">'+esc(d.name)+'</p><h1>'+esc(d.tag)+'</h1><p>'+esc(d.loc)+'</p>'+(lines(d.badges).length?'<ul class="bd">'+li(d.badges)+'</ul>':'')+'<a class="cta" href="#book">Check rooms &amp; rates</a></header>'+
+'<main><section id="rooms"><h2>Rooms</h2>'+roomHtml+(d.inc?'<h3 style="margin:18px 0 6px">Every room includes</h3><ul class="inc2">'+li(d.inc)+'</ul>':'')+'</section>'+
+'<section id="book"><h2>Book direct</h2><form class="form" id="f" onsubmit="return false"><div class="row2"><div><label for="ci">Check-in</label><input type="date" id="ci" required></div><div><label for="co">Check-out</label><input type="date" id="co" required></div></div>'+
+'<div class="row2"><div><label for="rm">Room</label><select id="rm">'+opts+'</select></div><div><label for="gu">Guests</label><select id="gu"></select></div></div>'+
+'<label for="nm">Your name</label><input id="nm" autocomplete="name"><label for="ph">Your phone / WhatsApp (with country code)</label><input id="ph" inputmode="tel" autocomplete="tel"><label for="rq">Arrival time or requests <small>(optional)</small></label><textarea id="rq" rows="2"></textarea>'+
+(d.bf?'<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="bk" style="width:auto"> Add breakfast ('+esc(d.cur)+esc(d.bf)+' per person per night)</label>':'')+
+'<div class="est" id="est">Choose your dates to see the estimate.</div>'+
+(wa?'<button class="send" id="sw" type="button">Send booking request on WhatsApp</button>':'')+(d.em?'<button class="send alt" id="se" type="button">Send by email</button>':'')+
+'<p class="fine">This sends a <b>request</b>, not an instant booking. Your room is confirmed only when we reply.'+(d.cin||d.cout?' Check-in from '+esc(d.cin)+', check-out until '+esc(d.cout)+'.':'')+'</p></form></section>'+
+(lines(d.fac).length?'<section id="facilities"><h2>Facilities &amp; services</h2><ul class="inc2">'+li(d.fac)+'</ul></section>':'')+
+(gal?'<section><h2>Take a look</h2><div class="gal">'+gal+'</div></section>':'')+
+'<section id="find"><h2>Find us</h2><p>'+esc(d.addr).replace(/\n/g,"<br>")+'</p>'+(lines(d.near).length?'<ul>'+li(d.near)+'</ul>':'')+(safeMap?'<p><a href="'+esc(safeMap)+'" target="_blank" rel="noopener">Open in Google Maps</a></p>':'')+'</section></main>'+
+'<footer><b>'+esc(d.name)+'</b>'+(wa?' · WhatsApp +'+esc(wa):'')+(d.em?' · <a href="mailto:'+esc(d.em)+'">'+esc(d.em)+'</a>':'')+'</footer>'+
+'<nav class="bar" aria-label="Quick contact">'+(wa?'<a class="w" id="bw" href="'+waLink+'?text='+encodeURIComponent("Hello, I would like to ask about a room (via your website).")+'" target="_blank" rel="noopener">WhatsApp us</a>':'')+'<a class="c" href="#book">Check availability</a></nav>'+
+'<script>var D='+j+';'+
+'(function(){var $=function(i){return document.getElementById(i)},ci=$("ci"),co=$("co"),rm=$("rm"),gu=$("gu"),est=$("est");if(!ci)return;'+
+'function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}var t=new Date();ci.min=iso(t);'+
+'function fillG(){var g=D.rooms[rm.value]?D.rooms[rm.value].g:2,h="";for(var i=1;i<=g;i++)h+="<option>"+i+"</option>";gu.innerHTML=h;gu.value=g}'+
+'function nights(){if(!ci.value||!co.value)return 0;return Math.round((new Date(co.value)-new Date(ci.value))/864e5)}'+
+'function clash(){for(var i=0;i<D.blocked.length;i++){if(ci.value<=D.blocked[i][1]&&co.value>D.blocked[i][0])return true}return false}'+
+'function calc(){var n=nights(),r=D.rooms[rm.value];if(!r)return null;if(!ci.value||!co.value){est.className="est";est.textContent="Choose your dates to see the estimate.";return null}'+
+'if(n<1){est.className="est warn";est.textContent="Check-out must be after check-in.";return null}'+
+'var bk=$("bk")&&$("bk").checked?D.bf*gu.value*n:0,tot=r.p*n+bk;est.className="est"+(clash()?" warn":"");'+
+'est.innerHTML=n+" night"+(n>1?"s":"")+" × "+D.cur+r.p+(bk?" + breakfast "+D.cur+bk:"")+" = <b>"+D.cur+tot+"</b> (estimate)"+(clash()?"<br>These dates may already be booked. You can still send a request and we will reply.":"");return{n:n,tot:tot,r:r,bk:bk}}'+
+'function msg(c){return"Hello "+D.name+", I would like to request a room.\\nRoom: "+c.r.n+"\\nCheck-in: "+ci.value+"\\nCheck-out: "+co.value+" ("+c.n+" nights)\\nGuests: "+gu.value+(c.bk?"\\nBreakfast: yes":"")+"\\nEstimate: "+D.cur+c.tot+"\\nName: "+$("nm").value+"\\nPhone: "+$("ph").value+($("rq").value?"\\nNotes: "+$("rq").value:"")}'+
+'function ready(){var c=calc();if(!c){est.className="est warn";est.textContent="Please choose valid dates first.";return null}if(!$("nm").value.trim()){$("nm").focus();return null}return c}'+
+'ci.addEventListener("change",function(){if(!co.value||co.value<=ci.value){var d=new Date(ci.value);d.setDate(d.getDate()+1);co.value=iso(d)}co.min=ci.value;calc()});'+
+'[co,gu,$("bk")].forEach(function(e){e&&e.addEventListener("change",calc)});rm.addEventListener("change",function(){fillG();calc()});'+
+'document.querySelectorAll("[data-room]").forEach(function(a){a.addEventListener("click",function(){rm.value=a.getAttribute("data-room");fillG();calc()})});'+
+'if($("sw"))$("sw").onclick=function(){var c=ready();if(c)window.open("https://wa.me/"+D.wa+"?text="+encodeURIComponent(msg(c)),"_blank")};'+
+'if($("se"))$("se").onclick=function(){var c=ready();if(c)location.href="mailto:"+D.em+"?subject="+encodeURIComponent("Booking request: "+c.r.n)+"&body="+encodeURIComponent(msg(c))};'+
+'fillG()})();<\/script></body></html>';
+}
+
+/* ---------- form <-> state ---------- */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function refresh(){save();$("pv").srcdoc=gen(S)}
+function roomRow(r,i){
+  var w=document.createElement("div");w.className="room";
+  w.innerHTML='<label>Room name</label><input data-k="n">'+
+  '<label>Short description (size, beds, view)</label><input data-k="d">'+
+  '<div class="g2"><div><label>Price per night</label><input data-k="p" inputmode="decimal"></div><div><label>Max guests</label><input data-k="g" inputmode="numeric"></div></div>'+
+  '<button type="button" class="del">Remove room</button>';
+  w.querySelectorAll("input").forEach(function(inp){inp.value=r[inp.dataset.k]==null?"":r[inp.dataset.k];inp.addEventListener("input",function(){S.rooms[i][inp.dataset.k]=inp.value;refresh()})});
+  w.querySelector(".del").onclick=function(){S.rooms.splice(i,1);drawRooms();refresh()};
+  return w}
+function drawRooms(){var c=$("rooms");c.innerHTML="";S.rooms.forEach(function(r,i){c.appendChild(roomRow(r,i))})}
+function fill(){TXT.forEach(function(k){$(k).value=S[k]||""});drawRooms();drawThumbs()}
+function drawThumbs(){$("thumbs").innerHTML=(S.gal||[]).map(function(g){return '<img alt="" src="'+g+'">'}).join("")}
+TXT.forEach(function(k){$(k).addEventListener("input",function(){S[k]=$(k).value;refresh()})});
+$("addRoom").onclick=function(){S.rooms.push({n:"New room",d:"",p:"",g:2});drawRooms();refresh()};
+function shrink(file,max,q){return new Promise(function(ok){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",q))};im.onerror=function(){ok("")};im.src=fr.result};fr.onerror=function(){ok("")};fr.readAsDataURL(file)})}
+$("hero").onchange=function(){var f=this.files[0];if(!f)return;shrink(f,1400,.75).then(function(u){S.heroImg=u;refresh()})};
+$("gal").onchange=function(){var fs=[].slice.call(this.files).slice(0,8);Promise.all(fs.map(function(f){return shrink(f,900,.7)})).then(function(a){S.gal=a.filter(Boolean);drawThumbs();refresh()})};
+$("reset").onclick=function(){if(confirm("Replace everything with the sample?")){S=JSON.parse(JSON.stringify(SAMPLE));fill();refresh()}};
+function blob(){return new Blob([gen(S)],{type:"text/html"})}
+$("dl").onclick=function(){if(!/\d{6,}/.test(S.wa||"")&&!confirm("No WhatsApp number added yet, so guests cannot send requests. Download anyway?"))return;var a=document.createElement("a");a.href=URL.createObjectURL(blob());a.download=((S.name||"hotel").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"hotel")+".html";document.body.appendChild(a);a.click();a.remove()};
+$("open").onclick=function(){window.open(URL.createObjectURL(blob()),"_blank")};
+fill();refresh();
+</script>
+</body>
+</html>

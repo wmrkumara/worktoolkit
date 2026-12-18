@@ -410,6 +410,8 @@ const FILES = [
  "website/gardener-landscaping/si/",
  "website/gardener-landscaping/ta/index.html",
  "website/gardener-landscaping/ta/",
+ "website/hotel-guesthouse/build/index.html",
+ "website/hotel-guesthouse/build/",
  "website/hotel-guesthouse/index.html",
  "website/hotel-guesthouse/",
  "website/hotel-guesthouse/si/index.html",

@@ -38,6 +38,18 @@ button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid #9a3412;b
 button.pri{background:#9a3412;color:#fff;font-size:17px;padding:12px 18px}
 button.pri:hover{background:#7c2d12}
 button.del{border-color:#b91c1c;color:#b91c1c;padding:5px 10px;font-size:13px;margin-top:8px}
+.hostbox{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:10px 12px;font-size:14.5px;margin:0 0 14px}
+.hostbox a{font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50;overflow:auto}
+.modal[hidden]{display:none}
+.mbox{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:18px;max-height:96vh;overflow:auto}
+.mbox h2{margin:0 0 6px}.mbox h3{margin:16px 0 4px;font-size:16px}
+.mbox .offer{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px;margin-top:14px}
+.mbox .wabtn{display:block;text-align:center;background:#25d366;color:#052e16;font-weight:700;border-radius:12px;padding:12px;text-decoration:none;margin-top:8px}
+.mbox .row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.mbox #qrbox{background:#fff;padding:6px;border:1px solid #ddd;border-radius:8px}
+.mbox input[type=url]{width:100%}
+.mbox .small{font-size:13px;color:#57534e}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
 .pv h2{font-size:16px;margin:0 0 6px}
 .frame{border:1px solid #d9cfc2;border-radius:16px;overflow:hidden;background:#fff}
@@ -96,6 +108,7 @@ button.del{border-color:#b91c1c;color:#b91c1c;padding:5px 10px;font-size:13px;ma
     <label for="near">Nearby distances, one per line</label><textarea id="near"></textarea>
   </fieldset>
 
+  <p class="hostbox">Your page works on any web host. Prefer not to deal with hosting? <a href="#" id="hosthint">Ask for a hosting quote</a>.</p>
   <div class="btns">
     <button class="pri" type="button" id="dl">⬇ Download my page</button>
     <button type="button" id="open">Open in new tab</button>
@@ -106,9 +119,31 @@ button.del{border-color:#b91c1c;color:#b91c1c;padding:5px 10px;font-size:13px;ma
 </div>
 <p class="foot">Only write what is true: star ratings, "free cancellation", "hot water" or "air conditioning" must be real. Sample names and prices are made up, so replace every one. Layout inspired by direct-booking hotel sites. See also the <a href="../../../direct-booking-calculator/">direct booking calculator</a> and the <a href="../../../booking/">WhatsApp booking link</a>.</p>
 
+<div class="modal" id="next" hidden role="dialog" aria-modal="true" aria-labelledby="nt">
+<div class="mbox">
+<h2 id="nt">Your page is downloaded 🎉</h2>
+<p class="small">Look in your Downloads folder for the .html file. Next, put it online and share it.</p>
+<h3>1. Share it with a QR code and WhatsApp</h3>
+<label for="purl">Your page address once it is online <small>(for example https://yourhotel.lk)</small></label>
+<input id="purl" type="url" inputmode="url" placeholder="https://">
+<div class="row" style="margin-top:8px"><div id="qrbox"></div>
+<div><button type="button" id="qrdl">Download QR image</button><br><br><a class="wabtn" id="shwa" href="#" target="_blank" rel="noopener" style="background:#fff;border:1px solid #25d366">Share on WhatsApp</a></div></div>
+<p class="small" id="qrnote">Type your page address above to make the QR code.</p>
+<h3>2. Short link</h3>
+<p class="small">Make a short link for your address with the <a href="../../../shorten/" target="_blank" rel="noopener">Short Link Maker</a>. Print the QR on your front desk and room cards.</p>
+<div class="offer"><b>Want us to put it online for you?</b>
+<p style="margin:4px 0">We can host your page on our server for a small monthly fee, with your own address. Ask for a quote. There is no obligation.</p>
+<a class="wabtn" id="quote" href="#" target="_blank" rel="noopener">Ask for a quote on WhatsApp</a></div>
+<p class="small">Also useful for hotels: <a href="../../../welcome/" target="_blank" rel="noopener">Welcome page</a> · <a href="../../../menu/" target="_blank" rel="noopener">Menu</a> · <a href="../../../review-qr/" target="_blank" rel="noopener">Review QR</a></p>
+<button type="button" class="pri" id="nclose" style="margin-top:8px">Close</button>
+</div></div>
+<script src="../../../kit/qr.js"></script>
 <script>
 "use strict";
 var KEY="wt-hotel-page-v1";
+/* Change the contact number here (country code, no +). */
+var HOST_WA="94701500743";
+var SITE="https://worktoolkit.app/";
 var SAMPLE={name:"Sample Garden Stay",tag:"Arrive with ease. Stay in comfort.",loc:"Near the airport · about 25 minutes by car",
 badges:"Example badge: registration no. 0000\nExample badge: 4.5/5 guest reviews",
 cur:"US$",bf:"5",inc:"Air conditioning\nPrivate hot-water bathroom\nFree Wi-Fi\nDaily housekeeping",
@@ -164,7 +199,7 @@ function gen(d){
 (lines(d.fac).length?'<section id="facilities"><h2>Facilities &amp; services</h2><ul class="inc2">'+li(d.fac)+'</ul></section>':'')+
 (gal?'<section><h2>Take a look</h2><div class="gal">'+gal+'</div></section>':'')+
 '<section id="find"><h2>Find us</h2><p>'+esc(d.addr).replace(/\n/g,"<br>")+'</p>'+(lines(d.near).length?'<ul>'+li(d.near)+'</ul>':'')+(safeMap?'<p><a href="'+esc(safeMap)+'" target="_blank" rel="noopener">Open in Google Maps</a></p>':'')+'</section></main>'+
-'<footer><b>'+esc(d.name)+'</b>'+(wa?' · WhatsApp +'+esc(wa):'')+(d.em?' · <a href="mailto:'+esc(d.em)+'">'+esc(d.em)+'</a>':'')+'</footer>'+
+'<footer><b>'+esc(d.name)+'</b>'+(wa?' · WhatsApp +'+esc(wa):'')+(d.em?' · <a href="mailto:'+esc(d.em)+'">'+esc(d.em)+'</a>':'')+'<div style="margin-top:8px;font-size:12px;color:#78716c">Made free with <a href="https://worktoolkit.app/website/hotel-guesthouse/build/" target="_blank" rel="noopener">WorkToolkit.app</a> · Also free: <a href="https://worktoolkit.app/welcome/" target="_blank" rel="noopener">welcome page</a>, <a href="https://worktoolkit.app/menu/" target="_blank" rel="noopener">menu</a>, <a href="https://worktoolkit.app/review-qr/" target="_blank" rel="noopener">review QR</a></div></footer>'+
 '<nav class="bar" aria-label="Quick contact">'+(wa?'<a class="w" id="bw" href="'+waLink+'?text='+encodeURIComponent("Hello, I would like to ask about a room (via your website).")+'" target="_blank" rel="noopener">WhatsApp us</a>':'')+'<a class="c" href="#book">Check availability</a></nav>'+
 '<script>var D='+j+';'+
 '(function(){var $=function(i){return document.getElementById(i)},ci=$("ci"),co=$("co"),rm=$("rm"),gu=$("gu"),est=$("est");if(!ci)return;'+
@@ -208,8 +243,20 @@ $("hero").onchange=function(){var f=this.files[0];if(!f)return;shrink(f,1400,.75
 $("gal").onchange=function(){var fs=[].slice.call(this.files).slice(0,8);Promise.all(fs.map(function(f){return shrink(f,900,.7)})).then(function(a){S.gal=a.filter(Boolean);drawThumbs();refresh()})};
 $("reset").onclick=function(){if(confirm("Replace everything with the sample?")){S=JSON.parse(JSON.stringify(SAMPLE));fill();refresh()}};
 function blob(){return new Blob([gen(S)],{type:"text/html"})}
-$("dl").onclick=function(){if(!/\d{6,}/.test(S.wa||"")&&!confirm("No WhatsApp number added yet, so guests cannot send requests. Download anyway?"))return;var a=document.createElement("a");a.href=URL.createObjectURL(blob());a.download=((S.name||"hotel").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"hotel")+".html";document.body.appendChild(a);a.click();a.remove()};
+$("dl").onclick=function(){if(!/\d{6,}/.test(S.wa||"")&&!confirm("No WhatsApp number added yet, so guests cannot send requests. Download anyway?"))return;var a=document.createElement("a");a.href=URL.createObjectURL(blob());a.download=((S.name||"hotel").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"hotel")+".html";document.body.appendChild(a);a.click();a.remove();showNext()};
 $("open").onclick=function(){window.open(URL.createObjectURL(blob()),"_blank")};
+function waQuote(){var n=(S.name||"").trim();return"https://wa.me/"+HOST_WA+"?text="+encodeURIComponent("Hello, I made a booking page for "+(n||"my hotel")+" with Work Toolkit and would like a quote for hosting it.")}
+function drawQR(){var u=$("purl").value.trim(),box=$("qrbox"),ok=/^https?:\/\/[^\s]+\.[^\s]+/i.test(u);box.innerHTML="";
+ if(!ok){$("qrnote").textContent="Type your page address above to make the QR code.";$("shwa").style.display="none";$("qrdl").disabled=true;return}
+ box.innerHTML=KitQR.svg(u,{size:160,margin:2,ecl:"M"});$("qrnote").textContent="Scan to test it with your phone camera.";
+ $("shwa").style.display="";$("shwa").href="https://wa.me/?text="+encodeURIComponent((S.name?S.name+": ":"")+"book a room here "+u);$("qrdl").disabled=false}
+function showNext(){$("quote").href=waQuote();$("next").hidden=false;drawQR()}
+$("purl").addEventListener("input",drawQR);
+$("nclose").onclick=function(){$("next").hidden=true};
+$("next").addEventListener("click",function(e){if(e.target===this)this.hidden=true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("next").hidden=true});
+$("hosthint").onclick=function(e){e.preventDefault();window.open(waQuote(),"_blank")};
+$("qrdl").onclick=function(){var b=new Blob([KitQR.svg($("purl").value.trim(),{size:600,margin:4,ecl:"M"})],{type:"image/svg+xml"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="booking-page-qr.svg";document.body.appendChild(a);a.click();a.remove()};
 fill();refresh();
 </script>
 </body>

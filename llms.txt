@@ -292,6 +292,8 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [AI මේ සතියේ – අලුත්ම AI පුවත් 5ක් සිංහලෙන් (2026 දෙසැ. 6)](https://worktoolkit.app/ai/this-week/2026-12-06/si/): මේ සතියේ ලෝකයේ සිදුවූ වැදගත් AI පුවත් 5ක් සිංහලෙන්: Google, OpenAI, Anthropic සහ තවත්. සරල පැහැදිලි කිරීම්, ප්‍රායෝගික උපදෙස් සහ මුල් මූලාශ්‍ර සමඟ.
 - [AI This Week: 5 Updates in Plain Words (13 Dec 2026)](https://worktoolkit.app/ai/this-week/2026-12-13/): GPT-6.3 Astra, Nano Banana 3 image editing, Gemini smart glasses, Claude Duet, ChatGPT voice changes and Sri Lanka public-sector AI: what happened and what to try.
 - [AI මේ සතියේ – අලුත්ම AI පුවත් 5ක් සිංහලෙන් (2026 දෙසැ. 13)](https://worktoolkit.app/ai/this-week/2026-12-13/si/): GPT-6.3 Astra, Nano Banana 3, Gemini කණ්ණාඩි, Claude Duet, ChatGPT Voice සහ ශ්‍රී ලංකාවේ රාජ්‍ය අංශයේ AI: සරල සිංහලෙන්, මුල් මූලාශ්‍ර සමඟ.
+- [AI This Week: 5 Updates in Plain Words (20 Dec 2026)](https://worktoolkit.app/ai/this-week/2026-12-20/): Gemini Helium, ChatGPT voice with live camera, Claude live translation, Meta Muse Video 2, four US states suing AI companies and a Sri Lanka CERT warning about AI-made fake shops: what happened and what to try.
+- [AI මේ සතියේ – අලුත්ම AI පුවත් 5ක් සිංහලෙන් (2026 දෙසැ. 20)](https://worktoolkit.app/ai/this-week/2026-12-20/si/): Gemini Helium, ChatGPT Voice, Claude සජීවී පරිවර්තනය, Meta Muse Video 2, ඇමෙරිකානු ප්‍රාන්ත හතරක නඩුව සහ ව්‍යාජ වෙළෙඳසැල් ගැන ශ්‍රී ලංකා CERT අනතුරු ඇඟවීම: සරල සිංහලෙන්, මුල් මූලාශ්‍ර සමඟ.
 
 ## Questions and answers
 

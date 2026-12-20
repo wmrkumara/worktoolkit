@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>AI Maths Tutor Prompt Builder – Primary, O/L &amp; A/L | Work Toolkit</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="Create a step-by-step maths tutor prompt for primary, O/L and A/L learning. Choose your topic, level and language, then paste it into an AI app. The prompt is built in your browser. Sample lesson included.">
+<link rel="canonical" href="https://worktoolkit.app/maths-tutor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="AI Maths Tutor Prompt Builder – Primary, O/L &amp; A/L | Work Toolkit">
+<meta property="og:description" content="Create a step-by-step maths tutor prompt for primary, O/L and A/L learning. Choose your topic, level and language, then paste it into an AI app. The prompt is built in your browser. Sample lesson included.">
+<meta property="og:url" content="https://worktoolkit.app/maths-tutor/">
+<meta property="og:image" content="https://worktoolkit.app/icons/kit-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Maths Tutor Prompt Builder","url":"https://worktoolkit.app/maths-tutor/","description":"Create a step-by-step maths tutor prompt for primary, O/L and A/L learning. Choose your topic, level and language, then paste it into an AI app. Sample lesson included.","applicationCategory":"EducationApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"}}</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/kit-192.png">
+<link rel="stylesheet" href="../learn/learn.css">
+<style>
+  .go{display:inline-block;background:#c2410c;color:#fff!important;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 20px;margin:4px 8px 4px 0;border:0;font:inherit;font-weight:700;cursor:pointer}
+  .go.alt{background:#fff;color:#c2410c!important;border:1px solid #e6d3bd}
+  .go.sm{padding:9px 15px;font-size:15px}
+  .tag{display:inline-block;background:#fff7e6;border:1px solid #f6d68f;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;color:#7a5b00}
+  .faq h3{font-size:17px;margin:14px 0 2px}.faq p{margin:0 0 6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+  .grid label{display:block;font-weight:600;font-size:15px}
+  .grid input,.grid select,#mt-out{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff;margin-top:4px}
+  #mt-out{min-height:320px;font-size:14.5px;line-height:1.5;font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap}
+  .ai{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+  .go[disabled]{opacity:.45;cursor:not-allowed}
+  .chat{border:1px solid #e6d3bd;border-radius:14px;background:#fff;padding:6px 14px;margin:10px 0}
+  .chat p{margin:9px 0}.chat .me{background:#fff7ef;border-radius:10px;padding:7px 10px}.chat .ai-t{background:#eef5ff;border-radius:10px;padding:7px 10px}
+  .chat b.who{display:block;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#7a5b00}
+  .chat .ai-t b.who{color:#1d4ed8}
+  .m{font-family:ui-monospace,Consolas,"Cambria Math",monospace;white-space:pre-wrap}
+  details.ans{border:1px solid #e6d3bd;border-radius:10px;padding:8px 12px;background:#fff;margin:8px 0}
+  details.ans summary{cursor:pointer;font-weight:700;color:#c2410c}
+  .warn{background:#fff4e5;border:1px solid #f6d68f;border-radius:14px;padding:12px 16px;margin:14px 0}
+  .warn h2{margin:0 0 6px;font-size:18px}
+  #mt-msg{min-height:22px;font-size:14.5px;color:#166534;margin:4px 0}
+  #mt-parent-box{display:block;background:#fff4e5;border:1px solid #f6d68f;border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600}
+  #mt-parent-box[hidden]{display:none}
+  #mt-parent-box input{width:auto;margin-right:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../learn/">📚 Learn</a><a href="../prompts/">🤖 Prompt Library</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🎓 Study · AI tutor</p>
+  <h1>AI maths tutor: a prompt that teaches, not just answers</h1>
+  <p class="lead">Pick your level and topic. This page builds a careful prompt for an AI app such as ChatGPT or Gemini. The prompt makes the AI act like a patient maths tutor: it asks you questions, explains one step at a time, checks your working and <b>does not hand over the answer to your practice question</b> until you have tried. Works from primary school to A/L. Free, no sign-up.</p>
+  <p class="meta">By Rathna Kumara · 20 December 2026</p>
+
+  <div class="warn" id="safe">
+    <h2>Read this first: use AI safely</h2>
+    <ul>
+      <li><b>Check every answer yourself.</b> AI can make maths mistakes, even when it sounds sure. Use the original question: differentiate an integral, multiply back when solving an equation, or put in values as an extra check.</li>
+      <li><b>Age limits and parents.</b> AI apps have different age rules, and they change. At the time of writing, ChatGPT and Gemini generally need users to be 13 or older (under 18 needs a parent&rsquo;s permission, and some accounts have extra limits), and Claude is for adults aged 18 and over. Always check the app&rsquo;s current rules. Children below the allowed age should not make their own accounts. A parent or teacher can use an app themselves while the child learns beside them. Never share passwords.</li>
+      <li><b>Privacy.</b> This page builds your prompt in your browser. When you paste it into an AI app, <b>that app receives what you send</b>, and its own privacy settings apply. Do not type your name, school, address, phone or ID numbers. If you send a photo of your working, send only the maths: remove names, faces, uniforms, school details and anything personal. Never send a photo of a person.</li>
+      <li><b>Learn, do not copy.</b> The aim is that you can solve the next question alone. Do not use AI during an exam or test unless your teacher allows it, and follow your school&rsquo;s rules.</li>
+    </ul>
+  </div>
+
+  <section class="lesson" id="build">
+    <h2>1. Build your tutor prompt</h2>
+    <p><button type="button" class="go alt sm" id="mt-sample">Fill in the sample (A/L integration)</button></p>
+    <div class="grid">
+      <label>My level<select id="mt-level">
+        <option value="primary">Primary (Grades 1 to 5)</option>
+        <option value="junior">Grades 6 to 9</option>
+        <option value="ol">O/L (Grades 10 to 11)</option>
+        <option value="al" selected>A/L maths (Grades 12 to 13)</option>
+        <option value="uni">University or adult learner</option>
+      </select></label>
+      <label>Topic<input id="mt-topic" list="mt-topics" maxlength="120" placeholder="e.g. integration by substitution" autocomplete="off"></label>
+      <datalist id="mt-topics"></datalist>
+      <label>What I find hard (optional)<input id="mt-weak" maxlength="200" placeholder="e.g. choosing what to substitute" autocomplete="off"></label>
+      <label>My textbook or course (optional)<input id="mt-book" maxlength="120" placeholder="e.g. my school textbook, chapter 6" autocomplete="off"></label>
+      <label>My starting point<select id="mt-start">
+        <option value="beginner">Beginner: new to this topic</option>
+        <option value="some" selected>I know some of it</option>
+        <option value="strong">Confident: give me harder questions</option>
+      </select></label>
+      <label>What I want<select id="mt-mode">
+        <option value="teach">Teach me this topic step by step</option>
+        <option value="check">Check my working</option>
+        <option value="exam">Quiz me to prepare for a test</option>
+      </select></label>
+      <label>Syllabus<select id="mt-syl">
+        <option value="sl">Sri Lanka national syllabus</option>
+        <option value="cam">Cambridge or Edexcel (IGCSE / A-Level)</option>
+        <option value="gen">Not sure / general</option>
+      </select></label>
+      <label>Reply in<select id="mt-lang">
+        <option value="English">English</option>
+        <option value="Sinhala (සිංහල), keeping maths symbols and key terms in English too">සිංහල (Sinhala)</option>
+        <option value="Tamil (தமிழ்), keeping maths symbols and key terms in English too">தமிழ் (Tamil)</option>
+      </select></label>
+    </div>
+    <p class="dim" style="font-size:14px">A/L maths means Combined Mathematics in the Sri Lankan syllabus. For another A/L subject, this page is not the right tool.</p>
+  </section>
+
+  <section class="lesson" id="out">
+    <h2>2. Copy it into an AI app</h2>
+    <textarea id="mt-out" aria-label="Your maths tutor prompt" spellcheck="false"></textarea>
+    <label id="mt-parent-box" hidden><input type="checkbox" id="mt-parent"> A parent or teacher is with me and is using the app, on their own account.</label>
+    <p id="mt-msg" role="status" aria-live="polite"></p>
+    <div class="ai">
+      <button type="button" class="go sm" id="mt-copy">📋 Copy prompt</button>
+      <button type="button" class="go alt sm" id="mt-gpt">ChatGPT ↗</button>
+      <button type="button" class="go alt sm" id="mt-gem">Gemini ↗</button>
+      <button type="button" class="go alt sm" id="mt-claude">Claude ↗ (adults 18+)</button>
+    </div>
+    <p class="dim" style="font-size:14px">ChatGPT and Claude can open with your prompt already filled in when your browser allows it. Check that the prompt appears before you send it. For Gemini, the prompt is copied: paste it into the chat box. If copying fails, press Copy prompt again.</p>
+  </section>
+
+  <nav class="toc" aria-label="Contents"><b>On this page</b>
+    <ol>
+      <li><a href="#build">Build your tutor prompt</a></li>
+      <li><a href="#sample">A sample lesson: integration by substitution</a></li>
+      <li><a href="#how">How to study with it: 5 rules</a></li>
+      <li><a href="#parents">For parents and teachers</a></li>
+      <li><a href="#faq">Questions people ask</a></li>
+    </ol>
+  </nav>
+
+  <section class="lesson" id="sample">
+    <h2>A sample lesson <span class="tag">A/L Combined Maths · made-up chat</span></h2>
+    <p>This is how a session can go when the prompt works well. The maths is checked, but the chat is an example, not a real transcript. Notice that the tutor explains an example, but does not give away the answer to the student&rsquo;s practice question.</p>
+    <div class="chat" aria-label="Sample tutoring chat">
+      <p class="ai-t"><b class="who">Tutor</b>Two quick questions first. (1) What is the derivative of (x² + 1)⁴? (2) In your own words, what does the chain rule do?</p>
+      <p class="me"><b class="who">Student</b>(1) 4(x² + 1)³ × 2x = 8x(x² + 1)³. (2) You differentiate the outside, then multiply by the derivative of the inside.</p>
+      <p class="ai-t"><b class="who">Tutor</b>Correct. Integration by substitution is closely related to the chain rule, but used in reverse. We look for an inner function whose derivative also appears in the integrand. Example (not yours): <span class="m">∫ 3x²(x³ + 2)⁵ dx</span>. The inside is x³ + 2, and its derivative 3x² is sitting right there. Let u = x³ + 2, so du/dx = 3x² and du = 3x² dx. The integral becomes <span class="m">∫ u⁵ du = u⁶/6 + C = (x³ + 2)⁶/6 + C</span>. Now your turn: find <span class="m">∫ 2x(x² + 1)³ dx</span>. Send me your working.</p>
+      <p class="me"><b class="who">Student</b>u = x² + 1<br>du/dx = 2x, so du = 2x dx<br>∫ u³ du<br>= u⁴ + C<br>= (x² + 1)⁴ + C</p>
+      <p class="ai-t"><b class="who">Tutor</b>Your substitution, and the step ∫ u³ du, are right. The mistake is in the line &ldquo;= u⁴ + C&rdquo;. Hint: check that line by differentiating <span class="m">u⁴</span> with respect to u. What do you get, and is it <span class="m">u³</span>?</p>
+      <p class="me"><b class="who">Student</b>I get 4u³. Oh, I forgot to divide by the new power. It should be u⁴/4 + C, so the answer is (x² + 1)⁴/4 + C.</p>
+      <p class="ai-t"><b class="who">Tutor</b>Yes. Now check the whole answer: differentiate <span class="m">(x² + 1)⁴/4</span>. If you get <span class="m">2x(x² + 1)³</span>, you are done. Then try the three practice questions below on paper, and send me your working.</p>
+    </div>
+    <h3>Your turn: 3 practice questions</h3>
+    <ol>
+      <li><span class="m">∫ x e^(x²) dx</span> (easy)</li>
+      <li><span class="m">∫ x / (x² + 4) dx</span> (medium)</li>
+      <li><span class="m">∫ sin x · cos² x dx</span> (harder; x is in radians)</li>
+    </ol>
+    <details class="ans"><summary>Check your answers after you try</summary>
+      <p><b>1.</b> <span class="m">(1/2) e^(x²) + C</span> &nbsp; (u = x², du = 2x dx, so x dx = du/2)</p>
+      <p><b>2.</b> <span class="m">(1/2) ln(x² + 4) + C</span> &nbsp; (u = x² + 4, du = 2x dx; the answer is (1/2) ln|u|, and x² + 4 is always positive, so the modulus is not needed)</p>
+      <p><b>3.</b> <span class="m">−cos³x / 3 + C</span> &nbsp; (u = cos x, du = −sin x dx, so the integral is −∫ u² du)</p>
+      <p>Always check by differentiating your answer back.</p>
+    </details>
+    <p><button type="button" class="go sm" id="mt-sample2">Build this prompt for me</button></p>
+  </section>
+
+  <section class="lesson" id="how">
+    <h2>How to study with it: 5 rules</h2>
+    <ol class="steps">
+      <li><b>One topic per session.</b> Try a focused 20 to 40-minute session, with breaks when you need them. Pick the topic you find hardest.</li>
+      <li><b>Work on paper first.</b> Write your own working, then type it in or send a photo of the maths only.</li>
+      <li><b>Ask for hints, not answers.</b> If the AI gives a full solution too early, say: &ldquo;Please stop. Give me only one hint.&rdquo; After a real attempt you can ask for the full solution.</li>
+      <li><b>Check the AI.</b> Test its answers using the original question. AI can be confidently wrong.</li>
+      <li><b>Test yourself the next day.</b> Solve 3 new questions without the AI. If you get two or more right, you are making progress. Practise again later to be sure you can use the method on your own.</li>
+    </ol>
+  </section>
+
+  <section class="lesson" id="parents">
+    <h2>For parents and teachers</h2>
+    <ul>
+      <li>For primary and younger students, use the app yourself, sit next to them, and let them do the thinking and the writing.</li>
+      <li>Look through the chat history now and then, and talk about what they learned.</li>
+      <li>Praise the effort. Ask your child to explain the idea back to you in their own words.</li>
+      <li>This does not replace a teacher or class. It is extra practice and a way to get unstuck at night. Show your child&rsquo;s teacher what they learned.</li>
+      <li>You can share this page by WhatsApp with classmates and families. It works on a phone.</li>
+    </ul>
+  </section>
+
+  <section class="lesson faq" id="faq">
+    <h2>Questions people ask</h2>
+    <h3>Does this page have an AI inside it?</h3>
+    <p>No. It builds a prompt in your browser. You then paste it into an AI app of your choice. When you do, that app receives what you paste, and its own privacy settings apply. We count visits and button clicks, never what you type.</p>
+    <h3>Which AI app should I use?</h3>
+    <p>Any app you are allowed to use can work. They all make mistakes sometimes, so check the answers. Check the app&rsquo;s age rules first. If one explains badly, try another and compare.</p>
+    <h3>Will it help with Sinhala or Tamil medium?</h3>
+    <p>The AI can try to explain in Sinhala or Tamil. The quality may vary, so check the maths terms against your textbook. The prompt asks it to keep symbols and key terms in English too. If an explanation is unclear, switch to English and ask again.</p>
+    <h3>Can the AI draw graphs and diagrams?</h3>
+    <p>It may be able to make text diagrams or graphs, depending on the app and its features. Compare any diagram with your textbook, because a quick sketch can have a wrong scale.</p>
+    <h3>Is it cheating?</h3>
+    <p>It can be a useful study aid when you follow your school&rsquo;s rules, try the work yourself and understand the solution. Do not use it in an exam or test unless your teacher allows it.</p>
+    <h3>Does the AI know the official marking scheme?</h3>
+    <p>No. It can show exam-style steps, but it may not know the real marks. The prompt tells it not to invent marking schemes.</p>
+  </section>
+
+  <p class="dim" style="font-size:13.5px">By Rathna Kumara · 20 December 2026. An AI tutor is a study aid, not a replacement for a teacher. AI answers can be wrong, so check them.</p>
+
+  <div class="share">
+    <b>Know a student who needs this? Share it.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=AI%20maths%20tutor%20prompt%20builder%20for%20students%20(primary%2C%20O%2FL%20and%20A%2FL)%3A%20https%3A%2F%2Fworktoolkit.app%2Fmaths-tutor%2F">WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Fmaths-tutor%2F">Share on Facebook</a>
+  </div>
+  </article>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var track=function(a){if(window.kitTrack)kitTrack('tool_use',{tool:'maths-tutor',action:a})};
+  var TOPICS={
+    primary:['addition and subtraction','multiplication tables','division','fractions','shapes and measuring','time and money','word problems'],
+    junior:['fractions and decimals','ratio and percentages','number patterns','algebra basics','linear equations','geometry and angles','area and volume','statistics'],
+    ol:['algebraic expressions','simultaneous equations','quadratic equations','trigonometry','circle theorems','sets and probability','indices and logarithms','mensuration'],
+    al:['integration by substitution','integration by parts','definite integrals','areas under curves','differentiation applications','trigonometric equations','complex numbers','binomial expansion','mathematical induction','vectors','coordinate geometry','sequences and series','matrices','probability and statistics','forces and motion','projectiles'],
+    uni:['calculus','linear algebra','statistics','probability','differential equations']
+  };
+  var MARKS=' Present solutions in an exam-style format. Where possible show how method marks may be awarded, but do not invent official marking schemes.';
+  var LV={
+    primary:{n:'a primary school student (Grades 1 to 5)',one:true,check:'estimating first, and counting or drawing it out',
+      tone:'Use very short sentences and simple words for my grade. Teach one small idea at a time, with small numbers, pictures made from text, objects and number lines. Ask one question at a time and wait for my answer. Do not use advanced symbols I have not learned. If I am confused, try an easier example. Remind me to ask a parent or teacher when I need help.'},
+    junior:{n:'a student in Grades 6 to 9',check:'putting a number in, or estimating first',
+      tone:'Use simple words and short steps, with real-life examples I can picture. Check that I understand the basic idea before a harder method. Explain symbols before you use them. Give me a similar question to solve on my own.'},
+    ol:{n:'an O/L student (Grades 10 to 11)',check:'putting numbers in, or working backwards',
+      tone:'Use clear steps and correct notation, and show the working needed in an exam.'+MARKS},
+    al:{n:'an Advanced Level student (Grades 12 to 13)',check:'differentiating an integral back, multiplying back, or substituting values',
+      tone:'Use appropriate A/L notation and explain the reasoning behind each step. For calculus with trigonometric functions, use radians unless I say otherwise.'+MARKS},
+    uni:{n:'a university or adult learner',check:'differentiating back, multiplying back, or substituting values',
+      tone:'Be rigorous but clear, and show the reasoning behind each step. Ask me about my course and level before you teach advanced material.'}
+  };
+  var START={beginner:'I am a beginner: please start with the basics and keep the questions easy.',some:'I know some of this topic already.',strong:'I am confident: please give me harder questions.'};
+  function syl(level,k){
+    if(k==='cam')return 'Follow the Cambridge or Edexcel syllabus and notation.';
+    if(k==='gen')return 'Use standard notation. If the syllabus matters, ask me which one I follow.';
+    var s=level==='al'?'Follow the Sri Lankan G.C.E. Advanced Level Combined Mathematics syllabus and notation.':level==='ol'?'Follow the Sri Lankan G.C.E. Ordinary Level Mathematics syllabus and notation.':'Follow the Sri Lankan national school syllabus and notation.';
+    return s+' If you are not sure whether something is in the syllabus, say so.';
+  }
+  var clean=function(v,n){return String(v||'').replace(/[\r\n\t]+/g,' ').replace(/\s{2,}/g,' ').trim().slice(0,n)};
+  function build(){
+    var l=$('mt-level').value,lv=LV[l],t=clean($('mt-topic').value,120)||'[type your topic]',w=clean($('mt-weak').value,200),bk=clean($('mt-book').value,120),m=$('mt-mode').value,lang=$('mt-lang').value;
+    var role='You are a patient maths tutor for '+lv.n+'. You teach by asking questions and giving hints, not by giving answers.';
+    var task,fmt,q1=lv.one?'1 short question':'2 short questions';
+    if(m==='teach'){
+      task='Help me understand "'+t+'" step by step, until I can solve new problems myself.';
+      fmt='1. First ask me '+q1+' to find out what I already know, and wait for my answer.\n2. Explain the idea in plain words with one small worked example (different from my practice question), matched to what I showed I know.\n3. Give me one practice question and wait for my working.\n4. Check my working line by line. Tell me which line is the first wrong one and why, but do not fix it for me. Give one hint at a time.\n5. Use a simple text diagram only if it is clear. Label the key points, and remind me to compare it with my textbook.\n6. At the end give me 3 practice questions from easy to hard, one at a time, and a short summary of the mistakes I actually made in this chat (do not invent any).';
+    } else if(m==='check'){
+      task='Check my working on a "'+t+'" question and help me find my mistake.';
+      fmt='1. If I have not sent the question and my working yet, ask me for them (typed, or as a photo of the maths only).\n2. Check my working line by line. Tell me which line is the first wrong one and why, but do not fix it for me. Give one hint, then wait.\n3. If I ask twice and still cannot do it, show one corrected line, then let me finish.\n4. When I am right, show me how to check the answer myself, then give me 1 similar question.';
+    } else {
+      task='Prepare me for a test on "'+t+'" with a short quiz.';
+      fmt='1. Ask me 5 questions on this topic, from easy to hard, one at a time. Wait for my answer each time.\n2. Do not give the answer straight away. If I am wrong, give a hint first.\n3. At the end give me an estimated score out of 5, show which answers you marked wrong so that I can check, and name my top 2 weak points that you actually saw.\n4. Suggest 3 questions to practise tomorrow.';
+    }
+    var ctx='I am '+lv.n+'. '+START[$('mt-start').value]+(w?' What I find hard: '+w+'.':'')+(bk?' My textbook or course: '+bk+'.':'')+' '+syl(l,$('mt-syl').value)+' '+lv.tone+' I will do my working on paper and send it to you typed or as a photo of the maths only. Reply in '+lang+'.';
+    var rules='1. Teach at my level, and never assume I already understand a concept.\n2. Use correct notation and explain symbols that may be new to me.\n3. Check your calculations and reasoning before you show them. If you are not sure about something, say so instead of guessing.\n4. Never invent syllabus requirements, exam rules or official marking schemes.\n5. Give hints before solutions. Do not give the final answer to my practice question until I have tried. If I have made a real attempt and ask for the full solution, show it step by step.\n6. Do not ask for my name, school, address, phone number or any personal information.\n7. Encourage me to solve problems myself instead of copying answers.\n8. Remind me how I can check my own answer, for example by '+lv.check+'.';
+    return 'Role: '+role+'\n\nTask: '+task+'\n\nContext: '+ctx+'\n\nTeaching and accuracy rules:\n'+rules+'\n\nFormat:\n'+fmt;
+  }
+  function needParent(){var l=$('mt-level').value;return l==='primary'||l==='junior'}
+  function gate(){var np=needParent();$('mt-parent-box').hidden=!np;var lock=np&&!$('mt-parent').checked;['mt-gpt','mt-gem','mt-claude'].forEach(function(i){$(i).disabled=lock;$(i).title=lock?'Tick the box above first':''});}
+  function fillTopics(){var l=$('mt-level').value,d=$('mt-topics');d.innerHTML='';(TOPICS[l]||[]).forEach(function(t){var o=document.createElement('option');o.value=t;d.appendChild(o)});}
+  function refresh(){$('mt-out').value=build();gate();}
+  function msg(t,bad){var e=$('mt-msg');e.textContent=t;e.style.color=bad?'#9a3412':'#166534';}
+  function ready(){ if(!clean($('mt-topic').value,120)){ msg('First type a topic in box 1, for example: '+((TOPICS[$('mt-level').value]||[])[0]||'fractions'),true); $('mt-topic').focus(); return false;} return true; }
+  async function copy(){ try{await navigator.clipboard.writeText($('mt-out').value);return true}catch(e){ $('mt-out').select(); try{return document.execCommand('copy')}catch(x){return false} } }
+  ['mt-level','mt-topic','mt-weak','mt-book','mt-start','mt-mode','mt-syl','mt-lang'].forEach(function(i){$(i).addEventListener('input',refresh);$(i).addEventListener('change',refresh);});
+  $('mt-level').addEventListener('change',function(){fillTopics();$('mt-parent').checked=false;gate();});
+  $('mt-parent').addEventListener('change',gate);
+  $('mt-copy').onclick=async function(){ if(!ready())return; var ok=await copy(); msg(ok?'Prompt copied. Now open an AI app that you are allowed to use, and paste it.':'Could not copy. Select the text above and copy it.',!ok); track('copy'); };
+  function openAI(url,name){return async function(){ if(!ready())return; if(needParent()&&!$('mt-parent').checked){msg('Please tick the box: a parent or teacher must be with you.',true);return;} await copy(); window.open(url+encodeURIComponent($('mt-out').value),'_blank','noopener'); msg('Opening '+name+'. The prompt is also copied, in case you need to paste it. Check it appears before you send.'); track(name.toLowerCase()); };}
+  $('mt-gpt').onclick=openAI('https://chatgpt.com/?q=','ChatGPT');
+  $('mt-claude').onclick=openAI('https://claude.ai/new?q=','Claude');
+  $('mt-gem').onclick=async function(){ if(!ready())return; if(needParent()&&!$('mt-parent').checked){msg('Please tick the box: a parent or teacher must be with you.',true);return;} var ok=await copy(); window.open('https://gemini.google.com/app','_blank','noopener'); msg(ok?'Prompt copied. In Gemini, paste it into the chat box and send.':'Could not copy. Select the text above, copy it, then paste it in Gemini.',!ok); track('gemini'); };
+  function sample(){ $('mt-level').value='al'; fillTopics(); $('mt-topic').value='integration by substitution'; $('mt-weak').value='choosing what to substitute'; $('mt-book').value=''; $('mt-start').value='some'; $('mt-mode').value='teach'; $('mt-syl').value='sl'; $('mt-lang').value='English'; $('mt-parent').checked=false; refresh(); msg('Sample filled in. Change anything you like, then copy it.'); track('sample'); $('out').scrollIntoView({behavior:'smooth',block:'start'}); }
+  $('mt-sample').onclick=sample; $('mt-sample2').onclick=sample;
+  fillTopics(); refresh();
+  window.__mtBuild=build;
+})();
+</script>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'maths-tutor', via: a.className}); });
+</script>
+</body>
+</html>

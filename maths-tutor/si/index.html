@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>AI ගණිත ගුරුවරයා – ප්‍රාථමික, O/L සහ A/L සඳහා Prompt සාදන මෙවලම | Work Toolkit</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="ප්‍රාථමික, O/L සහ A/L ගණිතය සඳහා පියවරෙන් පියවර උගන්වන AI ගුරුවරයෙකුගේ prompt එකක් සාදාගන්න. මාතෘකාව, මට්ටම සහ භාෂාව තෝරලා AI app එකකට paste කරන්න. Prompt එක සාදන්නේ ඔබේ browser එකේ. නියැදි පාඩමක් ඇතුළත්.">
+<link rel="canonical" href="https://worktoolkit.app/maths-tutor/si/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="AI ගණිත ගුරුවරයා – ප්‍රාථමික, O/L සහ A/L සඳහා Prompt සාදන මෙවලම | Work Toolkit">
+<meta property="og:description" content="ප්‍රාථමික, O/L සහ A/L ගණිතය සඳහා පියවරෙන් පියවර උගන්වන AI ගුරුවරයෙකුගේ prompt එකක් සාදාගන්න. මාතෘකාව, මට්ටම සහ භාෂාව තෝරලා AI app එකකට paste කරන්න. Prompt එක සාදන්නේ ඔබේ browser එකේ. නියැදි පාඩමක් ඇතුළත්.">
+<meta property="og:url" content="https://worktoolkit.app/maths-tutor/si/">
+<meta property="og:image" content="https://worktoolkit.app/icons/kit-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI ගණිත ගුරුවරයා – Prompt සාදන මෙවලම","url":"https://worktoolkit.app/maths-tutor/si/","inLanguage":"si","description":"ප්‍රාථමික, O/L සහ A/L ගණිතය සඳහා පියවරෙන් පියවර උගන්වන AI ගුරුවරයෙකුගේ prompt එකක් සාදාගන්න. නියැදි පාඩමක් ඇතුළත්.","applicationCategory":"EducationApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"}}</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<link rel="alternate" hreflang="en" href="https://worktoolkit.app/maths-tutor/">
+<link rel="alternate" hreflang="si" href="https://worktoolkit.app/maths-tutor/si/">
+<link rel="alternate" hreflang="x-default" href="https://worktoolkit.app/maths-tutor/">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../../icons/kit-192.png">
+<link rel="stylesheet" href="../../learn/learn.css">
+<style>
+  .go{display:inline-block;background:#c2410c;color:#fff!important;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 20px;margin:4px 8px 4px 0;border:0;font:inherit;font-weight:700;cursor:pointer}
+  .go.alt{background:#fff;color:#c2410c!important;border:1px solid #e6d3bd}
+  .go.sm{padding:9px 15px;font-size:15px}
+  .tag{display:inline-block;background:#fff7e6;border:1px solid #f6d68f;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;color:#7a5b00}
+  .faq h3{font-size:17px;margin:14px 0 2px}.faq p{margin:0 0 6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+  .grid label{display:block;font-weight:600;font-size:15px}
+  .grid input,.grid select,#mt-out{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #d9cdbf;border-radius:10px;background:#fff;margin-top:4px}
+  #mt-out{min-height:320px;font-size:14.5px;line-height:1.5;font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap}
+  .ai{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+  .go[disabled]{opacity:.45;cursor:not-allowed}
+  .chat{border:1px solid #e6d3bd;border-radius:14px;background:#fff;padding:6px 14px;margin:10px 0}
+  .chat p{margin:9px 0}.chat .me{background:#fff7ef;border-radius:10px;padding:7px 10px}.chat .ai-t{background:#eef5ff;border-radius:10px;padding:7px 10px}
+  .chat b.who{display:block;font-size:12.5px;letter-spacing:.04em;color:#7a5b00}
+  .chat .ai-t b.who{color:#1d4ed8}
+  .m{font-family:ui-monospace,Consolas,"Cambria Math",monospace;white-space:pre-wrap}
+  details.ans{border:1px solid #e6d3bd;border-radius:10px;padding:8px 12px;background:#fff;margin:8px 0}
+  details.ans summary{cursor:pointer;font-weight:700;color:#c2410c}
+  .warn{background:#fff4e5;border:1px solid #f6d68f;border-radius:14px;padding:12px 16px;margin:14px 0}
+  .warn h2{margin:0 0 6px;font-size:18px}
+  #mt-msg{min-height:22px;font-size:14.5px;color:#166534;margin:4px 0}
+  #mt-parent-box{display:block;background:#fff4e5;border:1px solid #f6d68f;border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600}
+  #mt-parent-box[hidden]{display:none}
+  #mt-parent-box input{width:auto;margin-right:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../../learn/">📚 Learn</a><a href="../../prompts/">🤖 Prompt Library</a><a href="../" class="lang" hreflang="en" lang="en">Read in English</a><span id="kit-slot"></span></header>
+
+  <article>
+  <p class="kicker">🎓 අධ්‍යාපනය · AI ගුරුවරයා</p>
+  <h1>AI ගණිත ගුරුවරයා: පිළිතුර කෙළින්ම නොදී උගන්වන prompt එකක්</h1>
+  <p class="lead">ඔබේ මට්ටම සහ මාතෘකාව තෝරන්න. ChatGPT හෝ Gemini වගේ AI app එකකට දාන්න prompt එකක් මේ පිටුව හදලා දෙනවා. ඒ prompt එකෙන් AI එක ඉවසිලිවන්ත ගණිත ගුරුවරයෙක් වගේ වැඩ කරනවා: ඔබෙන් ප්‍රශ්න අහනවා, පියවරෙන් පියවර පැහැදිලි කරනවා, ඔබේ වැඩ පරීක්ෂා කරනවා. ඔබ උත්සාහ කරන්න කලින් පුහුණු ප්‍රශ්නයේ <b>පිළිතුර කෙළින්ම දෙන්නේ නැහැ</b>. ප්‍රාථමික පාසලේ සිට A/L දක්වා. නොමිලේ, sign-up ඕන නෑ.</p>
+  <p class="meta">රත්න කුමාර · 2026 දෙසැම්බර් 20</p>
+
+  <div class="warn" id="safe">
+    <h2>මුලින් මේක කියවන්න: AI ආරක්ෂිතව පාවිච්චි කරන්න</h2>
+    <ul>
+      <li><b>සියලු පිළිතුරු ඔබම පරීක්ෂා කරන්න.</b> AI එක විශ්වාසයෙන් කිව්වත් ගණිත වැරදි කරන්න පුළුවන්. මුල් ප්‍රශ්නය පාවිච්චි කරන්න: අනුකලයක් නම් ආපහු අවකලනය කරන්න, සමීකරණයක් විසඳුවා නම් ලැබුණු අගය මුල් සමීකරණයට ආදේශ කරලා බලන්න, නැත්නම් වෙනත් අගයන් ආදේශ කරලා පරීක්ෂා කරන්න.</li>
+      <li><b>වයස් සීමා සහ දෙමාපිය අධීක්ෂණය.</b> AI app වල වයස් නීති එකිනෙකට වෙනස්, ඒවා වෙනස් වෙනවා. මේ ලියන වෙලාවේ ChatGPT සහ Gemini සාමාන්‍යයෙන් අවුරුදු 13ක් හෝ ඊට වැඩි අයට (අවුරුදු 18ට අඩු නම් දෙමාපියන්ගේ අවසරය ඕන, සමහර ගිණුම් වලට අමතර සීමා තියෙනවා). Claude අවුරුදු 18ට වැඩි වැඩිහිටියන්ට පමණයි. හැමවිටම app එකේ දැනට තියෙන නීති පරීක්ෂා කරන්න. අවසර ලත් වයසට අඩු ළමයින් තමන්ගේම ගිණුම් හදන්න ඕන නෑ. දෙමාපියෙකුට හෝ ගුරුවරයෙකුට තමන්ගේම ගිණුමෙන් app එක තනිවම පාවිච්චි කරමින්, ළමයා ළඟ තියාගෙන පාඩම පැහැදිලි කරන්න පුළුවන්. ළමයාට වැඩිහිටියාගේ ගිණුම හෝ මුරපද පාවිච්චි කරන්න දෙන්න එපා, මුරපද කාටවත් බෙදා ගන්නත් එපා.</li>
+      <li><b>පෞද්ගලිකත්වය.</b> මේ පිටුව prompt එක සාදන්නේ ඔබේ browser එකේ. ඒක AI app එකකට paste කළාම <b>ඔබ යවන දේ ඒ app එකට ලැබෙනවා</b>, ඒකේ privacy සැකසුම් අදාළ වෙනවා. ඔබේ නම, පාසල, ලිපිනය, දුරකථන අංකය හෝ හැඳුනුම් අංක ටයිප් කරන්න එපා. වැඩ කරපු විදිහේ ෆොටෝ එකක් යවනවා නම් ගණිතය විතරක් යවන්න: නම්, මුහුණු, නිල ඇඳුම්, පාසල් විස්තර සහ පෞද්ගලික දේ අයින් කරන්න (ෆොටෝ එකක තැන වගේ සැඟවුණු විස්තරත් තියෙන්න පුළුවන්, ඒ නිසා යවන්න කලින් බලන්න). කිසිම කෙනෙකුගේ ෆොටෝ එකක් යවන්න එපා.</li>
+      <li><b>ඉගෙන ගන්න, පිටපත් කරන්න එපා.</b> අරමුණ ඊළඟ ප්‍රශ්නය ඔබටම විසඳගන්න පුළුවන් වීමයි. ගුරුවරයා අවසර දුන්නොත් මිස විභාගයකදී හෝ පරීක්ෂණයකදී AI පාවිච්චි කරන්න එපා, පාසලේ සහ විභාග නීතිත් පිළිපදින්න.</li>
+    </ul>
+  </div>
+
+  <section class="lesson" id="build">
+    <h2>1. ඔබේ ඉගැන්වීමේ prompt එක සාදන්න</h2>
+    <p><button type="button" class="go alt sm" id="mt-sample">නියැදිය පුරවන්න (A/L අනුකලනය)</button></p>
+    <div class="grid">
+      <label>මගේ මට්ටම<select id="mt-level">
+        <option value="primary">ප්‍රාථමික (1 සිට 5 ශ්‍රේණි)</option>
+        <option value="junior">6 සිට 9 ශ්‍රේණි</option>
+        <option value="ol">O/L (10 සහ 11 ශ්‍රේණි)</option>
+        <option value="al" selected>A/L ගණිතය (12 සහ 13 ශ්‍රේණි)</option>
+        <option value="uni">විශ්වවිද්‍යාලය හෝ වැඩිහිටි ඉගෙනුම්කරුවෙක්</option>
+      </select></label>
+      <label>මාතෘකාව<input id="mt-topic" list="mt-topics" maxlength="120" placeholder="උදා. integration by substitution" autocomplete="off"></label>
+      <datalist id="mt-topics"></datalist>
+      <label>මට අමාරු දේ (අවශ්‍ය නම්)<input id="mt-weak" maxlength="200" placeholder="උදා. මොකක්ද ආදේශ කරන්න ඕන කියලා තෝරන එක" autocomplete="off"></label>
+      <label>මගේ පෙළපොත හෝ පාඨමාලාව (අවශ්‍ය නම්)<input id="mt-book" maxlength="120" placeholder="උදා. මගේ පාසල් පොත, 6 වන පරිච්ඡේදය" autocomplete="off"></label>
+      <label>මගේ ආරම්භක තත්ත්වය<select id="mt-start">
+        <option value="beginner">මුල සිට: මේ මාතෘකාව අලුත්</option>
+        <option value="some" selected>මම ටිකක් දන්නවා</option>
+        <option value="strong">විශ්වාසයි: වඩා අමාරු ප්‍රශ්න දෙන්න</option>
+      </select></label>
+      <label>මට ඕන දේ<select id="mt-mode">
+        <option value="teach">මේ මාතෘකාව පියවරෙන් පියවර උගන්වන්න</option>
+        <option value="check">මගේ වැඩ පරීක්ෂා කරන්න</option>
+        <option value="exam">විභාගයකට සූදානම් වෙන්න මගෙන් ප්‍රශ්න අහන්න</option>
+      </select></label>
+      <label>විෂය නිර්දේශය<select id="mt-syl">
+        <option value="sl">ශ්‍රී ලංකා ජාතික විෂය නිර්දේශය</option>
+        <option value="cam">Cambridge හෝ Edexcel (IGCSE / A-Level)</option>
+        <option value="gen">දන්නේ නෑ / පොදු</option>
+      </select></label>
+      <label>AI එක පිළිතුරු දිය යුතු භාෂාව<select id="mt-lang">
+        <option value="English">English</option>
+        <option value="Sinhala (සිංහල), keeping maths symbols and key terms in English too" selected>සිංහල</option>
+        <option value="Tamil (தமிழ்), keeping maths symbols and key terms in English too">தமிழ் (Tamil)</option>
+      </select></label>
+    </div>
+    <p class="dim" style="font-size:14px">මෙහි A/L ගණිතය කියන්නේ ශ්‍රී ලංකා විෂය නිර්දේශයේ සංයුක්ත ගණිතය (Combined Mathematics). වෙන A/L විෂයක් සඳහා මේ මෙවලම නිවැරදි නැහැ.</p>
+  </section>
+
+  <section class="lesson" id="out">
+    <h2>2. AI app එකකට copy කරන්න</h2>
+    <p class="dim" style="font-size:14px">Prompt එක ඉංග්‍රීසියෙන් ලියැවෙන්නේ AI app වලට ඒක හොඳින් තේරෙන නිසා. AI එක පිළිතුරු දෙන්නේ ඔබ තෝරපු භාෂාවෙන්.</p>
+    <textarea id="mt-out" aria-label="ඔබේ ගණිත ඉගැන්වීමේ prompt එක" spellcheck="false"></textarea>
+    <label id="mt-parent-box" hidden><input type="checkbox" id="mt-parent"> දෙමාපියෙක් හෝ ගුරුවරයෙක් මා ළඟ ඉන්නවා, ඔවුන් තමන්ගේම ගිණුමෙන් app එක තනිවම පාවිච්චි කරනවා.</label>
+    <p id="mt-msg" role="status" aria-live="polite"></p>
+    <div class="ai">
+      <button type="button" class="go sm" id="mt-copy">📋 Prompt එක copy කරන්න</button>
+      <button type="button" class="go alt sm" id="mt-gpt">ChatGPT ↗</button>
+      <button type="button" class="go alt sm" id="mt-gem">Gemini ↗</button>
+      <button type="button" class="go alt sm" id="mt-claude">Claude ↗ (වැඩිහිටියන්ට, අවුරුදු 18+)</button>
+    </div>
+    <p class="dim" style="font-size:14px">ඔබේ browser එකට ඉඩ දෙනවා නම් ChatGPT සහ Claude prompt එක පුරවලා විවෘත වෙනවා. යවන්න කලින් prompt එක ඇවිත් තියෙනවද කියලා බලන්න. Gemini සඳහා prompt එක copy වෙනවා: chat box එකට paste කරන්න. copy වුණේ නැත්නම් “Prompt එක copy කරන්න” ආයෙත් ඔබන්න.</p>
+  </section>
+
+  <nav class="toc" aria-label="පටුන"><b>මේ පිටුවේ</b>
+    <ol>
+      <li><a href="#build">ඉගැන්වීමේ prompt එක සාදන්න</a></li>
+      <li><a href="#sample">නියැදි පාඩමක්: ආදේශන ක්‍රමයෙන් අනුකලනය</a></li>
+      <li><a href="#how">ඉගෙන ගන්න හැටි: රීති 5ක්</a></li>
+      <li><a href="#parents">දෙමාපියන්ට සහ ගුරුවරුන්ට</a></li>
+      <li><a href="#faq">අහන ප්‍රශ්න</a></li>
+    </ol>
+  </nav>
+
+  <section class="lesson" id="sample">
+    <h2>නියැදි පාඩමක් <span class="tag">A/L සංයුක්ත ගණිතය · හදපු සංවාදයක්</span></h2>
+    <p>Prompt එක හොඳට වැඩ කරද්දී පාඩමක් යන්නේ මේ වගේ. ගණිතය පරීක්ෂා කළා, නමුත් මේ සංවාදය උදාහරණයක්, ඇත්ත සංවාදයක් නෙවෙයි. බලන්න, ගුරුවරයා උදාහරණයක් පැහැදිලි කරනවා, නමුත් ශිෂ්‍යයාගේ පුහුණු ප්‍රශ්නයේ පිළිතුර කෙළින්ම දෙන්නේ නැහැ.</p>
+    <div class="chat" aria-label="නියැදි ගුරු සංවාදය">
+      <p class="ai-t"><b class="who">ගුරුවරයා</b>මුලින් ප්‍රශ්න දෙකක්. (1) (x² + 1)⁴ හි ව්‍යුත්පන්නය මොකක්ද? (2) ඔබේම වචනවලින් කියන්න, දාම රීතිය (chain rule) කරන්නේ මොකක්ද?</p>
+      <p class="me"><b class="who">ශිෂ්‍යයා</b>(1) 4(x² + 1)³ × 2x = 8x(x² + 1)³. (2) පිටත ශ්‍රිතය අවකලනය කරලා, ඊට පස්සේ ඇතුළත ශ්‍රිතයේ ව්‍යුත්පන්නයෙන් ගුණ කරනවා.</p>
+      <p class="ai-t"><b class="who">ගුරුවරයා</b>හරි. ආදේශන ක්‍රමයෙන් අනුකලනය කියන්නේ දාම රීතියට සම්බන්ධ දෙයක්, නමුත් ආපස්සට පාවිච්චි කරනවා. අනුකලනයේ ඇතුළත ශ්‍රිතයක් සහ එහි ව්‍යුත්පන්නයත් එකම තැන තියෙනවද කියලා බලනවා. උදාහරණය (ඔබේ එක නෙවෙයි): <span class="m">∫ 3x²(x³ + 2)⁵ dx</span>. ඇතුළත ශ්‍රිතය x³ + 2, එහි ව්‍යුත්පන්නය 3x² එතැනම තියෙනවා. u = x³ + 2 ගන්න, එවිට du/dx = 3x² සහ du = 3x² dx. අනුකලය <span class="m">∫ u⁵ du = u⁶/6 + C = (x³ + 2)⁶/6 + C</span> වෙනවා. දැන් ඔබ උත්සාහ කරලා බලන්න: <span class="m">∫ 2x(x² + 1)³ dx</span> සොයන්න. ඔබේ වැඩ එවන්න.</p>
+      <p class="me"><b class="who">ශිෂ්‍යයා</b>u = x² + 1<br>du/dx = 2x, එනිසා du = 2x dx<br>∫ u³ du<br>= u⁴ + C<br>= (x² + 1)⁴ + C</p>
+      <p class="ai-t"><b class="who">ගුරුවරයා</b>ඔබේ ආදේශනය සහ ∫ u³ du පියවර හරි. වැරැද්ද “= u⁴ + C” පේළියේ. ඉඟිය: <span class="m">u⁴</span> u අනුව අවකලනය කරලා ඒ පේළිය පරීක්ෂා කරන්න. ලැබෙන්නේ මොකක්ද, ඒක <span class="m">u³</span> ද?</p>
+      <p class="me"><b class="who">ශිෂ්‍යයා</b>4u³ ලැබෙනවා. අහ්, අලුත් බලයෙන් බෙදන්න අමතක වුණා. u⁴/4 + C වෙන්න ඕන, එහෙනම් පිළිතුර (x² + 1)⁴/4 + C.</p>
+      <p class="ai-t"><b class="who">ගුරුවරයා</b>ඔව්. දැන් මුළු පිළිතුරම පරීක්ෂා කරන්න: <span class="m">(x² + 1)⁴/4</span> අවකලනය කරන්න. <span class="m">2x(x² + 1)³</span> ලැබුණොත් ඔබ ඉවරයි. ඊට පස්සේ පහළ පුහුණු ප්‍රශ්න තුන කඩදාසියේ කරලා ඔබේ වැඩ එවන්න.</p>
+    </div>
+    <h3>දැන් ඔබට: පුහුණු ප්‍රශ්න 3ක්</h3>
+    <ol>
+      <li><span class="m">∫ x e^(x²) dx</span> (පහසු)</li>
+      <li><span class="m">∫ x / (x² + 4) dx</span> (මධ්‍යම)</li>
+      <li><span class="m">∫ sin x · cos² x dx</span> (අමාරු; x රේඩියන වලින්)</li>
+    </ol>
+    <details class="ans"><summary>උත්සාහ කළාට පස්සේ පිළිතුරු බලන්න</summary>
+      <p><b>1.</b> <span class="m">(1/2) e^(x²) + C</span> &nbsp; (u = x², du = 2x dx, එනිසා x dx = du/2)</p>
+      <p><b>2.</b> <span class="m">(1/2) ln(x² + 4) + C</span> &nbsp; (u = x² + 4, du = 2x dx; පිළිතුර (1/2) ln|u|, x² + 4 හැමවිටම ධන නිසා මාපාංකය (modulus) ඕන නෑ)</p>
+      <p><b>3.</b> <span class="m">−cos³x / 3 + C</span> &nbsp; (u = cos x, du = −sin x dx, එනිසා අනුකලය −∫ u² du)</p>
+      <p>හැමවිටම ඔබේ පිළිතුර ආපහු අවකලනය කරලා පරීක්ෂා කරන්න.</p>
+    </details>
+    <p><button type="button" class="go sm" id="mt-sample2">මේ prompt එක මට හදලා දෙන්න</button></p>
+  </section>
+
+  <section class="lesson" id="how">
+    <h2>ඉගෙන ගන්න හැටි: රීති 5ක්</h2>
+    <ol class="steps">
+      <li><b>එක පාඩමකට එක මාතෘකාවක්.</b> විනාඩි 20ත් 40ත් අතර අවධානයෙන් ඉගෙන ගන්න, ඕන නම් විවේක ගන්න. ඔබට වඩාත්ම අමාරු මාතෘකාව තෝරන්න.</li>
+      <li><b>මුලින් කඩදාසියේ වැඩ කරන්න.</b> ඔබේම පියවර ලියලා, ඊට පස්සේ ටයිප් කරන්න හෝ ගණිතය විතරක් පේන ෆොටෝ එකක් එවන්න.</li>
+      <li><b>ඉඟි ඉල්ලන්න, පිළිතුරු නෙවෙයි.</b> AI එක කලින්ම මුළු විසඳුම දුන්නොත් මෙහෙම කියන්න: “කරුණාකරලා නවතින්න. මට ඉඟියක් විතරක් දෙන්න.” ඇත්තටම උත්සාහ කළාට පස්සේ මුළු විසඳුම ඉල්ලන්න පුළුවන්.</li>
+      <li><b>AI එක පරීක්ෂා කරන්න.</b> මුල් ප්‍රශ්නය පාවිච්චි කරලා එහි පිළිතුරු පරීක්ෂා කරන්න. AI එක විශ්වාසයෙන් වැරදි කියන්නත් පුළුවන්.</li>
+      <li><b>පහුවදා ඔබම පරීක්ෂා කරන්න.</b> AI නැතිව අලුත් ප්‍රශ්න 3ක් විසඳන්න. 2ක් හෝ ඊට වැඩියෙන් හරි නම් ඔබ ඉදිරියට යනවා. ක්‍රමය තනියම පාවිච්චි කරන්න පුළුවන්ද කියලා තහවුරු කරගන්න පස්සෙත් පුහුණු වෙන්න.</li>
+    </ol>
+  </section>
+
+  <section class="lesson" id="parents">
+    <h2>දෙමාපියන්ට සහ ගුරුවරුන්ට</h2>
+    <ul>
+      <li>ප්‍රාථමික සහ කුඩා ළමයින් සඳහා, ඔබම app එක පාවිච්චි කරන්න, ළඟින් ඉඳගන්න, සහ ළමයාට සිතන්නත් ලියන්නත් දෙන්න.</li>
+      <li>වරින් වර chat ඉතිහාසය බලන්න, ඉගෙන ගත්තේ මොනවද කියලා කතා කරන්න.</li>
+      <li>උත්සාහය අගය කරන්න. ළමයාට තමන්ගේම වචනවලින් අදහස ඔබට පැහැදිලි කරන්න කියන්න.</li>
+      <li>මේක ගුරුවරයෙකුට හෝ පන්තියකට ආදේශකයක් නෙවෙයි. එය අමතර පුහුණුවක් සහ රෑට ප්‍රශ්නයක හිරවුණාම උදව් ගන්න ක්‍රමයක්. ළමයා ඉගෙන ගත් දේ ළමයාගේ ගුරුවරයාට පෙන්වන්න.</li>
+      <li>මේ පිටුව WhatsApp වලින් පන්ති මිතුරන්ට සහ පවුල් වලට බෙදාගන්න පුළුවන්. ෆෝන් එකේත් වැඩ කරනවා.</li>
+    </ul>
+  </section>
+
+  <section class="lesson faq" id="faq">
+    <h2>අහන ප්‍රශ්න</h2>
+    <h3>මේ පිටුව ඇතුළේ AI එකක් තියෙනවද?</h3>
+    <p>නැහැ. මේක ඔබේ browser එකේ prompt එකක් සාදනවා. ඊට පස්සේ ඔබ කැමති AI app එකකට ඒක paste කරනවා. එවිට ඒ app එකට ඔබ paste කරන දේ ලැබෙනවා, ඒකේ privacy සැකසුම් අදාළ වෙනවා. අපි සටහන් කරගන්නේ පිටුවට ආපු ගණන සහ බොත්තම් ඔබපු ගණන විතරයි, ඔබ ටයිප් කරන දේ කවදාවත් නෙවෙයි.</p>
+    <h3>මොන AI app එකද පාවිච්චි කරන්න ඕන?</h3>
+    <p>ඔබට පාවිච්චි කරන්න අවසර තියෙන ඕනෑම app එකක් වැඩ කරයි. ඒ හැම එකක්ම සමහර වෙලාවට වැරදි කරනවා, ඒ නිසා පිළිතුරු පරීක්ෂා කරන්න. මුලින් app එකේ වයස් නීති බලන්න. එකක් හොඳට පැහැදිලි කරන්නේ නැත්නම් වෙනත් එකක් උත්සාහ කරලා සසඳන්න.</p>
+    <h3>සිංහල හෝ දෙමළ මාධ්‍යයට මේක උදව් වෙනවද?</h3>
+    <p>AI එකට සිංහලෙන් හෝ දෙමළෙන් පැහැදිලි කරන්න උත්සාහ කරන්න පුළුවන්. ගුණාත්මකභාවය වෙනස් වෙන්න පුළුවන්, ඒ නිසා ගණිත පද ඔබේ පෙළපොත එක්ක සසඳන්න. Prompt එකෙන් සංකේත සහ ප්‍රධාන පද ඉංග්‍රීසියෙනුත් තියාගන්න කියලා AI එකට කියනවා. පැහැදිලි නැත්නම් ඉංග්‍රීසියට මාරු වෙලා ආයෙත් අහන්න.</p>
+    <h3>AI එකට ප්‍රස්ථාර සහ රූප සටහන් අඳින්න පුළුවන්ද?</h3>
+    <p>App එකත් එහි විශේෂාංගත් අනුව සරල text රූප සටහන් හෝ ප්‍රස්ථාර හදන්න ඉඩ තියෙනවා. ඕනෑම රූප සටහනක් ඔබේ පෙළපොත එක්ක සසඳන්න, මොකද ඉක්මන් සටහනක පරිමාණය වැරදි වෙන්න පුළුවන්.</p>
+    <h3>මේක cheating එකක්ද?</h3>
+    <p>ඔබ පාසලේ නීති පිළිපදිමින්, වැඩේ ඔබම උත්සාහ කරලා, විසඳුම තේරුම් ගන්නවා නම් මේක ප්‍රයෝජනවත් ඉගෙනුම් උපකරණයක්. ගුරුවරයා අවසර දුන්නොත් මිස විභාගයකදී හෝ පරීක්ෂණයකදී මේක පාවිච්චි කරන්න එපා.</p>
+    <h3>AI එක නිල ලකුණු දෙන ක්‍රමය (marking scheme එක) දන්නවද?</h3>
+    <p>නැහැ. එයට විභාග ආකාරයේ පියවර පෙන්වන්න පුළුවන්, නමුත් ඇත්ත ලකුණු නොදන්නා වෙන්න පුළුවන්. ලකුණු දෙන ක්‍රම අලුතින් හදන්න එපා කියලා prompt එකෙන් AI එකට කියනවා.</p>
+  </section>
+
+  <p class="dim" style="font-size:13.5px">රත්න කුමාර · 2026 දෙසැම්බර් 20. AI ගුරුවරයා අධ්‍යයන උපකරණයක්, ගුරුවරයෙකුට ආදේශකයක් නෙවෙයි. AI පිළිතුරු වැරදි වෙන්න පුළුවන්, ඒ නිසා ඒවා පරීක්ෂා කරන්න.</p>
+
+  <div class="share">
+    <b>මේක ඕන වෙන ශිෂ්‍යයෙක් ඉන්නවද? බෙදාගන්න.</b>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=AI%20%E0%B6%9C%E0%B6%AB%E0%B7%92%E0%B6%AD%20%E0%B6%9C%E0%B7%94%E0%B6%BB%E0%B7%94%E0%B7%80%E0%B6%BB%E0%B6%BA%E0%B7%8F%20(%E0%B6%B4%E0%B7%8A%E2%80%8D%E0%B6%BB%E0%B7%8F%E0%B6%AE%E0%B6%B8%E0%B7%92%E0%B6%9A%2C%20O%2FL%2C%20A%2FL)%3A%20https%3A%2F%2Fworktoolkit.app%2Fmaths-tutor%2Fsi%2F">WhatsApp</a>
+    <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fworktoolkit.app%2Fmaths-tutor%2Fsi%2F">Facebook</a>
+  </div>
+  </article>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var track=function(a){if(window.kitTrack)kitTrack('tool_use',{tool:'maths-tutor-si',action:a})};
+  var TOPICS={
+    primary:[['addition and subtraction','එකතු කිරීම සහ අඩු කිරීම'],['multiplication tables','ගුණ කිරීමේ වගු'],['division','බෙදීම'],['fractions','භාග'],['shapes and measuring','හැඩතල සහ මැනීම'],['time and money','වේලාව සහ මුදල්'],['word problems','වචන ගැටළු']],
+    junior:[['fractions and decimals','භාග සහ දශම'],['ratio and percentages','අනුපාත සහ ප්‍රතිශත'],['number patterns','සංඛ්‍යා රටා'],['algebra basics','වීජ ගණිතයේ මූලික කරුණු'],['linear equations','රේඛීය සමීකරණ'],['geometry and angles','ජ්‍යාමිතිය සහ කෝණ'],['area and volume','වර්ගඵලය සහ පරිමාව'],['statistics','සංඛ්‍යාලේඛන']],
+    ol:[['algebraic expressions','වීජීය ප්‍රකාශන'],['simultaneous equations','සමගාමී සමීකරණ'],['quadratic equations','වර්ගජ සමීකරණ'],['trigonometry','ත්‍රිකෝණමිතිය'],['circle theorems','වෘත්ත ප්‍රමේය'],['sets and probability','කුලක සහ සම්භාවිතාව'],['indices and logarithms','දර්ශක සහ ලඝුගණක'],['mensuration','මිතික ගණිතය']],
+    al:[['integration by substitution','ආදේශනයෙන් අනුකලනය'],['integration by parts','කොටස් වශයෙන් අනුකලනය'],['definite integrals','නිශ්චිත අනුකල'],['areas under curves','වක්‍ර යට වර්ගඵලය'],['differentiation applications','අවකලනයේ යෙදීම්'],['trigonometric equations','ත්‍රිකෝණමිතික සමීකරණ'],['complex numbers','සංකීර්ණ සංඛ්‍යා'],['binomial expansion','ද්විපද ප්‍රසාරණය'],['mathematical induction','ගණිත අභිප්‍රේරණය'],['vectors','දෛශික'],['coordinate geometry','බණ්ඩාංක ජ්‍යාමිතිය'],['sequences and series','අනුක්‍රම සහ ශ්‍රේණි'],['matrices','න්‍යාස'],['probability and statistics','සම්භාවිතාව සහ සංඛ්‍යාලේඛන'],['forces and motion','බල සහ චලිතය'],['projectiles','ප්‍රක්ෂේපක']],
+    uni:[['calculus','කලනය'],['linear algebra','රේඛීය වීජ ගණිතය'],['statistics','සංඛ්‍යාලේඛන'],['probability','සම්භාවිතාව'],['differential equations','අවකල සමීකරණ']]
+  };
+  var MARKS=' Present solutions in an exam-style format. Where possible show how method marks may be awarded, but do not invent official marking schemes.';
+  var LV={
+    primary:{n:'a primary school student (Grades 1 to 5)',one:true,check:'estimating first, and counting or drawing it out',
+      tone:'Use very short sentences and simple words for my grade. Teach one small idea at a time, with small numbers, pictures made from text, objects and number lines. Ask one question at a time and wait for my answer. Do not use advanced symbols I have not learned. If I am confused, try an easier example. Remind me to ask a parent or teacher when I need help.'},
+    junior:{n:'a student in Grades 6 to 9',check:'putting a number in, or estimating first',
+      tone:'Use simple words and short steps, with real-life examples I can picture. Check that I understand the basic idea before a harder method. Explain symbols before you use them. Give me a similar question to solve on my own.'},
+    ol:{n:'an O/L student (Grades 10 to 11)',check:'putting numbers in, or working backwards',
+      tone:'Use clear steps and correct notation, and show the working needed in an exam.'+MARKS},
+    al:{n:'an Advanced Level student (Grades 12 to 13)',check:'differentiating an integral back, putting an answer back into the original equation, or substituting values',
+      tone:'Use appropriate A/L notation and explain the reasoning behind each step. For calculus with trigonometric functions, use radians unless I say otherwise.'+MARKS},
+    uni:{n:'a university or adult learner',check:'differentiating back, putting an answer back into the original equation, or substituting values',
+      tone:'Be rigorous but clear, and show the reasoning behind each step. Ask me about my course and level before you teach advanced material.'}
+  };
+  var START={beginner:'I am a beginner: please start with the basics and keep the questions easy.',some:'I know some of this topic already.',strong:'I am confident: please give me harder questions.'};
+  function syl(level,k){
+    if(k==='cam')return 'Follow the Cambridge or Edexcel syllabus and notation.';
+    if(k==='gen')return 'Use standard notation. If the syllabus matters, ask me which one I follow.';
+    var s=level==='al'?'Follow the Sri Lankan G.C.E. Advanced Level Combined Mathematics syllabus and notation.':level==='ol'?'Follow the Sri Lankan G.C.E. Ordinary Level Mathematics syllabus and notation.':'Follow the Sri Lankan national school syllabus and notation.';
+    return s+' If you are not sure whether something is in the syllabus, say so.';
+  }
+  var clean=function(v,n){return String(v||'').replace(/[\r\n\t]+/g,' ').replace(/\s{2,}/g,' ').trim().slice(0,n)};
+  function build(){
+    var l=$('mt-level').value,lv=LV[l],t=clean($('mt-topic').value,120)||'[type your topic]',w=clean($('mt-weak').value,200),bk=clean($('mt-book').value,120),m=$('mt-mode').value,lang=$('mt-lang').value;
+    var role='You are a patient maths tutor for '+lv.n+'. You teach by asking questions and giving hints, not by giving answers.';
+    var task,fmt,q1=lv.one?'1 short question':'2 short questions';
+    if(m==='teach'){
+      task='Help me understand "'+t+'" step by step, until I can solve new problems myself.';
+      fmt='1. First ask me '+q1+' to find out what I already know, and wait for my answer.\n2. Explain the idea in plain words with one small worked example (different from my practice question), matched to what I showed I know.\n3. Give me one practice question and wait for my working.\n4. Check my working line by line. Tell me which line is the first wrong one and why, but do not fix it for me. Give one hint at a time.\n5. Use a simple text diagram only if it is clear. Label the key points, and remind me to compare it with my textbook.\n6. At the end give me 3 practice questions from easy to hard, one at a time, and a short summary of the mistakes I actually made in this chat (do not invent any).';
+    } else if(m==='check'){
+      task='Check my working on a "'+t+'" question and help me find my mistake.';
+      fmt='1. If I have not sent the question and my working yet, ask me for them (typed, or as a photo of the maths only).\n2. Check my working line by line. Tell me which line is the first wrong one and why, but do not fix it for me. Give one hint, then wait.\n3. If I ask twice and still cannot do it, show one corrected line, then let me finish.\n4. When I am right, show me how to check the answer myself, then give me 1 similar question.';
+    } else {
+      task='Prepare me for a test on "'+t+'" with a short quiz.';
+      fmt='1. Ask me 5 questions on this topic, from easy to hard, one at a time. Wait for my answer each time.\n2. Do not give the answer straight away. If I am wrong, give a hint first.\n3. At the end give me an estimated score out of 5, show which answers you marked wrong so that I can check, and name my top 2 weak points that you actually saw.\n4. Suggest 3 questions to practise tomorrow.';
+    }
+    var ctx='I am '+lv.n+'. '+START[$('mt-start').value]+(w?' What I find hard: '+w+'.':'')+(bk?' My textbook or course: '+bk+'.':'')+' '+syl(l,$('mt-syl').value)+' '+lv.tone+' I will do my working on paper and send it to you typed or as a photo of the maths only. Reply in '+lang+'.';
+    var rules='1. Teach at my level, and never assume I already understand a concept.\n2. Use correct notation and explain symbols that may be new to me.\n3. Check your calculations and reasoning before you show them. If you are not sure about something, say so instead of guessing.\n4. Never invent syllabus requirements, exam rules or official marking schemes.\n5. Give hints before solutions. Do not give the final answer to my practice question until I have tried. If I have made a real attempt and ask for the full solution, show it step by step.\n6. Do not ask for my name, school, address, phone number or any personal information.\n7. Encourage me to solve problems myself instead of copying answers.\n8. Remind me how I can check my own answer, for example by '+lv.check+'.';
+    return 'Role: '+role+'\n\nTask: '+task+'\n\nContext: '+ctx+'\n\nTeaching and accuracy rules:\n'+rules+'\n\nFormat:\n'+fmt;
+  }
+  function needParent(){var l=$('mt-level').value;return l==='primary'||l==='junior'}
+  function gate(){var np=needParent();$('mt-parent-box').hidden=!np;var lock=np&&!$('mt-parent').checked;['mt-gpt','mt-gem','mt-claude'].forEach(function(i){$(i).disabled=lock;$(i).title=lock?'මුලින් ඉහළ කොටුවට ටික් කරන්න':''});}
+  function fillTopics(){var l=$('mt-level').value,d=$('mt-topics');d.innerHTML='';(TOPICS[l]||[]).forEach(function(t){var o=document.createElement('option');o.value=t[0];o.label=t[1];d.appendChild(o)});}
+  function refresh(){$('mt-out').value=build();gate();}
+  function msg(t,bad){var e=$('mt-msg');e.textContent=t;e.style.color=bad?'#9a3412':'#166534';}
+  function ready(){ if(!clean($('mt-topic').value,120)){ msg('මුලින් 1 වන කොටසේ මාතෘකාවක් ටයිප් කරන්න, උදාහරණයක්: '+((TOPICS[$('mt-level').value]||[])[0]||['fractions'])[0],true); $('mt-topic').focus(); return false;} return true; }
+  async function copy(){ try{await navigator.clipboard.writeText($('mt-out').value);return true}catch(e){ $('mt-out').select(); try{return document.execCommand('copy')}catch(x){return false} } }
+  ['mt-level','mt-topic','mt-weak','mt-book','mt-start','mt-mode','mt-syl','mt-lang'].forEach(function(i){$(i).addEventListener('input',refresh);$(i).addEventListener('change',refresh);});
+  $('mt-level').addEventListener('change',function(){fillTopics();$('mt-parent').checked=false;gate();});
+  $('mt-parent').addEventListener('change',gate);
+  $('mt-copy').onclick=async function(){ if(!ready())return; var ok=await copy(); msg(ok?'Prompt එක copy වුණා. දැන් ඔබට පාවිච්චි කරන්න අවසර තියෙන AI app එකක් විවෘත කරලා paste කරන්න.':'Copy කරන්න බැරි වුණා. ඉහළ ඇති අකුරු තෝරලා copy කරන්න.',!ok); track('copy'); };
+  function openAI(url,name){return async function(){ if(!ready())return; if(needParent()&&!$('mt-parent').checked){msg('කරුණාකර කොටුවට ටික් කරන්න: දෙමාපියෙක් හෝ ගුරුවරයෙක් ඔබ ළඟ ඉන්න ඕන.',true);return;} await copy(); window.open(url+encodeURIComponent($('mt-out').value),'_blank','noopener'); msg(name+' විවෘත වෙනවා. Prompt එක copy වෙලත් තියෙනවා, ඕන නම් paste කරන්න. යවන්න කලින් prompt එක ඇවිත් තියෙනවද කියලා බලන්න.'); track(name.toLowerCase()); };}
+  $('mt-gpt').onclick=openAI('https://chatgpt.com/?q=','ChatGPT');
+  $('mt-claude').onclick=openAI('https://claude.ai/new?q=','Claude');
+  $('mt-gem').onclick=async function(){ if(!ready())return; if(needParent()&&!$('mt-parent').checked){msg('කරුණාකර කොටුවට ටික් කරන්න: දෙමාපියෙක් හෝ ගුරුවරයෙක් ඔබ ළඟ ඉන්න ඕන.',true);return;} var ok=await copy(); window.open('https://gemini.google.com/app','_blank','noopener'); msg(ok?'Prompt එක copy වුණා. Gemini හි chat box එකට paste කරලා යවන්න.':'Copy කරන්න බැරි වුණා. ඉහළ ඇති අකුරු තෝරලා copy කරලා Gemini හි paste කරන්න.',!ok); track('gemini'); };
+  function sample(){ $('mt-level').value='al'; fillTopics(); $('mt-topic').value='integration by substitution'; $('mt-weak').value='choosing what to substitute'; $('mt-book').value=''; $('mt-start').value='some'; $('mt-mode').value='teach'; $('mt-syl').value='sl'; $('mt-parent').checked=false; refresh(); msg('නියැදිය පුරවා ඇත. ඕන දෙයක් වෙනස් කරලා, ඊට පස්සේ copy කරන්න.'); track('sample'); $('out').scrollIntoView({behavior:'smooth',block:'start'}); }
+  $('mt-sample').onclick=sample; $('mt-sample2').onclick=sample;
+  fillTopics(); refresh();
+  window.__mtBuild=build;
+})();
+</script>
+<script src="../../kit/brand.js"></script>
+<script src="../../kit/kit.js"></script>
+<script>
+  document.querySelectorAll('.share .wa').forEach(a => a.insertAdjacentHTML('afterbegin', window.KIT_WA_ICON || ''));
+  document.querySelector('.share').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.kitTrack) kitTrack('learn_share', {page: 'maths-tutor-si', via: a.className}); });
+</script>
+</body>
+</html>

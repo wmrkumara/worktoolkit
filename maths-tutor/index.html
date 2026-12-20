@@ -21,6 +21,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
 <!--/seo-->
+<link rel="alternate" hreflang="en" href="https://worktoolkit.app/maths-tutor/">
+<link rel="alternate" hreflang="si" href="https://worktoolkit.app/maths-tutor/si/">
+<link rel="alternate" hreflang="x-default" href="https://worktoolkit.app/maths-tutor/">
 <meta name="theme-color" content="#faf6f1">
 <link rel="icon" type="image/png" href="../icons/kit-192.png">
 <link rel="stylesheet" href="../learn/learn.css">
@@ -53,7 +56,7 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../learn/">📚 Learn</a><a href="../prompts/">🤖 Prompt Library</a><span id="kit-slot"></span></header>
+  <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><a href="../learn/">📚 Learn</a><a href="../prompts/">🤖 Prompt Library</a><a href="si/" class="lang" hreflang="si" lang="si">සිංහලෙන් කියවන්න</a><span id="kit-slot"></span></header>
 
   <article>
   <p class="kicker">🎓 Study · AI tutor</p>
@@ -64,9 +67,9 @@
   <div class="warn" id="safe">
     <h2>Read this first: use AI safely</h2>
     <ul>
-      <li><b>Check every answer yourself.</b> AI can make maths mistakes, even when it sounds sure. Use the original question: differentiate an integral, multiply back when solving an equation, or put in values as an extra check.</li>
-      <li><b>Age limits and parents.</b> AI apps have different age rules, and they change. At the time of writing, ChatGPT and Gemini generally need users to be 13 or older (under 18 needs a parent&rsquo;s permission, and some accounts have extra limits), and Claude is for adults aged 18 and over. Always check the app&rsquo;s current rules. Children below the allowed age should not make their own accounts. A parent or teacher can use an app themselves while the child learns beside them. Never share passwords.</li>
-      <li><b>Privacy.</b> This page builds your prompt in your browser. When you paste it into an AI app, <b>that app receives what you send</b>, and its own privacy settings apply. Do not type your name, school, address, phone or ID numbers. If you send a photo of your working, send only the maths: remove names, faces, uniforms, school details and anything personal. Never send a photo of a person.</li>
+      <li><b>Check every answer yourself.</b> AI can make maths mistakes, even when it sounds sure. Use the original question: differentiate an integral, put your answer back into the original equation when you solve an equation, or try other values as an extra check.</li>
+      <li><b>Age limits and parents.</b> AI apps have different age rules, and they change. At the time of writing, ChatGPT and Gemini generally need users to be 13 or older (under 18 needs a parent&rsquo;s permission, and some accounts have extra limits), and Claude is for adults aged 18 and over. Always check the app&rsquo;s current rules. Children below the allowed age should not make their own accounts. A parent or teacher can use an app themselves, on their own account, while the child learns beside them. Do not let a child use an adult&rsquo;s account, and never share passwords.</li>
+      <li><b>Privacy.</b> This page builds your prompt in your browser. When you paste it into an AI app, <b>that app receives what you send</b>, and its own privacy settings apply. Do not type your name, school, address, phone or ID numbers. If you send a photo of your working, send only the maths: remove names, faces, uniforms, school details and anything personal (photos can also carry hidden details such as location, so check before you send). Never send a photo of a person.</li>
       <li><b>Learn, do not copy.</b> The aim is that you can solve the next question alone. Do not use AI during an exam or test unless your teacher allows it, and follow your school&rsquo;s rules.</li>
     </ul>
   </div>
@@ -113,7 +116,7 @@
   <section class="lesson" id="out">
     <h2>2. Copy it into an AI app</h2>
     <textarea id="mt-out" aria-label="Your maths tutor prompt" spellcheck="false"></textarea>
-    <label id="mt-parent-box" hidden><input type="checkbox" id="mt-parent"> A parent or teacher is with me and is using the app, on their own account.</label>
+    <label id="mt-parent-box" hidden><input type="checkbox" id="mt-parent"> A parent or teacher is with me and is using the app themselves, on their own account.</label>
     <p id="mt-msg" role="status" aria-live="polite"></p>
     <div class="ai">
       <button type="button" class="go sm" id="mt-copy">📋 Copy prompt</button>
@@ -227,9 +230,9 @@
       tone:'Use simple words and short steps, with real-life examples I can picture. Check that I understand the basic idea before a harder method. Explain symbols before you use them. Give me a similar question to solve on my own.'},
     ol:{n:'an O/L student (Grades 10 to 11)',check:'putting numbers in, or working backwards',
       tone:'Use clear steps and correct notation, and show the working needed in an exam.'+MARKS},
-    al:{n:'an Advanced Level student (Grades 12 to 13)',check:'differentiating an integral back, multiplying back, or substituting values',
+    al:{n:'an Advanced Level student (Grades 12 to 13)',check:'differentiating an integral back, putting an answer back into the original equation, or substituting values',
       tone:'Use appropriate A/L notation and explain the reasoning behind each step. For calculus with trigonometric functions, use radians unless I say otherwise.'+MARKS},
-    uni:{n:'a university or adult learner',check:'differentiating back, multiplying back, or substituting values',
+    uni:{n:'a university or adult learner',check:'differentiating back, putting an answer back into the original equation, or substituting values',
       tone:'Be rigorous but clear, and show the reasoning behind each step. Ask me about my course and level before you teach advanced material.'}
   };
   var START={beginner:'I am a beginner: please start with the basics and keep the questions easy.',some:'I know some of this topic already.',strong:'I am confident: please give me harder questions.'};

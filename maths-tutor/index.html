@@ -76,7 +76,7 @@
 
   <section class="lesson" id="build">
     <h2>1. Build your tutor prompt</h2>
-    <p><button type="button" class="go alt sm" id="mt-sample">Fill in the sample (A/L integration)</button></p>
+    <p><button type="button" class="go alt sm" id="mt-sample-p">Fill in the sample (Primary fractions, for a parent)</button> <button type="button" class="go alt sm" id="mt-sample">Fill in the sample (A/L integration)</button></p>
     <div class="grid">
       <label>My level<select id="mt-level">
         <option value="primary">Primary (Grades 1 to 5): for parents and teachers</option>
@@ -130,15 +130,45 @@
   <nav class="toc" aria-label="Contents"><b>On this page</b>
     <ol>
       <li><a href="#build">Build your tutor prompt</a></li>
-      <li><a href="#sample">A sample lesson: integration by substitution</a></li>
+      <li><a href="#sample-primary">Sample lesson 1: primary fractions (for a parent)</a></li>
+      <li><a href="#sample">Sample lesson 2: A/L integration by substitution</a></li>
       <li><a href="#how">How to study with it: 5 rules</a></li>
       <li><a href="#parents">For parents and teachers</a></li>
       <li><a href="#faq">Questions people ask</a></li>
     </ol>
   </nav>
 
+  <section class="lesson" id="sample-primary">
+    <h2>Sample lesson 1: Primary, Grade 3 <span class="tag">for a parent or teacher · made-up chat</span></h2>
+    <p>Children under 13 do not use the AI app. The adult uses it and tells the AI what the child says and does. This is a made-up example about halves and quarters, using beans and plates. Notice that the AI gives only one hint when the child is wrong, and does not give the answer.</p>
+    <div class="chat" aria-label="Sample primary lesson chat">
+      <p class="ai-t"><b class="who">AI tutor</b>One question first. Can your child share 6 sweets equally between 2 children? How many does each child get?</p>
+      <p class="me"><b class="who">Parent (telling the AI)</b>Yes, 3 each.</p>
+      <p class="ai-t"><b class="who">AI tutor</b>Well done. Sharing into 2 equal parts is called finding a <b>half</b>. Please take 8 beans, coins or sweets. Ask your child: &ldquo;Share these equally onto 2 plates. How many are on each plate?&rdquo; Then ask: &ldquo;So what is half of 8?&rdquo;</p>
+      <p class="me"><b class="who">Parent (telling the AI)</b>My child put 4 on each plate and said half of 8 is 4.</p>
+      <p class="ai-t"><b class="who">AI tutor</b>Correct. Now a <b>quarter</b>: sharing into 4 equal parts. Ask your child to share the same 8 beans onto 4 plates. How many beans are on each plate?</p>
+      <p class="me"><b class="who">Parent (telling the AI)</b>My child says 4.</p>
+      <p class="ai-t"><b class="who">AI tutor</b>Good try. Here is one hint: count the plates. If every one of the 4 plates had 4 beans, how many beans would you need altogether? Let your child put 4 beans on each plate and see what happens.</p>
+      <p class="me"><b class="who">Parent (telling the AI)</b>My child ran out of beans, and then put 2 on each plate.</p>
+      <p class="ai-t"><b class="who">AI tutor</b>Yes! A quarter of 8 is 2: 4 equal parts, 2 in each. Now ask your child: which is bigger, half of 8 or a quarter of 8? Then ask the 3 practice questions below, one at a time, and tell me the answers.</p>
+    </div>
+    <h3>3 practice questions for your child (ask one at a time)</h3>
+    <ol>
+      <li>What is half of 10? (easy)</li>
+      <li>What is a quarter of 12? (medium)</li>
+      <li>Which is bigger: half of 8 or a quarter of 8? (harder)</li>
+    </ol>
+    <details class="ans"><summary>Answers (for the adult)</summary>
+      <p><b>1.</b> 5 &nbsp; (10 shared into 2 equal parts: 5 and 5)</p>
+      <p><b>2.</b> 3 &nbsp; (12 shared into 4 equal parts: 3 in each)</p>
+      <p><b>3.</b> Half of 8 is bigger. Half of 8 is 4 and a quarter of 8 is 2, and 4 is more than 2.</p>
+      <p>Let your child check each answer with beans, coins or drawings.</p>
+    </details>
+    <p><button type="button" class="go sm" id="mt-sample-p2">Build this prompt for me</button></p>
+  </section>
+
   <section class="lesson" id="sample">
-    <h2>A sample lesson <span class="tag">A/L Combined Maths · made-up chat</span></h2>
+    <h2>Sample lesson 2: A/L integration <span class="tag">A/L Combined Maths · made-up chat</span></h2>
     <p>This is how a session can go when the prompt works well. The maths is checked, but the chat is an example, not a real transcript. Notice that the tutor explains an example, but does not give away the answer to the student&rsquo;s practice question.</p>
     <div class="chat" aria-label="Sample tutoring chat">
       <p class="ai-t"><b class="who">Tutor</b>Two quick questions first. (1) What is the derivative of (x² + 1)⁴? (2) In your own words, what does the chain rule do?</p>
@@ -293,6 +323,8 @@
   $('mt-gem').onclick=async function(){ if(!ready())return; if(needParent()&&!$('mt-parent').checked){msg('Please tick the box first.',true);return;} var ok=await copy(); window.open('https://gemini.google.com/app','_blank','noopener'); msg(ok?'Prompt copied. In Gemini, paste it into the chat box and send.':'Could not copy. Select the text above, copy it, then paste it in Gemini.',!ok); track('gemini'); };
   function sample(){ $('mt-level').value='al'; fillTopics(); $('mt-topic').value='integration by substitution'; $('mt-weak').value='choosing what to substitute'; $('mt-book').value=''; $('mt-start').value='some'; $('mt-mode').value='teach'; $('mt-syl').value='sl'; $('mt-lang').value='English'; $('mt-parent').checked=false; refresh(); msg('Sample filled in. Change anything you like, then copy it.'); track('sample'); $('out').scrollIntoView({behavior:'smooth',block:'start'}); }
   $('mt-sample').onclick=sample; $('mt-sample2').onclick=sample;
+  function sampleP(){ $('mt-level').value='primary'; fillTopics(); $('mt-topic').value='halves and quarters (fractions)'; $('mt-weak').value=''; $('mt-book').value=''; $('mt-start').value='some'; $('mt-mode').value='teach'; $('mt-syl').value='sl'; $('mt-lang').value='English'; $('mt-parent').checked=false; refresh(); msg('Primary sample filled in (for a parent or teacher). Tick the box, then copy or open an AI app.'); track('sample_primary'); $('out').scrollIntoView({behavior:'smooth',block:'start'}); }
+  $('mt-sample-p').onclick=sampleP; $('mt-sample-p2').onclick=sampleP;
   fillTopics(); refresh();
   window.__mtBuild=build;
 })();

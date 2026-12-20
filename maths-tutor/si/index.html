@@ -76,7 +76,7 @@
 
   <section class="lesson" id="build">
     <h2>1. ඔබේ ඉගැන්වීමේ prompt එක සාදන්න</h2>
-    <p><button type="button" class="go alt sm" id="mt-sample">නියැදිය පුරවන්න (A/L අනුකලනය)</button></p>
+    <p><button type="button" class="go alt sm" id="mt-sample-p">නියැදිය පුරවන්න (ප්‍රාථමික භාග, දෙමාපියන් සඳහා)</button> <button type="button" class="go alt sm" id="mt-sample">නියැදිය පුරවන්න (A/L අනුකලනය)</button></p>
     <div class="grid">
       <label>මගේ මට්ටම<select id="mt-level">
         <option value="primary">ප්‍රාථමික (1 සිට 5 ශ්‍රේණි): දෙමාපියන්ට සහ ගුරුවරුන්ට</option>
@@ -131,15 +131,45 @@
   <nav class="toc" aria-label="පටුන"><b>මේ පිටුවේ</b>
     <ol>
       <li><a href="#build">ඉගැන්වීමේ prompt එක සාදන්න</a></li>
-      <li><a href="#sample">නියැදි පාඩමක්: ආදේශන ක්‍රමයෙන් අනුකලනය</a></li>
+      <li><a href="#sample-primary">නියැදි පාඩම 1: ප්‍රාථමික භාග (දෙමාපියන් සඳහා)</a></li>
+      <li><a href="#sample">නියැදි පාඩම 2: A/L ආදේශන ක්‍රමයෙන් අනුකලනය</a></li>
       <li><a href="#how">ඉගෙන ගන්න හැටි: රීති 5ක්</a></li>
       <li><a href="#parents">දෙමාපියන්ට සහ ගුරුවරුන්ට</a></li>
       <li><a href="#faq">අහන ප්‍රශ්න</a></li>
     </ol>
   </nav>
 
+  <section class="lesson" id="sample-primary">
+    <h2>නියැදි පාඩම 1: ප්‍රාථමික, 3 ශ්‍රේණිය <span class="tag">දෙමාපියෙකුට හෝ ගුරුවරයෙකුට · හදපු සංවාදයක්</span></h2>
+    <p>අවුරුදු 13ට අඩු ළමයින් AI app එක පාවිච්චි කරන්නේ නෑ. වැඩිහිටියා app එක පාවිච්චි කරලා, ළමයා කියන දේයි කරන දේයි AI එකට කියනවා. මේක බෝංචි සහ පිඟන් වලින් අඩක් සහ හතරෙන් එකක් ගැන හදපු උදාහරණයක්. බලන්න, ළමයා වැරදුණාම AI එක ඉඟියක් විතරක් දෙනවා, පිළිතුර දෙන්නේ නැහැ.</p>
+    <div class="chat" aria-label="ප්‍රාථමික නියැදි පාඩම් සංවාදය">
+      <p class="ai-t"><b class="who">AI ගුරුවරයා</b>මුලින් එක ප්‍රශ්නයක්. ඔබේ දරුවාට රසකැවිලි 6ක් ළමයින් 2දෙනෙකුට සමානව බෙදන්න පුළුවන්ද? එක් කෙනෙකුට කීයක් ලැබෙනවද?</p>
+      <p class="me"><b class="who">දෙමාපියා (AI එකට කියන්නේ)</b>ඔව්, 3 බැගින්.</p>
+      <p class="ai-t"><b class="who">AI ගුරුවරයා</b>නියමයි. සමාන කොටස් 2කට බෙදීම <b>අඩක්</b> සොයන එක කියලා කියනවා. බෝංචි, කාසි හෝ රසකැවිලි 8ක් ගන්න. දරුවාගෙන් අහන්න: “මේවා පිඟන් 2කට සමානව බෙදන්න. එක පිඟානක කීයක් තියෙනවද?” ඊට පස්සේ අහන්න: “එහෙනම් 8න් අඩක් කීයද?”</p>
+      <p class="me"><b class="who">දෙමාපියා (AI එකට කියන්නේ)</b>දරුවා එක පිඟානකට 4 බැගින් දාලා, 8න් අඩක් 4 කියලා කිව්වා.</p>
+      <p class="ai-t"><b class="who">AI ගුරුවරයා</b>හරි. දැන් <b>හතරෙන් එකක්</b>: සමාන කොටස් 4කට බෙදීම. ඒ බෝංචි 8ම පිඟන් 4කට බෙදන්න කියන්න. එක පිඟානකට කීයක් යනවද?</p>
+      <p class="me"><b class="who">දෙමාපියා (AI එකට කියන්නේ)</b>දරුවා කියනවා 4.</p>
+      <p class="ai-t"><b class="who">AI ගුරුවරයා</b>හොඳ උත්සාහයක්. ඉඟියක්: පිඟන් ගණන බලන්න. පිඟන් 4කටම බෝංචි 4 බැගින් දැම්මොත්, මුළු බෝංචි කීයක් ඕනද? දරුවාට ඇත්තටම එක පිඟානකට 4 බැගින් දාලා බලන්න දෙන්න.</p>
+      <p class="me"><b class="who">දෙමාපියා (AI එකට කියන්නේ)</b>බෝංචි මදි වුණා. ඊට පස්සේ එක පිඟානකට 2 බැගින් දැම්මා.</p>
+      <p class="ai-t"><b class="who">AI ගුරුවරයා</b>ඔව්! 8න් හතරෙන් එකක් 2යි: සමාන කොටස් 4ක්, එකක කොටස් 2 බැගින්. දැන් දරුවාගෙන් අහන්න: 8න් අඩක් විශාලද, 8න් හතරෙන් එකක් විශාලද? ඊට පස්සේ පහළ පුහුණු ප්‍රශ්න 3 එකින් එක අහලා, පිළිතුරු මට කියන්න.</p>
+    </div>
+    <h3>දරුවා සඳහා පුහුණු ප්‍රශ්න 3ක් (එකින් එක අහන්න)</h3>
+    <ol>
+      <li>10න් අඩක් කීයද? (පහසු)</li>
+      <li>12න් හතරෙන් එකක් කීයද? (මධ්‍යම)</li>
+      <li>8න් අඩක් විශාලද, 8න් හතරෙන් එකක් විශාලද? (අමාරු)</li>
+    </ol>
+    <details class="ans"><summary>පිළිතුරු (වැඩිහිටියා සඳහා)</summary>
+      <p><b>1.</b> 5 &nbsp; (10 සමාන කොටස් 2කට බෙදුවාම: 5 සහ 5)</p>
+      <p><b>2.</b> 3 &nbsp; (12 සමාන කොටස් 4කට බෙදුවාම: එකකට 3 බැගින්)</p>
+      <p><b>3.</b> 8න් අඩක් විශාලයි. 8න් අඩක් 4යි, 8න් හතරෙන් එකක් 2යි, 4 වැඩියි 2ට වඩා.</p>
+      <p>හැම පිළිතුරක්ම බෝංචි, කාසි හෝ රූප සටහන් වලින් දරුවාට පරීක්ෂා කරන්න දෙන්න.</p>
+    </details>
+    <p><button type="button" class="go sm" id="mt-sample-p2">මේ prompt එක මට හදලා දෙන්න</button></p>
+  </section>
+
   <section class="lesson" id="sample">
-    <h2>නියැදි පාඩමක් <span class="tag">A/L සංයුක්ත ගණිතය · හදපු සංවාදයක්</span></h2>
+    <h2>නියැදි පාඩම 2: A/L අනුකලනය <span class="tag">A/L සංයුක්ත ගණිතය · හදපු සංවාදයක්</span></h2>
     <p>Prompt එක හොඳට වැඩ කරද්දී පාඩමක් යන්නේ මේ වගේ. ගණිතය පරීක්ෂා කළා, නමුත් මේ සංවාදය උදාහරණයක්, ඇත්ත සංවාදයක් නෙවෙයි. බලන්න, ගුරුවරයා උදාහරණයක් පැහැදිලි කරනවා, නමුත් ශිෂ්‍යයාගේ පුහුණු ප්‍රශ්නයේ පිළිතුර කෙළින්ම දෙන්නේ නැහැ.</p>
     <div class="chat" aria-label="නියැදි ගුරු සංවාදය">
       <p class="ai-t"><b class="who">ගුරුවරයා</b>මුලින් ප්‍රශ්න දෙකක්. (1) (x² + 1)⁴ හි ව්‍යුත්පන්නය මොකක්ද? (2) ඔබේම වචනවලින් කියන්න, දාම රීතිය (chain rule) කරන්නේ මොකක්ද?</p>
@@ -294,6 +324,8 @@
   $('mt-gem').onclick=async function(){ if(!ready())return; if(needParent()&&!$('mt-parent').checked){msg('කරුණාකර මුලින් කොටුවට ටික් කරන්න.',true);return;} var ok=await copy(); window.open('https://gemini.google.com/app','_blank','noopener'); msg(ok?'Prompt එක copy වුණා. Gemini හි chat box එකට paste කරලා යවන්න.':'Copy කරන්න බැරි වුණා. ඉහළ ඇති අකුරු තෝරලා copy කරලා Gemini හි paste කරන්න.',!ok); track('gemini'); };
   function sample(){ $('mt-level').value='al'; fillTopics(); $('mt-topic').value='integration by substitution'; $('mt-weak').value='choosing what to substitute'; $('mt-book').value=''; $('mt-start').value='some'; $('mt-mode').value='teach'; $('mt-syl').value='sl'; $('mt-parent').checked=false; refresh(); msg('නියැදිය පුරවා ඇත. ඕන දෙයක් වෙනස් කරලා, ඊට පස්සේ copy කරන්න.'); track('sample'); $('out').scrollIntoView({behavior:'smooth',block:'start'}); }
   $('mt-sample').onclick=sample; $('mt-sample2').onclick=sample;
+  function sampleP(){ $('mt-level').value='primary'; fillTopics(); $('mt-topic').value='halves and quarters (fractions)'; $('mt-weak').value=''; $('mt-book').value=''; $('mt-start').value='some'; $('mt-mode').value='teach'; $('mt-syl').value='sl'; $('mt-parent').checked=false; refresh(); msg('ප්‍රාථමික නියැදිය පුරවා ඇත (දෙමාපියෙකුට හෝ ගුරුවරයෙකුට). කොටුවට ටික් කරලා, copy කරන්න හෝ AI app එකක් විවෘත කරන්න.'); track('sample_primary'); $('out').scrollIntoView({behavior:'smooth',block:'start'}); }
+  $('mt-sample-p').onclick=sampleP; $('mt-sample-p2').onclick=sampleP;
   fillTopics(); refresh();
   window.__mtBuild=build;
 })();

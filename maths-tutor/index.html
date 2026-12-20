@@ -68,7 +68,7 @@
     <h2>Read this first: use AI safely</h2>
     <ul>
       <li><b>Check every answer yourself.</b> AI can make maths mistakes, even when it sounds sure. Use the original question: differentiate an integral, put your answer back into the original equation when you solve an equation, or try other values as an extra check.</li>
-      <li><b>Under 13: not for children to use.</b> Children under 13 should not use AI apps themselves. For primary students, this page is for a parent or teacher: the adult uses the app and teaches the child. <b>Age rules differ</b> and change: at the time of writing, ChatGPT and Gemini generally need users to be 13 or older (under 18 needs a parent&rsquo;s permission, and some accounts have extra limits), and Claude is for adults aged 18 and over. Always check the app&rsquo;s current rules. Do not let a child use an adult&rsquo;s account, and never share passwords.</li>
+      <li><b>Under 13: not for children to use.</b> Children under 13 should not use AI apps themselves. For primary students and Grades 6 to 9, this page is for a parent or teacher: the adult uses the app and teaches the child. <b>Age rules differ</b> and change: at the time of writing, ChatGPT and Gemini generally need users to be 13 or older (under 18 needs a parent&rsquo;s permission, and some accounts have extra limits), and Claude is for adults aged 18 and over. Always check the app&rsquo;s current rules. Do not let a child use an adult&rsquo;s account, and never share passwords.</li>
       <li><b>Privacy.</b> This page builds your prompt in your browser. When you paste it into an AI app, <b>that app receives what you send</b>, and its own privacy settings apply. Do not type your name, school, address, phone or ID numbers. If you send a photo of your working, send only the maths: remove names, faces, uniforms, school details and anything personal (photos can also carry hidden details such as location, so check before you send). Never send a photo of a person.</li>
       <li><b>Learn, do not copy.</b> The aim is that you can solve the next question alone. Do not use AI during an exam or test unless your teacher allows it, and follow your school&rsquo;s rules.</li>
     </ul>
@@ -80,7 +80,7 @@
     <div class="grid">
       <label>My level<select id="mt-level">
         <option value="primary">Primary (Grades 1 to 5): for parents and teachers</option>
-        <option value="junior">Grades 6 to 9</option>
+        <option value="junior">Grades 6 to 9: for parents and teachers</option>
         <option value="ol">O/L (Grades 10 to 11)</option>
         <option value="al" selected>A/L maths (Grades 12 to 13)</option>
         <option value="uni">University or adult learner</option>
@@ -226,8 +226,8 @@
   var LV={
     primary:{n:'a primary school child (Grades 1 to 5)',adult:true,one:true,check:'estimating first, and counting or drawing it out',
       tone:'Explain in very short sentences and simple words that I can repeat to my child. Teach one small idea at a time, with small numbers, pictures made from text, objects and number lines. Ask one question at a time and wait for my answer. Do not use advanced symbols my child has not learned. If my child is confused, suggest an easier example.'},
-    junior:{n:'a student in Grades 6 to 9',check:'putting a number in, or estimating first',
-      tone:'Use simple words and short steps, with real-life examples I can picture. Check that I understand the basic idea before a harder method. Explain symbols before you use them. Give me a similar question to solve on my own.'},
+    junior:{n:'a student in Grades 6 to 9',adult:true,check:'putting a number in, or estimating first',
+      tone:'Use simple words and short steps, with real-life examples I can explain to my child. Check that my child understands the basic idea before a harder method. Explain symbols before you use them. Give a similar question for my child to try alone.'},
     ol:{n:'an O/L student (Grades 10 to 11)',check:'putting numbers in, or working backwards',
       tone:'Use clear steps and correct notation, and show the working needed in an exam.'+MARKS},
     al:{n:'an Advanced Level student (Grades 12 to 13)',check:'differentiating an integral back, putting an answer back into the original equation, or substituting values',
@@ -275,7 +275,7 @@
     var rules='1. Teach at '+(ad?'my child\'s':'my')+' level, and never assume '+(ad?'my child already understands':'I already understand')+' a concept.\n2. Use correct notation and explain symbols that may be new.\n3. Check your calculations and reasoning before you show them. If you are not sure about something, say so instead of guessing.\n4. Never invent syllabus requirements, exam rules or official marking schemes.\n5. Give hints before solutions. Do not give the final answer to the practice question until we have tried. If we have made a real attempt and I ask for the full solution, show it step by step.\n6. Do not ask for my name, my child\'s name, school, address, phone number or any personal information.\n7. Encourage '+(ad?'my child':'me')+' to solve problems alone instead of copying answers.\n8. Remind me how '+(ad?'we':'I')+' can check '+(ad?'the':'my own')+' answer, for example by '+lv.check+'.';
     return 'Role: '+role+'\n\nTask: '+task+'\n\nContext: '+ctx+'\n\nTeaching and accuracy rules:\n'+rules+'\n\nFormat:\n'+fmt;
   }
-  var PT={"primary":"I am a parent or teacher (an adult). I will use the app myself, and the child will not use it.","junior":"I am 13 or older, or I am a parent or teacher using the app myself, on my own account."};
+  var PT={"primary":"I am a parent or teacher (an adult). I will use the app myself, and the child will not use it.","junior":"I am a parent or teacher (an adult). I will use the app myself, and the child will not use it."};
   function needParent(){var l=$('mt-level').value;return l==='primary'||l==='junior'}
   function gate(){var np=needParent();$('mt-parent-txt').textContent=PT[$('mt-level').value]||'';$('mt-parent-box').hidden=!np;var lock=np&&!$('mt-parent').checked;['mt-gpt','mt-gem','mt-claude'].forEach(function(i){$(i).disabled=lock;$(i).title=lock?'Tick the box above first':''});}
   function fillTopics(){var l=$('mt-level').value,d=$('mt-topics');d.innerHTML='';(TOPICS[l]||[]).forEach(function(t){var o=document.createElement('option');o.value=t;d.appendChild(o)});}

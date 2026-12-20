@@ -68,7 +68,7 @@
     <h2>Read this first: use AI safely</h2>
     <ul>
       <li><b>Check every answer yourself.</b> AI can make maths mistakes, even when it sounds sure. Use the original question: differentiate an integral, put your answer back into the original equation when you solve an equation, or try other values as an extra check.</li>
-      <li><b>Age limits and parents.</b> AI apps have different age rules, and they change. At the time of writing, ChatGPT and Gemini generally need users to be 13 or older (under 18 needs a parent&rsquo;s permission, and some accounts have extra limits), and Claude is for adults aged 18 and over. Always check the app&rsquo;s current rules. Children below the allowed age should not make their own accounts. A parent or teacher can use an app themselves, on their own account, while the child learns beside them. Do not let a child use an adult&rsquo;s account, and never share passwords.</li>
+      <li><b>Under 13: not for children to use.</b> Children under 13 should not use AI apps themselves. For primary students, this page is for a parent or teacher: the adult uses the app and teaches the child. <b>Age rules differ</b> and change: at the time of writing, ChatGPT and Gemini generally need users to be 13 or older (under 18 needs a parent&rsquo;s permission, and some accounts have extra limits), and Claude is for adults aged 18 and over. Always check the app&rsquo;s current rules. Do not let a child use an adult&rsquo;s account, and never share passwords.</li>
       <li><b>Privacy.</b> This page builds your prompt in your browser. When you paste it into an AI app, <b>that app receives what you send</b>, and its own privacy settings apply. Do not type your name, school, address, phone or ID numbers. If you send a photo of your working, send only the maths: remove names, faces, uniforms, school details and anything personal (photos can also carry hidden details such as location, so check before you send). Never send a photo of a person.</li>
       <li><b>Learn, do not copy.</b> The aim is that you can solve the next question alone. Do not use AI during an exam or test unless your teacher allows it, and follow your school&rsquo;s rules.</li>
     </ul>
@@ -79,7 +79,7 @@
     <p><button type="button" class="go alt sm" id="mt-sample">Fill in the sample (A/L integration)</button></p>
     <div class="grid">
       <label>My level<select id="mt-level">
-        <option value="primary">Primary (Grades 1 to 5)</option>
+        <option value="primary">Primary (Grades 1 to 5): for parents and teachers</option>
         <option value="junior">Grades 6 to 9</option>
         <option value="ol">O/L (Grades 10 to 11)</option>
         <option value="al" selected>A/L maths (Grades 12 to 13)</option>
@@ -116,7 +116,7 @@
   <section class="lesson" id="out">
     <h2>2. Copy it into an AI app</h2>
     <textarea id="mt-out" aria-label="Your maths tutor prompt" spellcheck="false"></textarea>
-    <label id="mt-parent-box" hidden><input type="checkbox" id="mt-parent"> A parent or teacher is with me and is using the app themselves, on their own account.</label>
+    <label id="mt-parent-box" hidden><input type="checkbox" id="mt-parent"> <span id="mt-parent-txt"></span></label>
     <p id="mt-msg" role="status" aria-live="polite"></p>
     <div class="ai">
       <button type="button" class="go sm" id="mt-copy">📋 Copy prompt</button>
@@ -178,7 +178,7 @@
   <section class="lesson" id="parents">
     <h2>For parents and teachers</h2>
     <ul>
-      <li>For primary and younger students, use the app yourself, sit next to them, and let them do the thinking and the writing.</li>
+      <li>Children under 13 should not use AI apps themselves. Use the app yourself, let your child listen and answer out loud, and let them do the thinking and the writing on paper.</li>
       <li>Look through the chat history now and then, and talk about what they learned.</li>
       <li>Praise the effort. Ask your child to explain the idea back to you in their own words.</li>
       <li>This does not replace a teacher or class. It is extra practice and a way to get unstuck at night. Show your child&rsquo;s teacher what they learned.</li>
@@ -224,8 +224,8 @@
   };
   var MARKS=' Present solutions in an exam-style format. Where possible show how method marks may be awarded, but do not invent official marking schemes.';
   var LV={
-    primary:{n:'a primary school student (Grades 1 to 5)',one:true,check:'estimating first, and counting or drawing it out',
-      tone:'Use very short sentences and simple words for my grade. Teach one small idea at a time, with small numbers, pictures made from text, objects and number lines. Ask one question at a time and wait for my answer. Do not use advanced symbols I have not learned. If I am confused, try an easier example. Remind me to ask a parent or teacher when I need help.'},
+    primary:{n:'a primary school child (Grades 1 to 5)',adult:true,one:true,check:'estimating first, and counting or drawing it out',
+      tone:'Explain in very short sentences and simple words that I can repeat to my child. Teach one small idea at a time, with small numbers, pictures made from text, objects and number lines. Ask one question at a time and wait for my answer. Do not use advanced symbols my child has not learned. If my child is confused, suggest an easier example.'},
     junior:{n:'a student in Grades 6 to 9',check:'putting a number in, or estimating first',
       tone:'Use simple words and short steps, with real-life examples I can picture. Check that I understand the basic idea before a harder method. Explain symbols before you use them. Give me a similar question to solve on my own.'},
     ol:{n:'an O/L student (Grades 10 to 11)',check:'putting numbers in, or working backwards',
@@ -243,11 +243,23 @@
     return s+' If you are not sure whether something is in the syllabus, say so.';
   }
   var clean=function(v,n){return String(v||'').replace(/[\r\n\t]+/g,' ').replace(/\s{2,}/g,' ').trim().slice(0,n)};
+  var START_AD={beginner:'My child is a beginner: please start with the basics and keep the questions easy.',some:'My child knows some of this topic already.',strong:'My child is confident: please give harder questions.'};
   function build(){
-    var l=$('mt-level').value,lv=LV[l],t=clean($('mt-topic').value,120)||'[type your topic]',w=clean($('mt-weak').value,200),bk=clean($('mt-book').value,120),m=$('mt-mode').value,lang=$('mt-lang').value;
-    var role='You are a patient maths tutor for '+lv.n+'. You teach by asking questions and giving hints, not by giving answers.';
+    var l=$('mt-level').value,lv=LV[l],ad=!!lv.adult,t=clean($('mt-topic').value,120)||'[type your topic]',w=clean($('mt-weak').value,200),bk=clean($('mt-book').value,120),m=$('mt-mode').value,lang=$('mt-lang').value;
+    var role=ad?'You are a patient maths tutor who helps a parent or teacher teach '+lv.n+'. You teach by asking questions and giving hints, not by giving answers.':'You are a patient maths tutor for '+lv.n+'. You teach by asking questions and giving hints, not by giving answers.';
     var task,fmt,q1=lv.one?'1 short question':'2 short questions';
-    if(m==='teach'){
+    if(ad){
+      if(m==='teach'){
+        task='Help me teach "'+t+'" to my child step by step, until my child can solve new problems alone.';
+        fmt='1. First ask me 1 short question about what my child already knows, and wait for my answer.\n2. Explain the idea in very simple words that I can repeat to my child, with one small example using objects, pictures made from text, or a number line.\n3. Give me one practice question for my child, and wait while I tell you my child\'s answer.\n4. If the answer is wrong, tell me which step went wrong and why, and give me one hint I can use. Do not give the final answer straight away.\n5. At the end give me 3 easy practice questions, one at a time, and a short summary of the mistakes my child actually made in this chat (do not invent any).';
+      } else if(m==='check'){
+        task='Check my child\'s working on a "'+t+'" question and help me find the mistake.';
+        fmt='1. If I have not told you the question and my child\'s working yet, ask me for them. I will type or describe it. If I ever send a photo, remind me to remove names, faces and school details first.\n2. Tell me which step is the first wrong one and why, but do not fix it for me. Give one hint I can use, then wait.\n3. If I ask twice and we are still stuck, show one corrected step, then let my child finish.\n4. When my child is right, show me how my child can check the answer, then give 1 similar question.';
+      } else {
+        task='Prepare my child for a test on "'+t+'" with a short quiz that I will ask my child.';
+        fmt='1. Give me 5 questions on this topic, from easy to hard, one at a time. Wait while I ask my child and tell you the answer.\n2. Do not give the answer straight away. If my child is wrong, give me a hint to try first.\n3. At the end give me an estimated score out of 5, show which answers you marked wrong so that I can check, and name my child\'s top 2 weak points that you actually saw.\n4. Suggest 3 questions to practise tomorrow.';
+      }
+    } else if(m==='teach'){
       task='Help me understand "'+t+'" step by step, until I can solve new problems myself.';
       fmt='1. First ask me '+q1+' to find out what I already know, and wait for my answer.\n2. Explain the idea in plain words with one small worked example (different from my practice question), matched to what I showed I know.\n3. Give me one practice question and wait for my working.\n4. Check my working line by line. Tell me which line is the first wrong one and why, but do not fix it for me. Give one hint at a time.\n5. Use a simple text diagram only if it is clear. Label the key points, and remind me to compare it with my textbook.\n6. At the end give me 3 practice questions from easy to hard, one at a time, and a short summary of the mistakes I actually made in this chat (do not invent any).';
     } else if(m==='check'){
@@ -257,12 +269,15 @@
       task='Prepare me for a test on "'+t+'" with a short quiz.';
       fmt='1. Ask me 5 questions on this topic, from easy to hard, one at a time. Wait for my answer each time.\n2. Do not give the answer straight away. If I am wrong, give a hint first.\n3. At the end give me an estimated score out of 5, show which answers you marked wrong so that I can check, and name my top 2 weak points that you actually saw.\n4. Suggest 3 questions to practise tomorrow.';
     }
-    var ctx='I am '+lv.n+'. '+START[$('mt-start').value]+(w?' What I find hard: '+w+'.':'')+(bk?' My textbook or course: '+bk+'.':'')+' '+syl(l,$('mt-syl').value)+' '+lv.tone+' I will do my working on paper and send it to you typed or as a photo of the maths only. Reply in '+lang+'.';
-    var rules='1. Teach at my level, and never assume I already understand a concept.\n2. Use correct notation and explain symbols that may be new to me.\n3. Check your calculations and reasoning before you show them. If you are not sure about something, say so instead of guessing.\n4. Never invent syllabus requirements, exam rules or official marking schemes.\n5. Give hints before solutions. Do not give the final answer to my practice question until I have tried. If I have made a real attempt and ask for the full solution, show it step by step.\n6. Do not ask for my name, school, address, phone number or any personal information.\n7. Encourage me to solve problems myself instead of copying answers.\n8. Remind me how I can check my own answer, for example by '+lv.check+'.';
+    var ctx=ad
+      ? 'I am a parent or teacher (an adult) teaching '+lv.n+'. I will use this app myself; my child will not type to you. '+START_AD[$('mt-start').value]+(w?' What my child finds hard: '+w+'.':'')+(bk?' My child\'s textbook or course: '+bk+'.':'')+' '+syl(l,$('mt-syl').value)+' '+lv.tone+' I will tell you what my child answers. Reply in '+lang+'.'
+      : 'I am '+lv.n+'. '+START[$('mt-start').value]+(w?' What I find hard: '+w+'.':'')+(bk?' My textbook or course: '+bk+'.':'')+' '+syl(l,$('mt-syl').value)+' '+lv.tone+' I will do my working on paper and send it to you typed or as a photo of the maths only. Reply in '+lang+'.';
+    var rules='1. Teach at '+(ad?'my child\'s':'my')+' level, and never assume '+(ad?'my child already understands':'I already understand')+' a concept.\n2. Use correct notation and explain symbols that may be new.\n3. Check your calculations and reasoning before you show them. If you are not sure about something, say so instead of guessing.\n4. Never invent syllabus requirements, exam rules or official marking schemes.\n5. Give hints before solutions. Do not give the final answer to the practice question until we have tried. If we have made a real attempt and I ask for the full solution, show it step by step.\n6. Do not ask for my name, my child\'s name, school, address, phone number or any personal information.\n7. Encourage '+(ad?'my child':'me')+' to solve problems alone instead of copying answers.\n8. Remind me how '+(ad?'we':'I')+' can check '+(ad?'the':'my own')+' answer, for example by '+lv.check+'.';
     return 'Role: '+role+'\n\nTask: '+task+'\n\nContext: '+ctx+'\n\nTeaching and accuracy rules:\n'+rules+'\n\nFormat:\n'+fmt;
   }
+  var PT={"primary":"I am a parent or teacher (an adult). I will use the app myself, and the child will not use it.","junior":"I am 13 or older, or I am a parent or teacher using the app myself, on my own account."};
   function needParent(){var l=$('mt-level').value;return l==='primary'||l==='junior'}
-  function gate(){var np=needParent();$('mt-parent-box').hidden=!np;var lock=np&&!$('mt-parent').checked;['mt-gpt','mt-gem','mt-claude'].forEach(function(i){$(i).disabled=lock;$(i).title=lock?'Tick the box above first':''});}
+  function gate(){var np=needParent();$('mt-parent-txt').textContent=PT[$('mt-level').value]||'';$('mt-parent-box').hidden=!np;var lock=np&&!$('mt-parent').checked;['mt-gpt','mt-gem','mt-claude'].forEach(function(i){$(i).disabled=lock;$(i).title=lock?'Tick the box above first':''});}
   function fillTopics(){var l=$('mt-level').value,d=$('mt-topics');d.innerHTML='';(TOPICS[l]||[]).forEach(function(t){var o=document.createElement('option');o.value=t;d.appendChild(o)});}
   function refresh(){$('mt-out').value=build();gate();}
   function msg(t,bad){var e=$('mt-msg');e.textContent=t;e.style.color=bad?'#9a3412':'#166534';}
@@ -272,10 +287,10 @@
   $('mt-level').addEventListener('change',function(){fillTopics();$('mt-parent').checked=false;gate();});
   $('mt-parent').addEventListener('change',gate);
   $('mt-copy').onclick=async function(){ if(!ready())return; var ok=await copy(); msg(ok?'Prompt copied. Now open an AI app that you are allowed to use, and paste it.':'Could not copy. Select the text above and copy it.',!ok); track('copy'); };
-  function openAI(url,name){return async function(){ if(!ready())return; if(needParent()&&!$('mt-parent').checked){msg('Please tick the box: a parent or teacher must be with you.',true);return;} await copy(); window.open(url+encodeURIComponent($('mt-out').value),'_blank','noopener'); msg('Opening '+name+'. The prompt is also copied, in case you need to paste it. Check it appears before you send.'); track(name.toLowerCase()); };}
+  function openAI(url,name){return async function(){ if(!ready())return; if(needParent()&&!$('mt-parent').checked){msg('Please tick the box first.',true);return;} await copy(); window.open(url+encodeURIComponent($('mt-out').value),'_blank','noopener'); msg('Opening '+name+'. The prompt is also copied, in case you need to paste it. Check it appears before you send.'); track(name.toLowerCase()); };}
   $('mt-gpt').onclick=openAI('https://chatgpt.com/?q=','ChatGPT');
   $('mt-claude').onclick=openAI('https://claude.ai/new?q=','Claude');
-  $('mt-gem').onclick=async function(){ if(!ready())return; if(needParent()&&!$('mt-parent').checked){msg('Please tick the box: a parent or teacher must be with you.',true);return;} var ok=await copy(); window.open('https://gemini.google.com/app','_blank','noopener'); msg(ok?'Prompt copied. In Gemini, paste it into the chat box and send.':'Could not copy. Select the text above, copy it, then paste it in Gemini.',!ok); track('gemini'); };
+  $('mt-gem').onclick=async function(){ if(!ready())return; if(needParent()&&!$('mt-parent').checked){msg('Please tick the box first.',true);return;} var ok=await copy(); window.open('https://gemini.google.com/app','_blank','noopener'); msg(ok?'Prompt copied. In Gemini, paste it into the chat box and send.':'Could not copy. Select the text above, copy it, then paste it in Gemini.',!ok); track('gemini'); };
   function sample(){ $('mt-level').value='al'; fillTopics(); $('mt-topic').value='integration by substitution'; $('mt-weak').value='choosing what to substitute'; $('mt-book').value=''; $('mt-start').value='some'; $('mt-mode').value='teach'; $('mt-syl').value='sl'; $('mt-lang').value='English'; $('mt-parent').checked=false; refresh(); msg('Sample filled in. Change anything you like, then copy it.'); track('sample'); $('out').scrollIntoView({behavior:'smooth',block:'start'}); }
   $('mt-sample').onclick=sample; $('mt-sample2').onclick=sample;
   fillTopics(); refresh();

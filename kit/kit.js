@@ -255,7 +255,8 @@
 
   // ---- About button ----
   const btn = document.createElement('button');
-  btn.className = 'kit-btn'; btn.textContent = '☰ ' + (B.product || 'Kit'); btn.title = 'All tools · About';
+  const LANG = (document.documentElement.lang || 'en').slice(0, 2);
+  btn.className = 'kit-btn'; btn.textContent = '☰ ' + (LANG === 'si' ? 'මෙනුව' : 'Menu'); btn.title = 'Menu · All tools · About';
   const slot = document.getElementById('kit-slot');
   if (slot) slot.replaceWith(btn); else { btn.classList.add('kit-float'); document.body.append(btn); }
 
@@ -270,6 +271,38 @@
     } else btn.parentElement.insertBefore(h, btn.parentElement.firstChild);
   }
 
+  // ---- section menu: order follows what visitors actually open (GA4, 28 days to 20 Dec 2026) ----
+  // [id, icon, English, Sinhala, folder, English hint, Sinhala hint, other folders that count as "this section"]
+  const SECTIONS = [
+    ['home', '🏠', 'Home', 'මුල් පිටුව', '', 'All tools in one place', 'සියලු මෙවලම් එක තැනක', []],
+    ['ai', '🤖', 'AI Hub', 'AI Hub', 'ai/', 'AI this week, guides and prompts', 'AI පුවත්, මාර්ගෝපදේශ, prompts', ['prompts/']],
+    ['prompts', '🧩', 'Prompt Library', 'Prompt Library', 'prompts/', 'Ready prompts for ChatGPT and Claude', 'ChatGPT, Claude සඳහා prompts', []],
+    ['biz', '🌐', 'For your business', 'ව්‍යාපාර සඳහා', 'website/', 'Website, booking, menu, QR', 'වෙබ් පිටුව, booking, menu, QR', ['booking/', 'menu/', 'timetable/', 'review-qr/']],
+    ['money', '💰', 'Money Compass', 'Money Compass', 'money/', 'Budget, bills and savings planner', 'අයවැය, බිල්පත්, ඉතිරිකිරීම්', []],
+    ['learn', '📚', 'Learn', 'ඉගෙන ගන්න', 'learn/', 'Simple guides on money, work and study', 'මුදල්, රැකියා, අධ්‍යාපන මාර්ගෝපදේශ', []],
+    ['tools', '🛠', 'All tools', 'සියලු මෙවලම්', '#tools', 'Calculators, PDF, photo, CV', 'ගණක, PDF, photo, CV', ['calculators/', 'pdf/', 'photo/', 'cv/', 'docs/']],
+    ['maths', '🧮', 'Maths lessons', 'ගණිත පාඩම්', 'maths-lessons/', 'Lessons that draw along', 'ඇඳගෙන යන ගණිත පාඩම්', ['maths-tutor/']]
+  ];
+  const rootPath = root.pathname, rel = location.pathname.slice(rootPath.length).replace(/index\.html$/, '');
+  const menuHtml = '<nav class="menu" aria-label="' + (LANG === 'si' ? 'කොටස්' : 'Sections') + '">' + SECTIONS.map(([id, ic, en, si, dir, hEn, hSi, alt]) => {
+    const t = LANG === 'si' ? si : en, hint = LANG === 'si' ? hSi : hEn;
+    let href = root.href + (dir.startsWith('#') ? dir : dir);
+    if (id === 'maths' && LANG === 'si') href = root.href + 'maths-lessons/si/';
+    const folders = [dir, ...alt].filter(d => d && !d.startsWith('#'));
+    const cur = id === 'home' ? rel === '' : folders.some(f => rel.startsWith(f));
+    return '<a class="m' + (cur ? ' cur' : '') + '" href="' + esc(href) + '"' + (cur ? ' aria-current="page"' : '') + '><span aria-hidden="true">' + ic + '</span><div><b>' + esc(t) + '</b><small>' + esc(hint) + '</small></div></a>';
+  }).join('') + '</nav>';
+  const menuCss = document.createElement('style');
+  menuCss.textContent = `.kit-dlg{max-height:90vh;overflow:auto}
+  .kit-dlg .menu{display:grid;gap:6px;margin:0 0 14px}
+  .kit-dlg .menu .m{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid #e3ddd5;border-radius:12px;text-decoration:none;color:#1d1d1f;background:#fff}
+  .kit-dlg .menu .m:hover{background:#faf6f1}
+  .kit-dlg .menu .m>span{font-size:22px;line-height:1}
+  .kit-dlg .menu .m b{display:block;font-size:15px}
+  .kit-dlg .menu .m small{display:block;font-size:12px;color:#66666b}
+  .kit-dlg .menu .m.cur{background:#fff3eb;border-color:var(--accent,#c2410c)}`;
+  document.head.append(menuCss);
+
   const dlg = document.createElement('dialog');
   dlg.className = 'kit-dlg';
   const contact = [
@@ -280,6 +313,7 @@
   dlg.innerHTML = `
     <div class="h"><b>${esc(pageName())}</b>Part of ${esc(B.product)} by ${esc(B.brand)}</div>
     <div class="b">
+      ${menuHtml}
       <p>${esc(B.tagline)}</p>
       <div class="lock">🔒 Private by design — everything you type stays on this device. Nothing is uploaded.</div>
       <div class="tell">🙏 ${ASK.en} ${ASK.si}<br>${B.whatsapp ? '<a class="wa" target="_blank" rel="noopener" href="' + esc(waLink('')) + '">' + WA + 'Tell us on WhatsApp</a>' : ''}</div>

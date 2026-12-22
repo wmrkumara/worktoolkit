@@ -68,6 +68,7 @@
   .p .kind.m{background:#eaf7ef;color:#1f8a4c}
   .p details.res{margin:10px 0 0;border:1px solid #e9e2ff;background:#faf8ff;border-radius:12px;padding:8px 12px}
   .p details.res summary{cursor:pointer;font-weight:700;color:#5b21b6;min-height:32px;display:flex;align-items:center}
+  .p.one pre{max-height:none;-webkit-mask-image:none}
   .p details.res pre{max-height:none;-webkit-mask-image:none;color:#1f2937;margin:8px 0 10px}
   .p details.res .rimg{display:block;margin:8px 0 10px}
   .p details.res .rimg img{display:block;width:100%;max-width:520px;height:auto;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
@@ -152,7 +153,7 @@
 const $=id=>document.getElementById(id);
 const KEY='prompt-library-v1';
 // ===== Ready-made prompts (ship with the app; updates reach everyone) =====
-const SEED={folders:['Real examples','Study: For students','Study: For teachers & parents','Money & books','Jobs & CV','Fair price check','Check for mistakes','Rescue my photos & files','Make my case','Side income','Plan my trip','Read long documents','Image prompts','Study: See inside it','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
+const SEED={folders:['Real examples','Study: For students','Study: For teachers & parents','Money & books','Jobs & CV','Fair price check','Check for mistakes','Rescue my photos & files','Make my case','Side income','Plan my trip','Read long documents','Image prompts','Study: See inside it','Business','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
  {f:'Real examples',t:'🎂 Rangana’s Cake Creations — Facebook post (Gampola)',src:'Real result made with ChatGPT for Rangana’s Cake Creations, Gampola, Gumpod. Shared with the owner’s permission.',x:`Role: You are a social media copywriter for a Sri Lankan small business.
 Task: Write a Facebook post for {{shop name}} about {{cakes, e.g. birthday cake, wedding cake}}.
 Context: Audience is local customers in {{town}}; tone warm and simple. Include a WhatsApp call to action with {{WhatsApp number}}.
@@ -591,9 +592,35 @@ Format: Table — hook line, idea in one sentence, title (max 50 chars).`},
  {f:'YouTube',t:'Narration script',x:`Role: You are a scriptwriter for short videos.
 Task: Write a {{seconds}}-second narration about {{topic}}.
 Context: Will be read on a teleprompter; short sentences, natural speech.
-Format: Script with a blank line between paragraphs, then 3 title options.`}
+Format: Script with a blank line between paragraphs, then 3 title options.`},
+ {f:'Business',slug:'whatsapp-price-reply',more:'../articles/whatsapp-price-reply/',t:'"මිල කීයද?" WhatsApp Reply',x:`ඔයා ලංකාවේ පොඩි business එකකට WhatsApp reply ලියන්න උදව් කරන සහායකයෙක්.
+
+1. Customer එවපු message එක (නැත්නම් හිස්ව තියන්න):
+2. මගේ business එක:
+3. නගරය:
+4. භාණ්ඩය:
+5. මිල (රු.):
+6. Stock තියෙනවද:
+7. තියෙන sizes / පාට:
+8. Delivery ගාස්තුව (රු.):
+9. Delivery යන දවස් ගාන:
+10. ගෙවන විදිය:
+11. Discount දෙනවද:
+
+කරන්න ඕන දේ
+- 1 පුරවලා නම්: ඒ message එකට කෙටි reply එකකුයි, විස්තර එක්ක reply එකකුයි ලියන්න.
+- 1 හිස් නම්: මිල, stock, size/පාට, delivery, මුළු ගාණ, ගෙවන විදිය, discount, order කරන විදිය ගැන customers අහන ප්‍රශ්න 8ට reply 8ක් ලියන්න.
+- දෙකේදීම, customer reply නොකළොත් හෙට යවන්න message එකකුත් ලියන්න.
+
+නීති
+- 4, 5 හෝ 6 හිස් නම් හෝ පැහැදිලි නැත්නම්, මුලින්ම මගෙන් අහන්න.
+- වෙන විස්තරයක් හිස් නම්, ඒක හදලා ලියන්න එපා. "Check කරලා කියන්නම්" කියලා ලියලා, අඩු විස්තර අන්තිමට මට list එකක් දෙන්න.
+- Customer ඉල්ලන දවසට දෙන්න බැරි නම්, ගෞරවයෙන් ඇත්ත දවස් ගාන කියන්න.
+- කඩෙන් ඇවිත් ගන්නවා නම් delivery ගාස්තුව එකතු කරන්න එපා.
+- හෙට යවන message එකේ stock තියෙනවා කියලා පොරොන්දු වෙන්න එපා.
+- සරල, ගෞරවනීය සිංහල + English mix එකක්. එක reply එකක් වාක්‍ය 4යි උපරිම.`}
 ]};
-const READY=SEED.prompts.map((p,i)=>({id:'r'+i,folder:p.f,title:p.t,text:p.x,res:p.r,img:p.img,src:p.src,ready:true}));
+const READY=SEED.prompts.map((p,i)=>({id:'r'+i,folder:p.f,title:p.t,text:p.x,res:p.r,img:p.img,src:p.src,slug:p.slug,more:p.more,ready:true}));
 
 // ===== The user's own prompts (stored on this device only) =====
 // Older versions stored the ready-made prompts too; keep only what the user wrote or changed.
@@ -616,7 +643,8 @@ const pool=t=>t==='ready'?READY:t==='mine'?db.prompts:[...db.prompts,...READY];
 let state={tab:'ready',folder:'All'},editing=null;
 function readHash(){
   const [t,f]=decodeURIComponent(location.hash.slice(1)).split('/');
-  state={tab:TABS[t]?t:'ready',folder:f||'All'};
+  const one=READY.find(p=>p.slug&&p.slug===t);   // a direct link to one prompt, e.g. #whatsapp-price-reply
+  state=one?{tab:'ready',folder:one.folder,one:one.slug}:{tab:TABS[t]?t:'ready',folder:f||'All'};
 }
 function go(tab,folder){
   const h='#'+tab+(folder&&folder!=='All'?'/'+encodeURIComponent(folder):'');
@@ -660,7 +688,7 @@ function renameFolder(f){
 function render(){
   const term=$('q').value.trim();const t=term.toLowerCase();
   renderTabs();renderCrumbs(term);renderNav();
-  const list=pool(state.tab).filter(p=>(state.folder==='All'||p.folder===state.folder)&&(!t||(p.title+' '+p.text).toLowerCase().includes(t)));
+  const list=pool(state.tab).filter(p=>(state.folder==='All'||p.folder===state.folder)&&(!state.one||t||p.slug===state.one)&&(!t||(p.title+' '+p.text).toLowerCase().includes(t)));
   const L=$('list');L.innerHTML='';
   if(!list.length){
     if(t)L.innerHTML=`<div class="empty"><b>No prompts match “${esc(term)}”.</b><div class="row"><button class="btn" onclick="document.getElementById('q').value='';render()">Clear search</button><button class="btn back" onclick="goHome()">← Back to Prompt Library</button></div></div>`;
@@ -674,11 +702,11 @@ function render(){
     L.append(g);
   }
   for(const p of list){
-    const el=document.createElement('div');el.className='p';
+    const el=document.createElement('div');el.className=state.one&&!t?'p one':'p';
     el.innerHTML=`<div class="meta"><span class="folder">${esc(p.folder)}</span><span class="kind ${p.ready?'r':'m'}">${p.ready?'⭐ Ready-made':'✏️ Mine'}</span></div><h3>${esc(p.title)}</h3><pre>${esc(p.text)}</pre>
       ${p.res?`<details class="res"><summary>👀 See the result</summary><div class="rsrc">${esc(p.src||'')}</div><pre>${esc(p.res)}</pre><button class="btn cres">📋 Copy this post</button></details>`:''}
       ${p.img?`<details class="res"><summary>🖼️ See the real picture</summary><div class="rsrc">${esc(p.src||'')}</div><a class="rimg" href="${esc(p.img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.title)} result"></a><a class="btn" href="${esc(p.img)}" download>⬇ Save picture</a></details>`:''}
-      <div class="acts"><button class="btn copy">Copy</button><button class="btn edit">${p.ready?'Customize':'Edit'}</button></div>`;
+      <div class="acts"><button class="btn copy">Copy</button><button class="btn edit">${p.ready?'Customize':'Edit'}</button>${p.more?`<a class="btn" href="${esc(p.more)}">📖 විස්තරය කියවන්න</a>`:''}</div>`;
     el.querySelector('.copy').onclick=()=>copyPrompt(p,el);
     const cr=el.querySelector('.cres');if(cr)cr.onclick=()=>navigator.clipboard?.writeText(p.res).then(()=>{cr.textContent='✓ Copied';setTimeout(()=>cr.textContent='📋 Copy this post',1500)});
     el.querySelector('.edit').onclick=()=>openEditor(p);

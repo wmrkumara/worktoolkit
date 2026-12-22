@@ -46,6 +46,11 @@
  .row .what{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px}
  .row .amt{white-space:nowrap;font-weight:700}
  .in{color:#065f46}.outg{color:#9a3412}
+ .quick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+ .quick button{font:inherit;font-size:14.5px;font-weight:600;background:#fff7e6;border:1px solid #f6d68f;border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;color:#1d1d1f}
+ .hint{font-size:13.5px;color:#55555a;margin:6px 0 0}
+ .help{background:#fff7e6;border:1px solid #f6d68f;border-radius:14px;padding:12px 16px;margin:0 0 12px;font-size:15.5px}
+ .help p{margin:0 0 6px}.help a{font-weight:700;color:#c2410c;display:inline-block;padding:6px 0}
  .icon{font:inherit;font-size:17px;background:#fff;border:1px solid #e6d3bd;border-radius:10px;width:42px;height:42px;cursor:pointer;flex:none}
 </style>
 </head>
@@ -54,22 +59,24 @@
   <header class="top"><a href="../" class="home" data-kit-home>🏠 Work Toolkit</a><span id="kit-slot"></span></header>
   <main>
   <h1>ලබන දවස් 30ට සල්ලි ඇති වෙයිද?</h1>
-  <p class="lead">අතේ තියෙන සල්ලි, එන ඒවා සහ යන ඒවා දවස එක්ක දාන්න. අඩු වෙන දවස කලින් බලාගන්න.</p>
+  <p class="lead">අතේ සහ බැංකුවේ තියෙන සල්ලි, එන ඒවා සහ යන ඒවා දවස එක්ක දාන්න. අඩු වෙන දවස කලින් බලාගන්න.</p>
   <p><a class="btn alt" style="display:inline-block;text-decoration:none" href="sample.pdf" target="_blank" rel="noopener">📄 උදාහරණයක් බලන්න (PDF)</a></p>
 
   <div class="panel">
     <div class="two">
       <div><label for="start">පටන් ගන්න දවස</label><input type="date" id="start"></div>
-      <div><label for="cash">අද අතේ තියෙන සල්ලි (රු.)</label><input type="number" id="cash" min="0" step="any" inputmode="decimal"></div>
+      <div><label for="cash">අද අතේ සහ බැංකුවේ තියෙන සල්ලි (රු.)</label><input type="number" id="cash" min="0" step="any" inputmode="decimal"></div>
     </div>
   </div>
 
   <form class="panel" id="form" novalidate>
     <h2 id="formTitle">Entry එකක් දාන්න</h2>
+    <div class="quick" id="quick"><button type="button" data-t="out">Supplier</button><button type="button" data-t="out">පඩි</button><button type="button" data-t="out">කුලිය</button><button type="button" data-t="out">Current bill</button><button type="button" data-t="out">Loan වාරිකය</button><button type="button" data-t="in">Customer ගෙවීම</button></div>
     <div class="two">
       <div><label for="date">දවස</label><input type="date" id="date"></div>
       <div><label for="type">එනවද යනවද?</label><select id="type"><option value="in">එනවා</option><option value="out">යනවා</option></select></div>
     </div>
+    <p class="hint">Customer ගේ සල්ලි, ඇත්තටම ලැබෙයි කියලා හිතන දවසට දාන්න.</p>
     <label for="desc">විස්තරය</label><input id="desc" maxlength="60">
     <label for="amount">ගාණ (රු.)</label><input type="number" id="amount" min="0" step="any" inputmode="decimal">
     <p class="err" id="err" hidden></p>
@@ -78,6 +85,7 @@
 
   <div aria-live="polite">
     <div class="result" id="result" hidden></div>
+    <div class="help" id="help" hidden><p>ඔයාට සල්ලි දෙන්න තියෙන අයට මතක් කරන්න පුළුවන්ද? ගෙවීමක් කල් දාන්න පුළුවන්ද?</p><a href="../prompts/#naya-reminder">ණය reminder prompt එක</a></div>
     <p class="low" id="low" hidden></p>
   </div>
   <div class="days" id="days"></div>
@@ -147,13 +155,14 @@
   function render() {
     var c = calc(), res = $('result'), low = $('low'), box = $('days');
     res.hidden = low.hidden = !c.ready;
+    $('help').hidden = !(c.ready && c.first);
     if (c.ready) {
       res.className = 'result' + (c.first ? ' short' : '');
       res.textContent = c.first ? '⚠️ ' + nice(c.first.date) + ' වෙනකොට සල්ලි ' + money(-c.first.bal) + 'ක් අඩුයි' : '✅ දවස් 30ටම සල්ලි ඇති';
       low.textContent = 'අඩුම balance එක: ' + money(c.low.bal) + (c.low.bal < 0 ? ' (අඩුයි)' : '') + ' · ' + nice(c.low.date);
     }
     box.textContent = '';
-    if (!c.ready && db.items.length) box.append(el('p', 'err', 'Balance බලන්න පටන් ගන්න දවසයි අතේ තියෙන සල්ලියි දාන්න.'));
+    if (!c.ready && db.items.length) box.append(el('p', 'err', 'Balance බලන්න පටන් ගන්න දවසයි අතේ සහ බැංකුවේ තියෙන සල්ලියි දාන්න.'));
     if (c.days.length) box.append(el('h2', '', 'දවසින් දවසට'));
     c.days.forEach(function (d) {
       var short = c.ready && d.bal < 0, card = el('section', 'day' + (short ? ' short' : '')), h = el('div', 'dh');
@@ -188,6 +197,9 @@
     save(); reset(); render();
   };
   $('cancel').onclick = reset;
+  $('quick').querySelectorAll('button').forEach(function (b) {   // fill description and type; the owner can still change them
+    b.onclick = function () { $('desc').value = b.textContent; $('type').value = b.dataset.t; $('amount').focus(); };
+  });
   $('start').value = db.start; $('cash').value = db.cash;
   $('start').oninput = function () { db.start = this.value; save(); render(); };
   $('cash').oninput = function () { db.cash = this.value; save(); render(); };
@@ -200,7 +212,7 @@
     var c = calc(), balances = {};
     c.days.forEach(function (d) { balances[d.date] = c.ready ? d.bal / 100 : ''; });
     var q = function (v) { v = String(v); if (typeof v === 'string' && /^[=+\-@]/.test(v) && isNaN(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
-    var rows = [['පටන් ගන්න දවස', db.start], ['අද අතේ තියෙන සල්ලි (රු.)', db.cash], [],
+    var rows = [['පටන් ගන්න දවස', db.start], ['අද අතේ සහ බැංකුවේ තියෙන සල්ලි (රු.)', db.cash], [],
       ['දවස', 'වර්ගය', 'විස්තරය', 'ගාණ (රු.)', 'දවස අන්තිමට balance (රු.)', 'ගණන් ගත්තද']];
     sorted().forEach(function (it) {
       var counted = c.out.indexOf(it) < 0 && c.out.every(function (x) { return x.id !== it.id; });

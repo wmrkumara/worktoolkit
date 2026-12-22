@@ -290,13 +290,14 @@
     ['tools', '🛠', 'All tools', 'සියලු මෙවලම්', '#tools', 'Calculators, PDF, photo, CV', 'ගණක, PDF, photo, CV', ['calculators/', 'pdf/', 'photo/', 'cv/', 'docs/']],
     ['maths', '🧮', 'Maths lessons', 'ගණිත පාඩම්', 'maths-lessons/', 'Lessons that draw along', 'ඇඳගෙන යන ගණිත පාඩම්', ['maths-tutor/']]
   ];
+  if (LANG === 'si' && !isHome) document.querySelectorAll('a[data-kit-home]').forEach(a => { a.href = root.href + 'si/'; });   // Sinhala pages go back to the Sinhala home
   const rootPath = root.pathname, rel = location.pathname.slice(rootPath.length).replace(/index\.html$/, '');
   const menuHtml = '<nav class="menu" aria-label="' + (LANG === 'si' ? 'කොටස්' : 'Sections') + '">' + SECTIONS.map(([id, ic, en, si, dir, hEn, hSi, alt]) => {
     const t = LANG === 'si' ? si : en, hint = LANG === 'si' ? hSi : hEn;
-    let href = root.href + (dir.startsWith('#') ? dir : dir);
+    let href = root.href + (LANG === 'si' && (id === 'home' || dir.startsWith('#')) ? 'si/' : '') + dir;
     if (id === 'maths' && LANG === 'si') href = root.href + 'maths-lessons/si/';
     const folders = [dir, ...alt].filter(d => d && !d.startsWith('#'));
-    const cur = id === 'home' ? rel === '' : folders.some(f => rel.startsWith(f));
+    const cur = id === 'home' ? (rel === '' || rel === 'si/') : folders.some(f => rel.startsWith(f));
     return '<a class="m' + (cur ? ' cur' : '') + '" href="' + esc(href) + '"' + (cur ? ' aria-current="page"' : '') + '><span aria-hidden="true">' + ic + '</span><div><b>' + esc(t) + '</b><small>' + esc(hint) + '</small></div></a>';
   }).join('') + '</nav>';
   const menuCss = document.createElement('style');

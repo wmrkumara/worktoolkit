@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>Work Toolkit</title>
+<!--/seo-->
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../icons/kit-192.png">
+<link rel="apple-touch-icon" href="../icons/kit-192.png">
+<style>
+  :root{--bg:#faf6f1;--card:#fff;--line:#ece4da;--ink:#1d1d1f;--dim:#55555b;--accent:#f26b1d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 16px 40px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+  .brand img{width:28px;height:28px;border-radius:7px}
+  h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:18px 0 8px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lead{color:var(--dim);font-size:17px;margin:0 0 18px;max-width:560px}
+  .why{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:-6px 0 16px;font-size:13.5px;color:var(--ink)}
+  .why b{font-weight:700;margin-right:2px}
+  .why span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+  .secs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .secs a{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14.5px;font-weight:600;color:var(--ink);text-decoration:none}
+  .secs a:hover{border-color:#c2410c;color:#c2410c}
+  .qstart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+  .qstart a{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;padding:12px 14px;border:1px solid #e6d3bd;border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:15.5px;box-shadow:0 2px 10px rgba(194,65,12,.06)}
+  .qstart a span{grid-row:span 2;font-size:26px;line-height:1}
+  .qstart a small{font-weight:400;font-size:12.5px;color:var(--dim)}
+  .qstart a:hover{border-color:#d4520f;transform:translateY(-1px)}
+  @media (max-width:640px){.qstart{grid-template-columns:1fr;gap:8px}.qstart a{padding:10px 12px}}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{font:600 15px inherit;font-family:inherit;border-radius:999px;padding:11px 20px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+  .btn.pri{background:#c2410c;border-color:#c2410c;color:#fff}
+  .btn.pri:hover{filter:brightness(1.06)}
+  .note{font-size:13px;color:var(--dim)}
+  .launch{display:inline-flex;gap:8px;align-items:flex-start;margin:16px 0 0;padding:10px 14px;border-radius:12px;background:#fff;border:1px dashed var(--accent);font-size:14px;max-width:560px}
+  .launch[hidden]{display:none}
+  .quick{display:grid;grid-template-columns:repeat(11,1fr);gap:8px;margin:22px 0 0;max-width:1100px}
+  .quick a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:600;text-align:center;transition:transform .12s,box-shadow .12s}
+  .quick a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.07)}
+  .quick img{width:44px;height:44px;border-radius:11px}
+  @media (max-width:820px){.quick{grid-template-columns:repeat(6,1fr)}}
+  @media (max-width:520px){.quick{grid-template-columns:repeat(4,1fr);gap:6px}.quick a{font-size:11px;padding:8px 2px}.quick img{width:40px;height:40px}}
+  .finder{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;margin:22px 0 0}
+  #tq{width:100%;font:inherit;font-size:16px;color:var(--ink);padding:13px 16px 13px 46px;border:1.5px solid #ddd2c4;border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355555b' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 15px center/20px;outline:none}
+  #tq:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(242,107,29,.15)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;font:600 14.5px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:1px solid #ddd2c4;background:#fff;color:var(--ink);cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:12px 0 30px}
+  .tool[hidden]{display:none}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-style:normal}
+  .tags em{font-style:normal;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+  .tags .dv{background:#e7f0ff;color:#1e40af}
+  .nw{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:#c2410c;border-radius:999px;padding:2px 8px;vertical-align:2px;margin-left:4px}
+  .none{background:#fff;border:1px dashed #ddd2c4;border-radius:14px;padding:16px;text-align:center;color:var(--ink);margin:0 0 30px}
+  .none a{color:#c2410c;font-weight:600}
+  .tool{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+  .tool:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+  .tool img{width:56px;height:56px;flex:none;border-radius:13px}
+  .tool b{display:block;font-size:17px;line-height:1.3}
+  .tool span{display:block;color:#45454b;font-size:15px;line-height:1.45;margin-top:3px}
+  .qlinks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .qlinks div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+  .qlinks b{display:block;font-size:15px;margin:0 0 6px}
+  .qlinks ul{list-style:none;margin:0;padding:0}
+  .qlinks li{margin:5px 0}
+  .qlinks a{color:var(--ink);text-decoration:none;font-size:14.5px}
+  .qlinks a:hover{color:#c2410c;text-decoration:underline}
+  @media (max-width:720px){.qlinks{grid-template-columns:1fr}}
+  .sh{font-size:21px;margin:26px 0 12px;letter-spacing:-.01em}
+  .feat .hero{margin-bottom:12px}
+  .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+  .learnbar{display:flex;align-items:center;gap:14px;margin:14px 0 0;padding:14px 18px;border-radius:16px;background:#fff7ef;border:1px solid #f1cfae;color:var(--ink);text-decoration:none}
+  .learnbar:hover{border-color:#d4520f}
+  .learnbar span{font-size:30px;flex:none}
+  .learnbar small{display:block;color:#c2410c;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+  .learnbar b{font-size:16px;line-height:1.35}
+  .learnbar i{margin-left:auto;font-style:normal;font-size:22px;color:#c2410c}
+  .fgrid .tool{border-color:#e6d3bd;box-shadow:0 2px 10px rgba(194,65,12,.06)}
+  .toolarea .finder{margin-top:0}
+  /* featured (hero) tool */
+  .hero{grid-column:1/-1;display:flex;gap:22px;align-items:center;padding:22px 24px;border-radius:20px;text-decoration:none;color:#fff;
+    background:linear-gradient(135deg,#4f46e5 0%,#6d5ce8 55%,#8b6cf0 100%);box-shadow:0 10px 30px rgba(79,70,229,.25);transition:transform .12s,box-shadow .12s;position:relative;overflow:hidden}
+  .hero:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(79,70,229,.33)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .hero img{width:96px;height:96px;flex:none;border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.2);border:3px solid rgba(255,255,255,.4)}
+  .hero .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px;margin-bottom:6px}
+  .hero h2{margin:0 0 4px;font-size:clamp(22px,3.4vw,28px);letter-spacing:-.01em}
+  .hero p{margin:0 0 12px;opacity:.92;font-size:15px;max-width:560px}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .hero .chips span{font-size:12.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:3px 10px;border-radius:999px}
+  .hero.tp{background:linear-gradient(135deg,#111827 0%,#1f2937 55%,#374151 100%);box-shadow:0 10px 30px rgba(17,24,39,.25)}
+  .hero.tp:hover{box-shadow:0 14px 36px rgba(17,24,39,.33)}
+  .hero.tp .go{color:#111827}
+  .hero.bd{background:linear-gradient(135deg,#1e3a8a 0%,#2c4fb8 55%,#3b82f6 100%);box-shadow:0 10px 30px rgba(30,58,138,.25)}
+  .hero.bd:hover{box-shadow:0 14px 36px rgba(30,58,138,.33)}
+  .hero.bd .go{color:#1e3a8a}
+  .hero.wb{background:linear-gradient(135deg,#0a3d27 0%,#0b4d2e 55%,#0b5a30 100%);box-shadow:0 10px 30px rgba(15,81,50,.25)}
+  .hero.wb:hover{box-shadow:0 14px 36px rgba(15,81,50,.33)}
+  .hero.wb .go{color:#0a3d27}
+  @keyframes wbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes wbPop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes wbSheen{0%{transform:translateX(-120%)}60%,100%{transform:translateX(220%)}}
+  @keyframes wbPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%,100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+  .hero.wb{overflow:hidden}
+  @media (prefers-reduced-motion:no-preference){
+    .hero.wb img{animation:wbFloat 3.6s ease-in-out infinite}
+    .hero.wb .chips span{animation:wbPop .5s ease-out both}
+    .hero.wb .chips span:nth-child(1){animation-delay:.15s}.hero.wb .chips span:nth-child(2){animation-delay:.3s}.hero.wb .chips span:nth-child(3){animation-delay:.45s}.hero.wb .chips span:nth-child(4){animation-delay:.6s}.hero.wb .chips span:nth-child(5){animation-delay:.75s}
+    .hero.wb .go{animation:wbPulse 2.4s ease-out infinite}
+    .hero.wb::before{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);animation:wbSheen 6s ease-in-out infinite;pointer-events:none}
+  }
+  .hero.mc{background:linear-gradient(135deg,#17224f 0%,#22306b 55%,#b88a12 135%);box-shadow:0 10px 30px rgba(34,48,107,.28);overflow:hidden}
+  .hero.mc:hover{box-shadow:0 14px 36px rgba(34,48,107,.38)}
+  .hero.mc .go{color:#22306b}
+  .mcsample{display:inline-block;margin:0 0 10px 6px;font-size:14px;font-weight:600;color:#22306b}
+  .mcwatch{all:unset;cursor:pointer;display:inline-block;margin:0 0 10px 12px;font-size:14px;font-weight:700;color:#b3123a;padding:4px 0}
+  .mcwatch:hover{text-decoration:underline}
+  .mcplayer{display:none;margin:4px 0 14px 6px;width:260px;max-width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .mcplayer iframe{width:100%;height:100%;border:0;display:block}
+  @keyframes mcSpin{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  @media (prefers-reduced-motion:no-preference){
+    .hero.mc img{animation:mcSpin 4.2s ease-in-out infinite;transform-origin:50% 50%}
+    .hero.mc .chips span{animation:wbPop .5s ease-out both}
+    .hero.mc .chips span:nth-child(1){animation-delay:.15s}.hero.mc .chips span:nth-child(2){animation-delay:.3s}.hero.mc .chips span:nth-child(3){animation-delay:.45s}.hero.mc .chips span:nth-child(4){animation-delay:.6s}.hero.mc .chips span:nth-child(5){animation-delay:.75s}
+    .hero.mc .go{animation:wbPulse 2.4s ease-out infinite}
+    .hero.mc::before{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.1),transparent);animation:wbSheen 7s ease-in-out infinite;pointer-events:none}
+  }
+  .hero.sc{background:linear-gradient(135deg,#1b1e24 0%,#2f343d 55%,#c2410c 130%);box-shadow:0 10px 30px rgba(27,30,36,.25)}
+  .hero.sc:hover{box-shadow:0 14px 36px rgba(27,30,36,.33)}
+  .hero.sc .go{color:#c2410c}
+  .ffl{font-style:normal;font-size:11px;font-weight:700;color:#0f8a7e;background:#e3f5f2;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:2px;white-space:nowrap}
+  .hero .go{display:inline-block;background:#fff;color:#4338ca;font-weight:700;padding:9px 18px;border-radius:999px;font-size:14px}
+  @media (max-width:600px){.tool img{width:48px;height:48px}.hero{flex-direction:column;align-items:flex-start;padding:20px}.hero img{width:72px;height:72px;border-radius:17px}}
+  .wa{display:inline-flex;align-items:center;gap:8px;background:#0f7a3d;color:#fff!important;text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;box-shadow:0 4px 12px rgba(37,211,102,.3)}
+  .wa:hover{background:#1ebe5b}
+  .wa svg{width:18px;height:18px;fill:#fff}
+  .sharebox{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 24px}
+  .sharebox b{display:block;font-size:16px}
+  .sharebox span{color:var(--dim);font-size:14px}
+  .perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:28px}
+  .perk{background:#fff7ef;border:1px solid #f6dcc8;border-radius:12px;padding:12px 14px;font-size:14px}
+  .perk b{display:block}
+  .srcs{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 24px;font-size:14px}
+  .srcs b{display:block;font-size:16px}
+  .srcs>span{color:var(--dim)}
+  .srcs ul{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 16px}
+  .srcs a{color:#0f8a7e;text-decoration:none;font-weight:600}
+  .srcs a:hover{text-decoration:underline}
+  .srcs li::before{content:"↗ ";color:var(--dim)}
+  .srcs a{display:inline-block;padding:7px 0}
+  .vid{display:flex;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin:22px 0 0}
+  .vplayer{flex:none;width:240px;max-width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+  .vplayer iframe{width:100%;height:100%;border:0;display:block}
+  .vposter{all:unset;cursor:pointer;display:block;position:relative;width:100%;height:100%}
+  .vposter picture{display:block;width:100%;height:100%}
+  .vposter img{width:100%;height:100%;object-fit:cover;display:block}
+  .vbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(225,29,72,.92);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;padding-left:5px;box-sizing:border-box;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .vposter:hover .vbtn,.vposter:focus-visible .vbtn{transform:translate(-50%,-50%) scale(1.08)}
+  .vtext{display:flex;flex-direction:column;gap:6px}
+  .vtag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e11d48}
+  .vtext b{font-size:clamp(20px,3vw,26px);line-height:1.15}
+  .vtext>span{color:var(--dim);font-size:15px;max-width:520px}
+  .vtext .vsi{color:#c2410c;font-weight:700;font-family:"Nirmala UI","Iskoola Pota",inherit}
+  .vtext .cta{margin-top:6px}
+  @media (max-width:600px){.vid{flex-direction:column;align-items:stretch}.vplayer{width:min(100%,320px);margin:0 auto}}
+  .help{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 24px}
+  .help h2{font-size:20px;margin:0 0 12px}
+  .help .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .help .opt{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#faf6f1}
+  .help .opt h3{font-size:16px;margin:0 0 6px}.help .opt p{margin:0 0 12px;color:#3a3a3e;font-size:15px}
+  .help .opt a.btn{display:inline-block;border:1.5px solid #14213d;color:#14213d;text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px}
+  .help .small{margin:12px 0 0;font-size:13px;color:var(--dim)}
+  @media(max-width:640px){.help .two{grid-template-columns:1fr}}
+  .about,.faq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 24px}
+  .about h2,.faq h2{font-size:20px;margin:0 0 10px}
+  .about p{margin:0 0 10px;color:#3a3a3e;max-width:720px}
+  .faq details{border-top:1px solid var(--line);padding:10px 0}
+  .faq details:first-of-type{border-top:0}
+  .faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--accent);font-weight:700}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:8px 0 0;color:#3a3a3e;max-width:720px}
+  footer{border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--dim);display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center}
+  footer a{color:inherit}
+/* ---- intro overlay (CSS only, ~3s) ---- */
+#kitIntro{position:fixed;inset:0;z-index:9999;background:#14213d;display:grid;place-items:center;
+  animation:kiOut .35s ease-in .55s forwards;cursor:pointer}
+#kitIntro .grid{display:grid;grid-template-columns:repeat(2,clamp(56px,16vw,96px));gap:clamp(10px,3vw,16px)}
+#kitIntro i{aspect-ratio:1;border-radius:22%;background:#fff;opacity:0;transform:scale(.3);
+  box-shadow:0 0 30px 6px rgba(255,255,255,.55);animation:kiSq .25s cubic-bezier(.2,1.4,.4,1) forwards}
+#kitIntro i:nth-child(1){animation-delay:.03s}#kitIntro i:nth-child(2){animation-delay:.1s}
+#kitIntro i:nth-child(3){animation-delay:.17s}#kitIntro i:nth-child(4){animation-delay:.24s}
+#kitIntro .grid{animation:kiBlink .2s .35s 1}
+#kitIntro b{position:absolute;bottom:14%;left:0;right:0;text-align:center;color:#fff;font:600 clamp(16px,3.5vw,22px) "Segoe UI",sans-serif;
+  opacity:0;animation:kiTxt .25s ease .2s forwards;letter-spacing:.02em}
+#kitIntro b em{color:#f26b1d;font-style:normal}
+#kitIntro small{position:absolute;bottom:18px;right:18px;color:#ffffff88;font:12px sans-serif}
+@keyframes kiSq{to{opacity:1;transform:scale(1)}}
+@keyframes kiBlink{50%{transform:scaleY(.08)}}
+@keyframes kiTxt{to{opacity:1}}
+/* light floods out from the squares and reveals the page */
+@keyframes kiOut{0%{clip-path:circle(150% at 50% 50%);background:#14213d}
+  40%{background:#ffe9d6}
+  100%{clip-path:circle(0% at 50% 50%);background:#ffe9d6;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#kitIntro{display:none}}
+</style>
+<link rel="alternate" hreflang="en" href="https://worktoolkit.app/">
+<link rel="alternate" hreflang="si" href="https://worktoolkit.app/si/">
+</head>
+<body>
+<div id="kitIntro" aria-hidden="true"><div class="grid"><i></i><i></i><i></i><i></i></div><b>අඳුරේ ඉන්න එපා. <em>AI පත්තු කරන්න.</em></b><small>මග හරින්න tap කරන්න</small></div>
+<script>(function(){var e=document.getElementById("kitIntro");function x(){e&&e.remove();e=null}try{if(sessionStorage.getItem("kitSeen")){x();return}sessionStorage.setItem("kitSeen","1")}catch(_){}e.addEventListener("click",x);addEventListener("keydown",x,{once:true});setTimeout(x,1000)})();</script>
+<div class="wrap">
+  <div class="brand"><img src="../icons/kit-192.png" alt=""><span id="bBrand"></span></div>
+  <h1 id="bTitle">නොමිලේ online tools <span>Business, වැඩ, ඉගෙනීම සහ එදිනෙදා ජීවිතයට</span></h1>
+  <p class="lead" id="bTag">එකම තැනක online tools 35ක්: AI prompts, invoices, PDF, calculators, photos, QR codes සහ තව බොහෝ දේ.</p>
+  <p class="why"><b>ඇයි Work Toolkit?</b> <span>🙅 Sign-up ඕන නෑ</span> <span>🔒 Files ඔයාගේ device එකේම තියෙනවා</span> <span>✈ එක පාරක් open කළාම internet නැතුවත් වැඩ</span> <span>🆓 නොමිලේ</span></p>
+  <nav class="secs" aria-label="කොටස්"><a href="../" data-en lang="en" hreflang="en"><b>English</b></a><a href="../small-business/" lang="si">🏪 පොඩි business AI උදව්</a><a href="../ai/">🤖 AI Hub</a><a href="../prompts/">🧩 Prompt Library</a><a href="../website/">🌐 ඔයාගේ business එකට</a><a href="../money/">💰 Money Compass</a><a href="../learn/">📚 ඉගෙන ගන්න</a><a href="../countdown/">⏳ Countdown</a><a href="#tools">🛠 සියලු tools</a><a href="../maths-lessons/si/">🧮 ගණිතය</a></nav>
+  <div class="feat feat-top" style="margin:18px 0 6px">
+    <a class="hero wb" href="../website/">
+      <img src="../icons/website-192.png" alt="" width="96" height="96">
+      <div>
+        <span class="tag">හැම business එකකටම</span>
+        <h2>පිටු එකේ website එකක් හදන්න</h2>
+        <p>වඩු වැඩ, plumbing, විදුලි වැඩ, පිරිසිදු කිරීම්, tuition, caregiver, කඩ සහ guesthouse වලට phone එකට ගැළපෙන සරල පිටුවක්. ඔයාගේ business වර්ගය type කරන්නත් පුළුවන්. Link එක හෝ QR code එක share කරන්න, customers WhatsApp එකෙන් message කරනවා.</p>
+        <div class="chips"><span>💬 WhatsApp button</span><span>▦ QR code</span><span>🍽️ Menu සහ මිල</span><span>🌐 English · සිංහල · தமிழ்</span><span>🆓 නොමිලේ</span></div>
+        <span class="go">මගේ පිටුව හදන්න →</span>
+      </div>
+    </a>
+    <a class="hero mc" href="../money/">
+      <img src="../icons/money-192.png" alt="" width="96" height="96">
+      <div>
+        <span class="tag">අලුත් · හැමෝටම</span>
+        <h2>Money Compass</h2>
+        <p>ඔයාගේ සල්ලි යන්නේ කොහෙටද, ඉදිරියට මොකද වෙන්නේ කියලා බලන්න. වියදම් සහ බිල්පත් සටහන් කරන්න, මාසික report එකක් ගන්න, බඩු මිල ඉහළ යද්දී ඊළඟ අවුරුදු 10ට ආදායම ඇති වෙයිද බලන්න, නැත්නම් සැලසුමක් ගන්න.</p>
+        <div class="chips"><span>📊 මාසික report (PDF)</span><span>🔭 අවුරුදු 10ක අනාගත පරීක්ෂාව</span><span>🎤 කටහඬින් විධාන</span><span>🌐 English · සිංහල · தமிழ்</span><span>🔒 ඔයාගේ device එකේම තියෙනවා</span></div>
+        <span class="go">Money Compass open කරන්න →</span>
+      </div>
+    </a>
+    <a class="mcsample" href="../money/_sample-report.pdf" download="Money-Compass-sample-report.pdf">📄 නියැදි report එකක් බලන්න (PDF)</a>
+    <button type="button" class="mcwatch" id="mcWatch" aria-expanded="false">▶ Money Compass video එක බලන්න</button> <a class="mcwatch" href="https://youtu.be/wD6saNsXL0A" target="_blank" rel="noopener">YouTube එකේ open කරන්න ↗</a>
+    <div class="mcplayer" id="mcPlayer"></div>
+  </div>
+  <nav class="qstart" aria-label="ඉක්මන් ආරම්භය">
+    <a href="../resize-image-to-50kb/" data-q="photo"><span aria-hidden="true">📷</span>Photo එකක් කුඩා කරන්න<small>20, 50 හෝ 100 KB ට අඩු කරන්න</small></a>
+    <a href="../compress-pdf-to-200kb/" data-q="pdf"><span aria-hidden="true">📄</span>PDF එකක් කුඩා කරන්න<small>200 KB ට අඩු හෝ ඕන ගාණකට</small></a>
+    <a href="../docs/" data-q="quotation"><span aria-hidden="true">🧾</span>Quotation එකක් හදන්න<small>ඊට පස්සේ invoice එකක් කරන්න</small></a>
+  </nav>
+  <div class="cta">
+    <button class="btn pri" id="installBtn" onclick="kitInstall()">⬇ නොමිලේ install කරන්න</button>
+    <span class="note" id="installNote">Android, iPhone, Windows සහ Mac</span>
+  </div>
+
+  <section class="feat" aria-labelledby="featH">
+    <h2 class="sh" id="featH">⭐ විශේෂ tools</h2>
+    <a class="hero" href="../prompts/">
+      <img src="../icons/prompts-192.png" alt="" width="96" height="96">
+      <div>
+        <span class="tag">හැමෝටම AI</span>
+        <h2>AI Prompt Library</h2>
+        <p>AI එකට මොනවා type කරන්නද දන්නේ නැද්ද? ChatGPT, Claude, Gemini සඳහා හදලා තියෙන prompts. හිස් තැන් පුරවලා copy කරලා paste කරන්න. AI අත්දැකීම් ඕන නෑ.</p>
+        <div class="chips"><span>✍️ Posts සහ ලිපි</span><span>💼 Business</span><span>🎓 ඉගෙනීමට උදව්</span><span>🖼️ Picture prompts</span><span>💰 සල්ලි ඉතිරි කරන්න</span></div>
+        <span class="go">Prompt Library open කරන්න →</span>
+      </div>
+    </a>
+    <div class="fgrid">
+      <a class="tool" href="../pdf/"><img src="../icons/pdf-192.png" alt="" width="56" height="56"><div><b>PDF Kit</b><span>Form එකේ “PDF 200 KB ට අඩු” කියලද? කුඩා කරන්න, සහතික එක PDF එකකට එකතු කරන්න, හෝ කඩදාසි photos PDF එකක් කරන්න.</span><i class="tags"><em class="dv">🔒 Files ඔයාගේ device එකේම තියෙනවා</em></i></div></a>
+      <a class="tool" href="../photo/"><img src="../icons/photo-192.png" alt="" width="56" height="56"><div><b>Forms සඳහා Photo</b><span>Form එකේ “photo 50 KB ට අඩු” හෝ “අත්සන 20 KB ට අඩු” කියලද? තත්පර කිහිපයකින් හදන්න. ගෙදරින්ම passport සහ visa photos, print sheet එකත් එක්ක.</span><i class="tags"><em class="dv">🔒 Files ඔයාගේ device එකේම තියෙනවා</em></i></div></a>
+    <a class="tool" href="../qr/"><img src="../icons/qr-192.png" alt="" width="56" height="56"><div><b>QR Code Maker</b><span>කවුන්ටරයට WhatsApp, Wi-Fi හෝ bank QR එකක් ඕනද? කඩේ නම දාලා print කරන්න. නොමිලේ, කල් ඉකුත් වෙන්නේ නෑ.</span></div></a>
+      <a class="tool" href="../docs/"><img src="../icons/docs-192.png" alt="" width="56" height="56"><div><b>Invoices, Quotations &amp; Receipts</b><span>Customers වෙලාවට ගෙවන්නේ නැද්ද? Quotation එකක් යවන්න, එක tap එකකින් invoice කරන්න, තාම ණය කවුද කියලා බලන්න.</span><i class="tags"><em class="dv">🔒 Files ඔයාගේ device එකේම තියෙනවා</em></i></div></a>
+      <a class="tool" href="../cv/"><img src="../icons/cv-192.png" alt="" width="56" height="56"><div><b>CV Maker <em class="nw">අලුත්</em></b><span>Job advert එකේ “CV එක එවන්න” කියලද? විනාඩි කිහිපයකින් පිරිසිදු CV එකක් හදන්න: templates 3ක්, photo, PDF සහ Word. නොමිලේ download, sign-up නෑ, මොකවත් upload වෙන්නේ නෑ.</span><i class="tags"><em class="dv">🔒 ඔයාගේ CV එක ඔයාගේ device එකේම</em></i></div></a>
+      <a class="tool" href="../teleprompter/"><img src="../icons/teleprompter-192.png" alt="" width="56" height="56"><div><b>Teleprompter</b><span>Camera එක ඉස්සරහ වචන අමතක වෙනවද? Lens එක දිහා බලාගෙන script එක කියවන්න. Smooth scroll, වේගය සහ mirror mode.</span></div></a>
+    <a class="tool" href="../recorder/"><img src="../icons/recorder-192.png" alt="" width="56" height="56"><div><b>Screen Recorder</b><span>කෙනෙකුට වැඩක් කරන හැටි පෙන්වන්න ඕනද? Screen එක record කරන්න, කපන්න, Shorts වලට 9:16 කරලා MP4 එකක් save කරන්න. Watermark නෑ.</span></div></a>
+      <a class="tool" href="../calculators/"><img src="../icons/calculators-192.png" alt="" width="56" height="56"><div><b>Calculators 40ක්</b><span>මේ lease එක හෝ loan එක උගුලක්ද? මට හරියට ගෙවනවද? Leasing, loans, රත්‍රන්, පඩි සහ EPF, overtime, Korea පඩි, Gulf gratuity සහ තව 30ක්.</span></div></a>
+    </div>
+  </section>
+
+  <a class="learnbar" href="../learn/how-to-use-ai/si/"><span aria-hidden="true">🤖</span><div><small>අලුත් මාර්ගෝපදේශයක් · 🔊 අහන්න</small><b>AI පාවිච්චි කරන හැටි: වැඩිහිටියන්ට සහ ශිෂ්‍යයන්ට සරල මාර්ගෝපදේශයක්</b></div><i aria-hidden="true">→</i></a>
+  <a class="learnbar" href="../ai/this-week/2026-12-20/si/"><span aria-hidden="true">🗞️</span><div><small>මේ සතියේ AI · දෙසැ. 20</small><b>AI අලුත් දේවල් 5ක් සරලව, සහ try කරන්න එක දෙයක්</b></div><i aria-hidden="true">→</i></a>
+  <a class="learnbar" href="../learn/emergency-fund/si/"><span aria-hidden="true">💰</span><div><small>අලුත් මාර්ගෝපදේශයක් · 🔊 අහන්න · English සහ සිංහල</small><b>හදිසි අරමුදලක් කොච්චර ඕනද? සරල calculator එකක්</b></div><i aria-hidden="true">→</i></a>
+
+
+  <h2 class="sh" style="margin-top:28px">🔎 සියලු tools</h2>
+  <div class="toolarea">
+  <section class="finder" aria-label="Tool එකක් හොයන්න">
+    <input type="search" id="tq" placeholder="Tools හොයන්න: invoice, PDF, 50 KB, QR, පඩි…" aria-label="Tools හොයන්න" autocomplete="off">
+    <div class="tabs" role="tablist" aria-label="Tool වර්ග">
+      <button role="tab" data-c="all" aria-selected="true">සියල්ල 35</button>
+      <button role="tab" data-c="business" aria-selected="false">💼 Business</button>
+      <button role="tab" data-c="docs" aria-selected="false">📄 ලිපි සහ Photos</button>
+      <button role="tab" data-c="ai" aria-selected="false">🎥 AI සහ Video</button>
+      <button role="tab" data-c="calc" aria-selected="false">🧮 Calculators</button>
+      <button role="tab" data-c="everyday" aria-selected="false">📅 එදිනෙදා සහ ඉගෙනීම</button>
+    </div>
+  </section>
+
+  <div class="grid" id="tools">
+    <a class="tool" href="../prompts/" data-cat="ai business" data-k="ai prompts chatgpt claude gemini posts marketing pictures"><img src="../icons/prompts-192.png" alt="" width="56" height="56"><div><b>AI Prompt Library</b><span>ChatGPT එකට මොනවා type කරන්නද දන්නේ නැද්ද? Posts, සැලසුම්, ඉගෙනීම, සල්ලි පරීක්ෂා සහ pictures සඳහා හිස් තැන් පුරවන prompts.</span></div></a>
+    <a class="tool" href="../pdf/" data-cat="docs" data-k="pdf merge join compress jpg to pdf scan smaller"><img src="../icons/pdf-192.png" alt="" width="56" height="56"><div><b>PDF Kit <em class="nw">අලුත්</em></b><span>Form එකේ “PDF 200 KB ට අඩු” කියලද? කුඩා කරන්න, සහතික එක PDF එකකට එකතු කරන්න, හෝ කඩදාසි photos PDF එකක් කරන්න.</span><i class="tags"><em class="dv">🔒 Files ඔයාගේ device එකේම තියෙනවා</em></i></div></a>
+    <a class="tool" href="../photo/" data-cat="docs" data-k="photo resize kb 50kb 20kb signature passport visa compress image application"><img src="../icons/photo-192.png" alt="" width="56" height="56"><div><b>Forms සඳහා Photo <em class="nw">අලුත්</em></b><span>Form එකේ “photo 50 KB ට අඩු” හෝ “අත්සන 20 KB ට අඩු” කියලද? තත්පර කිහිපයකින් හදන්න. ගෙදරින්ම passport සහ visa photos, print sheet එකත් එක්ක.</span><i class="tags"><em class="dv">🔒 Files ඔයාගේ device එකේම තියෙනවා</em></i></div></a>
+    <a class="tool" href="../qr/" data-cat="business" data-k="qr code whatsapp wifi bank link scan print"><img src="../icons/qr-192.png" alt="" width="56" height="56"><div><b>QR Code Maker</b><span>කවුන්ටරයට WhatsApp, Wi-Fi හෝ bank QR එකක් ඕනද? කඩේ නම දාලා print කරන්න. නොමිලේ, කල් ඉකුත් වෙන්නේ නෑ.</span></div></a>
+    <a class="tool" href="../docs/" data-cat="business" data-k="invoice quotation bill receipt proforma whatsapp pdf who owes customer"><img src="../icons/docs-192.png" alt="" width="56" height="56"><div><b>Invoices සහ Quotations</b><span>Customers වෙලාවට ගෙවන්නේ නැද්ද? Quotation එකක් යවන්න, එක tap එකකින් invoice කරන්න, තාම ණය කවුද බලන්න. English, සිංහල, தமிழ்.</span><i class="tags"><em class="dv">🔒 Files ඔයාගේ device එකේම තියෙනවා</em></i></div></a>
+    <a class="tool" href="../cv/" data-cat="docs business" data-k="cv resume curriculum vitae job application template ats cover letter"><img src="../icons/cv-192.png" alt="" width="56" height="56"><div><b>CV Maker <em class="nw">අලුත්</em></b><span>Job advert එකේ “CV එක එවන්න” කියලද? විනාඩි කිහිපයකින් පිරිසිදු CV එකක් හදන්න: templates 3ක්, photo, PDF සහ Word. නොමිලේ download, sign-up නෑ, මොකවත් upload වෙන්නේ නෑ.</span></div></a>
+    <a class="tool" href="../teleprompter/" data-cat="ai" data-k="teleprompter script video camera youtube tiktok presentation"><img src="../icons/teleprompter-192.png" alt="" width="56" height="56"><div><b>Teleprompter</b><span>Camera එක ඉස්සරහ වචන අමතක වෙනවද? Lens එක දිහා බලාගෙන script එක කියවන්න. Smooth scroll, වේගය සහ mirror mode.</span></div></a>
+    <a class="tool" href="../recorder/" data-cat="ai" data-k="screen recorder record mp4 shorts video tutorial lesson"><img src="../icons/recorder-192.png" alt="" width="56" height="56"><div><b>Screen Recorder</b><span>කෙනෙකුට වැඩක් කරන හැටි පෙන්වන්න ඕනද? Screen එක record කරන්න, කපන්න, Shorts වලට 9:16 කරලා MP4 එකක් save කරන්න. Watermark නෑ.</span><i class="tags"><em class="dv">🔒 Files ඔයාගේ device එකේම තියෙනවා</em></i></div></a>
+    <a class="tool" href="../calculators/" data-cat="calc" data-k="calculator loan emi leasing gold salary epf etf overtime bmi marks gpa korea gulf gratuity tax vat"><img src="../icons/calculators-192.png" alt="" width="56" height="56"><div><b>Calculators 40ක්</b><span>මේ lease එක හෝ loan එක උගුලක්ද? මට හරියට ගෙවනවද? Leasing, loans, රත්‍රන්, පඩි සහ EPF, overtime, Korea පඩි, Gulf gratuity සහ තව 30ක්.</span></div></a>
+    <a class="tool" href="../scientific/" data-cat="calc study" data-k="scientific calculator casio formulas statistics equation student engineer exam"><img src="../icons/scientific-192.png" alt="" width="56" height="56"><div><b>Scientific Calculator</b><span>විභාගයට කලින් calculator එකක් නැද්ද? Casio fx-82 / fx-991 වගේ වැඩ කරනවා, statistics, equation solver සහ formulas එක්ක.</span></div></a>
+    <a class="tool" href="../focus/" data-cat="everyday" data-k="focus timer pomodoro study"><img src="../icons/focus-192.png" alt="" width="56" height="56"><div><b>Focus Timer</b><span>Phone එක අතින් තියන්න බැරිද? විනාඩි 25ක අවධාන වාර, කෙටි විවේක සහ දවසේ ගණන.</span></div></a>
+    <a class="tool" href="../notes/" data-cat="everyday" data-k="notes sticky memo"><img src="../icons/notes-192.png" alt="" width="56" height="56"><div><b>Sticky Notes</b><span>කඩදාසි කෑලිවල අදහස් නැති වෙනවද? Type කරද්දීම save වෙන පාට notes. Pin, search සහ backup.</span></div></a>
+    <a class="tool" href="../countdown/" data-cat="everyday" data-k="countdown timer days until christmas new year thanksgiving super bowl easter avurudu sinhala tamil new year holiday"><img src="../icons/kit-192.png" alt="" width="56" height="56"><div><b>Countdown Timers <em class="nw">අලුත්</em></b><span>නත්තලට, අලුත් අවුරුද්දට, Thanksgiving හෝ අවුරුදු උත්සවයට තව දවස් කීයද? Share කරන්න පුළුවන් live countdowns, ඔයාගේ දවස් වලටත්.</span></div></a>
+    <a class="tool" href="../voice/" data-cat="everyday business" data-k="voice to text speech dictation sinhala english speak type microphone සිංහල"><img src="../icons/voice-192.png" alt="" width="56" height="56"><div><b>Voice to Text <em class="nw">අලුත්</em></b><span>සිංහල type කරන්න හිමිහිට වැඩිද? කතා කරන්න, වචන type වෙනවා, සිංහලෙන් හෝ English වලින්. Copy, save හෝ WhatsApp එකෙන් යවන්න.</span><i class="tags"><em class="dv">🌐 කටහඬ process වෙන්නේ ඔයාගේ browser එකෙන්</em></i></div></a>
+    <a class="tool" href="../visit-sri-lanka/" data-cat="everyday" data-k="visit sri lanka tourist travel phrasebook sinhala phrases taxi tuk tuk hindi russian german chinese french සිංහල"><img src="../icons/kit-192.png" alt="" width="56" height="56"><div><b>Visit Sri Lanka Phrasebook <em class="nw">අලුත්</em></b><span>සංචාරකයින්ට සිංහල වාක්‍ය: taxi, කෑම, hotel, shopping සහ හදිසි අවස්ථා. උච්චාරණය, audio සහ driver ට පෙන්වන screen, භාෂා 6කින්.</span></div></a>
+    <a class="tool" href="../singlish/" data-cat="everyday business" data-k="singlish sinhala unicode converter type sinhala english letters transliteration සිංහල"><img src="../icons/singlish-192.png" alt="" width="56" height="56"><div><b>Singlish to Sinhala <em class="nw">අලුත්</em></b><span>English අකුරෙන් සිංහල type කරන්න, type කරද්දීම සිංහල Unicode ලැබෙනවා. Copy, share හෝ download කරන්න.</span><i class="tags"><em class="dv">🔒 ඔයාගේ device එකේම තියෙනවා</em></i></div></a>
+    <a class="tool" href="../shorten/" data-cat="everyday business" data-k="short link url shortener shorten long link qr whatsapp click count"><img src="../icons/qr-192.png" alt="" width="56" height="56"><div><b>Short Link Maker <em class="nw">අලුත්</em></b><span>Link එක share කරන්න දිග වැඩිද? ඔයාගේ නමත් එක්ක කෙටි worktoolkit.app link එකක්, QR code එකක් සහ click ගණනක්.</span></div></a>
+    <a class="tool" href="../planner/" data-cat="everyday" data-k="planner tasks homework reminders calendar study timetable to do"><img src="../icons/planner-192.png" alt="" width="56" height="56"><div><b>Study &amp; Work Planner</b><span>Homework එක හෝ deadline එක ආයෙත් අමතක වුණාද? දවස් සහිත වැඩ, Google Calendar reminders සහ විෂය අනුව save කළ links.</span></div></a>
+    <a class="tool" href="../maths-lessons/si/" data-cat="everyday" data-k="maths lessons math lesson pythagorean theorem pythagoras halves quarters fractions children kids grade 3 grade 9 draw step by step school"><img src="../icons/planner-192.png" alt="" width="56" height="56"><div><b>ගණිත පාඩම් <em class="nw">අලුත්</em></b><span>Next ඔබලා පින්තූරය පියවරෙන් පියවර ඇඳෙන හැටි බලන්න: Pythagorean theorem, අඩ සහ හතරෙන් එක. AI නෑ, ළමයින්ට ආරක්ෂිතයි. English සහ සිංහල.</span></div></a>
+    <a class="tool" href="../maths-tutor/si/" data-cat="everyday" data-k="maths tutor math tutor ai tutor homework students school a/l o/l combined mathematics grade study prompt chatgpt claude gemini learn"><img src="../icons/planner-192.png" alt="" width="56" height="56"><div><b>AI ගණිත ගුරුවරයා <em class="nw">අලුත්</em></b><span>ගණිතයේ හිරවුණාද? මට්ටම සහ මාතෘකාව තෝරන්න, ChatGPT, Claude හෝ Gemini පියවරෙන් පියවර උගන්වන prompt එකක් ගන්න. නියැදි පාඩමක් තියෙනවා. 1 ශ්‍රේණියේ සිට A/L දක්වා.</span></div></a>
+    <a class="tool" href="../sop/" data-cat="business" data-k="sop standard operating procedure work instruction procedure iso haccp checklist training factory manufacturing quality safety"><img src="../icons/sop-192.png" alt="" width="56" height="56"><div><b>SOP Generator <em class="nw">අලුත්</em></b><span>Audit එකකට හෝ buyer කෙනෙකුට SOP ඕනද? ආරක්ෂාව, පියවර, quality checks සහ approval එක්ක විනාඩි කිහිපයකින් ලියන්න. Checklist සහ training record එකත්.</span></div></a>
+    <a class="tool" href="../booking/" data-cat="business" data-k="booking appointment salon clinic tutor schedule whatsapp"><img src="../icons/booking-192.png" alt="" width="56" height="56"><div><b>Booking Link <em class="nw">අලුත්</em></b><span>“කීයටද free?” messages වලින් මහන්සිද? Customers ඔයාගේ free booking පිටුවෙන් වෙලාවක් තෝරනවා, ඒක ඔයාගේ WhatsApp එකට එනවා.</span></div></a>
+    <a class="tool" href="../shots/" data-cat="ai" data-k="shot list video plan filming storyboard"><img src="../icons/shots-192.png" alt="" width="56" height="56"><div><b>Shot List <em class="nw">අලුත්</em></b><span>ගෙදර ඇවිත් shot එකක් මග හැරුණු බව තේරුණාද? Video එකේ හැම shot එකක්ම කලින් සැලසුම් කරලා film කරද්දී tick කරන්න.</span></div></a>
+    <a class="tool" href="../welcome/" data-cat="business" data-k="guest welcome homestay hotel airbnb wifi checkout rules"><img src="../icons/welcome-192.png" alt="" width="56" height="56"><div><b>Guest Welcome Page <em class="nw">අලුත්</em></b><span>Guests ආයෙ ආයෙත් Wi-Fi password අහනවද? Wi-Fi, check-out වෙලාව, නිවසේ නීති සහ ළඟ තැන් එක පිටුවක, කාමරයකට QR card එකක් එක්ක.</span></div></a>
+    <a class="tool" href="../menu/" data-cat="business" data-k="menu price list restaurant cafe shop salon driver whatsapp order qr"><img src="../icons/menu-192.png" alt="" width="56" height="56"><div><b>Menu &amp; Price-List Page <em class="nw">අලුත්</em></b><span>“මොනවද තියෙන්නේ, කීයද?” කියලා customers අහනවද? ඔයාගේ menu එක හෝ මිල list එක QR code එකක් සහිත phone පිටුවකට දාන්න. Orders සහ bookings WhatsApp එකට එනවා.</span></div></a>
+    <a class="tool" href="../food-cost-calculator/" data-cat="business" data-k="food cost calculator restaurant menu profit recipe costing portion price cafe"><img src="../icons/food-cost-192.png" alt="" width="56" height="56"><div><b>Food Cost Calculator <em class="nw">අලුත්</em></b><span>කුමන කෑමෙන්ද ලාභ කියලා විශ්වාස නැද්ද? Portion එකක වියදම, food cost % සහ menu එකට හරි මිල බලන්න. නොමිලේ, English සහ සිංහල.</span></div></a>
+    <a class="tool" href="../direct-booking-calculator/" data-cat="business" data-k="direct booking calculator guesthouse hotel commission booking.com agora discount whatsapp"><img src="../icons/direct-booking-192.png" alt="" width="56" height="56"><div><b>Direct Booking Calculator <em class="nw">අලුත්</em></b><span>Booking.com එකට 15%ක් ගෙවනවද? කෙලින්ම booking ගත්තොත් කොච්චර ඉතුරු වෙනවද බලලා, පරණ guests ට WhatsApp offer එකක් යවන්න.</span></div></a>
+    <a class="tool" href="../trip-profit-calculator/" data-cat="business" data-k="trip profit calculator driver taxi van tuk fuel cost fare per km hire"><img src="../icons/trip-profit-192.png" alt="" width="56" height="56"><div><b>Trip Profit Calculator <em class="nw">අලුත්</em></b><span>ඒ hire එකෙන් ඇත්තටම සල්ලි හම්බ වෙනවද? ඉන්ධන වියදම, km එකක ලාභය සහ අවම ගාස්තුව බලන්න. Taxi, van සහ tuk drivers ලාට.</span></div></a>
+    <a class="tool" href="../review-qr/" data-cat="business" data-k="google review qr code card customers feedback reviews whatsapp"><img src="../icons/review-qr-192.png" alt="" width="56" height="56"><div><b>Review Request QR <em class="nw">අලුත්</em></b><span>Google reviews වැඩිපුර ඕනද? Customers ව review පිටුවට ගෙනියන QR card එකක් print කරන්න, English සහ සිංහල WhatsApp ඉල්ලීමක් copy කරන්න.</span></div></a>
+    <a class="tool" href="../website/" data-cat="business" data-k="website one page business guesthouse driver restaurant shop salon builder qr flyer carpenter plumber electrician painter cleaner tutor tuition mason ac repair hire transport"><img src="../icons/website-192.png" alt="" width="56" height="56"><div><b>පිටු එකේ website එකක් හදන්න <em class="nw">අලුත්</em></b><span>තාම website එකක් නැද්ද? ඔයාගේ කතාව, මිල, photos, map සහ WhatsApp button එක්ක සරල එක පිටු site එකක් හදන්න. Link එක share කරන්න, flyer එකක් print කරන්න හෝ පිටුව download කරන්න.</span></div></a>
+    <a class="tool" href="../timetable/" data-cat="business everyday" data-k="timetable class schedule surf yoga cooking salon appointments sessions places booking"><img src="../icons/timetable-192.png" alt="" width="56" height="56"><div><b>Timetable සහ පන්ති වේලාසටහන <em class="nw">අලුත්</em></b><span>“පන්තිය කීයටද?” කියලා අහලා මහන්සිද? අද පන්ති සහ සතිය පුරාම එක පිටුවක පෙන්වන්න. Customers WhatsApp එකෙන් book කරනවා.</span></div></a>
+    <a class="tool" href="../csv/" data-cat="business docs" data-k="csv excel spreadsheet clean duplicates phone numbers dates"><img src="../icons/csv-192.png" alt="" width="56" height="56"><div><b>CSV Cleaner <em class="nw">අලුත්</em></b><span>අදම දෙන්න ඕන අවුල් customer list එකක්ද? එක පාරින් duplicates සහ හිස් පේළි අයින් කරලා, නම්, phone numbers, දිනයන් සහ ගණන් හදන්න.</span><i class="tags"><em class="dv">🔒 Files ඔයාගේ device එකේම තියෙනවා</em></i></div></a>
+    <a class="tool" href="../best/" data-cat="docs" data-k="photos best sharp duplicates blurry party trip zip"><img src="../icons/best-192.png" alt="" width="56" height="56"><div><b>Best Photos Picker <em class="nw">අලුත්</em></b><span>Trip එකකින් photos 500ක්, තෝරන්න වෙලාවක් නැද්ද? සමාන ඒවා එකට දාලා හැම group එකකින්ම පැහැදිලිම එක තෝරනවා.</span><i class="tags"><em class="dv">🔒 Files ඔයාගේ device එකේම තියෙනවා</em></i></div></a>
+    <a class="tool" href="../screenshots/" data-cat="docs" data-k="screenshots sort organize rename folders zip"><img src="../icons/screenshots-192.png" alt="" width="56" height="56"><div><b>Screenshot Organizer <em class="nw">අලුත්</em></b><span>Phone එකේ screenshots පිරිලා හොයාගන්න බැරිද? මාසය, දවස හෝ app එක අනුව folders වලට පිරිසිදු නම් එක්ක වෙන් කරන්න.</span><i class="tags"><em class="dv">🔒 Files ඔයාගේ device එකේම තියෙනවා</em></i></div></a>
+    <a class="tool" href="../meeting/" data-cat="everyday business" data-k="meeting timer agenda countdown"><img src="../icons/meeting-192.png" alt="" width="56" height="56"><div><b>Meeting Timer <em class="nw">අලුත්</em></b><span>Meetings හැමවිටම පරක්කු වෙනවද? හැම මාතෘකාවකටම වෙනම වෙලාවක්, ලොකු countdown එකක් සහ වෙලාව ඉවර වෙන්න කලින් අනතුරු ඇඟවීමක්.</span></div></a>
+    <a class="tool" href="../money/" data-cat="everyday" data-k="money compass budget bills due date savings goals loan expenses cash flow"><img src="../icons/money-192.png" alt="" width="56" height="56"><div><b>Money Compass <em class="nw">අලුත්</em></b><span>සල්ලි යන්නේ කොහෙටද? වියදම්, බිල්පත් සහ දිනයන්, ඉතිරි කිරීම් ඉලක්ක සහ loans සටහන් කරලා, ඔයාගේ සල්ලිවල අනාගතය බලන්න.</span></div></a>
+    <a class="tool" href="../shopping/" data-cat="everyday" data-k="meal planner shopping list grocery week food"><img src="../icons/shopping-192.png" alt="" width="56" height="56"><div><b>කෑම සහ Shopping List <em class="nw">අලුත්</em></b><span>හැමදාම “අද මොනවා උයන්නද?” සතියේ කෑම සැලසුම් කරන්න, shopping list එක තනියම හැදෙනවා. WhatsApp එකෙන් යවන්න.</span></div></a>
+    <a class="tool" href="../break/" data-cat="everyday" data-k="break reminder stretch water eyes health"><img src="../icons/break-192.png" alt="" width="56" height="56"><div><b>විවේකයක් ගන්න</b><span>පැය ගණන් screen එක ඉස්සරහ ඉඳලා පිටයි ඇස් දෙකයි රිදෙනවද? නැගිටින්න, ඇඟ දිගහරින්න, වතුර බොන්න, ඇස් විවේක ගන්වන්න මෘදු මතක් කිරීම්.</span></div></a>
+    <a class="tool" href="../media/guides/ChatGPT-Image-Guide-Work-Kit.pdf" target="_blank" rel="noopener" data-cat="ai" data-k="chatgpt picture image guide pdf ad"><img src="../icons/prompts-192.png" alt="" width="56" height="56"><div><b>නොමිලේ මාර්ගෝපදේශය: ChatGPT pictures</b><span>පිටු 12ක්: ChatGPT වලින් කඩේට ad pictures හදන්න. ඇත්ත නියැදි සහ හදලා තියෙන prompts.</span></div></a>
+    <a class="tool" href="../media/guides/See-Inside-It-Brain-and-Phone.pdf" target="_blank" rel="noopener" data-cat="ai" data-k="ai picture prompts poster guide pdf brain phone"><img src="../icons/prompts-192.png" alt="" width="56" height="56"><div><b>නොමිලේ මාර්ගෝපදේශය: ඇතුළ බලන්න</b><span>Posters 2ක්, AI picture prompts 48ක්: මිනිස් මොළය සහ mobile phone එකක ඇතුළ බලන්න.</span></div></a>
+  </div>
+  <p class="none" id="tnone" hidden>Tool එකක් හම්බුණේ නෑ. ඔයාට ඕන දේ WhatsApp එකෙන් කියන්න: <a href="https://wa.me/94701500743" target="_blank" rel="noopener">+94 70 150 0743</a></p>
+  <h2 class="sh" id="guidesH" style="margin-top:28px">📚 මාර්ගෝපදේශ සහ ඉක්මන් විසඳුම්</h2>
+  <nav class="qlinks" aria-labelledby="guidesH">
+    <div><b>📄 Online form එකකට හදාගන්න</b><ul>
+      <li><a href="../resize-image-to-50kb/">Image එක 50 KB කරන්න</a></li>
+      <li><a href="../resize-image-to-100kb/">Image එක 100 KB කරන්න</a></li>
+      <li><a href="../resize-image-to-200kb/">Image එක 200 KB කරන්න</a></li>
+      <li><a href="../resize-image-to-30kb/">Photo හෝ අත්සන 30 KB කරන්න</a></li>
+      <li><a href="../resize-image-to-10kb/">අත්සන 10 KB කරන්න</a></li>
+      <li><a href="../resize-image-to-150kb/">Image එක 150 KB කරන්න</a></li>
+      <li><a href="../resize-image-to-500kb/">Image එක 500 KB කරන්න</a></li>
+      <li><a href="../resize-image-to-1mb/">Photo එක 1 MB ට අඩු කරන්න</a></li>
+      <li><a href="../heic-to-jpg/">HEIC එක JPG කරන්න (iPhone photos)</a></li>
+      <li><a href="../id-card-front-back-one-page/">ID card දෙපැත්ත එක පිටුවක</a></li>
+      <li><a href="../pdf-to-jpg/">PDF එක JPG කරන්න</a></li>
+      <li><a href="../remove-sound-from-video/">Video එකකින් සද්දය අයින් කරන්න</a></li>
+      <li><a href="../receipt-maker/">Receipt හදන්න</a></li>
+      <li><a href="../crop-photo/">Photo එක crop කරන්න</a></li>
+      <li><a href="../resize-image-to-20kb/">අත්සන හෝ photo 20 KB කරන්න</a></li>
+      <li><a href="../compress-pdf-to-100kb/">PDF එක 100 KB කරන්න</a></li>
+      <li><a href="../compress-pdf-to-200kb/">PDF එක 200 KB කරන්න</a></li>
+      <li><a href="../compress-pdf-to-300kb/">PDF එක 300 KB කරන්න</a></li>
+      <li><a href="../compress-pdf-to-500kb/">PDF එක 500 KB කරන්න</a></li>
+      <li><a href="../compress-pdf-to-1mb/">PDF එක 1 MB කරන්න</a></li>
+      <li><a href="../compress-pdf-to-2mb/">PDF එක 2 MB කරන්න</a></li>
+      <li><a href="../compress-pdf-to-50kb/">PDF එක 50 KB කරන්න</a></li>
+      <li><a href="../learn/passport-photo/si/">Passport photo: ප්‍රමාණය සහ නීති</a></li>
+      <li><a href="../uae-gratuity-calculator/">UAE gratuity calculator</a></li>
+      <li><a href="../send-money-home-calculator/">ගෙදරට සල්ලි යවන්න: වැඩිපුර ලැබෙන ක්‍රමය මොකක්ද?</a></li>
+      <li><a href="../cv-for-gulf-jobs/">Gulf රැකියා සඳහා CV</a></li>
+      <li><a href="../photo-for-uae-visa-forms/">UAE visa සහ job forms සඳහා photo</a></li>
+      <li><a href="../documents-for-job-abroad/">පිටරට රැකියාවට ලිපි: එක කුඩා PDF එකක්</a></li>
+      <li><a href="../free-invoice-maker/">නොමිලේ invoice හදන්න</a></li>
+      <li><a href="../jpg-to-pdf/">JPG එක PDF කරන්න</a></li>
+      <li><a href="../merge-pdf/">PDF files එකතු කරන්න</a></li>
+      <li><a href="../split-pdf/">PDF පිටු වෙන් කරන්න, අයින් කරන්න, කරකවන්න</a></li>
+      <li><a href="../resume-pdf-for-job-applications/">Resume PDF එක job application එකට ලොකු වැඩිද?</a></li>
+      <li><a href="../passport-photo-2x2-inch/">ගෙදරින් 2×2 inch passport photo</a></li>
+      <li><a href="../emi-calculator/">Loan EMI calculator</a></li>
+      <li><a href="../compound-interest-calculator/">Compound interest calculator</a></li>
+      <li><a href="../percentage-calculator/">ප්‍රතිශත calculator</a></li>
+      <li><a href="../discount-calculator/">Discount calculator</a></li>
+      <li><a href="../age-calculator/">වයස calculator</a></li>
+      <li><a href="../days-between-dates-calculator/">දින දෙකක් අතර දවස් ගාණ</a></li>
+      <li><a href="../bill-split-calculator/">බිල බෙදන්න සහ tip calculator</a></li>
+      <li><a href="../credit-card-payoff-calculator/">Credit card ණය ගෙවන calculator</a></li>
+      <li><a href="../vat-calculator/">VAT, sales tax සහ GST calculator</a></li>
+      <li><a href="../profit-margin-calculator/">ලාභ margin සහ markup calculator</a></li>
+      <li><a href="../savings-goal-calculator/">ඉතිරි කිරීම් ඉලක්ක calculator</a></li>
+      <li><a href="../fixed-deposit-calculator/">Fixed deposit පොලී calculator</a></li>
+      <li><a href="../fuel-cost-calculator/">ඉන්ධන වියදම් calculator</a></li>
+      <li><a href="../electricity-cost-calculator/">විදුලි උපකරණ වියදම් calculator</a></li>
+      <li><a href="../perches-to-square-feet-calculator/">පර්චස් වර්ග අඩි කරන calculator</a></li>
+      <li><a href="../bmi-calculator/">BMI calculator (දකුණු ආසියානු සීමා)</a></li>
+      <li><a href="../gpa-calculator/">GPA calculator</a></li>
+      <li><a href="../attendance-calculator/">පැමිණීම් calculator: පන්ති කීයක් මග හරින්න පුළුවන්ද?</a></li>
+      <li><a href="../hourly-to-salary-calculator/">පැයක පඩියෙන් මාසික පඩිය</a></li>
+      <li><a href="../cm-to-inches-converter/">සෙන්ටිමීටර් අඟල් කරන්න</a></li>
+      <li><a href="../kg-to-pounds-converter/">කිලෝ pounds කරන්න</a></li>
+      <li><a href="../celsius-to-fahrenheit-converter/">Celsius Fahrenheit කරන්න</a></li>
+    </ul></div>
+    <div><b>🤖 AI ඉගෙන ගන්න, පාවිච්චි කරන්න</b><ul>
+      <li><a href="../ai/">AI hub: මාර්ගෝපදේශ, prompts සහ පුවත්</a></li>
+      <li><a href="../learn/how-to-use-ai/si/">AI ආරක්ෂිතව පාවිච්චි කරන හැටි</a></li>
+      <li><a href="../ai/#weeks">මේ සතියේ AI (හැම ඉරිදාම)</a></li>
+      <li><a href="../prompts/">AI Prompt Library</a></li>
+      <li><a href="../maths-tutor/si/">ශිෂ්‍යයන්ට AI ගණිත ගුරුවරයා (1 ශ්‍රේණියේ සිට A/L)</a></li>
+      <li><a href="../maths-lessons/si/">ඇඳගෙන යන ගණිත පාඩම් (AI නෑ, ළමයින්ට ආරක්ෂිතයි)</a></li>
+    </ul></div>
+    <div><b>💡 සල්ලි සහ වැඩ මාර්ගෝපදේශ</b><ul>
+      <li><a href="../learn/">සියලු මාර්ගෝපදේශ (English සහ සිංහල)</a></li>
+      <li><a href="../tuk-tuk-driver-kit/">Tuk-tuk driver kit: මිල list, පිටුව සහ QR sticker</a></li>
+      <li><a href="../learn/money-lessons/si/">හොඳම පොත්වලින් සල්ලි පාඩම් 10ක්</a></li>
+      <li><a href="../learn/emergency-fund/si/">හදිසි අරමුදලක් කොච්චර ඕනද?</a></li>
+      <li><a href="../learn/tin-number/si/">TIN අංකය ලබා ගන්නේ කොහොමද (ශ්‍රී ලංකාව)</a></li>
+      <li><a href="../learn/epf-balance/si/">EPF balance එක බලන්නේ කොහොමද (ශ්‍රී ලංකාව)</a></li>
+      <li><a href="../learn/police-clearance/si/">Police clearance report එක ගන්නේ කොහොමද (ශ්‍රී ලංකාව)</a></li>
+      <li><a href="../learn/lost-nic/si/">නැති වුණු NIC එක ආයෙත් ගන්නේ කොහොමද (ශ්‍රී ලංකාව)</a></li>
+      <li><a href="../cv/">Job application එකට CV එකක් හදන්න</a></li>
+    </ul></div>
+  </nav>
+  </div>
+
+  <section class="help" aria-labelledby="helpH">
+    <h2 id="helpH">Setup කරගන්න උදව් ඕනද?</h2>
+    <div class="two">
+      <div class="opt"><h3>ඔයාම කරන්න</h3><p>මේ site එකේ ඕන tool එකක් පාවිච්චි කරන්න. නොමිලේ. Sign-up නෑ, phone එකෙත් වැඩ.</p><a class="btn" href="#tq">Tools බලන්න</a></div>
+      <div class="opt"><h3>අපි ඔයාට හදලා දෙන්නම්</h3><p>මේ tools වලින්ම ඔයාගේ business පිටුව, menu, booking link සහ QR codes අපි හදලා දෙන්නම්. ඔයාගේ business ගැන WhatsApp එකෙන් කියන්න.</p><a class="wa" href="https://wa.me/94701500743?text=Hello%2C%20I%20would%20like%20help%20setting%20up%20my%20business%20with%20Work%20Toolkit." target="_blank" rel="noopener" data-help-wa>WhatsApp එකෙන් අහන්න</a></div>
+    </div>
+    <p class="small">Setup කරලා දෙන්නේ අපි. Bookings, විකිණීම් හෝ reviews ලැබෙයි කියලා පොරොන්දු වෙන්න බෑ.</p>
+  </section>
+
+  <section class="vid" aria-labelledby="vidH">
+    <div class="vplayer" id="vplayer">
+      <button class="vposter" id="vplay" aria-label="Work Toolkit video එක play කරන්න"><img src="../img/promo-2026-tall.jpg" alt="Work Toolkit 2026 video: වැඩ, ඉගෙනීම සහ එදිනෙදා ජීවිතයට නොමිලේ tools"><span class="vbtn">▶</span></button>
+    </div>
+    <div class="vtext">
+      <span class="vtag">▶ අලුත් video · විනාඩි 3</span>
+      <b id="vidH">Work Toolkit වැඩ කරන හැටි බලන්න</b>
+      <span>Invoices, WhatsApp QR codes, 50 KB ට අඩු photo, PDF kit, WhatsApp booking, calculators 40ක් සහ තව දේවල්. බලලා, කඩයක් හෝ business එකක් කරන යාළුවෙකුට යවන්න.</span>
+      <span class="vsi">වැඩට නොමිලේ මෙවලම් — වීඩියෝව බලන්න</span>
+      <div class="cta">
+        <button class="btn pri" id="vWatch" onclick="document.getElementById('vplay').click()" hidden>▶ මෙතනම බලන්න</button>
+        <a class="btn" id="vYT" href="#" target="_blank" rel="noopener" hidden>YouTube එකේ open කරන්න ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="perks">
+    <div class="perk"><b>🔒 පෞද්ගලිකයි</b>ඔයාගේ notes සහ ගණන් ඔයාගේ device එකේම තියෙනවා. Account නෑ, මොකවත් upload වෙන්නේ නෑ.</div>
+    <div class="perk"><b>✈ Internet නැතුවත් වැඩ</b>Tool එකක් එක පාරක් open කළාම internet නැතුවත් වැඩ කරනවා. (PDF සහ HEIC tools පළමු වතාවේ engine එක load කරගන්නවා.)</div>
+    <div class="perk"><b>⚡ හැමවිටම අලුත්</b>Online ඉන්නකොට updates තනියම එනවා.</div>
+  </div>
+
+  <section class="about" aria-labelledby="aboutH">
+    <h2 id="aboutH">Work Toolkit ගැන</h2>
+    <p>Work Toolkit කියන්නේ එදිනෙදා වැඩ ලේසි කරන්න හදපු නොමිලේ online tools 35ක එකතුවක්.</p>
+    <p>පොඩි business එකක් කළත්, ඉගෙන ගත්තත්, ගෙදර ඉඳන් වැඩ කළත්, video හැදුවත්, එදිනෙදා වැඩ බලාගත්තත් එකම තැනකින් ප්‍රයෝජනවත් tools හම්බෙනවා.</p>
+    <p>Invoices සහ quotations හදන්න, පඩි සහ loans ගණන් බලන්න, photos කුඩා කරන්න, PDF හසුරුවන්න, QR codes හදන්න, spreadsheets පිළිවෙළ කරන්න සහ වැඩ සැලසුම් කරන්න.</p>
+    <p>Account හෝ sign-up ඕන නෑ. ඕන තැනක ඉඳන් phone, tablet හෝ computer එකෙන් පාවිච්චි කරන්න. ශ්‍රී ලංකාවේ හැදුවා, ලෝකේ හැමෝටම.</p>
+    <p><b>හදන්නේ කවුද:</b> Work Toolkit හදන්නේ ශ්‍රී ලාංකික ස්වාධීන නිර්මාණකරුවෙක් වන රත්න කුමාර. හැම tool එකක්ම ඔයාගේ browser එක ඇතුළේ වැඩ කරන නිසා ඔයා type කරන දේ සහ open කරන files ඔයාගේ device එකේම තියෙනවා. කියවන්න: <a href="../privacy/">privacy පිටුව</a>.</p>
+    <p><b>ප්‍රශ්න හෝ අලුත් tool අදහස් තියෙනවද?</b> <a class="wa" href="https://wa.me/94701500743" target="_blank" rel="noopener">WhatsApp කරන්න</a></p>
+  </section>
+
+  <section class="faq" aria-labelledby="faqH">
+    <h2 id="faqH">නිතර අහන ප්‍රශ්න</h2>
+    <details><summary>Work Toolkit කියන්නේ මොකක්ද?</summary><p>Business, ඉගෙනීම, වැඩ, මුදල් ගණනය, ලිපි සකස් කිරීම සහ එදිනෙදා වැඩ සඳහා නොමිලේ online tools 35ක එකතුවක්.</p></details>
+    <details><summary>Work Toolkit නොමිලේද?</summary><p>ඔව්. හැම tool එකක්ම නොමිලේ, account හෝ sign-up නැතුව.</p></details>
+    <details><summary>Account එකක් හදන්න ඕනද?</summary><p>නෑ. Sign-up නොකර හැම tool එකක්ම පාවිච්චි කරන්න පුළුවන්.</p></details>
+    <details><summary>Mobile phone එකේ පාවිච්චි කරන්න පුළුවන්ද?</summary><p>ඔව්. Android phones, iPhones, Windows සහ Mac computers වල වැඩ කරනවා.</p></details>
+    <details><summary>App එකක් වගේ install කරන්න පුළුවන්ද?</summary><p>ඔව්. Support කරන devices වල install කරලා app එකක් වගේ open කරන්න පුළුවන්.</p></details>
+    <details><summary>Internet නැතුව පාවිච්චි කරන්න පුළුවන්ද?</summary><p>ඔව්. Website එක එක පාරක් open කළාට පස්සේ tools offline වැඩ කරනවා.</p></details>
+    <details><summary>මගේ data පෞද්ගලිකද?</summary><p>ඔව්. ඔයා type කරන දේ, photos සහ files ඔයාගේ device එකේම තියෙනවා. මොකවත් upload වෙන්නේ නෑ. ප්‍රයෝජනවත් දේ දැනගන්න අපි ගණන් කරන්නේ පිටුවට ආපු වාර විතරයි, උදා: open කළ tools. කියවන්න: <a href="../privacy/">privacy policy</a>.</p></details>
+    <details><summary>Invoices සහ quotations හදන්න පුළුවන්ද?</summary><p>ඔව්. Business Docs වලින් quotations, proforma invoices සහ invoices හදලා WhatsApp එකෙන් හෝ PDF විදිහට share කරන්න පුළුවන්.</p></details>
+    <details><summary>SOP (Standard Operating Procedure) එකක් හදන්න පුළුවන්ද?</summary><p>ඔව්. SOP Generator එකෙන් අරමුණ, විෂය පථය, වගකීම්, ආරක්ෂාව, පියවරෙන් පියවර උපදෙස්, quality checks, records, නිවැරදි කිරීමේ ක්‍රියා සහ approval සහිත SOP එකක් ලියනවා. Print කරන්න, PDF හෝ Word විදිහට save කරන්න, ඒ පියවරවලින්ම checklist සහ training record එකක් ගන්න පුළුවන්.</p></details>
+    <details><summary>Photo එකක් 50 KB කරන්න පුළුවන්ද?</summary><p>ඔව්. Forms සඳහා Photo එකෙන් photos සහ අත්සන් 20 KB, 50 KB හෝ 100 KB වගේ සීමාවකට කුඩා කරලා, passport සහ visa photos හදනවා.</p></details>
+    <details><summary>PDF files කිහිපයක් එකතු කරන්න පුළුවන්ද?</summary><p>ඔව්. PDF Kit එකෙන් photos වලින් PDF හදලා, PDF files එකතු කරලා, කුඩා කරන්න පුළුවන්.</p></details>
+    <details><summary>මගේ business එකට WhatsApp QR code එකක් හදන්න පුළුවන්ද?</summary><p>ඔව්. QR Code Maker එකෙන් WhatsApp, links, phone numbers, Wi-Fi සහ bank විස්තර සඳහා QR codes හදනවා. ඒවා කල් ඉකුත් වෙන්නේ නෑ.</p></details>
+    <details><summary>පොඩි business වලට Work Toolkit සුදුසුද?</summary><p>ඔව්. Invoices, quotations, booking links, QR codes, calculators සහ වැඩ පහසු කරන tools පාවිච්චි කරන්න පුළුවන්.</p></details>
+    <details><summary>මගේ පොඩි business එකට menu, timetable හෝ එක පිටු website එකක් හදන්න පුළුවන්ද?</summary><p>ඔව්. Menu & Price-List Page, Timetable & Class Schedule, One-Page Website Builder සහ Review Request QR වලින් phone පිටුවක්, share link එකක් සහ QR code එකක් හැදෙනවා. Customers ඔයාගේ WhatsApp එකෙන් book කරන්න හෝ order කරන්න පුළුවන්. Online ගෙවීම් නෑ, අපේ servers වල මොකවත් තියාගන්නේ නෑ.</p></details>
+    <details><summary>ශිෂ්‍යයන්ට සහ ගුරුවරුන්ට Work Toolkit සුදුසුද?</summary><p>ඔව්. ශිෂ්‍යයන්ට scientific calculator, study planner, PDF tools, focus timer සහ application photo resizer පාවිච්චි කරන්න පුළුවන්. ගුරුවරුන්ට පාඩම් සඳහා teleprompter සහ screen recorder පාවිච්චි කරන්න පුළුවන්.</p></details>
+    <details><summary>Work Toolkit හැදුවේ කොහේද?</summary><p>ශ්‍රී ලංකාවේ හැදුවා, ලෝකේ හැමෝටම පාවිච්චි කරන්න පුළුවන්.</p></details>
+  </section>
+
+  <div class="sharebox">
+    <div><b>මේකට කැමති වෙන කෙනෙක් ඉන්නවද?</b><span>යාළුවෙක්, පවුලේ කෙනෙක් හෝ වැඩ කරන කෙනෙක් එක්ක share කරන්න. නොමිලේ.</span></div>
+    <button class="btn pri" onclick="kitShare()">📤 යාළුවෙකුට share කරන්න</button>
+  </div>
+
+  <section class="srcs" aria-labelledby="srcH">
+    <b id="srcH">📚 අපි පරීක්ෂා කරන මූලාශ්‍ර</b>
+    <span>අපේ calculators වල ගාස්තු සහ නීති මේ මූලාශ්‍ර එක්ක පරීක්ෂා කරනවා. තීරණයකට කලින් නිල කාර්යාලයෙන් තහවුරු කරගන්න.</span>
+    <ul>
+      <li><a href="https://www.taxadvisor.lk/calculators" target="_blank" rel="noopener">taxadvisor.lk — ශ්‍රී ලංකා බදු calculators</a></li>
+      <li><a href="https://www.dailymirror.lk/news/Sri-Lankas-withholding-tax-remains-among-lowest-in-the-world-Verit%C3%A9-Research/239-340212" target="_blank" rel="noopener">Daily Mirror — ශ්‍රී ලංකාවේ withholding tax</a></li>
+      <li><a href="https://www.ceb.lk/" target="_blank" rel="noopener">CEB — ලංකා විදුලිබල මණ්ඩලය</a></li>
+      <li><a href="https://www.pucsl.gov.lk/?p=13763" target="_blank" rel="noopener">PUCSL — විදුලි ගාස්තු</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span id="bCredit"></span>
+    <span id="bLinks"></span>
+  </footer>
+</div>
+<script>
+  // Tool finder: search box + category tabs filter the one tool list.
+  (()=>{const q=document.getElementById('tq'),tabs=[...document.querySelectorAll('.tabs button')],cards=[...document.querySelectorAll('#tools .tool')],none=document.getElementById('tnone');
+    let cat='all';
+    function run(){const t=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;
+      for(const c of cards){const hay=(c.textContent+' '+c.dataset.k).toLowerCase();
+        const ok=(cat==='all'||c.dataset.cat.split(' ').includes(cat))&&t.every(w=>hay.includes(w));c.hidden=!ok;if(ok)n++}
+      none.hidden=n>0}
+    tabs.forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.c;tabs.forEach(x=>x.setAttribute('aria-selected',x===b));run()}));
+    q.addEventListener('input',()=>{if(q.value&&cat!=='all'){cat='all';tabs.forEach(x=>x.setAttribute('aria-selected',x.dataset.c==='all'))}run()});
+  })();
+</script>
+<script src="../kit/brand.js"></script>
+<script src="../kit/kit.js" data-home="1"></script>
+<script>
+  // Home video: the poster turns into the YouTube player when tapped (nothing loads from YouTube before that).
+  // Put the YouTube video ids here (the part after youtu.be/ or shorts/). Empty = buttons stay hidden, poster is just a picture.
+  // The site plays the tall Short on every screen (the player box is 9:16). PROMO_VIDEO_ID = the wide YouTube video, used only if PROMO_SHORT_ID is empty.
+  const PROMO_VIDEO_ID='g5oWy4tke_k';
+  const PROMO_SHORT_ID='CI2yA64aVUc';
+  const promoId=()=>PROMO_SHORT_ID||PROMO_VIDEO_ID;
+  function promoLink(){const yt=document.getElementById('vYT');const id=promoId();yt.href=id===PROMO_SHORT_ID?'https://youtube.com/shorts/'+id:'https://youtu.be/'+id}
+  if(PROMO_VIDEO_ID){document.getElementById('vWatch').hidden=false;promoLink();document.getElementById('vYT').hidden=false}
+  // Money Compass video: the iframe is only created when tapped (nothing loads from YouTube before that).
+  const MC_VIDEO_ID='wD6saNsXL0A';
+  document.getElementById('mcWatch').addEventListener('click',function(){
+    const p=document.getElementById('mcPlayer');
+    if(p.style.display==='block'){p.style.display='none';p.innerHTML='';this.setAttribute('aria-expanded','false');return}
+    p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+MC_VIDEO_ID+'?autoplay=1&rel=0&playsinline=1" title="Money Compass video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';p.style.display='block';this.setAttribute('aria-expanded','true');
+  });
+  document.getElementById('vplay').addEventListener('click',()=>{
+    if(!PROMO_VIDEO_ID)return;
+    document.getElementById('vplayer').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${promoId()}?autoplay=1&rel=0&playsinline=1" title="Work Toolkit video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  });
+</script>
+<script>
+  const B=window.BRAND,esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.getElementById('bBrand').textContent=B.brand;
+  document.getElementById('bCredit').textContent=B.brand===B.creator?`© ${B.year} ${B.creator}, ${B.title}`:`© ${B.year} ${B.brand} · හැදුවේ ${B.creator}, ${B.title}`;
+  document.getElementById('bLinks').innerHTML=[B.website&&`<a href="${esc(B.website)}" target="_blank" rel="noopener">${esc(B.website.replace(/^https?:\/\//,''))}</a>`,
+    B.whatsapp&&`<a class="wa" href="https://wa.me/${esc(B.whatsapp)}" target="_blank" rel="noopener">${window.KIT_WA_ICON}WhatsApp කරන්න</a>`,B.email&&`<a href="mailto:${esc(B.email)}">${esc(B.email)}</a>`].concat('<a href="../privacy/">Privacy</a>').filter(Boolean).join(' · ');
+  document.querySelector('.qstart').addEventListener('click',e=>{const a=e.target.closest('a[data-q]');if(a&&window.kitTrack)kitTrack('quick_start',{to:a.dataset.q})});
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){
+    document.getElementById('installBtn').hidden=true;document.getElementById('installNote').textContent='✓ Install කළා. පහළින් tool එකක් තෝරන්න.';
+  }
+</script>
+</body>
+</html>

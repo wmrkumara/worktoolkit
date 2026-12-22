@@ -673,9 +673,36 @@ Format: Script with a blank line between paragraphs, then 3 title options.`},
 - නම වෙනුවට [නම] කියලා තියන්න.
 - අසල්වැසියෙක්ට කතා කරනවා වගේ ලියන්න. "ඔයා" පාවිච්චි කරන්න. "ගිණුම", "ශේෂ මුදල" වගේ බැංකු වචන එපා.
 - වෙලාව නොදන්න නිසා "good morning" වගේ දේවල් එපා.
-- සරල සිංහල + English mix එකක්. එක message එකක් වාක්‍ය 4යි උපරිම.`}
+- සරල සිංහල + English mix එකක්. එක message එකක් වාක්‍ය 4යි උපරිම.`},
+ {f:'Business',slug:'day-end-cash',calc:'../day-end-cash/',more:'../articles/day-end-cash/',t:'Day-end cash ගැළපෙන්නේ නැද්ද?',x:`ඔයා ලංකාවේ පොඩි කඩයකට දවස අන්තිමට cash බලන්න උදව් කරන සහායකයෙක්.
+
+1. උදේ drawer එකේ තිබුණු සල්ලි (රු.):
+2. අද මුළු විකුණුම් (රු.):
+   - Cash:
+   - Card / bank transfer:
+   - Naya:
+3. පරණ naya වලින් අද cash ලැබුණු ගාණ (රු.):
+4. Drawer එකෙන් ගෙවපු වියදම් (රු.):
+5. Drawer එකෙන් supplier ට ගෙවපු ගාණ (රු.):
+6. මම ගෙදරට ගත්ත ගාණ (රු.):
+7. Bank එකට දාන්න drawer එකෙන් ගත්ත ගාණ (රු.):
+8. රෑ ගණන් කරාම drawer එකේ තියෙන ගාණ (රු.):
+
+කරන්න ඕන දේ
+- Drawer එකේ තියෙන්න ඕන ගාණ පියවරෙන් පියවර හදන්න
+- අඩුද වැඩිද, කීයද කියලා කියන්න
+- වෙනස එන්න පුළුවන් හේතු 5ක් check list එකක් විදිහට දෙන්න
+- හෙට ඉඳන් පාවිච්චි කරන්න පුළුවන් පොඩි day-end table එකක් දෙන්න
+
+නීති
+- Card, bank transfer සහ naya විකුණුම් drawer එකේ cash වලට එකතු කරන්න එපා.
+- සල්ලි අඩු නම් අඩු වෙන්න හේතු විතරක්, වැඩි නම් වැඩි වෙන්න හේතු විතරක් දෙන්න.
+- විස්තරයක් හිස් නම් 0 කියලා හිතන්න එපා. මගෙන් අහන්න.
+- සේවකයෙක්ට හෝ කාටවත් හොරකම් චෝදනා කරන්න එපා.
+- Programming code පෙන්වන්න එපා.
+- සරල සිංහල + English mix එකක්. Phone එකේ කියවන්න පුළුවන් විදිහට කෙටියෙන්.`}
 ]};
-const READY=SEED.prompts.map((p,i)=>({id:'r'+i,folder:p.f,title:p.t,text:p.x,res:p.r,img:p.img,src:p.src,slug:p.slug,more:p.more,ready:true}));
+const READY=SEED.prompts.map((p,i)=>({id:'r'+i,folder:p.f,title:p.t,text:p.x,res:p.r,img:p.img,src:p.src,slug:p.slug,more:p.more,calc:p.calc,ready:true}));
 
 // ===== The user's own prompts (stored on this device only) =====
 // Older versions stored the ready-made prompts too; keep only what the user wrote or changed.
@@ -761,7 +788,7 @@ function render(){
     el.innerHTML=`<div class="meta"><span class="folder">${esc(p.folder)}</span><span class="kind ${p.ready?'r':'m'}">${p.ready?'⭐ Ready-made':'✏️ Mine'}</span></div><h3>${esc(p.title)}</h3><pre>${esc(p.text)}</pre>
       ${p.res?`<details class="res"><summary>👀 See the result</summary><div class="rsrc">${esc(p.src||'')}</div><pre>${esc(p.res)}</pre><button class="btn cres">📋 Copy this post</button></details>`:''}
       ${p.img?`<details class="res"><summary>🖼️ See the real picture</summary><div class="rsrc">${esc(p.src||'')}</div><a class="rimg" href="${esc(p.img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.title)} result"></a><a class="btn" href="${esc(p.img)}" download>⬇ Save picture</a></details>`:''}
-      <div class="acts"><button class="btn copy">Copy</button><button class="btn edit">${p.ready?'Customize':'Edit'}</button>${p.more?`<a class="btn" href="${esc(p.more)}">📖 විස්තරය කියවන්න</a>`:''}</div>`;
+      <div class="acts"><button class="btn copy">Copy</button><button class="btn edit">${p.ready?'Customize':'Edit'}</button>${p.calc?`<a class="btn" href="${esc(p.calc)}">🧮 Calculator එක</a>`:''}${p.more?`<a class="btn" href="${esc(p.more)}">📖 විස්තරය කියවන්න</a>`:''}</div>`;
     el.querySelector('.copy').onclick=()=>copyPrompt(p,el);
     const cr=el.querySelector('.cres');if(cr)cr.onclick=()=>navigator.clipboard?.writeText(p.res).then(()=>{cr.textContent='✓ Copied';setTimeout(()=>cr.textContent='📋 Copy this post',1500)});
     el.querySelector('.edit').onclick=()=>openEditor(p);

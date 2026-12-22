@@ -32,6 +32,9 @@
   .go.alt{background:#fff;color:#c2410c!important;border:1px solid #e6d3bd}
   .go.sm{padding:9px 15px;font-size:15px}
   .tag{display:inline-block;background:#fff7e6;border:1px solid #f6d68f;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;color:#7a5b00}
+  /* the lesson number style in learn.css was also hitting the tag: it made the page wider than a phone */
+  .lesson h2{flex-wrap:wrap}
+  .lesson h2 span.tag{display:inline-block;flex:0 1 auto;width:auto;height:auto;border-radius:999px;background:#fff7e6;color:#7a5b00;font-size:12.5px}
   .faq h3{font-size:17px;margin:14px 0 2px}.faq p{margin:0 0 6px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
   .grid label{display:block;font-weight:600;font-size:15px}
@@ -68,7 +71,7 @@
     <h2>Read this first: use AI safely</h2>
     <ul>
       <li><b>Check every answer yourself.</b> AI can make maths mistakes, even when it sounds sure. Use the original question: differentiate an integral, put your answer back into the original equation when you solve an equation, or try other values as an extra check.</li>
-      <li><b>Under 13: not for children to use.</b> Children under 13 should not use AI apps themselves. For primary students and Grades 6 to 9, this page is for a parent or teacher: the adult uses the app and teaches the child. <b>Age rules differ</b> and change: at the time of writing, ChatGPT and Gemini generally need users to be 13 or older (under 18 needs a parent&rsquo;s permission, and some accounts have extra limits), and Claude is for adults aged 18 and over. Always check the app&rsquo;s current rules. Do not let a child use an adult&rsquo;s account, and never share passwords.</li>
+      <li><b>Under 13: not for children to use.</b> Children under 13 should not use AI apps themselves. For primary students and Grades 6 to 9, this page is for a parent or teacher: the adult uses the app and teaches the child. <b>Age rules differ</b> and change: at the time of writing, ChatGPT and Gemini generally need users to be 13 or older (under 18 needs a parent&rsquo;s permission, and some accounts have extra limits), and Claude is for adults aged 18 and over. A child under 13 can use Gemini only if a parent turns it on for a supervised Google account through Family Link; even then, our advice is the same: an adult stays with the child. Always check the app&rsquo;s current rules. Do not let a child use an adult&rsquo;s account, and never share passwords.</li>
       <li><b>Privacy.</b> This page builds your prompt in your browser. When you paste it into an AI app, <b>that app receives what you send</b>, and its own privacy settings apply. Do not type your name, school, address, phone or ID numbers. If you send a photo of your working, send only the maths: remove names, faces, uniforms, school details and anything personal (photos can also carry hidden details such as location, so check before you send). Never send a photo of a person.</li>
       <li><b>Learn, do not copy.</b> The aim is that you can solve the next question alone. Do not use AI during an exam or test unless your teacher allows it, and follow your school&rsquo;s rules.</li>
     </ul>

@@ -77,9 +77,14 @@
       if (v === '' || !isFinite(n) || n < 0) { out.hidden = true; return; }   // every box must be filled
       if (sign) expected += sign * Math.round(n * 100); else counted = Math.round(n * 100);
     }
+    if (expected < 0) {   // more went out than was there: almost always a typing mistake
+      out.className = 'result over';
+      out.innerHTML = '<p class="big">ගණන් ආයෙත් බලන්න</p><p>Drawer එකෙන් ගිය ගාණ, තිබුණු සහ ලැබුණු සල්ලිවලට වඩා ' + money(expected) + 'කින් වැඩියි.</p>';
+      out.hidden = false; return;
+    }
     var diff = counted - expected;
     out.className = 'result ' + (diff < 0 ? 'short' : diff > 0 ? 'over' : 'ok');
-    out.innerHTML = '<p>Drawer එකේ තියෙන්න ඕන ගාණ: <b>' + (expected < 0 ? '−' : '') + money(expected) + '</b></p>' +
+    out.innerHTML = '<p>Drawer එකේ තියෙන්න ඕන ගාණ: <b>' + money(expected) + '</b></p>' +
       '<p class="big">' + (diff < 0 ? money(diff) + ' අඩුයි' : diff > 0 ? money(diff) + ' වැඩියි' : 'හරියටම හරි') + '</p>';
     out.hidden = false;
   }

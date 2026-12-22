@@ -83,6 +83,12 @@
   // ---- offline support (only works when served over http/https) ----
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register(new URL('sw.js', root), { scope: root.pathname }).catch(() => {});
+    // Keep the page that is open (and the files it used) for offline use. The installed app keeps everything.
+    addEventListener('load', () => setTimeout(() => navigator.serviceWorker.ready.then(reg => {
+      const used = performance.getEntriesByType('resource').map(r => r.name).filter(u => u.startsWith(location.origin));
+      reg.active.postMessage({ save: [location.pathname, ...used] });
+      if (matchMedia('(display-mode: standalone)').matches) reg.active.postMessage({ all: true });
+    }).catch(() => {}), 1500));
   }
 
   // ---- install prompt (Chrome / Edge / Android) ----

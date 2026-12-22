@@ -114,7 +114,7 @@
     var q=new URLSearchParams(location.search),n=q.get('n'),d=q.get('d'),mk=$('mk');
     function url(){
       var name=$('mn').value.trim(),date=$('md').value,time=$('mt').value||'00:00';
-      return location.origin+location.pathname+'?n='+encodeURIComponent(name)+'&d='+encodeURIComponent(date+'T'+time);
+      return location.origin+location.pathname.replace(/(my\/)?(index\.html)?$/,'my/')+'?n='+encodeURIComponent(name)+'&d='+encodeURIComponent(date+'T'+time);
     }
     if(n&&d){
       var t0=parse('LOCAL:'+d);

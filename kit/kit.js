@@ -286,6 +286,7 @@
     ['biz', '🌐', 'For your business', 'ව්‍යාපාර සඳහා', 'website/', 'Website, booking, menu, QR', 'වෙබ් පිටුව, booking, menu, QR', ['booking/', 'menu/', 'timetable/', 'review-qr/']],
     ['money', '💰', 'Money Compass', 'Money Compass', 'money/', 'Budget, bills and savings planner', 'අයවැය, බිල්පත්, ඉතිරිකිරීම්', []],
     ['learn', '📚', 'Learn', 'ඉගෙන ගන්න', 'learn/', 'Simple guides on money, work and study', 'මුදල්, රැකියා, අධ්‍යාපන මාර්ගෝපදේශ', []],
+    ['countdown', '⏳', 'Countdown timers', 'Countdown timers', 'countdown/', 'Christmas, New Year and your own dates', 'නත්තල්, අලුත් අවුරුද්ද සහ ඔයාගේ දවස්', []],
     ['tools', '🛠', 'All tools', 'සියලු මෙවලම්', '#tools', 'Calculators, PDF, photo, CV', 'ගණක, PDF, photo, CV', ['calculators/', 'pdf/', 'photo/', 'cv/', 'docs/']],
     ['maths', '🧮', 'Maths lessons', 'ගණිත පාඩම්', 'maths-lessons/', 'Lessons that draw along', 'ඇඳගෙන යන ගණිත පාඩම්', ['maths-tutor/']]
   ];

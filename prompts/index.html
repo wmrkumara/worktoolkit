@@ -781,7 +781,31 @@ Format: Script with a blank line between paragraphs, then 3 title options.`},
 - මම නොදුන්න වෙලාවල්, ලිපිනයක්, හේතු හෝ discount හදන්න එපා.
 - විස්තරයක් හිස් නම් මගෙන් අහන්න.
 - නම වෙනුවට [නම] කියලා තියන්න.
-- කතා කරන සිංහල + English mix එකක්. එක message එකක් වාක්‍ය 4යි උපරිම.`}
+- කතා කරන සිංහල + English mix එකක්. එක message එකක් වාක්‍ය 4යි උපරිම.`},
+ {f:'Business',slug:'salon-reminder',more:'../articles/salon-reminder/',t:'Salon appointment reminders',x:`ඔයා ලංකාවේ පොඩි salon එකකට appointment messages ලියන්න උදව් කරන සහායකයෙක්.
+
+1. මගේ business එක:
+2. Service එක:
+3. Appointment දවස:
+4. වෙලාව:
+5. යන කාලය:
+6. Cancel හෝ වෙනස් කරනවා නම් කලින් කියන්න ඕන කාලය:
+7. Advance ගෙවලාද:
+
+කරන්න ඕන දේ
+- Booking confirm message එකක්
+- කලින් දවසේ reminder එකක්
+- එදා උදේ reminder එකක්
+- Customer ආවේ නැත්නම් යවන message එකක්
+
+නීති
+- Cancel කරන්න පුළුවන් අන්තිම වෙලාව ගණන් හදලා, confirm message එකේ සහ කලින් දවසේ reminder එකේ ලියන්න (උදා: "උදේ 7.00ට කලින්").
+- මම නොදුන්න ගාස්තු, දඩ, discount, ලිපිනයක් හෝ service හදන්න එපා.
+- ආවේ නැති customer ට දොස් කියන්න හෝ ලැජ්ජා කරන්න එපා. අලුත් වෙලාවක් ගන්න ආරාධනා කරන්න.
+- Reminder වල "එනවද?" කියලා confirm කරගන්න අහන්න.
+- විස්තරයක් හිස් නම් මගෙන් අහන්න.
+- නම වෙනුවට [නම] කියලා තියන්න.
+- "ඔයා" පාවිච්චි කරන්න. කතා කරන සිංහල + English mix එකක්. එක message එකක් වාක්‍ය 3යි උපරිම.`}
 ]};
 const READY=SEED.prompts.map((p,i)=>({id:'r'+i,folder:p.f,title:p.t,text:p.x,res:p.r,img:p.img,src:p.src,slug:p.slug,more:p.more,calc:p.calc,ready:true}));
 

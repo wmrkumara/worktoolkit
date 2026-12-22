@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<title>அடுத்த 30 நாட்களுக்கு பணம் போதுமா? – Cash Calendar</title>
+<script>window.KIT_TITLE=document.title</script>
+<meta name="kit-name" content="Work Toolkit">
+<meta name="description" content="வரவு செலவை தேதியுடன் பதிந்து, அடுத்த 30 நாட்களில் பணம் குறையும் நாளைப் பாருங்கள். உங்கள் device இல் மட்டுமே சேமிக்கப்படும். CSV பதிவிறக்கம்.">
+<link rel="canonical" href="https://worktoolkit.app/cash-calendar/ta/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Toolkit">
+<meta property="og:title" content="அடுத்த 30 நாட்களுக்கு பணம் போதுமா? – Cash Calendar">
+<meta property="og:description" content="வரவு செலவை தேதியுடன் பதிந்து, அடுத்த 30 நாட்களில் பணம் குறையும் நாளைப் பாருங்கள். உங்கள் device இல் மட்டுமே சேமிக்கப்படும். CSV பதிவிறக்கம்.">
+<meta property="og:url" content="https://worktoolkit.app/cash-calendar/ta/">
+<meta property="og:image" content="https://worktoolkit.app/icons/docs-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"30-Day Cash Calendar","url":"https://worktoolkit.app/cash-calendar/ta/","description":"வரவு செலவை தேதியுடன் பதிந்து, அடுத்த 30 நாட்களில் பணம் குறையும் நாளைப் பாருங்கள். உங்கள் device இல் மட்டுமே சேமிக்கப்படும். CSV பதிவிறக்கம்.","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser): Android, iPhone, Windows, Mac","browserRequirements":"Works offline after first visit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"creator":{"@type":"Person","name":"Rathna Kumara"},"isPartOf":{"@type":"WebSite","name":"Work Toolkit","url":"https://worktoolkit.app/"}}</script>
+<meta name="google-site-verification" content="BorSBqAOYVCuKX6h9U1fAUh620PBi8wGQ385qAhLQC8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7QZMD5PXMZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7QZMD5PXMZ',{page_location:location.origin+location.pathname+location.search});</script>
+<!--/seo-->
+<link rel="alternate" hreflang="si" href="https://worktoolkit.app/cash-calendar/">
+<link rel="alternate" hreflang="en" href="https://worktoolkit.app/cash-calendar/en/">
+<link rel="alternate" hreflang="ta" href="https://worktoolkit.app/cash-calendar/ta/">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" type="image/png" href="../../icons/kit-192.png">
+<link rel="stylesheet" href="../../learn/learn.css">
+<style>
+ main label{display:block;font-weight:600;font-size:15px;margin:10px 0 4px}
+ main input,main select{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #d9cbbb;border-radius:12px;background:#fff;color:#1d1d1f;min-height:46px}
+ main input:focus,main select:focus{outline:2px solid #c2410c;border-color:#c2410c}
+ .panel{background:#fff;border:1px solid #ece4da;border-radius:16px;padding:6px 16px 16px;margin:0 0 14px}
+ .panel h2,.days h2{font-size:19px;margin:12px 0 4px}
+ .two{display:grid;gap:0 10px;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
+ .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+ .btn{font:inherit;font-weight:700;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#c2410c;color:#fff;border:1px solid #c2410c}
+ .btn.alt{background:#fff;color:#c2410c;border-color:#e6d3bd}
+ .err{color:#991b1b;font-weight:600;margin:8px 0 0}
+ .result{border-radius:16px;padding:16px 18px;margin:0 0 10px;border:1px solid #a7e3c0;background:#ecfdf3;color:#065f46;font-size:22px;font-weight:800;line-height:1.45}
+ .result.short{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+ .low{margin:0 0 14px;font-size:15.5px}
+ .day{background:#fff;border:1px solid #ece4da;border-radius:14px;padding:10px 14px;margin:8px 0}
+ .day.short{background:#fef2f2;border-color:#fecaca}
+ .dh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-weight:800}
+ .day.short .bal{color:#991b1b}
+ .row{display:flex;align-items:center;gap:8px;border-top:1px solid #f0e9e0;margin-top:8px;padding-top:8px}
+ .row .what{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px}
+ .row .amt{white-space:nowrap;font-weight:700}
+ .in{color:#065f46}.outg{color:#9a3412}
+ .quick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+ .quick button{font:inherit;font-size:14.5px;font-weight:600;background:#fff7e6;border:1px solid #f6d68f;border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;color:#1d1d1f}
+ .hint{font-size:13.5px;color:#55555a;margin:6px 0 0}
+ .help{background:#fff7e6;border:1px solid #f6d68f;border-radius:14px;padding:12px 16px;margin:0 0 12px;font-size:15.5px}
+ .help p{margin:0 0 6px}.help a{font-weight:700;color:#c2410c;display:inline-block;padding:6px 0}
+ .icon{font:inherit;font-size:17px;background:#fff;border:1px solid #e6d3bd;border-radius:10px;width:42px;height:42px;cursor:pointer;flex:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../../" class="home" data-kit-home>🏠 Work Toolkit</a><span id="kit-slot"></span></header>
+  <main>
+  <p class="langsw" style="margin:0 0 8px;font-size:15px"><a href="../" lang="si">සිංහල</a> · <a href="../en/" lang="en">English</a> · <b>தமிழ்</b></p>
+  <h1>அடுத்த 30 நாட்களுக்கு பணம் போதுமா?</h1>
+  <p class="lead">கையிலும் வங்கியிலும் உள்ள பணம், வரவு, செலவு ஆகியவற்றை தேதியுடன் பதியுங்கள். பணம் குறையும் நாளை முன்கூட்டியே அறியுங்கள்.</p>
+  <p><a class="btn alt" style="display:inline-block;text-decoration:none" href="sample.pdf" target="_blank" rel="noopener">📄 உதாரணத்தைப் பார்க்க (PDF)</a></p>
+
+  <div class="panel">
+    <div class="two">
+      <div><label for="start">தொடக்க தேதி</label><input type="date" id="start"></div>
+      <div><label for="cash">இன்று கையிலும் வங்கியிலும் உள்ள பணம் (ரூ.)</label><input type="number" id="cash" min="0" step="any" inputmode="decimal"></div>
+    </div>
+  </div>
+
+  <form class="panel" id="form" novalidate>
+    <h2 id="formTitle">பதிவு ஒன்றைச் சேர்க்கவும்</h2>
+    <div class="quick" id="quick"><button type="button" data-t="out">சப்ளையர்</button><button type="button" data-t="out">சம்பளம்</button><button type="button" data-t="out">வாடகை</button><button type="button" data-t="out">மின் கட்டணம்</button><button type="button" data-t="out">கடன் தவணை</button><button type="button" data-t="in">வாடிக்கையாளர் பணம்</button></div>
+    <div class="two">
+      <div><label for="date">தேதி</label><input type="date" id="date"></div>
+      <div><label for="type">வரவா செலவா?</label><select id="type"><option value="in">வரவு</option><option value="out">செலவு</option></select></div>
+    </div>
+    <p class="hint">வாடிக்கையாளர் பணத்தை, உண்மையில் கிடைக்கும் என்று நினைக்கும் தேதியில் பதியுங்கள்.</p>
+    <label for="desc">விவரம்</label><input id="desc" maxlength="60">
+    <label for="amount">தொகை (ரூ.)</label><input type="number" id="amount" min="0" step="any" inputmode="decimal">
+    <p class="err" id="err" hidden></p>
+    <div class="btns"><button class="btn" id="add" type="submit">சேர்</button><button class="btn alt" id="cancel" type="button" hidden>ரத்து</button></div>
+  </form>
+
+  <div aria-live="polite">
+    <div class="result" id="result" hidden></div>
+    <div class="help" id="help" hidden><p>உங்களுக்கு பணம் தர வேண்டியவர்களுக்கு நினைவூட்ட முடியுமா? ஒரு கொடுப்பனவை பின்னர் செலுத்த முடியுமா?</p><a href="../../prompts/#naya-reminder">கடன் நினைவூட்டல் prompt (சிங்களத்தில்)</a></div>
+    <p class="low" id="low" hidden></p>
+  </div>
+  <div class="days" id="days"></div>
+
+  <div class="btns"><button class="btn alt" id="csv" type="button">CSV பதிவிறக்கம்</button><button class="btn alt" id="clear" type="button">அனைத்தையும் அழி</button></div>
+  <div class="note" style="margin-top:16px">இது நீங்கள் பதிந்த தொகைகளின் அடிப்படையிலான ஒரு மதிப்பீடு மட்டுமே.</div>
+  <p class="meta">🔒 இந்தத் தொகைகள் இந்த தொலைபேசி அல்லது கணினியில் மட்டுமே சேமிக்கப்படும். எங்கும் அனுப்பப்படாது.</p>
+  </main>
+</div>
+<script>
+// 30-day cash calendar. Everything stays in localStorage on this device.
+(function () {
+  var KEY = 'cash-calendar-v1';
+  var MONTHS = ['ஜனவரி','பெப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','ஒக்டோபர்','நவம்பர்','டிசம்பர்'];
+  var $ = function (id) { return document.getElementById(id); };
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var now = new Date();
+  var db = { start: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()), cash: '', items: [] };
+  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.items)) db = s; } catch (e) {}
+  var editing = null;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} }
+  var cents = function (v) { return Math.round(Number(v) * 100); };
+  var money = function (c) { return 'ரூ. ' + (c < 0 ? '−' : '') + (Math.abs(c) / 100).toLocaleString('en-LK', { maximumFractionDigits: 2 }); };
+  var nice = function (d) { var p = d.split('-'); return Number(p[2]) + ' ' + MONTHS[p[1] - 1]; };
+  var addDays = function (d, n) { var p = d.split('-'); return new Date(Date.UTC(p[0], p[1] - 1, +p[2] + n)).toISOString().slice(0, 10); };
+  var sorted = function () { return db.items.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id; }); };
+
+  // Balance at the end of each day that has entries, for 30 days from the start date.
+  function calc() {
+    var ready = /^\d{4}-\d\d-\d\d$/.test(db.start) && db.cash !== '' && isFinite(Number(db.cash)) && Number(db.cash) >= 0;
+    var end = db.start ? addDays(db.start, 29) : '';
+    var days = [], out = [], byDay = {};
+    sorted().forEach(function (it) {
+      if (db.start && (it.date < db.start || it.date > end)) { out.push(it); return; }
+      if (!byDay[it.date]) { byDay[it.date] = { date: it.date, items: [] }; days.push(byDay[it.date]); }
+      byDay[it.date].items.push(it);
+    });
+    var bal = ready ? cents(db.cash) : 0, first = null, low = null;
+    if (ready) {
+      if (!byDay[db.start]) low = { date: db.start, bal: bal };
+      days.forEach(function (d) {
+        d.items.forEach(function (it) { bal += (it.type === 'in' ? 1 : -1) * cents(it.amount); });
+        d.bal = bal;
+        if (bal < 0 && !first) first = d;
+        if (!low || bal < low.bal) low = { date: d.date, bal: bal };
+      });
+    }
+    return { ready: ready, days: days, out: out, first: first, low: low };
+  }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function row(it) {
+    var r = el('div', 'row');
+    r.append(el('span', 'what', (it.type === 'in' ? 'வரவு' : 'செலவு') + (it.desc ? ' · ' + it.desc : '')),
+      el('span', 'amt ' + (it.type === 'in' ? 'in' : 'outg'), (it.type === 'in' ? '+ ' : '− ') + money(cents(it.amount))));
+    var ed = el('button', 'icon', '✏️'); ed.type = 'button'; ed.setAttribute('aria-label', 'திருத்து'); ed.onclick = function () { edit(it); };
+    var del = el('button', 'icon', '🗑'); del.type = 'button'; del.setAttribute('aria-label', 'அழி');
+    del.onclick = function () {
+      if (!confirm('இந்தப் பதிவை அழிக்கவா?')) return;
+      db.items = db.items.filter(function (x) { return x.id !== it.id; });
+      if (editing === it.id) reset();
+      save(); render();
+    };
+    r.append(ed, del); return r;
+  }
+
+  function render() {
+    var c = calc(), res = $('result'), low = $('low'), box = $('days');
+    res.hidden = low.hidden = !c.ready;
+    $('help').hidden = !(c.ready && c.first);
+    if (c.ready) {
+      res.className = 'result' + (c.first ? ' short' : '');
+      res.textContent = c.first ? '⚠️ ' + nice(c.first.date) + ' அன்று ' + money(-c.first.bal) + ' பணம் குறையும்' : '✅ 30 நாட்களுக்கும் பணம் போதும்';
+      low.textContent = 'மிகக் குறைந்த மீதி: ' + money(c.low.bal) + (c.low.bal < 0 ? ' (குறைவு)' : '') + ' · ' + nice(c.low.date);
+    }
+    box.textContent = '';
+    if (!c.ready && db.items.length) box.append(el('p', 'err', 'மீதியைப் பார்க்க தொடக்க தேதியையும் இன்றுள்ள பணத்தையும் பதியுங்கள்.'));
+    if (c.days.length) box.append(el('h2', '', 'நாள் வாரியாக'));
+    c.days.forEach(function (d) {
+      var short = c.ready && d.bal < 0, card = el('section', 'day' + (short ? ' short' : '')), h = el('div', 'dh');
+      h.append(el('span', '', nice(d.date)));
+      if (c.ready) h.append(el('span', 'bal', 'மீதி ' + money(d.bal) + (short ? ' · குறைவு' : '')));
+      card.append(h); d.items.forEach(function (it) { card.append(row(it)); });
+      box.append(card);
+    });
+    if (c.out.length) {
+      var o = el('section', 'day'); o.append(el('div', 'dh', 'கணக்கில் சேர்க்கப்படவில்லை (30 நாட்களுக்கு வெளியே)'));
+      c.out.forEach(function (it) { var r = row(it); r.querySelector('.what').prepend(nice(it.date) + ' ' + it.date.slice(0, 4) + ' · '); o.append(r); });
+      box.append(o);
+    }
+    $('csv').disabled = !db.items.length;
+  }
+
+  function reset() {
+    editing = null; $('form').reset(); $('err').hidden = true;
+    $('add').textContent = 'சேர்'; $('cancel').hidden = true; $('formTitle').textContent = 'பதிவு ஒன்றைச் சேர்க்கவும்';
+  }
+  function edit(it) {
+    editing = it.id; $('date').value = it.date; $('type').value = it.type; $('desc').value = it.desc; $('amount').value = it.amount;
+    $('add').textContent = 'சேமி'; $('cancel').hidden = false; $('formTitle').textContent = 'பதிவை மாற்றவும்';
+    $('form').scrollIntoView({ block: 'start' });
+  }
+  $('form').onsubmit = function (e) {
+    e.preventDefault();
+    var date = $('date').value, amount = $('amount').value, n = Number(amount);
+    if (!date || amount === '' || !isFinite(n) || n <= 0) { $('err').textContent = 'தேதியையும் 0க்கு மேற்பட்ட தொகையையும் பதியுங்கள்.'; $('err').hidden = false; return; }
+    var it = { id: editing || Date.now() + Math.random(), date: date, type: $('type').value, desc: $('desc').value.trim(), amount: n };
+    if (editing) db.items = db.items.map(function (x) { return x.id === editing ? it : x; }); else db.items.push(it);
+    save(); reset(); render();
+  };
+  $('cancel').onclick = reset;
+  $('quick').querySelectorAll('button').forEach(function (b) {   // fill description and type; the owner can still change them
+    b.onclick = function () { $('desc').value = b.textContent; $('type').value = b.dataset.t; $('amount').focus(); };
+  });
+  $('start').value = db.start; $('cash').value = db.cash;
+  $('start').oninput = function () { db.start = this.value; save(); render(); };
+  $('cash').oninput = function () { db.cash = this.value; save(); render(); };
+  $('clear').onclick = function () {
+    if (!confirm('எல்லா பதிவுகளையும் அழிக்கவா? மீட்க முடியாது.')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    db = { start: '', cash: '', items: [] }; $('start').value = ''; $('cash').value = ''; reset(); render();
+  };
+  $('csv').onclick = function () {
+    var c = calc(), balances = {};
+    c.days.forEach(function (d) { balances[d.date] = c.ready ? d.bal / 100 : ''; });
+    var q = function (v) { v = String(v); if (typeof v === 'string' && /^[=+\-@]/.test(v) && isNaN(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    var rows = [['தொடக்க தேதி', db.start], ['இன்று கையிலும் வங்கியிலும் உள்ள பணம் (ரூ.)', db.cash], [],
+      ['தேதி', 'வகை', 'விவரம்', 'தொகை (ரூ.)', 'நாள் முடிவில் மீதி (ரூ.)', 'கணக்கில் சேர்ந்ததா?']];
+    sorted().forEach(function (it) {
+      var counted = c.out.indexOf(it) < 0 && c.out.every(function (x) { return x.id !== it.id; });
+      rows.push([it.date, it.type === 'in' ? 'வரவு' : 'செலவு', it.desc, it.amount, counted ? balances[it.date] : '', counted ? 'ஆம்' : 'இல்லை']);
+    });
+    var text = '\ufeff' + rows.map(function (r) { return r.map(q).join(','); }).join('\r\n');   // BOM: Excel reads Sinhala correctly
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'cash-calendar-' + (db.start || 'list') + '.csv'; document.body.append(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  };
+  render();
+})();
+</script>
+<script src="../../kit/brand.js"></script>
+<script src="../../kit/kit.js"></script>
+</body>
+</html>

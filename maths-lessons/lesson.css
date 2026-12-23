@@ -33,3 +33,15 @@ details.ans summary{cursor:pointer;font-weight:700;color:#c2410c}
 .cards span{font-size:15px;color:#55555a}
 .cards small{color:#c2410c;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
 .faq h3{font-size:17px;margin:14px 0 2px}.faq p{margin:0 0 6px}
+
+/* HTML math board (integration lesson) */
+.board.mb{padding:14px 16px}
+.mbx{font-family:"Cambria Math","Segoe UI",system-ui,sans-serif;font-size:clamp(19px,4.6vw,26px);line-height:1.5;overflow-x:auto}
+.mbx .ln0{margin:4px 0 10px;font-size:1.15em}
+.mbx .ln{margin:6px 0}
+.mbx .ln[data-from]{display:none}
+.mbx .ln[data-from].on{display:block;animation:fadein .5s}
+.mbx .ln.ok{color:#166534;font-weight:700}
+.mbx span[data-from]{border-radius:6px;padding:0 4px;background:transparent;transition:background .4s}
+.mbx span.b[data-from].on{background:#cfe0ff}
+.mbx span.g[data-from].on{background:#c8f0d2}

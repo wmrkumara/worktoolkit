@@ -55,7 +55,7 @@
     }, true);
   })();
 
-  const DISC_TXT = 'Work Toolkit tools are provided as is. Results are a guide only — for money, health, legal or visa decisions, confirm with your bank, doctor or the official office. Your data stays on this device.';
+  const DISC_TXT = window.KIT_DISC || 'Work Toolkit tools are provided as is. Results are a guide only — for money, health, legal or visa decisions, confirm with your bank, doctor or the official office. Your data stays on this device.';
   const ASK = { en: 'Found a mistake? Please tell us.', si: 'වැරද්දක් තිබුණොත් අපට කියන්න.', ta: 'பிழை இருந்தால் எங்களுக்குச் சொல்லுங்கள்.' };
 
   // ---- automatic error notice (pages can handle their own by setting window.KIT_OWN_ERRORS) ----
@@ -323,7 +323,7 @@
     <div class="b">
       ${menuHtml}
       <p>${esc(B.tagline)}</p>
-      <div class="lock">🔒 Private by design — everything you type stays on this device. Nothing is uploaded.</div>
+      <div class="lock">🔒 ${esc(window.KIT_LOCK || 'Private by design — everything you type stays on this device. Nothing is uploaded.')}</div>
       <div class="tell">🙏 ${ASK.en} ${ASK.si}<br>${B.whatsapp ? '<a class="wa" target="_blank" rel="noopener" href="' + esc(waLink('')) + '">' + WA + 'Tell us on WhatsApp</a>' : ''}</div>
       <div class="disc">⚠️ ${esc(DISC_TXT)}</div>
       ${B.launchNote ? `<div class="lock" style="margin-top:8px;background:#fff7ef;border-color:#f6dcc8">🎁 ${esc(B.launchNote)}</div>` : ''}

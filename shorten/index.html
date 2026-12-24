@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--seo-->
 <title>Free Short Link Maker – Shorten Any Link on worktoolkit.app</title>
+<meta name="robots" content="noindex">
 <script>window.KIT_TITLE=document.title</script>
 <meta name="kit-name" content="Short Link Maker">
 <meta name="description" content="Turn a long link into a short worktoolkit.app link. Pick your own name, copy it, get a QR code and see how many people clicked. Free, no sign-up.">
@@ -59,6 +60,7 @@
 <main>
   <section class="card">
     <h2>Make a long link short</h2>
+    <p class="msg bad">Short links are not available at the moment.</p>
     <p class="dim small" style="margin:0">Your short link stays on worktoolkit.app, so people are not sent through another company's website first.</p>
     <p class="msg bad" id="missing" hidden>That short link does not exist or was mistyped. You can make a new one below.</p>
     <form id="f" novalidate>
@@ -68,7 +70,7 @@
       <label for="alias">Your own name <em>(optional, e.g. my-shop)</em>
         <div class="alias"><span>worktoolkit.app/go/</span><input id="alias" autocomplete="off" maxlength="30" placeholder="abc123"></div>
       </label>
-      <button class="btn pri" id="go" type="submit">✂️ Make short link</button>
+      <button class="btn pri" id="go" type="submit" disabled>✂️ Make short link</button>
       <p class="msg" id="msg" role="status"></p>
     </form>
   </section>

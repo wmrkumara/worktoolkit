@@ -162,18 +162,18 @@
   .kit-btn{min-height:40px;font:600 13px "Segoe UI",system-ui,sans-serif;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.12);color:inherit;border-radius:8px;padding:6px 10px;cursor:pointer;white-space:nowrap}
   .kit-btn:hover{background:rgba(128,128,128,.22)}
   .kit-float{position:fixed;top:10px;left:10px;z-index:50;display:flex;gap:8px}
-  .kit-home{display:inline-flex;align-items:center;gap:6px;min-height:40px;box-sizing:border-box;padding:6px 13px;border-radius:999px;background:var(--accent,#f26b1d);border:1px solid var(--accent,#f26b1d);color:#fff!important;font:700 13.5px "Segoe UI",system-ui,sans-serif;text-decoration:none;white-space:nowrap;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .kit-home{display:inline-flex;align-items:center;gap:6px;min-height:40px;box-sizing:border-box;padding:6px 13px;border-radius:999px;background:#c2410c;border:1px solid #c2410c;color:#fff!important;font:700 13.5px "Segoe UI",system-ui,sans-serif;text-decoration:none;white-space:nowrap;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}
   .kit-home:hover{filter:brightness(1.08)}
   .kit-dlg{border:0;border-radius:16px;padding:0;width:min(92vw,380px);box-shadow:0 20px 60px rgba(0,0,0,.35);color:#1d1d1f;background:#fff;font:14px/1.5 "Segoe UI",system-ui,sans-serif}
   .kit-dlg::backdrop{background:rgba(0,0,0,.45)}
-  .kit-dlg .h{background:var(--accent,#f26b1d);color:#fff;padding:18px 20px}
+  .kit-dlg .h{background:#c2410c;color:#fff;padding:18px 20px}
   .kit-dlg .h b{display:block;font-size:19px}
   .kit-dlg .b{padding:16px 20px}
   .kit-dlg .b p{margin:0 0 10px}
   .kit-dlg .lock{background:#f3f8f3;border:1px solid #d5ead5;border-radius:10px;padding:10px 12px;font-size:13px}
   .kit-dlg .links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
   .kit-dlg .links a,.kit-dlg .links button{font:inherit;font-size:13px;text-decoration:none;color:#1d1d1f;border:1px solid #e3ddd5;border-radius:8px;padding:6px 10px;background:#fff;cursor:pointer}
-  .kit-dlg .links .pri{background:var(--accent,#f26b1d);border-color:var(--accent,#f26b1d);color:#fff}
+  .kit-dlg .links .pri{background:#c2410c;border-color:#c2410c;color:#fff}
   .kit-dlg .links .wa{display:inline-flex;align-items:center;gap:6px;background:#0f7a3d;border-color:#0f7a3d;color:#fff;font-weight:600}
   .kit-dlg .links .wa:hover{background:#1ebe5b}
   .kit-dlg .links .wa svg{width:16px;height:16px;fill:#fff}

@@ -963,6 +963,13 @@ function renameFolder(f){
   if(!v){db.prompts.forEach(p=>{if(p.folder===f)p.folder='Writing'});db.folders=db.folders.filter(x=>x!==f);save();go(state.tab,'All');return}
   if(v!==f&&!allFolders().includes(v)){db.folders[db.folders.indexOf(f)]=v;db.prompts.forEach(p=>{if(p.folder===f)p.folder=v});save();go(state.tab,v)}
 }
+// Folders with a how-to guide: the guide card always shows first, before the prompts
+const GUIDE={'Accountants':'How-to-Use-AI-Prompts-Accountants.pdf','Finance managers':'How-to-Use-AI-Prompts-Finance-Managers.pdf'};
+function guideCard(folder){
+  const u='../media/guides/'+GUIDE[folder],g=document.createElement('div');g.className='p guide';
+  g.innerHTML=`<div class="meta"><span class="folder">Start here</span><span class="kind r">📘 PDF · 8 pages</span></div><h3>📘 Read this first: how to use these prompts</h3><div style="color:var(--dim);margin:6px 0 10px">A short guide in English and Sinhala: 4 easy steps, an example with the correct answer, and what you must never paste into AI.<br>මුලින්ම මේක කියවන්න. පියවර 4යි, උදාහරණයකුත් එක්ක.</div><div class="acts"><a class="btn primary" href="${u}" target="_blank" rel="noopener">📖 Open the guide</a><a class="btn" href="${u}" download>⬇ Download PDF</a></div>`;
+  return g;
+}
 function render(){
   const term=$('q').value.trim();const t=term.toLowerCase();
   document.body.classList.toggle('one',!!state.one&&!term);
@@ -975,6 +982,7 @@ function render(){
     else L.innerHTML=`<div class="empty"><b>Nothing here yet.</b><div class="row"><button class="btn back" onclick="goHome()">← Back to Prompt Library</button></div></div>`;
     return;
   }
+  if(GUIDE[state.folder]&&!t&&!state.one&&state.tab!=='mine')L.append(guideCard(state.folder));
   if(state.folder==='Image prompts'&&!t){   // free PDF guide that goes with these prompts
     const g=document.createElement('div');g.className='p';
     g.innerHTML=`<div class="meta"><span class="folder">Free guide</span><span class="kind r">📘 PDF · 12 pages</span></div><h3>📘 ChatGPT picture guide for your shop</h3><div style="color:var(--dim);margin:6px 0 10px">Step by step: your first picture, the prompt formula, real samples (Rangana’s Cake Creations, web design ad, phone screens, WhatsApp Status), Sinhala and Tamil text tips, and 10 quick prompts.</div><div class="acts"><a class="btn primary" href="../media/guides/ChatGPT-Image-Guide-Work-Kit.pdf" target="_blank" rel="noopener">📖 Open the guide</a><a class="btn" href="../media/guides/ChatGPT-Image-Guide-Work-Kit.pdf" download>⬇ Download PDF</a></div>`;

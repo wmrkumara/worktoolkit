@@ -52,6 +52,7 @@
   .back:hover{filter:brightness(1.1);border-color:var(--indigo)}
   .wrap{flex:1;display:flex;min-height:0}
   nav{width:200px;flex:none;border-right:1px solid var(--line);padding:10px;overflow:auto;background:#fffdf9}
+  .folbtn{display:none}
   nav .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:4px 10px 6px}
   nav .f{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:8px;cursor:pointer}
   nav .f:hover{background:#f6efe6}
@@ -72,7 +73,7 @@
   .p.one details.res{order:2}
   .p.one .acts{margin-top:0}
   /* a direct link to one prompt: only that prompt, with its buttons at the top */
-  body.one #q,body.one #new,body.one #more,body.one .tabs,body.one nav{display:none}
+  body.one #q,body.one #new,body.one #more,body.one .tabs,body.one nav,body.one .folbtn{display:none}
   body.one .crumbs{font-size:0}
   body.one .crumbs a[data-tab],body.one .crumbs b{display:none}
   body.one .crumbs a[data-home]{display:none}
@@ -107,11 +108,12 @@
     .tabs{width:100%}.tabs button{flex:1;padding:7px 6px}
     .back{margin-left:0}
     .wrap{flex-direction:column}
-    nav{width:auto;display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px 10px;flex:none}
+    .folbtn{display:flex;align-items:center;gap:8px;margin:10px 12px 4px;padding:10px 14px;min-height:46px;flex:none;text-align:left;font-weight:600}
+    .folbtn .v{margin-left:auto;color:var(--dim);font-weight:400}
+    nav{display:none;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:4px 12px 10px}
+    nav.open{display:block;flex:0 1 auto;max-height:65vh}
     nav .lbl{display:none}
-    nav .f{width:auto;flex:none;white-space:nowrap;padding:6px 10px;border:1px solid var(--line);background:#fff}
-    nav .f.on{border-color:var(--accent)}
-    nav .add{width:auto;margin:0;flex:none}
+    nav .f{padding:11px 10px;border-radius:0;border-bottom:1px solid var(--line)}
     main{grid-template-columns:minmax(0,1fr);padding:12px}
   }
 </style>
@@ -134,6 +136,7 @@
   <div class="crumbs" id="crumbs"></div>
 </div>
 <div class="wrap">
+  <button class="btn folbtn" id="folBtn" aria-expanded="false" aria-controls="nav"></button>
   <nav id="nav"></nav>
   <main id="list"></main>
 </div>
@@ -160,6 +163,7 @@
 <script>
 const $=id=>document.getElementById(id);
 const KEY='prompt-library-v1';
+const AZ=(a,b)=>a.localeCompare(b,'en',{sensitivity:'base'});
 // ===== Ready-made prompts (ship with the app; updates reach everyone) =====
 const SEED={folders:['Real examples','Study: For students','Study: For teachers & parents','Money & books','Accountants','Finance managers','Jobs & CV','Fair price check','Check for mistakes','Rescue my photos & files','Make my case','Side income','Plan my trip','Read long documents','Image prompts','Study: See inside it','Business','Business Docs','Writing','Research','Planning','Website','YouTube'],prompts:[
  {f:'Real examples',t:'🎂 Rangana’s Cake Creations — Facebook post (Gampola)',src:'Real result made with ChatGPT for Rangana’s Cake Creations, Gampola, Gumpod. Shared with the owner’s permission.',x:`Role: You are a social media copywriter for a Sri Lankan small business.
@@ -888,6 +892,7 @@ Format: Script with a blank line between paragraphs, then 3 title options.`},
 - නම වෙනුවට [නම] කියලා තියන්න.
 - "ඔයා" පාවිච්චි කරන්න. කතා කරන සිංහල + English mix එකක්. කෙටියෙන්.`}
 ]};
+SEED.folders.sort(AZ);   // folders always show A–Z; the prompts keep their own order
 const READY=SEED.prompts.map((p,i)=>({id:'r'+i,folder:p.f,title:p.t,text:p.x,res:p.r,img:p.img,src:p.src,slug:p.slug,more:p.more,calc:p.calc,ready:true}));
 
 // ===== The user's own prompts (stored on this device only) =====
@@ -903,7 +908,7 @@ db=migrate(db);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
-const allFolders=()=>[...new Set([...SEED.folders,...db.folders,...db.prompts.map(p=>p.folder)])];
+const allFolders=()=>[...new Set([...SEED.folders,...db.folders,...db.prompts.map(p=>p.folder)])].sort(AZ);
 const TABS={ready:'⭐ Ready-made',mine:'✏️ My prompts',all:'All prompts'};
 const pool=t=>t==='ready'?READY:t==='mine'?db.prompts:[...db.prompts,...READY];
 
@@ -943,10 +948,15 @@ function renderNav(){
   const count=f=>f==='All'?items.length:items.filter(p=>p.folder===f).length;
   $('nav').innerHTML=`<div class="lbl">Folders</div>`+['All',...folders].map(f=>`<button class="f ${f===state.folder?'on':''}" data-f="${esc(f)}" ${db.folders.includes(f)?'title="Double-click to rename or delete"':''}>${f==='All'?'🗂':'📁'} ${f==='All'?'All folders':esc(f)}<span class="n">${count(f)}</span></button>`).join('')
     +(state.tab==='ready'?'':'<button class="btn add" id="addF">+ Folder</button>');
-  $('nav').querySelectorAll('.f').forEach(b=>{b.onclick=()=>go(state.tab,b.dataset.f);
+  renderFolBtn();
+  $('nav').querySelectorAll('.f').forEach(b=>{b.onclick=()=>{openFolders(false);go(state.tab,b.dataset.f)};
     if(db.folders.includes(b.dataset.f))b.ondblclick=()=>renameFolder(b.dataset.f)});
   if($('addF'))$('addF').onclick=()=>{const n=(prompt('New folder name:')||'').trim();if(n&&!allFolders().includes(n)){db.folders.push(n);save();go(state.tab==='ready'?'mine':state.tab,n)}};
 }
+// Phones: the folder list opens from one button (CSS hides the button on wide screens)
+function openFolders(on){$('nav').classList.toggle('open',on);$('folBtn').setAttribute('aria-expanded',on);renderFolBtn()}
+function renderFolBtn(){const on=$('nav').classList.contains('open');$('folBtn').innerHTML=`📁 ${state.folder==='All'?'Choose a folder':esc(state.folder)}<span class="v">${on?'Close ▲':(state.folder==='All'?'A–Z ▼':'Change ▼')}</span>`}
+$('folBtn').onclick=()=>openFolders(!$('nav').classList.contains('open'));
 function renameFolder(f){
   const n=prompt(`Rename your folder "${f}" — or leave empty to delete it (its prompts move to "Writing"):`,f);
   if(n===null)return;const v=n.trim();
@@ -991,7 +1001,7 @@ function openEditor(p){
   $('edSub').textContent=custom?'Your changes are saved as your own copy in “My prompts”. The ready-made original stays as it is.':p?'':'It will be saved in “My prompts”.';
   $('fFolder').innerHTML=allFolders().map(f=>`<option>${esc(f)}</option>`).join('');
   $('fTitle').value=p?p.title:'';$('fText').value=p?p.text:'Role: \nTask: \nContext: \nFormat: ';
-  $('fFolder').value=p?p.folder:(state.folder!=='All'?state.folder:allFolders()[0]);
+  $('fFolder').value=p?p.folder:(state.folder!=='All'?state.folder:'Real examples');
   $('edSave').textContent=custom?'Save as my prompt':'Save';
   $('edDel').style.display=p&&!p.ready?'':'none';
   $('ed').showModal();$('fTitle').focus();

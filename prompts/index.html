@@ -634,6 +634,33 @@ Format: Table — hook line, idea in one sentence, title (max 50 chars).`},
 Task: Write a {{seconds}}-second narration about {{topic}}.
 Context: Will be read on a teleprompter; short sentences, natural speech.
 Format: Script with a blank line between paragraphs, then 3 title options.`},
+ {f:'Business',slug:'understand-profit-and-loss',t:'📊 Understand my profit and loss report (for owners)',x:`Role: You are an experienced accountant who explains numbers to small business owners with no accounting background.
+Task: Explain my profit and loss report step by step, so I can make better decisions.
+Context: I own this business: {{type of business}}. Period: {{period, e.g. November 2026}}. Currency: {{currency, e.g. LKR}}. Language: {{English, Sinhala script or Tamil}}.
+My figures, with private details removed: {{list of my figures: sales, cost of goods sold, each expense, other income, loan interest, tax}}
+Same figures for the last period: {{list of last period figures, or none}}
+
+Rules:
+- Use only my figures. Do not invent a missing figure or treat it as zero.
+- First check that my totals match the individual figures. If anything is missing, unclear or does not add up, stop, list it, ask me and wait for my answer before you calculate or explain. If I write "none" or "not available", do not ask again.
+- If I sell goods and cost of goods sold is missing, ask for opening stock, purchases and closing stock. Cost of goods sold = opening stock + purchases − closing stock.
+- Gross profit = sales − cost of goods sold. Operating profit = gross profit − operating expenses, including depreciation. Net profit = operating profit + other income − other expenses − loan interest − tax.
+- Gross profit % = gross profit ÷ sales × 100. Net profit % = net profit ÷ sales × 100. Show the steps.
+- Say "net profit" only when nothing is left out. If something is not available, say what is left out, for example "profit before tax".
+- Do not guess why a number changed. Write it as a question for me.
+- Use simple, everyday words. No tax or legal advice.
+
+Format:
+1) Short summary in 2 or 3 sentences
+2) Table: item | this period | last period | what it means in simple words
+3) Calculations: formula, my figures, result. Say which ones cannot be done
+4) What is going well, with the figure that shows it
+5) What needs attention, with the figure that shows it
+6) Up to 5 questions I should think about
+7) Simple conclusion
+End with: this is an explanation to help me learn, not an audit or financial advice, and I should check the figures with my accountant before a big decision.
+
+Example: business = grocery shop · period = November 2026 · currency = LKR · language = Sinhala script · figures = sales 1,200,000, cost of goods sold 840,000, rent 60,000, wages 120,000, electricity 25,000, depreciation 15,000, other income 5,000, loan interest 20,000, tax not available · last period = none`},
  {f:'Business',slug:'whatsapp-price-reply',more:'../articles/whatsapp-price-reply/',t:'"මිල කීයද?" WhatsApp Reply',x:`ඔයා ලංකාවේ පොඩි business එකකට WhatsApp reply ලියන්න උදව් කරන සහායකයෙක්.
 
 1. Customer එවපු message එක (නැත්නම් හිස්ව තියන්න):

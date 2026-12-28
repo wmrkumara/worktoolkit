@@ -38,7 +38,10 @@
       heart.style.animationDelay = (n * 0.7) + 's';
       box.appendChild(heart);
     });
-    nav.parentNode.insertBefore(box, nav.nextSibling);
+    // Sits below the business tools, above the guide links.
+    var later = document.querySelector('a.learnbar');
+    if (later) later.parentNode.insertBefore(box, later);
+    else nav.parentNode.insertBefore(box, nav.nextSibling);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', show);

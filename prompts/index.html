@@ -152,7 +152,8 @@
 </dialog>
 
 <dialog id="fill">
-  <h2>Fill in the blanks</h2>
+  <h2 id="fillTitle">Fill in the blanks</h2>
+  <p class="hint" id="fillHint" hidden>දන්නේ නැති තැන් හිස්ව තියන්න පුළුවන්.</p>
   <div id="fillFields"></div>
   <div class="row"><button class="btn" id="fillCancel">Cancel</button><button class="btn primary" id="fillOk">Copy</button></div>
 </dialog>
@@ -1058,8 +1059,20 @@ $('edDel').onclick=()=>{if(editing&&!editing.ready&&confirm('Delete "'+editing.t
 async function writeClip(s){try{await navigator.clipboard.writeText(s)}catch(e){const t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();document.execCommand('copy');t.remove()}}
 function copyPrompt(p,el){
   const vars=[...new Set([...p.text.matchAll(/\{\{\s*([^}]+?)\s*\}\}/g)].map(m=>m[1]))];
-  const done=async s=>{await writeClip(s);el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),600);toast('Copied — paste it into Claude or ChatGPT')};
-  if(!vars.length)return done(p.text);
+  // Sinhala prompts (mostly Sinhala letters) get Sinhala messages.
+  const si=(p.text.match(/[\u0D80-\u0DFF]/g)||[]).length>100;
+  const done=async s=>{await writeClip(s);el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),600);toast(si?'Copy වුණා — ChatGPT හෝ Gemini එකට paste කරන්න':'Copied — paste it into Claude or ChatGPT')};
+  // Small-business prompts ask with numbered lines that end in ":" — give each one a box. Empty boxes stay empty.
+  const asks=!vars.length&&p.slug?p.text.match(/^\d+\. .*:[ \t]*$/gm)||[]:[];
+  if(!vars.length&&!asks.length)return done(p.text);
+  $('fillTitle').textContent=si?'හිස් තැන් පුරවන්න':'Fill in the blanks';$('fillHint').hidden=!(si&&asks.length);
+  if(asks.length){
+    $('fillFields').innerHTML=asks.map((l,n)=>`<label for="ask${n}">${esc(l.replace(/^\d+\. /,'').replace(/:[ \t]*$/,''))}</label><input id="ask${n}" data-v="${n}">`).join('');
+    $('fill').showModal();$('fill').scrollTop=0;$('fillFields').querySelector('[data-v]').focus();
+    $('fillOk').onclick=()=>{const f=$('fillFields').querySelectorAll('[data-v]');let n=0;
+      const s=p.text.replace(/^\d+\. .*:[ \t]*$/gm,l=>{const v=f[n++].value.trim();return v?l.trimEnd()+' '+v:l});$('fill').close();done(s)};
+    return;
+  }
   $('fillFields').innerHTML=vars.map(v=>`<label>${esc(v)}</label>`+(/text|list/i.test(v)?`<textarea data-v="${esc(v)}" style="min-height:90px"></textarea>`:`<input data-v="${esc(v)}">`)).join('');
   $('fill').showModal();$('fillFields').querySelector('[data-v]').focus();
   $('fillOk').onclick=()=>{let s=p.text;$('fillFields').querySelectorAll('[data-v]').forEach(i=>{const v=i.dataset.v;s=s.replace(new RegExp('\\{\\{\\s*'+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*\\}\\}','g'),i.value||'{{'+v+'}}')});$('fill').close();done(s)};

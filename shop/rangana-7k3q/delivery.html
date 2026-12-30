@@ -87,6 +87,11 @@ function update() {
 
 $('add').onclick = () => { const o = options[$('cake').value]; if (o) { picked.push(o); update(); } };
 $('fee').oninput = update;
+$('bank').oninput = () => {
+  bank = $('bank').value.trim();
+  try { localStorage.setItem(KEY, bank); } catch (e) {}
+  update();
+};
 $('saveBank').onclick = () => {
   bank = $('bank').value.trim();
   try {

@@ -15,6 +15,8 @@
   ul{list-style:none;padding:0;margin:8px 0}
   li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #ddd}
   li button{width:auto;margin:0;padding:4px 12px}
+  summary{margin-top:14px;font-weight:600;cursor:pointer;padding:8px 0}
+  #bankNote{font-size:14px;color:#555}
   #total{font-size:24px;font-weight:800;margin:14px 0}
 </style>
 </head>
@@ -31,8 +33,16 @@
 
 <div id="total" aria-live="polite"></div>
 
+<details id="bankBox">
+  <summary>🏦 මගේ bank විස්තර (එක පාරක් පුරවන්න)</summary>
+  <textarea id="bank" rows="4" autocomplete="off" placeholder="Bank එක&#10;Branch එක&#10;Account නම&#10;Account අංකය"></textarea>
+  <button type="button" id="saveBank">Save කරන්න</button>
+  <button type="button" id="clearBank">මකන්න</button>
+  <p id="bankNote">මේ විස්තර save වෙන්නේ ඔයාගේ phone එකේ විතරයි. PIN, password, card අංක මෙතන දාන්න එපා.</p>
+</details>
+
 <label for="msg">3. Customer ට යවන message එක</label>
-<textarea id="msg" rows="8" readonly></textarea>
+<textarea id="msg" rows="11" readonly></textarea>
 <button type="button" id="copy">Copy කරන්න</button>
 <a class="btn main" id="wa" target="_blank" rel="noopener">WhatsApp එකෙන් යවන්න</a>
 
@@ -40,6 +50,11 @@
 const $ = id => document.getElementById(id);
 const money = n => 'Rs. ' + n.toLocaleString('en-US');
 let options = [], picked = [];
+const KEY = 'rangana-shop-bank';
+let bank = '';
+try { bank = localStorage.getItem(KEY) || ''; } catch (e) {}
+$('bank').value = bank;
+$('bankBox').open = !bank;
 
 function update() {
   const fee = Math.max(0, Math.round(Number($('fee').value) || 0));
@@ -62,6 +77,7 @@ function update() {
        ...picked.map(p => '• ' + p.label + ' — ' + money(p.price)),
        'Delivery: ' + money(fee),
        'මුළු ගණන: ' + money(cakes + fee),
+       ...(bank ? ['', 'ගෙවීම් සඳහා bank විස්තර:', bank] : []),
        'ස්තූතියි!'].join('\n')
     : '';
   $('copy').disabled = !ready;
@@ -71,6 +87,22 @@ function update() {
 
 $('add').onclick = () => { const o = options[$('cake').value]; if (o) { picked.push(o); update(); } };
 $('fee').oninput = update;
+$('saveBank').onclick = () => {
+  bank = $('bank').value.trim();
+  try {
+    localStorage.setItem(KEY, bank);
+    $('bankNote').textContent = 'Save වුණා ✓ ඊළඟ message වලට තනියම එකතු වෙනවා.';
+  } catch (e) {
+    $('bankNote').textContent = 'මේ browser එකේ save කරන්න බැහැ. Chrome එකෙන් open කරන්න.';
+  }
+  update();
+};
+$('clearBank').onclick = () => {
+  bank = ''; $('bank').value = '';
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  $('bankNote').textContent = 'මැකුවා.';
+  update();
+};
 $('copy').onclick = () => {
   navigator.clipboard.writeText($('msg').value).then(
     () => { $('copy').textContent = 'Copy වුණා ✓'; setTimeout(() => $('copy').textContent = 'Copy කරන්න', 2000); },

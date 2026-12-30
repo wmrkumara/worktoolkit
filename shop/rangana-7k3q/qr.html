@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QR poster</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: #e9e5df;
+    color: #222;
+    font-family: "Noto Sans Sinhala", "Iskoola Pota", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* ---------- Screen-only toolbar ---------- */
+  .toolbar { max-width: 210mm; margin: 0 auto; padding: 10px 12px; font-size: 16px; }
+  .toolbar button {
+    min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px;
+    background: #8a3b12; color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .toolbar p { margin: 6px 0; }
+  .note { background: #fff4d6; border: 1px solid #e3c35a; color: #4a3a00; border-radius: 8px; padding: 6px 10px; }
+  .bad { background: #fdecea; border: 1px solid #f1b9b2; color: #7a1c10; border-radius: 8px; padding: 6px 10px; }
+
+  /* ---------- The poster (A4) ---------- */
+  .poster {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto 20px;
+    background: #fff;
+    border-top: 14mm solid var(--primary, #8a3b12);
+    border-bottom: 14mm solid var(--primary, #8a3b12);
+    padding: 12mm 16mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    overflow: hidden;
+  }
+  .logo { max-height: 28mm; max-width: 70mm; object-fit: contain; }
+  .name-si { margin: 0; font-size: 40pt; line-height: 1.25; font-weight: 700; color: var(--primary, #8a3b12); }
+  .name-en { margin: 2mm 0 0; font-size: 30pt; line-height: 1.2; font-weight: 700; }
+  .tag-si { margin: 4mm 0 0; font-size: 20pt; }
+  .tag-en { margin: 1mm 0 0; font-size: 18pt; color: #444; }
+  .qr-box { width: 118mm; height: 118mm; border: 2.5mm solid var(--primary, #8a3b12); border-radius: 6mm; padding: 5mm; background: #fff; }
+  .qr-box svg { display: block; width: 100%; height: 100%; }
+  .scan-si { margin: 0; font-size: 22pt; line-height: 1.35; font-weight: 700; }
+  .scan-en { margin: 2mm 0 0; font-size: 19pt; line-height: 1.3; }
+  .url { margin: 4mm 0 0; font-size: 12pt; color: #333; word-break: break-all; }
+  .top, .mid, .bottom { width: 100%; }
+
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .poster { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="toolbar" id="toolbar">
+  <p><button type="button" id="printBtn">Print this poster</button></p>
+  <p id="msgLoad" class="bad" hidden></p>
+  <p id="msgUrl" class="note" hidden></p>
+  <p style="font-size:0.9rem;color:#444">Tip: in the print window choose paper size A4 and turn off &ldquo;Headers and footers&rdquo;. Print one copy on plain paper first and scan it with a phone before printing many.</p>
+</div>
+
+<div class="poster" id="poster" hidden>
+  <div class="top">
+    <img id="logo" class="logo" alt="" hidden>
+    <h1 class="name-si" id="nameSi"></h1>
+    <p class="name-en" id="nameEn"></p>
+    <p class="tag-si" id="tagSi"></p>
+    <p class="tag-en" id="tagEn"></p>
+  </div>
+
+  <div class="mid">
+    <div class="qr-box" id="qrBox" role="img" aria-label="QR code for the shop website" style="margin:0 auto"></div>
+    <p class="url" id="urlText"></p>
+  </div>
+
+  <div class="bottom">
+    <!-- Sinhala line is a first draft: please ask a Sinhala speaker to check it before printing many copies. -->
+    <p class="scan-si">අපේ භාණ්ඩ බලන්න, WhatsApp හරහා ඇණවුම් කරන්න — ස්කෑන් කරන්න</p>
+    <p class="scan-en">Scan to see our products and order on WhatsApp</p>
+  </div>
+</div>
+
+<script src="vendor/qrcode.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+
+  $("printBtn").addEventListener("click", function () { window.print(); });
+
+  function showLoadProblem(text) {
+    $("msgLoad").textContent = text;
+    $("msgLoad").hidden = false;
+  }
+
+  fetch("config.json").then(function (res) {
+    if (!res.ok) throw new Error("status " + res.status);
+    return res.json();
+  }).then(function (cfg) {
+    if (/^#[0-9a-fA-F]{6}$/.test(cfg.primaryColor || "")) {
+      document.documentElement.style.setProperty("--primary", cfg.primaryColor);
+    }
+
+    var url = String(cfg.siteUrl || "").trim();
+    if (!/^https:\/\/\S+$/i.test(url)) {
+      showLoadProblem("config.json has no valid \"siteUrl\" (it must start with https://). Please fix it and reload this page.");
+      return;
+    }
+    if (/example\.github\.io|example\.com/i.test(url)) {
+      $("msgUrl").textContent = "This is the SAMPLE address from the template. Change \"siteUrl\" in config.json to the shop's real web address before you print.";
+      $("msgUrl").hidden = false;
+    }
+
+    var nameSi = cfg.shopNameSi || "";
+    var nameEn = cfg.shopNameEn || "";
+    $("nameSi").textContent = nameSi || nameEn;
+    // If the Sinhala name already ends with the English name in brackets, do not show it twice.
+    var enInBrackets = nameEn && nameSi.slice(-(nameEn.length + 3)) === " (" + nameEn + ")";
+    $("nameEn").textContent = nameSi && nameEn && !enInBrackets ? nameEn : "";
+    $("tagSi").textContent = cfg.taglineSi || "";
+    $("tagEn").textContent = cfg.taglineEn || "";
+    document.title = "QR poster - " + (nameEn || nameSi);
+
+    if (cfg.logo) {
+      $("logo").src = cfg.logo;
+      $("logo").hidden = false;
+    }
+    $("urlText").textContent = url;
+
+    // Make the QR code (error correction level M, size chosen automatically).
+    var qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    var svgText = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    var doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
+    var svg = doc.documentElement;
+    if (!svg || svg.nodeName.toLowerCase() !== "svg") throw new Error("QR code could not be drawn");
+    svg.removeAttribute("width");
+    svg.removeAttribute("height");
+    if (!svg.getAttribute("viewBox")) {
+      var n = qr.getModuleCount() * 4;
+      svg.setAttribute("viewBox", "0 0 " + n + " " + n);
+    }
+    $("qrBox").appendChild(document.importNode(svg, true));
+    $("poster").hidden = false;
+  }).catch(function (err) {
+    console.error("[Shop Kit] qr.html problem:", err);
+    showLoadProblem("I could not read config.json. If you opened this file by double-click, use a local server instead (see the checklist), or open this page from GitHub Pages.");
+  });
+})();
+</script>
+</body>
+</html>

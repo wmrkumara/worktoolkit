@@ -1,0 +1,156 @@
+{
+  "categories": [
+    {
+      "id": "wedding",
+      "nameSi": "විවාහ කේක්",
+      "nameEn": "Wedding cakes"
+    },
+    {
+      "id": "birthday",
+      "nameSi": "උපන්දින කේක්",
+      "nameEn": "Birthday cakes"
+    },
+    {
+      "id": "anniversary",
+      "nameSi": "සංවත්සර කේක්",
+      "nameEn": "Anniversary cakes"
+    },
+    {
+      "id": "cupcake",
+      "nameSi": "කප් කේක්",
+      "nameEn": "Cup cakes"
+    }
+  ],
+  "products": [
+    {
+      "id": "c001",
+      "nameSi": "බටර් කේක් (Butter icing birthday cake)",
+      "nameEn": "Butter icing birthday cake",
+      "price": 2000,
+      "category": "birthday",
+      "image": "",
+      "descriptionSi": "කේක් එකේ ලියන්න ඕන දේ 'සටහන' කොටසේ ලියන්න.",
+      "descriptionEn": "Write the cake message in the note box.",
+      "available": true,
+      "badge": "",
+      "sizes": [
+        {
+          "nameSi": "500g",
+          "nameEn": "500g",
+          "price": 2000
+        },
+        {
+          "nameSi": "1kg",
+          "nameEn": "1kg",
+          "price": 3800
+        },
+        {
+          "nameSi": "2kg",
+          "nameEn": "2kg",
+          "price": 7200
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "nameSi": "චොකලට් කේක් (Chocolate birthday cake)",
+      "nameEn": "Chocolate birthday cake",
+      "price": 2500,
+      "category": "birthday",
+      "image": "",
+      "descriptionSi": "කේක් එකේ ලියන්න ඕන දේ 'සටහන' කොටසේ ලියන්න.",
+      "descriptionEn": "Write the cake message in the note box.",
+      "available": true,
+      "badge": "",
+      "sizes": [
+        {
+          "nameSi": "500g",
+          "nameEn": "500g",
+          "price": 2500
+        },
+        {
+          "nameSi": "1kg",
+          "nameEn": "1kg",
+          "price": 4500
+        },
+        {
+          "nameSi": "2kg",
+          "nameEn": "2kg",
+          "price": 8500
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "nameSi": "විවාහ කේක් structure (Wedding cake structure)",
+      "nameEn": "Wedding cake structure",
+      "price": 18000,
+      "category": "wedding",
+      "image": "",
+      "descriptionSi": "කේක් එකේ ලියන්න ඕන දේ 'සටහන' කොටසේ ලියන්න.",
+      "descriptionEn": "Write the cake message in the note box.",
+      "available": true,
+      "badge": "",
+      "sizes": [
+        {
+          "nameSi": "තට්ටු 2",
+          "nameEn": "2 tiers",
+          "price": 18000
+        },
+        {
+          "nameSi": "තට්ටු 3",
+          "nameEn": "3 tiers",
+          "price": 28000
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "nameSi": "සංවත්සර කේක් (Anniversary cake)",
+      "nameEn": "Anniversary cake",
+      "price": 4800,
+      "category": "anniversary",
+      "image": "",
+      "descriptionSi": "කේක් එකේ ලියන්න ඕන දේ 'සටහන' කොටසේ ලියන්න.",
+      "descriptionEn": "Write the cake message in the note box.",
+      "available": true,
+      "badge": "",
+      "sizes": [
+        {
+          "nameSi": "1kg",
+          "nameEn": "1kg",
+          "price": 4800
+        },
+        {
+          "nameSi": "2kg",
+          "nameEn": "2kg",
+          "price": 9000
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "nameSi": "කප් කේක් (Cup cakes)",
+      "nameEn": "Cup cakes",
+      "price": 1200,
+      "category": "cupcake",
+      "image": "",
+      "descriptionSi": "කේක් එකේ ලියන්න ඕන දේ 'සටහන' කොටසේ ලියන්න.",
+      "descriptionEn": "Write the cake message in the note box.",
+      "available": true,
+      "badge": "",
+      "sizes": [
+        {
+          "nameSi": "6ක්",
+          "nameEn": "Box of 6",
+          "price": 1200
+        },
+        {
+          "nameSi": "12ක්",
+          "nameEn": "Box of 12",
+          "price": 2200
+        }
+      ]
+    }
+  ]
+}

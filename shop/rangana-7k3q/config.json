@@ -1,0 +1,25 @@
+{
+  "shopNameSi": "රංගනා කේක් (Rangana's Cake Creations)",
+  "shopNameEn": "Rangana's Cake Creations",
+  "taglineSi": "ඔබේ විශේෂ මොහොත වෙනුවෙන් — Draft, නියැදි මිල",
+  "taglineEn": "For your special moments — Draft, sample prices",
+  "whatsappNumber": "94762331774",
+  "primaryColor": "#8e1f4f",
+  "defaultLanguage": "si",
+  "currencyLabel": "Rs.",
+  "address": "ගම්පොළ (Gampola) · Phone: 071 236 9463",
+  "mapLink": "",
+  "openingHours": "",
+  "aboutSi": "Wedding, birthday, anniversary සහ cup cakes. මේක draft එකක්: මිල ගණන් නියැදි පමණයි, order කරන්න කලින් තහවුරු කරගන්න.",
+  "aboutEn": "Wedding, birthday, anniversary and cup cakes. This is a draft: all prices are samples, please confirm before ordering.",
+  "deliveryNoteSi": "Delivery ගාස්තු ඇණවුම තහවුරු කරද්දී කියනවා.",
+  "deliveryNoteEn": "Delivery charges are confirmed with your order.",
+  "paymentNoteSi": "ගෙවීම් ක්‍රමය ඇණවුම තහවුරු කරද්දී කියනවා.",
+  "paymentNoteEn": "Payment is arranged when the order is confirmed.",
+  "logo": "",
+  "siteUrl": "https://worktoolkit.app/shop/rangana-7k3q/",
+  "orderTypes": [
+    "pickup",
+    "delivery"
+  ]
+}

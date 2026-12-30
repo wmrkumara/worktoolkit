@@ -17,6 +17,7 @@
   li button{width:auto;margin:0;padding:4px 12px}
   summary{margin-top:14px;font-weight:600;cursor:pointer;padding:8px 0}
   #bankNote{font-size:14px;color:#555}
+  #hint{color:#8e1f4f;font-weight:600;margin:0 0 6px}
   #total{font-size:24px;font-weight:800;margin:14px 0}
 </style>
 </head>
@@ -25,13 +26,14 @@
 
 <label for="cake">1. Cake එක තෝරන්න</label>
 <select id="cake"></select>
-<button type="button" id="add">+ එකතු කරන්න</button>
 <ul id="list"></ul>
 
 <label for="fee">2. Delivery ගාස්තුව (Rs.)</label>
 <input id="fee" type="number" inputmode="numeric" min="0" step="50" placeholder="දුර අනුව ගණන ටයිප් කරන්න">
 
 <div id="total" aria-live="polite"></div>
+<p id="hint" role="status"></p>
+<button type="button" id="fresh">🔄 අලුත් order</button>
 
 <details id="bankBox">
   <summary>🏦 මගේ bank විස්තර (එක පාරක් පුරවන්න)</summary>
@@ -80,12 +82,17 @@ function update() {
        ...(bank ? ['', 'ගෙවීම් සඳහා bank විස්තර:', bank] : []),
        'ස්තූතියි!'].join('\n')
     : '';
+  $('hint').textContent = ready ? '' : !picked.length ? 'Message එක හදන්න cake එකක් තෝරන්න.' : 'Message එක හදන්න delivery ගාස්තුව ටයිප් කරන්න (නැත්නම් 0).';
   $('copy').disabled = !ready;
   if (ready) $('wa').href = 'https://wa.me/?text=' + encodeURIComponent($('msg').value);
   else $('wa').removeAttribute('href');
 }
 
-$('add').onclick = () => { const o = options[$('cake').value]; if (o) { picked.push(o); update(); } };
+$('cake').onchange = () => {
+  const o = options[$('cake').value];
+  if (o) { picked.push(o); $('cake').value = ''; update(); }
+};
+$('fresh').onclick = () => { picked = []; $('fee').value = ''; $('cake').value = ''; update(); };
 $('fee').oninput = update;
 $('bank').oninput = () => {
   bank = $('bank').value.trim();
@@ -114,6 +121,7 @@ $('copy').onclick = () => {
     () => { $('msg').select(); });
 };
 
+$('cake').add(new Option('— Cake එකක් තෝරන්න —', ''));
 fetch('products.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
   data.products.filter(p => p.available !== false).forEach(p => {
     (p.sizes && p.sizes.length ? p.sizes : [{ nameEn: '', price: p.price }]).forEach(s => {

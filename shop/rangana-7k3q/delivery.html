@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery total</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:460px;margin:0 auto;padding:16px;background:#fbf7f4;color:#222}
+  h1{font-size:20px;color:#8e1f4f}
+  label{display:block;margin:14px 0 4px;font-weight:600}
+  select,input,textarea,button,a.btn{font:inherit;width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbb;border-radius:10px;background:#fff}
+  button,a.btn{margin-top:8px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;display:block}
+  .main{background:#8e1f4f;color:#fff;border-color:#8e1f4f}
+  ul{list-style:none;padding:0;margin:8px 0}
+  li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #ddd}
+  li button{width:auto;margin:0;padding:4px 12px}
+  #total{font-size:24px;font-weight:800;margin:14px 0}
+</style>
+</head>
+<body>
+<h1>Delivery සමග මුළු ගණන</h1>
+
+<label for="cake">1. Cake එක තෝරන්න</label>
+<select id="cake"></select>
+<button type="button" id="add">+ එකතු කරන්න</button>
+<ul id="list"></ul>
+
+<label for="fee">2. Delivery ගාස්තුව (Rs.)</label>
+<input id="fee" type="number" inputmode="numeric" min="0" step="50" placeholder="දුර අනුව ගණන ටයිප් කරන්න">
+
+<div id="total" aria-live="polite"></div>
+
+<label for="msg">3. Customer ට යවන message එක</label>
+<textarea id="msg" rows="8" readonly></textarea>
+<button type="button" id="copy">Copy කරන්න</button>
+<a class="btn main" id="wa" target="_blank" rel="noopener">WhatsApp එකෙන් යවන්න</a>
+
+<script>
+const $ = id => document.getElementById(id);
+const money = n => 'Rs. ' + n.toLocaleString('en-US');
+let options = [], picked = [];
+
+function update() {
+  const fee = Math.max(0, Math.round(Number($('fee').value) || 0));
+  const cakes = picked.reduce((sum, p) => sum + p.price, 0);
+  $('list').textContent = '';
+  picked.forEach((p, i) => {
+    const li = document.createElement('li');
+    const name = document.createElement('span');
+    name.textContent = p.label + ' — ' + money(p.price);
+    const x = document.createElement('button');
+    x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'ඉවත් කරන්න');
+    x.onclick = () => { picked.splice(i, 1); update(); };
+    li.append(name, x);
+    $('list').appendChild(li);
+  });
+  $('total').textContent = 'මුළු ගණන: ' + money(cakes + fee);
+  const ready = picked.length > 0 && $('fee').value !== '';
+  $('msg').value = ready
+    ? ['ආයුබෝවන්! ඔබේ order එකේ ගණන:',
+       ...picked.map(p => '• ' + p.label + ' — ' + money(p.price)),
+       'Delivery: ' + money(fee),
+       'මුළු ගණන: ' + money(cakes + fee),
+       'ස්තූතියි!'].join('\n')
+    : '';
+  $('copy').disabled = !ready;
+  if (ready) $('wa').href = 'https://wa.me/?text=' + encodeURIComponent($('msg').value);
+  else $('wa').removeAttribute('href');
+}
+
+$('add').onclick = () => { const o = options[$('cake').value]; if (o) { picked.push(o); update(); } };
+$('fee').oninput = update;
+$('copy').onclick = () => {
+  navigator.clipboard.writeText($('msg').value).then(
+    () => { $('copy').textContent = 'Copy වුණා ✓'; setTimeout(() => $('copy').textContent = 'Copy කරන්න', 2000); },
+    () => { $('msg').select(); });
+};
+
+fetch('products.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
+  data.products.filter(p => p.available !== false).forEach(p => {
+    (p.sizes && p.sizes.length ? p.sizes : [{ nameEn: '', price: p.price }]).forEach(s => {
+      const label = p.nameEn + (s.nameEn ? ' (' + s.nameEn + ')' : '');
+      const price = s.price || p.price;
+      $('cake').add(new Option(label + ' — ' + money(price), options.length));
+      options.push({ label, price });
+    });
+  });
+}).catch(() => { $('total').textContent = 'Cake list එක load වුණේ නැහැ. Page එක ආයෙත් open කරන්න.'; });
+update();
+</script>
+</body>
+</html>

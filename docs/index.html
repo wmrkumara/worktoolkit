@@ -288,6 +288,16 @@ function paperHTML(d) {
     <div style="margin-top:18px;padding-top:8px;border-top:1px solid #e5e7eb;text-align:center;font-size:11px;color:#9ca3af">Made with Work Toolkit · free invoice maker · worktoolkit.app</div>`;
 }
 
+// Remind once if the business name is empty, so no customer gets "Your business name" on a document.
+let nameSkipped = false;
+function needName() {
+  if (db.biz.name || nameSkipped) return false;
+  const v = prompt('Add your business name first. It prints at the top of every document.\nඔබේ ව්‍යාපාරයේ නම ලියන්න.\n\n(Leave it empty and press OK to continue without a name.)', '');
+  if (v === null) return true;
+  if (v.trim()) { db.biz.name = v.trim(); save(); render(); alert('Name saved. Now tap the button again.'); }
+  else { nameSkipped = true; alert('OK. Tap the button again to continue without a name.'); }
+  return true;
+}
 function viewDoc(app, d) {
   const t = totals(d), [st, cls] = invStatus(d), T = TYPES[d.type];
   const convert = d.type === 'QT' ? `<a class="btn" href="#new/PF:${d.id}">📋 Make proforma</a><a class="btn" href="#new/INV:${d.id}">🧾 Make invoice</a>`
@@ -307,14 +317,15 @@ function viewDoc(app, d) {
     <div class="paperwrap"><div class="paper" id="paper">${paperHTML(d)}</div></div>`;
   drawQR(d);
   fitPaper();
-  $('#print').onclick = () => { track('doc_export', {method: 'print', doc_type: d.type}); const old = document.title; document.title = d.no + ' ' + (d.cust.name || ''); print(); document.title = old; };
+  $('#print').onclick = () => { if (needName()) return; track('doc_export', {method: 'print', doc_type: d.type}); const old = document.title; document.title = d.no + ' ' + (d.cust.name || ''); print(); document.title = old; };
   $('#sendWa').onclick = () => {
+    if (needName()) return;
     const b = db.biz, msg = docMessage(d);
     track('doc_export', {method: 'whatsapp', doc_type: d.type});
     const ph = waNum(d.cust.phone); open(`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`, '_blank');
     if ((d.type === 'QT' || d.type === 'PF') && d.status === 'Draft') { d.status = 'Sent'; save(); }
   };
-  $('#shareImg').onclick = () => shareImage(d);
+  $('#shareImg').onclick = () => { if (!needName()) shareImage(d); };
   if ($('#pay')) $('#pay').onclick = () => { const a = prompt(`Amount received (balance ${money(t.bal)}):`, (Math.round(t.bal * 100) / 100).toString()); if (a === null) return; const v = num(a); if (v <= 0) return alert('Please type an amount above 0.');
     (d.pays = d.pays || []).push({date: today(), amt: v}); save(); render(); };
   $('#dup').onclick = () => { const c = newDoc(d.type, d); c.ref = ''; db.docs.push(c); save(); go('#edit/' + c.id); };

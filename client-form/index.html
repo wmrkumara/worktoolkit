@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://api.web3forms.com; form-action https://api.web3forms.com; base-uri 'none'">
+<title>Client Details Form | Rathna Kumara Work Kit</title>
+<meta name="description" content="Tell us about your business so we can plan your website.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f5e4a'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f5;color:#17221e;font:16px/1.6 system-ui,"Noto Sans Sinhala",sans-serif}
+main{max-width:620px;margin:auto;padding:20px 14px 50px}
+h1{font-size:1.5rem;margin:0 0 6px;color:#0f5e4a}
+.f{display:block;margin:0 0 18px;border:0;padding:0;min-width:0}
+label,legend{display:block;font-weight:600;padding:0}
+span[lang=si]{display:block;font-weight:400;color:#52625c}
+b{color:#b3261e}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:48px;margin-top:4px;padding:10px 12px;font:inherit;border:1px solid #9aa8a2;border-radius:8px;background:#fff;color:inherit}
+.c{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:400}
+.c input{width:22px;height:22px;flex:none}
+.c i{font-style:normal}
+details{margin:0 0 20px}
+summary{min-height:48px;padding:10px 12px;background:#e3ece8;border-radius:8px;font-weight:600;cursor:pointer;margin-bottom:14px}
+button{width:100%;min-height:52px;margin-top:10px;font:inherit;font-weight:600;border-radius:8px;border:2px solid #0f5e4a;background:#fff;color:#0f5e4a;cursor:pointer}
+button[type=submit]{background:#0f5e4a;color:#fff}
+button:disabled{opacity:.6}
+#clear{border:0;background:none;color:#52625c;text-decoration:underline}
+#msg{margin-top:14px;padding:12px;border-radius:8px;background:#fff3cd;font-weight:600}
+#msg:empty{display:none}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<main>
+<h1>Tell us about your business</h1>
+<p>Your answers help us plan your website.<span lang="si">ඔබේ website එක සැලසුම් කරන්න මේ විස්තර උදව් වෙනවා.</span></p>
+<p><b>*</b> must answer. Please do not type passwords, bank or ID numbers.<span lang="si">Passwords, bank හෝ ID අංක ලියන්න එපා.</span></p>
+<form id="form" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="84e79f30-328a-4844-b542-90fc9676bd7f">
+<input type="hidden" name="subject" value="New client details">
+<input type="hidden" name="from_name" value="Work Kit Client Form">
+<div class="hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+<div class="f"><label for="f1">Your name <b aria-hidden="true">*</b><span lang="si">ඔබේ නම</span></label><input id="f1" type="text" name="name" placeholder="" required autocomplete="name"></div><div class="f"><label for="f2">Business name <b aria-hidden="true">*</b><span lang="si">ව්‍යාපාරයේ නම</span></label><input id="f2" type="text" name="Business name" placeholder="" required></div><div class="f"><label for="f3">Type of business <b aria-hidden="true">*</b><span lang="si">ව්‍යාපාර වර්ගය</span></label><input id="f3" type="text" name="Business type" placeholder="Flower shop, salon, hardware..." required></div><div class="f"><label for="f4">Town and country <b aria-hidden="true">*</b><span lang="si">නගරය සහ රට</span></label><input id="f4" type="text" name="Town and country" placeholder="" required></div><div class="f"><label for="f5">WhatsApp number (with country code) <b aria-hidden="true">*</b><span lang="si">WhatsApp අංකය (රටේ code එක සමඟ)</span></label><input id="f5" type="tel" name="WhatsApp number" placeholder="+94 ... / +971 ..." required></div><div class="f"><label for="f6">What do you sell or do? <b aria-hidden="true">*</b><span lang="si">ඔබ විකුණන්නේ හෝ කරන්නේ මොනවාද?</span></label><textarea id="f6" name="Products or services" rows="3" placeholder="" required></textarea></div><div class="f"><label for="f7">Who are your customers? <b aria-hidden="true">*</b><span lang="si">ඔබේ customers ලා කවුද?</span></label><input id="f7" type="text" name="Customers" placeholder="" required></div><fieldset class="f" data-req><legend>What should the website do? <b aria-hidden="true">*</b><span lang="si">Website එකෙන් කෙරෙන්න ඕනේ මොනවාද?</span></legend><label class="c"><input type="checkbox" name="Website goal" value="Get WhatsApp messages"><i>Get WhatsApp messages</i></label><label class="c"><input type="checkbox" name="Website goal" value="Get phone calls"><i>Get phone calls</i></label><label class="c"><input type="checkbox" name="Website goal" value="Bring visitors to the shop"><i>Bring visitors to the shop</i></label><label class="c"><input type="checkbox" name="Website goal" value="Take bookings"><i>Take bookings</i></label><label class="c"><input type="checkbox" name="Website goal" value="Show products and prices"><i>Show products and prices</i></label></fieldset><fieldset class="f" data-req><legend>Website languages <b aria-hidden="true">*</b><span lang="si">Website එකේ භාෂා</span></legend><label class="c"><input type="checkbox" name="Languages" value="English"><i>English</i></label><label class="c"><input type="checkbox" name="Languages" value="Sinhala"><i>Sinhala</i></label><label class="c"><input type="checkbox" name="Languages" value="Tamil"><i>Tamil</i></label><label class="c"><input type="checkbox" name="Languages" value="Arabic"><i>Arabic</i></label></fieldset><fieldset class="f" data-req><legend>What do you have now? <b aria-hidden="true">*</b><span lang="si">දැනට ඔබට තියෙන්නේ මොනවාද?</span></legend><label class="c"><input type="checkbox" name="Current online presence" value="Website"><i>Website</i></label><label class="c"><input type="checkbox" name="Current online presence" value="Facebook page"><i>Facebook page</i></label><label class="c"><input type="checkbox" name="Current online presence" value="Instagram"><i>Instagram</i></label><label class="c"><input type="checkbox" name="Current online presence" value="Google Business Profile"><i>Google Business Profile</i></label><label class="c"><input type="checkbox" name="Current online presence" value="Nothing yet"><i>Nothing yet</i></label></fieldset><div class="f"><label for="f11">When do you need it? <b aria-hidden="true">*</b><span lang="si">ඔබට අවශ්‍ය කවදාටද?</span></label><select id="f11" name="Needed by" required><option value="">Choose / තෝරන්න</option><option>Within 2 weeks</option><option>Within 1 month</option><option>Within 3 months</option><option>Not sure yet</option></select></div>
+<details><summary>More details (optional) / තවත් විස්තර</summary>
+<div class="f"><label for="m1">Email<span lang="si">Email ලිපිනය</span></label><input id="m1" type="email" name="email" placeholder="" autocomplete="email"></div><div class="f"><label for="m2">Address or Google Maps link<span lang="si">ලිපිනය හෝ Google Maps link එක</span></label><textarea id="m2" name="Address and map link" rows="3" placeholder=""></textarea></div><div class="f"><label for="m3">Opening days and hours<span lang="si">විවෘත දින සහ වේලාවන්</span></label><input id="m3" type="text" name="Opening hours" placeholder=""></div><div class="f"><label for="m4">Main prices (with currency)<span lang="si">ප්‍රධාන මිල ගණන් (මුදල් වර්ගය සමඟ)</span></label><textarea id="m4" name="Prices" rows="3" placeholder=""></textarea></div><div class="f"><label for="m5">Delivery areas and charges<span lang="si">Delivery ප්‍රදේශ සහ ගාස්තු</span></label><textarea id="m5" name="Delivery" rows="3" placeholder=""></textarea></div><div class="f"><label for="m6">How do customers pay?<span lang="si">Customers ලා ගෙවන්නේ කොහොමද?</span></label><input id="m6" type="text" name="Payment methods" placeholder=""></div><div class="f"><label for="m7">Why do customers choose you?<span lang="si">Customers ලා ඔබව තෝරන්නේ ඇයි?</span></label><textarea id="m7" name="Why choose you" rows="3" placeholder=""></textarea></div><div class="f"><label for="m8">Your business story<span lang="si">ඔබේ ව්‍යාපාරයේ කතාව</span></label><textarea id="m8" name="Business story" rows="3" placeholder=""></textarea></div><div class="f"><label for="m9">Logo and favourite colours<span lang="si">Logo එක සහ කැමති පාට</span></label><input id="m9" type="text" name="Logo and colours" placeholder=""></div><div class="f"><label for="m10">Do you have your own photos?<span lang="si">ඔබේම photos තියෙනවාද?</span></label><select id="m10" name="Photos"><option value="">Choose / තෝරන්න</option><option>Yes</option><option>Some</option><option>No</option></select></div><div class="f"><label for="m11">Do you have a domain (web address)?<span lang="si">Domain එකක් (web address) තියෙනවාද?</span></label><input id="m11" type="text" name="Domain" placeholder="example.com"></div><div class="f"><label for="m12">Do you need monthly updates?<span lang="si">මාසිකව updates අවශ්‍යද?</span></label><select id="m12" name="Monthly updates"><option value="">Choose / තෝරන්න</option><option>Yes</option><option>No</option><option>Not sure</option></select></div><div class="f"><label for="m13">Budget in mind (with currency)<span lang="si">හිතාගෙන ඉන්න budget එක</span></label><input id="m13" type="text" name="Budget" placeholder=""></div><div class="f"><label for="m14">Anything else, or feedback on a demo?<span lang="si">වෙනත් දෙයක්, හෝ demo එක ගැන අදහස්?</span></label><textarea id="m14" name="Feedback and notes" rows="3" placeholder=""></textarea></div>
+</details>
+<label class="c"><input type="checkbox" name="Consent" value="Yes" required><i>I agree to send these details to Rathna Kumara (through the Web3Forms service) to plan my website. <b>*</b></i></label>
+<button type="submit" id="send">Send / යවන්න</button>
+<button type="button" id="wa">Send by WhatsApp</button>
+<div id="msg" role="status"></div>
+<button type="button" id="clear">Clear form for a new customer</button>
+</form>
+</main>
+<script>
+(function(){
+var MY_WHATSAPP=""; // optional: your number, digits only, e.g. 9715XXXXXXXX
+var KEY="clientFormDraft";
+var form=document.getElementById("form"),send=document.getElementById("send"),msg=document.getElementById("msg");
+var skip=["access_key","subject","from_name","botcheck"];
+function say(t){msg.textContent=t;msg.scrollIntoView({block:"nearest"})}
+function answers(){
+  var o={};
+  new FormData(form).forEach(function(v,k){
+    v=String(v).trim();
+    if(!v||skip.indexOf(k)>-1)return;
+    o[k]=o[k]?o[k]+", "+v:v;
+  });
+  return o;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(Array.from(new FormData(form)).filter(function(p){return skip.indexOf(p[0])<0&&p[0]!=="Consent"})))}catch(x){}}
+function load(){
+  try{
+    var d=JSON.parse(localStorage.getItem(KEY)||"[]");
+    d.forEach(function(p){
+      Array.from(form.elements).forEach(function(el){
+        if(el.name!==p[0])return;
+        if(el.type==="checkbox"){if(el.value===p[1])el.checked=true}else el.value=p[1];
+      });
+    });
+  }catch(x){}
+}
+function wipe(){form.reset();try{localStorage.removeItem(KEY)}catch(x){}}
+function valid(){
+  if(!form.reportValidity())return false;
+  var bad=Array.from(form.querySelectorAll("fieldset[data-req]")).find(function(f){return !f.querySelector("input:checked")});
+  if(bad){say("Please tick at least one: "+bad.querySelector("legend").firstChild.textContent);bad.scrollIntoView();return false}
+  return true;
+}
+form.addEventListener("input",save);
+form.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  if(!valid())return;
+  var data=answers();
+  data.access_key=form.elements.access_key.value;
+  data.subject="New client: "+data["Business name"];
+  data.from_name=form.elements.from_name.value;
+  data.botcheck=form.elements.botcheck.checked;
+  send.disabled=true;say("Sending...");
+  fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+    .then(function(r){return r.json()})
+    .then(function(r){
+      if(!r.success)throw new Error();
+      wipe();say("Thank you! Your details were sent. / ස්තුතියි! ඔබේ විස්තර යවා ඇත.");
+    })
+    .catch(function(){say("Not sent. Your answers are still here. Try again or use WhatsApp. / යැවුණේ නැහැ.")})
+    .then(function(){send.disabled=false});
+});
+document.getElementById("wa").addEventListener("click",function(){
+  if(!valid())return;
+  var o=answers(),t="Client details\n"+Object.keys(o).map(function(k){return (k==="name"?"Name":k)+": "+o[k]}).join("\n");
+  window.open("https://wa.me/"+MY_WHATSAPP+"?text="+encodeURIComponent(t),"_blank","noopener");
+});
+document.getElementById("clear").addEventListener("click",function(){if(confirm("Clear all answers?")){wipe();say("")}});
+load();
+})();
+</script>
+</body>
+</html>

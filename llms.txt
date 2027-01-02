@@ -327,6 +327,8 @@ Work Toolkit is a free collection of online tools that run in the web browser on
 - [AI මේ සතියේ – ලෝක AI පුවත් 5ක් + ශ්‍රී ලංකාවෙන් 1ක් (2026 දෙසැ. 27)](https://worktoolkit.app/ai/this-week/2026-12-27/si/): මේ සතියේ AI පුවත් සරල සිංහලෙන්: Claude නව නොමිලේ මාදිලියක්, ChatGPT ශබ්ද හදයි, පැරණි මාදිලි ඉවත් කිරීම සහ ශ්‍රී ලංකාවේ "Pause" mindfulness software එක.
 - [AI This Week: 5 Global AI Updates + 1 from Sri Lanka (20 Dec 2026)](https://worktoolkit.app/ai/this-week/2026-12-20/): Gemini Helium, ChatGPT voice with live camera, Claude live translation, Meta Muse Video 2, four US states suing AI companies and a Sri Lanka CERT warning about AI-made fake shops: what happened and what to try.
 - [AI මේ සතියේ – ලෝක AI පුවත් 5ක් + ශ්‍රී ලංකාවෙන් 1ක් (2026 දෙසැ. 20)](https://worktoolkit.app/ai/this-week/2026-12-20/si/): Gemini Helium, ChatGPT Voice, Claude සජීවී පරිවර්තනය, Meta Muse Video 2, ඇමෙරිකානු ප්‍රාන්ත හතරක නඩුව සහ ව්‍යාජ වෙළෙඳසැල් ගැන ශ්‍රී ලංකා CERT අනතුරු ඇඟවීම: සරල සිංහලෙන්, මුල් මූලාශ්‍ර සමඟ.
+- [AI This Week: Claude Privacy, AI and Your Money + Sri Lanka | 3 Jan 2027](https://worktoolkit.app/ai/this-week/2027-01-03/): This week's AI news in simple words: Claude's privacy mistakes, AI agents and your money, a New York AI law, a home robot and Sri Lanka.
+- [AI මේ සතියේ – ලෝක AI පුවත් 5ක් + ශ්‍රී ලංකාවෙන් 1ක් (2027 ජන. 3)](https://worktoolkit.app/ai/this-week/2027-01-03/si/): මේ සතියේ AI පුවත් සරල සිංහලෙන්: Claude පෞද්ගලිකත්ව ගැටලු, AI agents සහ ඔබේ මුදල්, නිව් යෝර්ක් AI නීතිය, ගෘහ රොබෝවක් සහ ශ්‍රී ලංකාව.
 
 ## Questions and answers
 
